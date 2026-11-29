@@ -881,6 +881,60 @@
       gap: 10px;
       margin-top: 10px;
     }
+    /* ---------------- 投資價值總評與催化劑（彈窗） ---------------- */
+    .vd-tile-grid {
+      display: grid; grid-template-columns: repeat(6, minmax(0, 1fr));
+      gap: 10px; margin-bottom: 14px;
+    }
+    .vd-tile {
+      background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 10px;
+      padding: 11px 8px; text-align: center; min-width: 0;
+    }
+    .vd-tile .lbl { font-size: 0.72rem; color: var(--text-muted); font-weight: 700; }
+    .vd-tile .val {
+      font-size: 1.1rem; font-weight: 900; color: var(--blue-navy); margin-top: 3px;
+      white-space: nowrap !important; word-break: keep-all;
+    }
+    .vd-tile .sub { font-size: 0.69rem; color: var(--text-muted); margin-top: 2px; line-height: 1.5; }
+    .vd-position {
+      background: #fffbeb; border: 1px solid #fcd34d; border-left: 5px solid #f59e0b;
+      border-radius: 10px; padding: 12px 15px; font-size: 0.9rem; line-height: 1.8;
+      color: #78350f; margin-bottom: 14px;
+    }
+    .vd-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(255px, 1fr)); gap: 12px;
+    }
+    .vd-card {
+      background: #f8fbff; border: 1px solid #e2effb; border-left: 4px solid #0284c7;
+      border-radius: 10px; padding: 13px 15px; min-width: 0;
+    }
+    .vd-card.risk { background: #fff9f6; border-color: #fcd9c4; border-left-color: #ea580c; }
+    .vd-card h5 {
+      font-size: 0.92rem; font-weight: 900; color: var(--blue-navy);
+      margin-bottom: 6px; line-height: 1.6;
+    }
+    .vd-card p { font-size: 0.85rem; line-height: 1.78; color: var(--text-body); }
+    .vd-foot {
+      display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
+      margin-top: 8px; font-size: 0.72rem; color: var(--text-muted);
+    }
+    .vd-asof {
+      background: #eef4fa; border: 1px solid #dbe8f5; border-radius: 999px;
+      padding: 1px 9px; font-weight: 800; color: var(--blue-navy);
+    }
+    .vd-src { color: #1e60d5; font-weight: 700; text-decoration: none; }
+    .vd-src:hover { text-decoration: underline; }
+    .vd-group-title {
+      font-size: 0.93rem; font-weight: 900; color: var(--blue-navy); margin: 16px 0 9px;
+    }
+    .vd-note { font-size: 0.76rem; color: var(--text-muted); margin-top: 12px; line-height: 1.75; }
+    .vd-note a { color: #1e60d5; }
+    .vd-disclaimer {
+      background: #fffbeb; border: 1px solid #fcd34d; border-left: 5px solid #f59e0b;
+      border-radius: 10px; padding: 12px 15px; font-size: 0.82rem; line-height: 1.8;
+      color: #92400e; margin-top: 12px;
+    }
+
     .fin-pill {
       background: #f8fafc;
       border: 1px solid #e2e8f0;
@@ -1305,8 +1359,15 @@
       margin-left: 6px;
     }
 
+    @media (max-width: 1100px) {
+      /* 6 欄的總評數字卡在這個寬度就開始擠，必須減欄，
+         只靠 minmax(0,1fr) 不會溢出但文字會被切掉 */
+      .vd-tile-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    }
+
     @media (max-width: 900px) {
       .dominance-grid { grid-template-columns: 1fr 1fr; }
+      .vd-tile-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .narrative-grid { grid-template-columns: 1fr; }
       .modal-body-grid { grid-template-columns: 1fr; }
       .chips-tile-grid, .chips-tile-grid.cols-4 { grid-template-columns: repeat(2, 1fr); }
@@ -1835,6 +1896,22 @@
         <div id="chipsTableWrap" class="chips-table-wrap" style="display:none;"></div>
       </div>
 
+      <!-- ========================================================
+           投資價值總評與催化劑
+           上半部的數字即時由 financials_history / signals / institutional 計算，
+           下半部的催化劑與風險讀 company_profiles.json 的 thesis（人工維護、附出處）。
+           與龍頭專頁 stock.html 的章節 8 同源。
+           ======================================================== -->
+      <div id="thesisSection" style="margin-top:22px; display:none;">
+        <h3 class="modal-section-title">🎯 投資價值總評與催化劑</h3>
+        <p style="font-size:0.8rem; color:var(--text-muted); margin:-4px 0 12px; line-height:1.7;">
+          上半部的每個數字都由本站資料即時計算；下半部的催化劑與風險是人工整理的公開資訊，
+          逐條標註時間點與出處。兩者都只是整理，不是投資建議。
+        </p>
+        <div class="vd-tile-grid" id="thesisTileGrid"></div>
+        <div id="thesisBody"></div>
+      </div>
+
     </div>
   </div>
 
@@ -1916,6 +1993,8 @@
 
     // 載入資料庫
     async function loadSectorData() {
+      // 總評用的三份資料與主檔一起抓；任何一份抓不到只會讓對應欄位顯示「—」
+      loadThesisData();
       try {
         const resp = await fetch('data/sector_stocks.json?t=' + Date.now());
         if (resp.ok) {
@@ -2279,6 +2358,165 @@
     }
 
     // 開啟個股深度彈窗
+
+    // ========================================================
+    // 投資價值總評與催化劑
+    // --------------------------------------------------------
+    // 非龍頭的 10 檔只出現在這個彈窗裡，所以總評放在這裡。
+    // 兩種資料嚴格分開（與 stock.html 章節 8 同一套規矩）：
+    //   * 上半部的數字一律即時算，不把會變動的財務數字寫死在文案裡。
+    //   * 下半部的催化劑與風險是人工維護在 data/company_profiles.json 的 thesis，
+    //     每條標 asOf 與出處，代表那是「當時的法說或報導口徑」，不是今天的數字。
+    // ========================================================
+    let profilesData = null, financialsData = null, signalsData = null;
+
+    async function loadThesisData() {
+      const grab = (u) => fetch(u + '?t=' + Date.now())
+        .then(r => (r.ok ? r.json() : null)).catch(() => null);
+      const [p, f, s] = await Promise.all([
+        grab('data/company_profiles.json'),
+        grab('data/financials_history.json'),
+        grab('data/signals.json')
+      ]);
+      profilesData = p; financialsData = f; signalsData = s;
+    }
+
+    function vdEsc(x) {
+      return String(x === null || x === undefined ? '' : x)
+        .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+    }
+    function vdNum(v, dp) {
+      if (v === null || v === undefined || isNaN(v)) return '—';
+      return Number(v).toLocaleString('zh-TW', { minimumFractionDigits: dp, maximumFractionDigits: dp });
+    }
+    function vdTile(lbl, val, sub) {
+      return `<div class="vd-tile"><div class="lbl">${lbl}</div>` +
+             `<div class="val">${val}</div><div class="sub">${sub || ''}</div></div>`;
+    }
+
+    function renderThesisSection(stockId) {
+      const sec = document.getElementById('thesisSection');
+      const tiles = document.getElementById('thesisTileGrid');
+      const body = document.getElementById('thesisBody');
+      if (!sec || !tiles || !body) return;
+
+      const stock = sectorStocksData.find(s => s.id === stockId);
+      const pf = (profilesData && profilesData.stocks) ? profilesData.stocks[stockId] : null;
+      const th = pf ? pf.thesis : null;
+      const fh = (financialsData && financialsData.stocks) ? financialsData.stocks[stockId] : null;
+      const sg = signalsData ? (signalsData.stocks || []).find(x => x.id === stockId) : null;
+
+      if (!th && !fh) { sec.style.display = 'none'; return; }
+      sec.style.display = 'block';
+
+      // ---- 即時計算的總評數字 ----
+      const qs = fh && fh.quarters ? fh.quarters : [];
+      const q = qs.length ? qs[qs.length - 1] : null;
+      const qy = qs.length >= 5 ? qs[qs.length - 5] : null;
+      const revYoY = (q && qy && qy.revenue) ? ((q.revenue / qy.revenue - 1) * 100) : null;
+      const gmChg = (q && qy) ? (q.grossMargin - qy.grossMargin) : null;
+      const pe = (fh && fh.ttmEPS > 0 && stock && stock.price) ? (stock.price / fh.ttmEPS) : null;
+      const sm = (institutionalData && institutionalData.stocks && institutionalData.stocks[stockId])
+        ? (institutionalData.stocks[stockId].summary || {}) : {};
+
+      tiles.innerHTML =
+        vdTile('規則總分', sg ? vdNum(sg.score.total, 1) + '&nbsp;分' : '—',
+               sg ? sg.score.label : '查無訊號') +
+        vdTile('本益比', pe !== null ? vdNum(pe, 1) + '&nbsp;倍' : '—',
+               fh && fh.ttmEPS ? '近四季 EPS ' + vdNum(fh.ttmEPS, 2) : '需正值 EPS') +
+        vdTile('ROE', (fh && fh.roe !== undefined && fh.roe !== null) ? vdNum(fh.roe, 1) + '%' : '—',
+               '近四季淨利 ÷ 權益') +
+        vdTile('單季營收年增', revYoY !== null ? (revYoY >= 0 ? '+' : '') + vdNum(revYoY, 1) + '%' : '—',
+               (q && qy) ? `${q.label} 對照 ${qy.label}` : '季數不足') +
+        vdTile('毛利率年變化', gmChg !== null ? (gmChg > 0 ? '+' : '') + vdNum(gmChg, 1) + '&nbsp;pp' : '—',
+               qy ? `較 ${qy.label}` : '季數不足') +
+        vdTile('外資持股比例', sm.foreignRatio !== undefined ? vdNum(sm.foreignRatio, 2) + '%' : '—',
+               sm.foreignRatioChg20 !== undefined
+                 ? `20 日 ${sm.foreignRatioChg20 > 0 ? '+' : ''}${vdNum(sm.foreignRatioChg20, 2)} pp`
+                 : '無申報資料');
+
+      let h = '';
+
+      // 依實際數字產生中性敘述，不下結論式建議
+      if (q && (revYoY !== null || gmChg !== null)) {
+        let read = `最新一季（${vdEsc(q.label)}）`;
+        if (revYoY !== null) {
+          read += `營收年${revYoY >= 0 ? '增' : '減'} <strong>${vdNum(Math.abs(revYoY), 1)}%</strong>`;
+        }
+        if (gmChg !== null) {
+          read += `，毛利率較去年同期` + (Math.abs(gmChg) < 0.05
+            ? `<strong>幾乎持平</strong>`
+            : `<strong>${gmChg > 0 ? '上升' : '下降'}</strong> ${vdNum(Math.abs(gmChg), 1)} 個百分點`);
+          if (revYoY !== null) {
+            // 毛利率幾乎持平時要單獨處理，否則會被歸到「同時承壓」那一支（曾因此誤判）
+            const flat = Math.abs(gmChg) < 0.05;
+            read += '。' + (flat
+              ? (revYoY > 0
+                ? '營收成長而利潤率守住，代表這一季的成長不是靠降價換來的。'
+                : '營收與利潤率都沒有明顯變化。')
+              : (revYoY > 0 && gmChg < 0
+                ? '營收成長與利潤率走低同時發生，要分辨是產品組合改變還是成本上升。'
+                : (revYoY > 0 && gmChg > 0
+                  ? '營收與利潤率同步改善，是獲利品質較好的組合。'
+                  : (revYoY <= 0 && gmChg > 0
+                    ? '營收下滑但利潤率改善，常見於主動調整產品組合的轉型期。'
+                    : '營收與利潤率同時承壓，要留意是不是結構性因素。'))));
+          }
+        }
+        h += `<div class="vd-position" style="background:#f0f7ff; border-color:#bfdbfe;
+              border-left-color:#0284c7; color:var(--text-body);">📖 <strong>這些數字合起來說什麼：</strong>${read}</div>`;
+      }
+
+      if (!th) {
+        h += '<div class="vd-note">這一檔的催化劑與風險尚未在 data/company_profiles.json 的 thesis 欄位維護。' +
+             '依本站慣例，查不到可靠來源的事項寧可留白，不以推估填空。</div>';
+        body.innerHTML = h;
+        return;
+      }
+
+      if (th.position) {
+        h += `<div class="vd-position">🧭 <strong>投資邏輯的核心：</strong>${vdEsc(th.position)}</div>`;
+      }
+      if (sg) {
+        h += `<div class="vd-note" style="margin:-4px 0 12px;">🔎 規則總分（${vdNum(sg.score.total, 1)} 分，` +
+             `${vdEsc(sg.score.label)}）只看最近的價格位置、動能與法人買賣，是短中期的機械式判定；` +
+             `下面的催化劑與風險講的是中長期基本面。兩者不同調很常見，不要只採信符合自己預期的那一邊。</div>`;
+      }
+
+      const srcs = pf.sources || [];
+      const cards = (items, isRisk) => (items || []).map(it => {
+        const src = (it.srcIndex !== undefined && srcs[it.srcIndex])
+          ? `<a class="vd-src" href="${vdEsc(srcs[it.srcIndex])}" target="_blank" rel="noopener">出處 ${it.srcIndex + 1} ↗</a>`
+          : '<span>依站上既有資料整理，非法人預估</span>';
+        return `<div class="vd-card${isRisk ? ' risk' : ''}">` +
+               `<h5>${isRisk ? '⚠️ ' : '🚀 '}${vdEsc(it.title)}</h5>` +
+               `<p>${vdEsc(it.body)}</p>` +
+               `<div class="vd-foot"><span class="vd-asof">${vdEsc(it.asOf || '—')}</span>${src}</div></div>`;
+      }).join('');
+
+      h += '<div class="vd-group-title">🚀 上行催化劑</div>';
+      h += `<div class="vd-grid">${cards(th.catalysts, false)}</div>`;
+      h += '<div class="vd-group-title">⚠️ 風險與需要盯住的事</div>';
+      h += `<div class="vd-grid">${cards(th.risks, true)}</div>`;
+
+      if (srcs.length) {
+        h += '<div class="vd-note">📎 出處：' +
+             srcs.map((u, i) => `<a href="${vdEsc(u)}" target="_blank" rel="noopener">[${i + 1}]</a>`).join(' ') +
+             `<br>整理於 ${vdEsc(th.asOf || '—')}；每張卡片上的時間點是該資訊的法說或報導時間，` +
+             '不代表今天仍然成立。數字請以上方即時計算的欄位與彈窗內的財報、籌碼為準。</div>';
+      }
+      if (stock && stock.isLeader) {
+        const href = stock.id === '2382' ? 'quanta.html' : `stock.html?id=${stock.id}`;
+        h += `<div class="vd-note">🔗 這一檔是族群龍頭，` +
+             `<a href="${href}">完整專頁還有沿革、產業鏈獲利分配與「憑什麼是龍頭」的六檔對照 →</a></div>`;
+      }
+      h += '<div class="vd-disclaimer">⚠️ <strong>這一節整理的是公開資訊，不是投資建議。</strong>' +
+           '催化劑多半來自公司法說會或法人報告，<strong>公司自訂目標與法人預估都沒有達成保證</strong>；' +
+           '風險欄位也不等於完整的風險清單。請自行查核原始出處與最新公告。</div>';
+
+      body.innerHTML = h;
+    }
+
     function openStockModal(stockId) {
       const stock = sectorStocksData.find(s => s.id === stockId);
       if (!stock) return;
@@ -2322,6 +2560,9 @@
 
       // 繪製籌碼面：三大法人買賣超與外資持股比例
       renderChipsSection(stockId);
+
+      // 投資價值總評與催化劑（16 檔都有；非龍頭的 10 檔只在這裡看得到）
+      renderThesisSection(stockId);
 
       // 連線即時 API，更新個股最新盤面與 60 天走勢
       syncSingleStockLive(stockId);
