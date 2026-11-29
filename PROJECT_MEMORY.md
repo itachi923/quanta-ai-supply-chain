@@ -24,8 +24,11 @@
 | 新聞與市場情報 | `news.html` | https://itachi923.github.io/quanta-ai-supply-chain/news.html |
 | 廣達 2382 專頁 | `quanta.html` | https://itachi923.github.io/quanta-ai-supply-chain/quanta.html |
 
-六頁以頁首切換列互通（`.page-tabs` / `.page-tab`，**六個檔案各有一份，改動要同步**；
-`news.html` 的頁尾 `.footer-links` 還有第七份連結列）。
+頁首切換列共 **5 個分頁**，但有 **6 個 HTML 檔各存一份，改動必須同步**：
+`index` / `strategy` / `plan` / `stock` / `news` / `quanta`。
+`quanta.html` **不另設分頁**（廣達是六檔龍頭之一，從「🏆 龍頭個股專頁」進入），
+該頁沿用「龍頭個股專頁」的 `active`，否則停在那一頁時整列都沒有選取狀態。
+`news.html` 的頁尾 `.footer-links` 還有第七份跨頁連結列。
 
 ### 現在的狀態（2026-11-27）
 
@@ -39,6 +42,9 @@
   情境試算、三道防護閘門（非閒置資金／借貸資金／金額過小）（見第 8 章）
 - **龍頭個股專頁（2026-11-29 新增）**：`stock.html?id=` 單一樣板驅動 5 檔龍頭
   （華碩、川湖、奇鋐、研華、致伸），比照廣達專頁的 7 章節配置（見第 9 章）
+- **代表產品 3D（2026-11-29 新增）**：6 檔龍頭各一個 Three.js 即時模型（見第 10 章）
+- `quanta.html` 與 `stock.html` 共用「龍頭切換列」與「投資定位與規則訊號」兩個區塊，
+  六檔龍頭在這兩段的資訊結構一致
 - 資料更新由 **Windows 本機排程** 負責（`QuantaSectorSite-DailyUpdate`，每日 17:15）
 - GitHub Actions 的排程 **不可用**（見 3-6），workflow 保留為手動備援
 
@@ -1026,3 +1032,23 @@ Three.js 的 `MeshStandardMaterial` 在**沒有環境貼圖**時，`metalness` �
 **這已經是第三次遇到同一個根因**（ticker、比對矩陣、這次）：
 **CSS Grid 的 `1fr` 不會縮到小於內容的 min-content。**
 在任何 grid 裡放 `white-space: nowrap` 的內容，一律用 `minmax(0, 1fr)` 並視情況補 `min-width: 0`。
+
+### 10-5) 廣達專頁與龍頭個股專頁的一致性（2026-11-29）
+
+`quanta.html` 原本缺了兩樣 `stock.html` 有的東西，已補齊：
+
+1. **龍頭切換列**（容器最上方的 `#leader-switch`）——
+   原本停在廣達頁就無法切到其他五檔。現在兩頁都有同一套切換列，
+   視覺與行為一致，廣達自己標為 active。
+2. **投資定位與規則訊號**（`#rule-signal`，章節 8）——
+   與 `stock.html` 的章節 7 同源，都讀 `data/signals.json`。
+   原本廣達頁只有手寫的「投資價值總評與催化劑」，沒有規則訊號。
+
+兩者由 quanta.html 末尾一段**自足的 IIFE** 渲染，不動該頁既有的任何邏輯；
+任一份 JSON 抓不到只會讓對應區塊顯示訊息，不影響其他內容。
+
+同時移除頁首 `nav-links` 的「⬅️ 電腦週邊類股全景中樞」返回鍵 ——
+上方切換列已有「📊 類股中樞」，屬重複入口。
+
+**日後若替 `stock.html` 的章節增減內容，要一併檢查 `quanta.html` 是否同步。**
+這兩頁是刻意保持對齊的，不是各自獨立演化。

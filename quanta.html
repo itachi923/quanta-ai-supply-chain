@@ -318,6 +318,49 @@
     }
 
     /* 區塊卡片共通樣式 */
+    /* 龍頭切換列（與 stock.html 同一套視覺，讓兩頁之間切換沒有斷層） */
+    .leader-switch {
+      display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 18px;
+      background: #fff; border: 1px solid var(--card-border);
+      border-radius: 14px; padding: 12px 14px; box-shadow: var(--shadow-sm);
+    }
+    .leader-switch .ls-label {
+      font-size: 0.82rem; font-weight: 800; color: var(--text-muted);
+      display: flex; align-items: center; padding-right: 6px; white-space: nowrap;
+    }
+    .lbtn {
+      border: 1.5px solid var(--card-border); background: #fff; color: var(--text-body);
+      border-radius: 999px; padding: 7px 15px; cursor: pointer;
+      font-size: 0.86rem; font-weight: 800; white-space: nowrap;
+      text-decoration: none; transition: all 0.16s;
+    }
+    .lbtn:hover { border-color: var(--blue-quanta); color: var(--blue-quanta); }
+    .lbtn.active { background: var(--blue-navy); border-color: var(--blue-navy); color: #fff; }
+    .lbtn .lb-sub { font-size: 0.72rem; opacity: 0.75; font-weight: 600; }
+
+    /* 規則訊號章節 */
+    .sig-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 12px; }
+    .sig-box { background: #f8fbff; border: 1px solid #e2effb; border-radius: 10px; padding: 12px 14px; }
+    .sig-box .sb-l { font-size: 0.76rem; color: var(--text-muted); font-weight: 700; }
+    .sig-box .sb-v {
+      font-family: var(--font-mono); font-size: 1.3rem; font-weight: 700;
+      color: var(--text-title); white-space: nowrap;
+    }
+    .sig-box .sb-s { font-size: 0.73rem; color: var(--text-muted); }
+    table.sig-t { width: 100%; border-collapse: collapse; font-size: 0.86rem; min-width: 460px; }
+    table.sig-t th {
+      background: #0f2c4d; color: #fff; font-weight: 700; font-size: 0.78rem;
+      padding: 10px 11px; text-align: right; white-space: nowrap;
+    }
+    table.sig-t th:first-child, table.sig-t td:first-child { text-align: left; }
+    table.sig-t td {
+      padding: 9px 11px; text-align: right; white-space: nowrap;
+      border-bottom: 1px solid #eef4fa; font-family: var(--font-mono);
+    }
+    table.sig-t td:first-child { font-family: var(--font-main); }
+    .sig-up { color: var(--stock-red); }
+    .sig-down { color: var(--stock-green); }
+
     /* 代表產品 3D（與 stock.html 共用 assets/product-3d.js） */
     .p3d-wrap { display: grid; grid-template-columns: 1.25fr 1fr; gap: 18px; }
     .p3d-stage {
@@ -1032,7 +1075,6 @@
         </div>
       </a>
       <ul class="nav-links">
-        <li><a href="index.html" style="background: #0284c7; color: #ffffff; border-radius: 8px; padding: 6px 14px; font-weight: 800; display: inline-flex; align-items: center; gap: 6px;">⬅️ 電腦週邊類股全景中樞</a></li>
         <li><a href="#company-profile">公司簡介與商品</a></li>
         <li><a href="#product-3d">代表產品 3D</a></li>
         <li><a href="#stock-chart-section">股價與量價線圖</a></li>
@@ -1057,6 +1099,11 @@
   </header>
 
   <div class="container">
+
+    <!-- 龍頭切換列：本頁是六檔龍頭之一，要能直接切到其他五檔 -->
+    <div class="leader-switch" id="leader-switch">
+      <span class="ls-label">五大子族群領軍龍頭：</span>
+    </div>
 
     <!-- 即時連線狀態與每日同步條 -->
     <div class="sync-status-bar">
@@ -1720,6 +1767,25 @@
         </div>
       </div>
     </section>
+
+    <!-- ========================================================
+         章節 8：投資定位與規則訊號
+         與 stock.html 的章節 7 同源（都讀 data/signals.json），
+         讓六檔龍頭的頁面在這一段的資訊結構一致。
+         ======================================================== -->
+    <section id="rule-signal" class="section-card">
+      <div class="section-header">
+        <div>
+          <span class="section-tag">RULE-BASED SIGNAL</span>
+          <h2 class="section-title">🎯 投資定位與規則訊號</h2>
+          <p class="section-desc">本站規則引擎的運算結果，不是投資建議。完整方法論與回測見「投資策略與訊號」頁。</p>
+        </div>
+      </div>
+      <div id="rule-signal-body">
+        <div style="color:var(--text-muted); font-size:0.9rem; padding:18px 0;">⏳ 正在載入訊號資料…</div>
+      </div>
+    </section>
+
 
   </div>
 
@@ -3226,6 +3292,126 @@
       initChips();
     });
   </script>
+  <script>
+  /* =====================================================================
+     龍頭切換列 + 投資定位與規則訊號
+     =====================================================================
+     自足的一段程式，不動本頁既有的任何邏輯。
+     讀 data/sector_stocks.json（龍頭名單、龍頭定位文字）與
+     data/signals.json（規則評分與進出場參考），與 stock.html 同源，
+     確保六檔龍頭在這一段的資訊結構一致。
+     任何一份抓不到都只讓對應區塊顯示訊息，不影響本頁其他內容。
+     ===================================================================== */
+  (function () {
+    var ME = '2382';
+
+    function esc(x) {
+      return String(x === null || x === undefined ? '' : x)
+        .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+    }
+    function numf(v, dp) {
+      if (v === null || v === undefined || isNaN(v)) return '—';
+      var d = (dp === undefined) ? 0 : dp;
+      return Number(v).toLocaleString('zh-TW', { minimumFractionDigits: d, maximumFractionDigits: d });
+    }
+    function pctf(v, dp) {
+      if (v === null || v === undefined || isNaN(v)) return '—';
+      return (v > 0 ? '+' : '') + Number(v).toFixed(dp === undefined ? 2 : dp) + '%';
+    }
+    function sbox(l, v, sub) {
+      return '<div class="sig-box"><div class="sb-l">' + esc(l) + '</div><div class="sb-v">' + v + '</div>' +
+             (sub ? '<div class="sb-s">' + esc(sub) + '</div>' : '') + '</div>';
+    }
+
+    function renderSwitch(sector) {
+      var box = document.getElementById('leader-switch');
+      if (!box) return;
+      sector.filter(function (x) { return x.isLeader; }).forEach(function (x) {
+        var a = document.createElement('a');
+        var me = x.id === ME;
+        a.className = 'lbtn' + (me ? ' active' : '');
+        a.href = me ? 'quanta.html' : ('stock.html?id=' + x.id);
+        a.innerHTML = esc(x.name) + ' <span class="lb-sub">' + esc(x.id) + (me ? ' · 旗艦專頁' : '') + '</span>';
+        box.appendChild(a);
+      });
+    }
+
+    function renderSignal(sector, sig) {
+      var el = document.getElementById('rule-signal-body');
+      if (!el) return;
+      var me = sector.filter(function (x) { return x.id === ME; })[0] || {};
+      var sg = sig ? (sig.stocks || []).filter(function (x) { return x.id === ME; })[0] : null;
+      if (!sg) {
+        el.innerHTML = '<div style="color:var(--text-muted); font-size:0.9rem;">' +
+          '目前抓不到訊號資料（data/signals.json）。可在專案目錄執行 ' +
+          '<code>python scripts\build_signals.py</code> 後重新整理。</div>';
+        return;
+      }
+      var sc = sg.score, h = '';
+
+      if (me.leaderWhy) {
+        h += '<div style="background:#fffdf5; border:1px solid #fde9b8; border-left:4px solid #f59e0b;' +
+             ' border-radius:10px; padding:14px 16px; font-size:0.92rem; line-height:1.8; margin-bottom:16px;">' +
+             '<strong>🏆 龍頭定位：</strong>' + esc(me.leaderWhy) + '</div>';
+      }
+
+      h += '<div class="sig-grid">';
+      h += sbox('規則總分', numf(sc.total, 1) + '&nbsp;分', sc.label + '｜' + sc.action);
+      h += sbox('趨勢面 35%', numf(sc.trend, 0), '價格與均線位置');
+      h += sbox('動能面 25%', numf(sc.momentum, 0), 'MACD / RSI / KD');
+      h += sbox('籌碼面 25%', numf(sc.chips, 0), '法人與外資持股');
+      h += sbox('相對強度 15%', numf(sc.strength, 0), '對照類股指數');
+      h += sbox('MA20 乖離率', pctf(sg.ind.bias20, 1), '正值代表高於月線');
+      h += '</div>';
+
+      var p = sg.plans ? sg.plans.balanced : null;
+      if (p) {
+        h += '<div style="overflow-x:auto; border:1px solid var(--card-border); border-radius:10px; margin-top:16px;">';
+        h += '<table class="sig-t"><thead><tr><th>項目</th><th>價位</th><th>相對進場中值</th></tr></thead><tbody>';
+        h += '<tr><td>參考進場區</td><td>' + numf(p.entryLow, 1) + ' ~ ' + numf(p.entryHigh, 1) + '</td><td>—</td></tr>';
+        h += '<tr><td>停損價</td><td class="sig-down">' + numf(p.stop, 1) + '</td><td class="sig-down">' + pctf(p.stopPct, 1) + '</td></tr>';
+        h += '<tr><td>第一目標（出一半）</td><td class="sig-up">' + numf(p.target1, 1) + '</td><td class="sig-up">' + pctf(p.target1Pct, 1) + '</td></tr>';
+        h += '<tr><td>第二目標（全出）</td><td class="sig-up">' + numf(p.target2, 1) + '</td><td class="sig-up">' + pctf(p.target2Pct, 1) + '</td></tr>';
+        h += '<tr><td>風險報酬比</td><td>' + numf(p.rr, 2) + ' : 1</td><td>' +
+             (p.needsConfirm ? '⚠️ 尚未站上月線' : '條件已成立') + '</td></tr>';
+        h += '<tr><td>預估持有期間</td><td>' + p.holdDaysMin + '~' + p.holdDaysMax + ' 個交易日</td><td>檢討日 ' + esc(p.reviewBy) + '</td></tr>';
+        h += '</tbody></table></div>';
+        if (p.needsConfirm) {
+          h += '<div style="background:#fffbeb; border:1px solid #fcd34d; border-left:4px solid #f59e0b;' +
+               ' border-radius:10px; padding:13px 15px; margin-top:14px; font-size:0.9rem; line-height:1.8; color:#92400e;">' +
+               '⚠️ <strong>目前收盤在 MA20 月線之下，依規則還不算進場訊號成立。</strong>' +
+               '上表價位是「條件成立後」才適用的參考值。</div>';
+        }
+      }
+
+      h += '<div style="margin-top:16px; display:flex; gap:10px; flex-wrap:wrap;">';
+      h += '<a class="lbtn" href="strategy.html#stock-2382">查看完整訊號與評分依據 →</a>';
+      h += '<a class="lbtn" href="plan.html">用這檔試算投資方案 →</a>';
+      h += '</div>';
+
+      h += '<div style="background:#fffbeb; border:1px solid #fcd34d; border-left:5px solid #f59e0b;' +
+           ' border-radius:12px; padding:14px 18px; margin-top:18px; font-size:0.86rem; line-height:1.8; color:#92400e;">' +
+           '⚠️ <strong>以上為固定規則的運算結果，不構成投資建議。</strong>' +
+           '本站回測顯示這套規則的優勢很薄（獲利因子 1.22）且高度依賴類股環境，' +
+           '投資決策與其後果請自行承擔，必要時諮詢持照專業人士。</div>';
+
+      el.innerHTML = h;
+    }
+
+    Promise.all([
+      fetch('data/sector_stocks.json?t=' + Date.now()).then(function (r) { return r.json(); }),
+      fetch('data/signals.json?t=' + Date.now())
+        .then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; })
+    ]).then(function (res) {
+      renderSwitch(res[0]);
+      renderSignal(res[0], res[1]);
+    }).catch(function (e) {
+      var el = document.getElementById('rule-signal-body');
+      if (el) el.innerHTML = '<div style="color:var(--text-muted); font-size:0.9rem;">資料載入失敗：' + esc(e.message) + '</div>';
+    });
+  })();
+  </script>
+
   <script>
     // 代表產品 3D：等 DOM 就緒後掛載。容器有固定高度，不會是零尺寸
     //（Chart.js 在寬度 0 容器畫不出來的坑，Three.js 一樣會中）。
