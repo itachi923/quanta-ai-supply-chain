@@ -1,9 +1,9 @@
 {
- "updated_at": "2026-11-29 00:25:23",
+ "updated_at": "2026-11-29 20:44:26",
  "updated_at_tz": "+08:00",
  "dataDate": "2026-11-27",
  "instDate": "2026-11-27",
- "newsUpdatedAt": "2026-11-28 02:54:52",
+ "newsUpdatedAt": "2026-11-29 20:44:08",
  "quoteDate": "2026-11-27",
  "quoteTime": "13:30:00",
  "weights": {
@@ -138,12 +138,14 @@
    "pct": 6.37,
    "volume": 7372979,
    "financials": {
-    "trailingEPS": 118.5,
-    "q3Revenue": "970 億元",
-    "grossMargin": "10.8%",
-    "operatingMargin": "7.9%",
-    "roe": "34.2%",
-    "dividendYield": "3.2%"
+    "trailingEPS": 272.05,
+    "q3Revenue": "4,346 億元",
+    "grossMargin": "8.87%",
+    "operatingMargin": "7.47%",
+    "netMargin": "5.38%",
+    "roe": "35.2%",
+    "dividendYield": "8.6%",
+    "reportQuarter": "26Q3"
    },
    "ind": {
     "date": "2026-11-27",
@@ -527,12 +529,14 @@
    "pct": 0.36,
    "volume": 4647052,
    "financials": {
-    "trailingEPS": 22.4,
-    "q3Revenue": "191 億元",
-    "grossMargin": "24.2%",
-    "operatingMargin": "13.8%",
-    "roe": "26.5%",
-    "dividendYield": "2.5%"
+    "trailingEPS": 90.78,
+    "q3Revenue": "591 億元",
+    "grossMargin": "33.86%",
+    "operatingMargin": "28.53%",
+    "netMargin": "21.3%",
+    "roe": "57.7%",
+    "dividendYield": "0.6%",
+    "reportQuarter": "26Q3"
    },
    "ind": {
     "date": "2026-11-27",
@@ -894,12 +898,14 @@
    "pct": 2.04,
    "volume": 1628295,
    "financials": {
-    "trailingEPS": 11.2,
-    "q3Revenue": "150 億元",
-    "grossMargin": "40.5%",
-    "operatingMargin": "16.8%",
-    "roe": "20.2%",
-    "dividendYield": "3.2%"
+    "trailingEPS": 19.78,
+    "q3Revenue": "324 億元",
+    "grossMargin": "36.67%",
+    "operatingMargin": "20.95%",
+    "netMargin": "19.12%",
+    "roe": "27.3%",
+    "dividendYield": "1.5%",
+    "reportQuarter": "26Q3"
    },
    "ind": {
     "date": "2026-11-27",
@@ -1260,12 +1266,14 @@
    "pct": -1.82,
    "volume": 1035089,
    "financials": {
-    "trailingEPS": 62.8,
-    "q3Revenue": "28.5 億元",
-    "grossMargin": "68.2%",
-    "operatingMargin": "57.1%",
-    "roe": "29.8%",
-    "dividendYield": "2.8%"
+    "trailingEPS": 270.63,
+    "q3Revenue": "173 億元",
+    "grossMargin": "88.2%",
+    "operatingMargin": "82.86%",
+    "netMargin": "67.48%",
+    "roe": "56.7%",
+    "dividendYield": "0.7%",
+    "reportQuarter": "26Q3"
    },
    "ind": {
     "date": "2026-11-27",
@@ -1627,12 +1635,14 @@
    "pct": -2.99,
    "volume": 19902991,
    "financials": {
-    "trailingEPS": 6.85,
-    "q3Revenue": "2,725 億元",
-    "grossMargin": "8.3%",
-    "operatingMargin": "4.4%",
-    "roe": "18.5%",
-    "dividendYield": "3.5%"
+    "trailingEPS": 16.13,
+    "q3Revenue": "1.15 兆元",
+    "grossMargin": "5.9%",
+    "operatingMargin": "4.24%",
+    "netMargin": "2.83%",
+    "roe": "34.0%",
+    "dividendYield": "3.4%",
+    "reportQuarter": "26Q3"
    },
    "ind": {
     "date": "2026-11-27",
@@ -2001,12 +2011,14 @@
    "pct": -1.76,
    "volume": 949886,
    "financials": {
-    "trailingEPS": 14.5,
-    "q3Revenue": "42.8 億元",
-    "grossMargin": "25.6%",
-    "operatingMargin": "15.2%",
-    "roe": "28.1%",
-    "dividendYield": "3.1%"
+    "trailingEPS": 38.5,
+    "q3Revenue": "74 億元",
+    "grossMargin": "25.83%",
+    "operatingMargin": "18.57%",
+    "netMargin": "13.89%",
+    "roe": "36.2%",
+    "dividendYield": "3.0%",
+    "reportQuarter": "26Q3"
    },
    "ind": {
     "date": "2026-11-27",
@@ -2355,11 +2367,13 @@
    "volume": 9299802,
    "financials": {
     "trailingEPS": 25.76,
-    "q3Revenue": "1.11 兆元",
-    "grossMargin": "8.7%",
-    "operatingMargin": "5.2%",
-    "roe": "27.6%",
-    "dividendYield": "3.8%"
+    "q3Revenue": "1.12 兆元",
+    "grossMargin": "4.75%",
+    "operatingMargin": "2.89%",
+    "netMargin": "2.57%",
+    "roe": "29.4%",
+    "dividendYield": "5.6%",
+    "reportQuarter": "26Q3"
    },
    "ind": {
     "date": "2026-11-27",
@@ -2706,12 +2720,14 @@
    "pct": -0.95,
    "volume": 307781,
    "financials": {
-    "trailingEPS": 19.5,
-    "q3Revenue": "377 億元",
-    "grossMargin": "19.8%",
-    "operatingMargin": "5.6%",
-    "roe": "17.4%",
-    "dividendYield": "3.9%"
+    "trailingEPS": 26.33,
+    "q3Revenue": "486 億元",
+    "grossMargin": "19.53%",
+    "operatingMargin": "6.11%",
+    "netMargin": "5.1%",
+    "roe": "35.1%",
+    "dividendYield": "4.4%",
+    "reportQuarter": "26Q3"
    },
    "ind": {
     "date": "2026-11-27",
@@ -3009,6 +3025,14 @@
    ],
    "news": [
     {
+     "title": "6414 樺漢- Kontron發表無風扇工業電腦搶攻機器人視覺AI市場 - 股市爆料同學會",
+     "link": "https://www.cmoney.tw/forum/article/190191364",
+     "date": "2026-11-29 09:20:23",
+     "sources": [
+      "CMoney"
+     ]
+    },
+    {
      "title": "超恩為重要股東，博來冀與樺漢集團共拓產品線",
      "link": "https://tw.stock.yahoo.com/news/%E8%B6%85%E6%81%A9%E7%82%BA%E9%87%8D%E8%A6%81%E8%82%A1%E6%9D%B1-%E5%8D%9A%E4%BE%86%E5%86%80%E8%88%87%E6%A8%BA%E6%BC%A2%E9%9B%86%E5%9C%98%E5%85%B1%E6%8B%93%E7%94%A2%E5%93%81%E7%B7%9A-032200635.html",
      "date": "2026-11-27 04:29:09",
@@ -3058,12 +3082,14 @@
    "pct": 0.0,
    "volume": 3001792,
    "financials": {
-    "trailingEPS": 42.5,
-    "q3Revenue": "1,665 億元",
-    "grossMargin": "17.2%",
-    "operatingMargin": "7.8%",
-    "roe": "16.8%",
-    "dividendYield": "3.6%"
+    "trailingEPS": 83.32,
+    "q3Revenue": "2,763 億元",
+    "grossMargin": "16.46%",
+    "operatingMargin": "8.42%",
+    "netMargin": "8.41%",
+    "roe": "19.1%",
+    "dividendYield": "5.3%",
+    "reportQuarter": "26Q3"
    },
    "ind": {
     "date": "2026-11-27",
@@ -3423,12 +3449,14 @@
    "pct": 0.0,
    "volume": 5754258,
    "financials": {
-    "trailingEPS": 15.2,
-    "q3Revenue": "704 億元",
-    "grossMargin": "11.1%",
-    "operatingMargin": "5.1%",
-    "roe": "23.4%",
-    "dividendYield": "3.3%"
+    "trailingEPS": 34.95,
+    "q3Revenue": "1,547 億元",
+    "grossMargin": "14.0%",
+    "operatingMargin": "8.3%",
+    "netMargin": "6.3%",
+    "roe": "35.4%",
+    "dividendYield": "4.4%",
+    "reportQuarter": "26Q3"
    },
    "ind": {
     "date": "2026-11-27",
@@ -3732,6 +3760,31 @@
    ],
    "news": [
     {
+     "title": "2376 技嘉 - 技嘉澄清115/11/28經濟日報A3版報導- 股市爆料同學會",
+     "link": "https://www.cmoney.tw/forum/article/190192132",
+     "date": "2026-11-29 11:36:08",
+     "sources": [
+      "CMoney"
+     ]
+    },
+    {
+     "title": "外媒追查GB300流入中國 技嘉正式回應了",
+     "link": "https://stock.ltn.com.tw/article/7hm0ftq2sd1p",
+     "date": "2026-11-29 11:35:10",
+     "sources": [
+      "自由時報",
+      "聚財網"
+     ]
+    },
+    {
+     "title": "技嘉(2376) 個股概覽 | 個股 - 股市",
+     "link": "https://www.cmoney.tw/finance/2376/f00025",
+     "date": "2026-11-29 04:41:26",
+     "sources": [
+      "CMoney"
+     ]
+    },
+    {
      "title": "2376 技嘉 - 戴爾的法說會跟技嘉講的一模一樣華爾街3度調調高財測- 股市爆料同學會",
      "link": "https://www.cmoney.tw/forum/article/190053590",
      "date": "2026-11-26 14:12:59",
@@ -3745,30 +3798,6 @@
      "date": "2026-11-25 11:55:19",
      "sources": [
       "CMoney"
-     ]
-    },
-    {
-     "title": "2376 技嘉 - 品牌AI伺服器大漲價戴爾營收再度創高華爾街分析師3度調高財測- 股市爆料同學會",
-     "link": "https://www.cmoney.tw/forum/article/189869944",
-     "date": "2026-11-25 09:25:05",
-     "sources": [
-      "CMoney"
-     ]
-    },
-    {
-     "title": "2376 技嘉 - 戴爾AI伺服器品牌廠最新營收創新高3度上修財測代表什麼意思? - 股市爆料同學會",
-     "link": "https://www.cmoney.tw/forum/article/189867720",
-     "date": "2026-11-25 09:11:17",
-     "sources": [
-      "CMoney"
-     ]
-    },
-    {
-     "title": "【即時新聞】技嘉受惠AI伺服器機櫃出貨，Q4營收上看1,855億元！",
-     "link": "https://cmnews.com.tw/article/newsyoudeservetoknow-03bf5728-e852-11f1-8339-c40920f8ec5c",
-     "date": "2026-11-24 21:57:17",
-     "sources": [
-      "CMoney投資網誌"
      ]
     }
    ],
@@ -3788,12 +3817,14 @@
    "pct": -6.64,
    "volume": 3925823,
    "financials": {
-    "trailingEPS": 20.8,
-    "q3Revenue": "43.2 億元",
-    "grossMargin": "26.8%",
-    "operatingMargin": "12.5%",
-    "roe": "24.1%",
-    "dividendYield": "2.4%"
+    "trailingEPS": 44.74,
+    "q3Revenue": "98 億元",
+    "grossMargin": "25.65%",
+    "operatingMargin": "13.92%",
+    "netMargin": "11.13%",
+    "roe": "29.2%",
+    "dividendYield": "1.5%",
+    "reportQuarter": "26Q3"
    },
    "ind": {
     "date": "2026-11-27",
@@ -4141,12 +4172,14 @@
    "pct": 1.56,
    "volume": 2371720,
    "financials": {
-    "trailingEPS": 12.3,
-    "q3Revenue": "520 億元",
-    "grossMargin": "12.5%",
-    "operatingMargin": "4.2%",
-    "roe": "14.5%",
-    "dividendYield": "4.1%"
+    "trailingEPS": 14.3,
+    "q3Revenue": "569 億元",
+    "grossMargin": "17.04%",
+    "operatingMargin": "8.25%",
+    "netMargin": "7.08%",
+    "roe": "19.4%",
+    "dividendYield": "3.2%",
+    "reportQuarter": "26Q3"
    },
    "ind": {
     "date": "2026-11-27",
@@ -4443,6 +4476,14 @@
    "events": [],
    "news": [
     {
+     "title": "微星(2377) 個股概覽 | 個股 - 股市",
+     "link": "https://www.cmoney.tw/finance/2377/f00025",
+     "date": "2026-11-29 08:00:58",
+     "sources": [
+      "CMoney"
+     ]
+    },
+    {
      "title": "2377 微星 - Coupang酷澎黑五3C旗艦手機最高折3000元攜手UCC等國內外品牌祭優惠- 股市爆料同學會",
      "link": "https://www.cmoney.tw/forum/article/190067999",
      "date": "2026-11-27 01:39:21",
@@ -4473,15 +4514,6 @@
      "sources": [
       "CMoney"
      ]
-    },
-    {
-     "title": "焦點股》微星：低點反彈 收復120元關卡",
-     "link": "https://stock.ltn.com.tw/article/ygr06m4dpbdw",
-     "date": "2026-11-23 02:12:49",
-     "sources": [
-      "自由時報",
-      "自由財經"
-     ]
     }
    ],
    "rs20": -3.45
@@ -4500,12 +4532,14 @@
    "pct": 0.34,
    "volume": 1463307,
    "financials": {
-    "trailingEPS": 5.85,
-    "q3Revenue": "160 億元",
-    "grossMargin": "16.8%",
-    "operatingMargin": "4.6%",
-    "roe": "14.2%",
-    "dividendYield": "5.2%"
+    "trailingEPS": 4.34,
+    "q3Revenue": "182 億元",
+    "grossMargin": "13.4%",
+    "operatingMargin": "1.99%",
+    "netMargin": "2.12%",
+    "roe": "9.6%",
+    "dividendYield": "10.5%",
+    "reportQuarter": "26Q3"
    },
    "ind": {
     "date": "2026-11-27",
@@ -4860,12 +4894,14 @@
    "pct": -1.83,
    "volume": 5170199,
    "financials": {
-    "trailingEPS": 3.85,
-    "q3Revenue": "151 億元",
-    "grossMargin": "12.8%",
-    "operatingMargin": "4.1%",
-    "roe": "9.5%",
-    "dividendYield": "3.7%"
+    "trailingEPS": 5.47,
+    "q3Revenue": "453 億元",
+    "grossMargin": "9.56%",
+    "operatingMargin": "3.98%",
+    "netMargin": "4.8%",
+    "roe": "9.9%",
+    "dividendYield": "5.1%",
+    "reportQuarter": "26Q3"
    },
    "ind": {
     "date": "2026-11-27",
@@ -5219,12 +5255,14 @@
    "pct": 0.0,
    "volume": 24085266,
    "financials": {
-    "trailingEPS": 2.15,
-    "q3Revenue": "1,638 億元",
-    "grossMargin": "5.3%",
-    "operatingMargin": "1.7%",
-    "roe": "11.2%",
-    "dividendYield": "4.0%"
+    "trailingEPS": 3.05,
+    "q3Revenue": "2,721 億元",
+    "grossMargin": "4.17%",
+    "operatingMargin": "1.61%",
+    "netMargin": "0.94%",
+    "roe": "13.6%",
+    "dividendYield": "4.8%",
+    "reportQuarter": "26Q3"
    },
    "ind": {
     "date": "2026-11-27",
@@ -5565,12 +5603,14 @@
    "pct": 0.0,
    "volume": 3179332,
    "financials": {
-    "trailingEPS": 2.1,
-    "q3Revenue": "508 億元",
-    "grossMargin": "16.5%",
-    "operatingMargin": "2.8%",
-    "roe": "6.8%",
-    "dividendYield": "4.5%"
+    "trailingEPS": 0.98,
+    "q3Revenue": "568 億元",
+    "grossMargin": "17.29%",
+    "operatingMargin": "1.65%",
+    "netMargin": "2.23%",
+    "roe": "6.3%",
+    "dividendYield": "4.1%",
+    "reportQuarter": "26Q3"
    },
    "ind": {
     "date": "2026-11-27",
@@ -5861,6 +5901,14 @@
    "events": [],
    "news": [
     {
+     "title": "佳世達(2352) 個股概覽 | 個股 - 股市",
+     "link": "https://www.cmoney.tw/finance/2352/f00025",
+     "date": "2026-11-29 09:46:56",
+     "sources": [
+      "CMoney"
+     ]
+    },
+    {
      "title": "2352 佳世達- 明泰科技FY2026 Q3 法說會- 股市爆料同學會",
      "link": "https://www.cmoney.tw/forum/article/190059299",
      "date": "2026-11-26 23:14:15",
@@ -5890,16 +5938,6 @@
      "date": "2026-11-25 11:43:20",
      "sources": [
       "PChome Online 新聞"
-     ]
-    },
-    {
-     "title": "〈醫療科技展〉佳世達集團參與醫療科技展 大秀「AI醫療與健康照護」四大看點",
-     "link": "https://news.cnyes.com/news/id/6671710",
-     "date": "2026-11-25 09:45:32",
-     "sources": [
-      "鉅亨網",
-      "TradingView",
-      "CMoney"
      ]
     }
    ],
