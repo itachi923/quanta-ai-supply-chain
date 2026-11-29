@@ -10,6 +10,8 @@
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;600;700;800;900&family=IBM+Plex+Mono:wght@500;600;700&display=swap" rel="stylesheet">
   <!-- Chart.js 專業財務與走勢圖表庫 -->
   <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js"></script>
+  <script src="assets/product-3d.js"></script>
 
   <style>
     :root {
@@ -316,6 +318,38 @@
     }
 
     /* 區塊卡片共通樣式 */
+    /* 代表產品 3D（與 stock.html 共用 assets/product-3d.js） */
+    .p3d-wrap { display: grid; grid-template-columns: 1.25fr 1fr; gap: 18px; }
+    .p3d-stage {
+      height: 380px; border-radius: 14px;
+      background: radial-gradient(circle at 32% 26%, #1d3657 0%, #0d1c30 58%, #081322 100%);
+      border: 1px solid #1f3b5c; cursor: grab; touch-action: pan-y;
+      position: relative; overflow: hidden;
+    }
+    .p3d-stage.p3d-dragging { cursor: grabbing; }
+    .p3d-stage canvas { display: block; width: 100%; height: 100%; }
+    .p3d-badge {
+      position: absolute; left: 12px; top: 12px; z-index: 2;
+      background: rgba(8,19,34,0.72); border: 1px solid rgba(125,211,252,0.35);
+      color: #bae6fd; font-size: 0.74rem; font-weight: 800;
+      padding: 4px 10px; border-radius: 999px; pointer-events: none;
+    }
+    .p3d-tip {
+      position: absolute; right: 12px; bottom: 10px; z-index: 2;
+      color: rgba(186,230,253,0.72); font-size: 0.74rem; pointer-events: none;
+    }
+    .p3d-msg { color: #5e768d; font-size: 0.88rem; padding: 26px; text-align: center; }
+    .p3d-facts { display: flex; flex-direction: column; gap: 10px; }
+    .p3d-fact {
+      background: #f8fbff; border: 1px solid #e2effb; border-radius: 10px; padding: 12px 14px;
+    }
+    .p3d-fact .pf-l { font-size: 0.76rem; color: #5e768d; font-weight: 700; }
+    .p3d-fact .pf-v { font-size: 1.02rem; font-weight: 900; color: #0f2c4d; }
+    @media (max-width: 900px) {
+      .p3d-wrap { grid-template-columns: 1fr; }
+      .p3d-stage { height: 280px; }
+    }
+
     .section-card {
       background: var(--card-bg);
       border-radius: var(--radius-lg);
@@ -385,12 +419,14 @@
       font-size: 0.78rem;
       color: var(--text-muted);
       font-weight: 600;
-      white-space: nowrap;
+      /* 原本是 white-space: nowrap，整句說明文字在窄螢幕必然溢出。
+         數字本身已用 &nbsp; 保護，說明文字沒有不能換行的理由。 */
+      white-space: normal;
     }
 
     .chips-tile-grid {
       display: grid;
-      grid-template-columns: repeat(6, 1fr);
+      grid-template-columns: repeat(6, minmax(0, 1fr));
       gap: 12px;
       margin-bottom: 18px;
     }
@@ -595,7 +631,11 @@
       padding: 20px;
       margin-top: 15px;
       position: relative;
+      /* grid 子項預設 min-width:auto，內部 canvas 會把它撐寬；
+         補 min-width:0 才能縮，否則窄螢幕會溢出。 */
+      min-width: 0;
     }
+    @media (max-width: 560px) { .chart-box { padding: 12px; } }
     .chart-controls {
       display: flex;
       gap: 8px;
@@ -677,7 +717,7 @@
     /* 財務指標核心卡片 */
     .metric-cards-row {
       display: grid;
-      grid-template-columns: repeat(4, 1fr);
+      grid-template-columns: repeat(4, minmax(0, 1fr));
       gap: 16px;
       margin-top: 20px;
     }
@@ -965,8 +1005,12 @@
 
     @media (max-width: 992px) {
       .profile-grid, .financials-grid, .bom-grid { grid-template-columns: 1fr; }
-      .metric-cards-row { grid-template-columns: repeat(2, 1fr); }
+      .metric-cards-row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .verdict-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 560px) {
+      /* 兩欄在窄螢幕仍放不下數字卡，改單欄 */
+      .metric-cards-row { grid-template-columns: 1fr; }
     }
     @media (max-width: 768px) {
       .tree-viewport { height: 600px; }
@@ -990,6 +1034,7 @@
       <ul class="nav-links">
         <li><a href="index.html" style="background: #0284c7; color: #ffffff; border-radius: 8px; padding: 6px 14px; font-weight: 800; display: inline-flex; align-items: center; gap: 6px;">⬅️ 電腦週邊類股全景中樞</a></li>
         <li><a href="#company-profile">公司簡介與商品</a></li>
+        <li><a href="#product-3d">代表產品 3D</a></li>
         <li><a href="#stock-chart-section">股價與量價線圖</a></li>
         <li><a href="#financial-metrics">財務與獲利三率</a></li>
         <li><a href="#margin-paradox">為何低毛利仍是龍頭</a></li>
@@ -1146,6 +1191,42 @@
               </div>
               <div class="product-bar"><div class="product-bar-fill" style="width:4%; background:#d97706;"></div></div>
               <small style="font-size:0.8rem; color:var(--text-muted);">智慧醫療影像平台、智慧工廠邊緣運算及 5G Open RAN 網路設備。</small>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================
+         章節 1.5：代表產品 3D（AI 伺服器整機櫃）
+         模型由 assets/product-3d.js 以幾何圖元即時生成，與 stock.html 共用。
+         ======================================================== -->
+    <section id="product-3d" class="section-card">
+      <div class="section-header">
+        <div>
+          <span class="section-tag">FLAGSHIP PRODUCT · 3D</span>
+          <h2 class="section-title">🧊 代表產品 3D：AI 伺服器整機櫃</h2>
+          <p class="section-desc">營收占比最高的品項（55%）。可拖曳旋轉、滾輪縮放。</p>
+        </div>
+      </div>
+      <div class="p3d-wrap">
+        <div class="p3d-stage" data-stock-3d="2382">
+          <div class="p3d-badge">AI 伺服器整機櫃（GB200 NVL72 概念）</div>
+          <div class="p3d-tip">拖曳旋轉 · 滾輪縮放</div>
+        </div>
+        <div class="p3d-facts">
+          <div class="p3d-fact"><div class="pf-l">營收占比</div><div class="pf-v">AI 伺服器整機櫃　55%</div></div>
+          <div class="p3d-fact"><div class="pf-l">整合層級</div><div class="pf-v">L6 → L10 → L11 → L12 一條龍</div></div>
+          <div class="p3d-fact"><div class="pf-l">模型呈現的結構</div>
+            <div style="font-size:0.86rem; line-height:1.75; color:#2d4156; margin-top:4px;">
+              多層運算托盤堆疊、前面板散熱開孔與狀態指示燈、頂部水冷快接匯流排 ——
+              這些正是本頁章節 5 BOM 成本結構裡「運算模組 68%、水冷散熱 12%」所對應的實體。
+            </div>
+          </div>
+          <div class="p3d-fact" style="background:#fffbeb; border-color:#fcd34d;">
+            <div style="font-size:0.82rem; line-height:1.7; color:#92400e;">
+              ⚠️ 此為以幾何圖元即時生成的<strong>示意模型</strong>，
+              用途是讓人一眼認出產品型態，並非官方產品圖、工程圖或實際規格。
             </div>
           </div>
         </div>
@@ -3143,6 +3224,17 @@
       initTree();
       initChips();
     });
+  </script>
+  <script>
+    // 代表產品 3D：等 DOM 就緒後掛載。容器有固定高度，不會是零尺寸
+    //（Chart.js 在寬度 0 容器畫不出來的坑，Three.js 一樣會中）。
+    (function () {
+      function go() {
+        if (window.Product3D) window.Product3D.mountAll();
+      }
+      if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', go);
+      else go();
+    })();
   </script>
 </body>
 </html>

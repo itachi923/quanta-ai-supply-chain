@@ -9,6 +9,8 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=IBM+Plex+Mono:wght@400;600;700&display=swap" rel="stylesheet">
   <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js"></script>
+  <script src="assets/product-3d.js"></script>
   <style>
     :root {
       --bg-gradient: linear-gradient(135deg, #eaf3fb 0%, #dbeefe 50%, #eff6ff 100%);
@@ -171,6 +173,29 @@
       border-radius: var(--radius-sm); padding: 14px 16px; margin-top: 14px; font-size: 0.9rem; line-height: 1.8;
     }
 
+    /* ---------------- 代表產品 3D ---------------- */
+    .p3d-wrap { display: grid; grid-template-columns: 1.25fr 1fr; gap: 18px; align-items: stretch; }
+    .p3d-stage {
+      height: 340px; border-radius: var(--radius-md);
+      background: radial-gradient(circle at 32% 26%, #1d3657 0%, #0d1c30 58%, #081322 100%);
+      border: 1px solid #1f3b5c; cursor: grab; touch-action: pan-y;
+      position: relative; overflow: hidden;
+    }
+    .p3d-stage.p3d-dragging { cursor: grabbing; }
+    .p3d-stage canvas { display: block; width: 100%; height: 100%; }
+    .p3d-badge {
+      position: absolute; left: 12px; top: 12px; z-index: 2;
+      background: rgba(8,19,34,0.72); border: 1px solid rgba(125,211,252,0.35);
+      color: #bae6fd; font-size: 0.72rem; font-weight: 800;
+      padding: 4px 10px; border-radius: 999px; pointer-events: none;
+    }
+    .p3d-tip {
+      position: absolute; right: 12px; bottom: 10px; z-index: 2;
+      color: rgba(186,230,253,0.72); font-size: 0.72rem; pointer-events: none;
+    }
+    .p3d-msg { color: var(--text-muted); font-size: 0.86rem; padding: 24px; text-align: center; }
+    .p3d-side { display: flex; flex-direction: column; gap: 10px; }
+
     /* ---------------- 圖表 ---------------- */
     .chart-toolbar { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 14px; }
     .cbtn {
@@ -257,6 +282,8 @@
       .section-card { padding: 16px 14px; }
       .section-title { font-size: 1.06rem; }
       .chart-price { height: 260px; }
+      .p3d-wrap { grid-template-columns: 1fr; }
+      .p3d-stage { height: 260px; }
     }
     /* 極窄螢幕：兩欄仍放不下 ticker 的數字，改單欄 */
     @media (max-width: 420px) {
@@ -464,6 +491,30 @@
     h += '</section>';
     return h;
   }
+
+  /* ---------------------------------------------------- 章節 1.5：代表產品 3D */
+  function renderProduct3D() {
+    var info = (window.Product3D && Product3D.info) ? Product3D.info(STOCK.id) : null;
+    if (!info) return '';
+    var h = '<section class="section-card">';
+    h += '<div class="section-title"><span class="chapter-tag">章節 1.5</span>🧊 代表產品 3D 模型</div>';
+    h += '<div class="section-note">依 mainProducts 取營收占比最高的品項建模。'
+       + '此為「一眼認得出產品」的示意模型，由程式即時生成，並非官方產品圖或工程圖。</div>';
+    h += '<div class="p3d-wrap">';
+    h += '<div class="p3d-stage" data-stock-3d="' + esc(STOCK.id) + '">';
+    h += '<div class="p3d-badge">' + esc(info.label) + '</div>';
+    h += '<div class="p3d-tip">拖曳旋轉 · 滾輪縮放</div>';
+    h += '</div>';
+    h += '<div class="p3d-side">';
+    h += '<div class="kv-box"><div class="kb-l">代表產品</div><div class="kb-v" style="font-size:1rem; white-space:normal;">'
+       + esc(info.label) + '</div><div class="kb-s">' + esc(info.share) + '</div></div>';
+    h += '<div class="highlight-box" style="margin-top:0; flex:1;">' + esc(STOCK.mainProducts || '') + '</div>';
+    h += '<button class="cbtn" onclick="resetProduct3D()">↺ 復原視角與自動旋轉</button>';
+    h += '</div></div></section>';
+    return h;
+  }
+  var P3D = null;
+  function resetProduct3D() { if (P3D && P3D.reset) P3D.reset(); }
 
   /* ---------------------------------------------------- 章節 2：量價走勢 */
   function renderChartSection() {
@@ -967,6 +1018,7 @@
     var h = '';
     h += renderTicker();
     h += renderProfile();
+    h += renderProduct3D();
     h += renderChartSection();
     h += renderFinancials();
     h += renderTreeSection();
@@ -980,6 +1032,8 @@
     // 所以本頁所有圖表區塊一律預設可見，不包在折疊元素裡。
     drawCharts();
     drawTree();
+    var stage = document.querySelector('[data-stock-3d]');
+    P3D = (window.Product3D && stage) ? Product3D.mount(stage, STOCK.id) : null;
   }
 
   function setMode(m) { CHART_MODE = m; render(); document.getElementById('priceChart').scrollIntoView({ block: 'center' }); }

@@ -959,3 +959,70 @@ ticker 的 `.tk-v` 有 `white-space: nowrap`，在 375px 下兩欄的卡片撐�
 
 **不要把這一節改成「廣達很棒」的宣傳**。它的價值在於用同業對照數字解釋財務結構，
 第 ⑤ 段的風險論述是必要的平衡，不可刪除。
+
+---
+
+## 10. 代表產品 3D 模型 (`assets/product-3d.js`)
+
+> 2026-11-29 新增。6 檔族群龍頭的代表產品，以 Three.js 在瀏覽器端即時渲染。
+
+### 10-1) 為什麼不是 Blender 匯出的模型
+
+使用者要求安裝 `github.com/arjun988/blender-skills` 並用它製作 3D。
+該 repo 已安裝到 `~/.claude/skills`（95 個 skill，**全部是 Markdown 指令包，無任何可執行程式碼**，
+已逐一確認沒有 .py/.sh/.ps1/.exe/.bat）。
+
+**但這些 skill 無法在本機產出模型**，因為它們全都標註 "via MCP"，需要：
+1. 本機安裝 Blender 3.0+（**這台機器沒有**，PATH 與 Program Files 都查過）
+2. 第三方 BlenderMCP 外掛（`github.com/ahujasid/blender-mcp`），
+   其 `execute_blender_code` 工具會**在使用者的 Blender 裡執行任意 Python**
+3. 透過 `uvx blender-mcp` 啟動的 MCP 伺服器，且要在 Blender 的 N 面板手動按「Connect to Claude」
+
+第 2、3 點涉及安裝會執行任意程式碼的第三方外掛、以及 `irm ... | iex` 安裝 uv，
+**未經使用者明確同意不應自行執行**。skill 已裝好，日後若使用者自行備齊 Blender 環境即可使用。
+
+因此 3D 改用 **Three.js 程式生成**：零二進位資產、可拖曳旋轉、改模型就是改一支 JS，
+完全符合本站純靜態零後端的架構。
+
+### 10-2) 各公司的代表產品（依營收占比，非憑印象挑選）
+
+| 股號 | 公司 | 代表產品 | 依據 |
+|---|---|---|---|
+| 2382 | 廣達 | AI 伺服器整機櫃 | mainProducts 55% |
+| 2357 | 華碩 | 電競筆電 | 電腦系統 60% |
+| 2059 | 川湖 | 伺服器重型滾珠滑軌（三節伸縮） | 75% |
+| 3017 | 奇鋐 | 水冷板與 CDU 分歧管 | 50% |
+| 2395 | 研華 | 無風扇工業電腦 IPC | 工業物聯網 46% |
+| 4915 | 致伸 | 資訊週邊設備（鍵盤） | 40% |
+
+模型定位是**「一眼認得出是什麼產品」的示意模型**，頁面上也明寫不是官方產品圖或工程圖。
+**不要把它們描述成實際規格或產品外觀。**
+
+### 10-3) 踩到的坑：metalness 接近 1 會變全黑
+
+Three.js 的 `MeshStandardMaterial` 在**沒有環境貼圖**時，`metalness` 越接近 1，
+金屬表面反射不到任何東西，結果是近乎全黑 —— 第一版滑軌就是這樣，完全看不出形狀。
+
+修法：把所有 `metalness` 壓到 **0.5 以下**，改用較低 roughness + 較強打光
+（Hemisphere 1.25 + Key 1.85 + Fill 0.95 + Rim 1.0 + Front 0.75 + Under 0.4）
+來表現金屬感。**日後新增模型時不要再把 metalness 設到 0.8 以上**，除非同時加上 envMap。
+
+另外：Three.js 的 canvas 與 Chart.js 一樣，在**寬度為 0 的容器**裡建立會畫不出東西。
+`mount()` 裡的 `resize()` 會在尺寸為 0 時回傳 false 並在動畫迴圈中重試。
+
+### 10-4) 順手修掉的既有 RWD 缺陷（非本次新增）
+
+驗證時發現 `quanta.html` 在 375px 下水平溢出 **118px**，與本次新增的區塊無關：
+
+| 元素 | 原因 | 修法 |
+|---|---|---|
+| `.metric-cards-row` | `repeat(4, 1fr)` / `repeat(2, 1fr)` | 改 `minmax(0, 1fr)`，560px 以下單欄 |
+| `.chart-box` | grid 子項預設 `min-width:auto`，內部 canvas 撐寬 | 補 `min-width: 0` |
+| `.chips-data-note` | 整句說明文字設 `white-space: nowrap` | 改 `normal`（數字本身已用 `&nbsp;` 保護） |
+| `.chips-tile-grid` | `repeat(6, 1fr)` | 改 `minmax(0, 1fr)` |
+
+修完溢出為 **0px**。
+
+**這已經是第三次遇到同一個根因**（ticker、比對矩陣、這次）：
+**CSS Grid 的 `1fr` 不會縮到小於內容的 min-content。**
+在任何 grid 裡放 `white-space: nowrap` 的內容，一律用 `minmax(0, 1fr)` 並視情況補 `min-width: 0`。
