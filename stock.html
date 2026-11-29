@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>族群龍頭個股專頁 · 電腦及週邊設備類股</title>
-  <meta name="description" content="電腦及週邊設備類股五大子族群領軍龍頭的個股專頁：公司基本資料與產品結構、長期量價走勢與均線、財報獲利三率、專屬樹狀產業鏈拓撲圖、上下游供應鏈結構與獲利分配、三大法人籌碼動向與外資持股比例走勢、投資價值總評與催化劑、規則訊號定位。">
+  <meta name="description" content="電腦及週邊設備類股五大子族群領軍龍頭的個股專頁：公司基本資料與產品結構、長期量價走勢與均線、財報獲利三率、專屬樹狀產業鏈拓撲圖、「它憑什麼是龍頭」六檔對照、上下游供應鏈結構與獲利分配、三大法人籌碼動向與外資持股比例走勢、投資價值總評與催化劑、規則訊號定位。">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=IBM+Plex+Mono:wght@400;600;700&display=swap" rel="stylesheet">
@@ -281,6 +281,40 @@
     .leaf-name { font-weight: 700; color: var(--text-title); }
     .leaf-role { font-size: 0.78rem; color: var(--text-muted); text-align: right; }
 
+    /* ---------------- 它憑什麼是龍頭（章節 3.5） ---------------- */
+    .lc-headline {
+      background: #fffbeb; border: 1px solid #fcd34d; border-left: 5px solid #f59e0b;
+      border-radius: var(--radius-sm); padding: 15px 18px; font-size: 0.95rem; line-height: 1.85;
+      color: #78350f; margin-bottom: 18px;
+    }
+    .lc-sub {
+      font-size: 1rem; font-weight: 900; color: var(--blue-navy);
+      margin: 22px 0 10px; display: flex; align-items: center; gap: 8px;
+    }
+    .lc-rank-grid {
+      display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px;
+    }
+    .lc-rank {
+      background: #f8fbff; border: 1px solid #e2effb; border-radius: var(--radius-sm);
+      padding: 11px 9px; text-align: center; min-width: 0;
+    }
+    .lc-rank.top { background: #fffbeb; border-color: #fcd34d; }
+    .lc-rank.bottom { background: #fff5f5; border-color: #fecaca; }
+    .lc-rank .r-l { font-size: 0.74rem; color: var(--text-muted); font-weight: 700; }
+    .lc-rank .r-v {
+      font-size: 1.16rem; font-weight: 900; color: var(--text-title); margin-top: 3px;
+      white-space: nowrap !important; word-break: keep-all;
+    }
+    .lc-rank .r-s {
+      font-size: 0.73rem; color: var(--text-muted); font-family: var(--font-mono);
+      white-space: nowrap;
+    }
+    .tradeoff-box {
+      background: #fef2f2; border: 1px solid #fecaca; border-left: 5px solid #dc2626;
+      border-radius: var(--radius-sm); padding: 15px 17px; font-size: 0.9rem;
+      line-height: 1.85; color: #7f1d1d;
+    }
+
     /* ---------------- 獲利分配（章節 6） ----------------
        廣達專頁此處是一台 GB200 NVL72 的 BOM 成本拆解，那是該公司特有的研究內容。
        這裡改用每家公司的實際損益表算「每 100 元營收流向哪裡」，不做 BOM 推估。 */
@@ -412,6 +446,7 @@
       .chain-cols { grid-template-columns: 1fr; }
       .chips-tile-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
       .psplit-grid { grid-template-columns: 1fr; }
+      .lc-rank-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
     }
     @media (max-width: 640px) {
       .container { padding: 16px 14px 80px; }
@@ -432,6 +467,7 @@
       .p3d-stage { height: 260px; }
       .chips-tile-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .chips-table-wrap { max-height: 280px; }
+      .lc-rank-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     }
     /* 極窄螢幕：兩欄仍放不下 ticker 的數字，改單欄 */
     @media (max-width: 420px) {
@@ -1039,6 +1075,175 @@
       h += '</div>';
     });
     h += '</div>';
+    return h;
+  }
+  </script>
+
+  <script>
+  /* ---------------------------------------------------- 章節 3.5：它憑什麼是龍頭
+     對應 quanta.html 的章節 3.5「低毛利率為何仍是龍頭」。
+     廣達那一節回答的是它自己的悖論（毛利率最低卻是龍頭）；
+     其他五檔各有各的答案，所以這裡的論點是**從六檔龍頭的實際名次自動產生**，
+     質性論據（為什麼對手追不上）則取自 company_profiles.json 的 leaderCase，
+     人工維護並附出處。會變動的數字一律即時算，不寫死在文案裡。 */
+
+  var LC_METRICS = [
+    { key: 'gm', label: '毛利率', unit: '%', dp: 1, desc: '單位價差' },
+    { key: 'om', label: '營業利益率', unit: '%', dp: 1, desc: '扣掉營業費用後' },
+    { key: 'roe', label: 'ROE', unit: '%', dp: 1, desc: '股東回報' },
+    { key: 'rev', label: '單季營收', unit: '億元', dp: 0, desc: '經營規模' },
+    { key: 'eps', label: '近四季 EPS', unit: '元', dp: 2, desc: '每股賺多少' }
+  ];
+
+  function leaderRows() {
+    if (!FIN || !FIN.stocks) return [];
+    return (SECTOR || []).filter(function (x) { return x.isLeader && FIN.stocks[x.id]; })
+      .map(function (x) {
+        var f = FIN.stocks[x.id], q = f.latest;
+        return {
+          id: x.id, name: x.name,
+          gm: q.grossMargin, om: q.operatingMargin, nm: q.netMargin,
+          roe: f.roe, rev: q.revenue / 1e8, eps: f.ttmEPS, q: q.label
+        };
+      });
+  }
+
+  function renderLeaderCase() {
+    var rows = leaderRows();
+    var pf = (PROFILES && PROFILES.stocks) ? PROFILES.stocks[STOCK.id] : null;
+    var lc = pf ? pf.leaderCase : null;
+
+    var h = '<section class="section-card" style="border:2px solid #fcd34d;">';
+    h += '<div class="section-title"><span class="chapter-tag">章節 3.5</span>🏆 ' +
+         esc(STOCK.name) + ' 憑什麼是龍頭？用六檔龍頭的實際數字回答</div>';
+
+    if (rows.length < 2) {
+      h += '<div class="section-note">六檔龍頭的財報資料不足，無法做對照。</div></section>';
+      return h;
+    }
+    h += '<div class="section-note">同類股六檔族群龍頭的真實財報對照（含廣達）。' +
+         '每一檔的「龍頭」理由不同，下面的名次與結論都是即時算出來的，不是寫死的文案。</div>';
+
+    /* 名次：每個指標由大到小排序後的位置 */
+    var ranks = {};
+    LC_METRICS.forEach(function (m) {
+      var sorted = rows.slice().sort(function (a, b) { return (b[m.key] || 0) - (a[m.key] || 0); });
+      ranks[m.key] = {};
+      sorted.forEach(function (r, i) { ranks[m.key][r.id] = i + 1; });
+    });
+    var n = rows.length;
+    var me = rows.filter(function (r) { return r.id === STOCK.id; })[0];
+    if (!me) { h += '<div class="section-note">本檔不在龍頭名單中。</div></section>'; return h; }
+
+    if (lc && lc.headline) {
+      h += '<div class="lc-headline"><strong>一句話的答案：</strong>' + esc(lc.headline) + '</div>';
+    }
+
+    /* ① 六檔對照表 */
+    h += '<div class="lc-sub">① 先看六檔龍頭的實際數字</div>';
+    h += '<div class="table-wrap"><table class="t"><thead><tr><th>公司</th>' +
+         LC_METRICS.map(function (m) { return '<th>' + m.label + '</th>'; }).join('') +
+         '</tr></thead><tbody>';
+    rows.slice().sort(function (a, b) { return b.rev - a.rev; }).forEach(function (r) {
+      var mine = r.id === STOCK.id;
+      h += '<tr' + (mine ? ' class="stage-row-me"' : '') + '><td>' + esc(r.name) +
+           '&nbsp;(' + esc(r.id) + ')' + (mine ? ' <strong>◀ 本檔</strong>' : '') + '</td>';
+      LC_METRICS.forEach(function (m) {
+        h += '<td>' + numf(r[m.key], m.dp) + (m.unit === '%' ? '%' : '&nbsp;' + m.unit) + '</td>';
+      });
+      h += '</tr>';
+    });
+    h += '</tbody></table></div>';
+    h += '<div class="section-note" style="margin-top:9px;">依單季營收由大到小排列。' +
+         '毛利率、營業利益率與營收為 ' + esc(me.q) + ' 單季值，ROE 以近四季淨利除以最新一季權益計算 —— ' +
+         '與章節 3 完全同源。<strong>近四季 EPS 受股本大小影響</strong>，' +
+         '跨公司直接比高低的意義有限，列在這裡是為了看每股獲利的量級。</div>';
+
+    /* ② 本檔在六檔中的名次 */
+    h += '<div class="lc-sub">② ' + esc(STOCK.name) + ' 在六檔中的位置</div>';
+    h += '<div class="lc-rank-grid">';
+    LC_METRICS.forEach(function (m) {
+      var rk = ranks[m.key][STOCK.id];
+      var cls = rk <= 2 ? ' top' : (rk >= n - 1 ? ' bottom' : '');
+      h += '<div class="lc-rank' + cls + '"><div class="r-l">' + m.label + '</div>' +
+           '<div class="r-v">第&nbsp;' + rk + '&nbsp;名</div>' +
+           '<div class="r-s">' + numf(me[m.key], m.dp) + (m.unit === '%' ? '%' : '&nbsp;' + m.unit) +
+           '</div></div>';
+    });
+    h += '</div>';
+
+    /* ③ 由名次自動產生的結論 —— 強項、弱項與取捨 */
+    var strong = LC_METRICS.filter(function (m) { return ranks[m.key][STOCK.id] <= 2; })
+      .sort(function (a, b) { return ranks[a.key][STOCK.id] - ranks[b.key][STOCK.id]; });
+    var weak = LC_METRICS.filter(function (m) { return ranks[m.key][STOCK.id] >= n - 1; })
+      .sort(function (a, b) { return ranks[b.key][STOCK.id] - ranks[a.key][STOCK.id]; });
+
+    function listOf(ms) {
+      return ms.map(function (m) {
+        // 標籤結尾是英數字時補一個空白，否則「近四季 EPS第 1 名」會黏在一起
+        var gap = /[A-Za-z0-9]$/.test(m.label) ? ' ' : '';
+        return '<strong>' + m.label + gap + '第 ' + ranks[m.key][STOCK.id] + ' 名</strong>';
+      }).join('、');
+    }
+
+    var read;
+    if (strong.length) {
+      read = '在六檔龍頭中，它的 ' + listOf(strong) + '。它的龍頭地位就建立在' +
+             (strong.length > 1 ? '這幾項' : '這一項') + '上。';
+      if (weak.length) {
+        read += ' 同時 ' + listOf(weak) + ' —— <strong>這不是缺點，是取捨</strong>：' +
+                '高獲利率通常伴隨較小的規模，大規模通常伴隨較薄的獲利率，' +
+                '同一家公司很難兩者兼得。';
+      }
+    } else {
+      read = '在六檔龍頭中，它沒有任何一項排進前兩名 —— ' +
+             '規模與獲利率都是相對小的那一端。所以這一頁對它用「龍頭」兩個字時必須限定：' +
+             '指的是<strong>' + esc(STOCK.subGroupName || '所屬子族群') +
+             '這個子族群內部的領先</strong>，而不是整個類股的龍頭。' +
+             '把它和廣達、川湖放在同一個標準上比較並不公平，也不會得到有用的結論。';
+    }
+    h += '<div class="highlight-box" style="margin-top:14px;">📊 <strong>數字說了什麼：</strong>' + read + '</div>';
+
+    /* ④ 為什麼對手追不上（人工維護，附出處） */
+    if (lc && lc.points && lc.points.length) {
+      var srcs = (pf.sources || []);
+      h += '<div class="lc-sub">③ 為什麼對手追不上</div>';
+      h += '<div class="vd-grid">';
+      lc.points.forEach(function (p) {
+        h += '<div class="vd-card"><h4>' + esc(p.title) + '</h4><p>' + esc(p.body) + '</p>';
+        h += '<div class="vd-foot">';
+        if (p.srcIndex !== undefined && srcs[p.srcIndex]) {
+          h += '<a class="vd-src" href="' + esc(srcs[p.srcIndex]) + '" target="_blank" rel="noopener">出處 ' +
+               (p.srcIndex + 1) + ' ↗</a>';
+        } else {
+          h += '<span>依本頁既有資料與上方對照表整理</span>';
+        }
+        h += '</div></div>';
+      });
+      h += '</div>';
+    }
+
+    /* ⑤ 平衡段：代價與風險。比照廣達 3.5 的第 ⑤ 段，不可省略 */
+    if (lc && lc.tradeoff) {
+      h += '<div class="lc-sub">④ 但這個模式的代價也要講清楚</div>';
+      h += '<div class="tradeoff-box">' + esc(lc.tradeoff) + '</div>';
+    }
+
+    /* 與廣達互相參照 */
+    var qr = rows.filter(function (r) { return r.id === QUANTA_ID; })[0];
+    if (qr && qr.id !== STOCK.id) {
+      h += '<div class="highlight-box">🔄 <strong>換個對照組：</strong>廣達走的是完全不同的路 —— ' +
+           '毛利率 ' + numf(qr.gm, 1) + '%（六檔最低，第 ' + ranks.gm[QUANTA_ID] + ' 名），' +
+           '單季營收卻是 ' + numf(qr.rev, 0) + ' 億元（第 ' + ranks.rev[QUANTA_ID] + ' 名）。' +
+           '它靠的是規模與週轉速度，不是價差。完整的拆解見 ' +
+           '<a href="quanta.html#margin-paradox" style="color:var(--blue-primary); font-weight:700;">' +
+           '廣達專頁的「低毛利率為何仍是龍頭」→</a></div>';
+    }
+
+    h += '<div class="section-note" style="margin-top:14px;">📌 本節的財務數字全部取自 ' +
+         '<code>data/financials_history.json</code> 的真實財報，與章節 3、6 同源；' +
+         '質性論據為公開資料整理並附出處。內容是產業結構與財務結構的解釋，<strong>不構成投資建議</strong>。</div>';
+    h += '</section>';
     return h;
   }
   </script>
@@ -2046,6 +2251,7 @@
     h += renderProduct3D();
     h += renderChartSection();
     h += renderFinancials();
+    h += renderLeaderCase();
     h += renderTreeSection();
     h += renderChainList();
     h += renderProfitSplit();

@@ -1395,7 +1395,7 @@
       <div class="section-header">
         <div>
           <span class="section-tag">MARGIN PARADOX · DUPONT VIEW</span>
-          <h2 class="section-title">🤔 毛利率只有 8.7%，為什麼廣達還是龍頭？</h2>
+          <h2 class="section-title">🤔 毛利率只有 <span id="mp-title-gm">—</span>，為什麼廣達還是龍頭？</h2>
           <p class="section-desc">用同類股六檔龍頭的實際數字回答，而不是口號。</p>
         </div>
       </div>
@@ -1422,7 +1422,7 @@
       <div id="mp-scale" style="display:grid; grid-template-columns:repeat(auto-fill,minmax(200px,1fr)); gap:12px; margin-bottom:12px;"></div>
       <p style="font-size:0.93rem; line-height:1.85; margin-bottom:22px;">
         ROE 可以拆成三個部分：<strong>淨利率 × 資產週轉率 × 權益乘數</strong>。
-        川湖走的是第一項 —— 靠專利壁壘把價差拉到 68.2%；
+        川湖走的是第一項 —— 靠專利壁壘把價差拉到 <span id="mp-top-gm">同類股最高</span>；
         廣達走的是第二項 —— 同一塊資本一年轉非常多次。
         <strong id="mp-compare">薄毛利乘上極大的營收，絕對金額遠大於高毛利乘上小營收。</strong>
         這就是代工業「薄利多銷、以量換利」的本質，不是經營效率不佳。
@@ -3682,6 +3682,26 @@
       }
       var om = document.getElementById('mp-om');
       if (om) om.textContent = '營業利益率只有 ' + me.om + '%';
+
+      /* 這兩個原本是寫死的（標題 8.7%、內文川湖 68.2%），都是改用真實財報之前的
+         人工估計值，與下方自己算出來的表格直接矛盾。改成即時值。 */
+      var tg = document.getElementById('mp-title-gm');
+      if (tg) tg.textContent = me.gm + '%';
+      var tp = document.getElementById('mp-top-gm');
+      if (tp && topGm) tp.textContent = topGm.gm + '%';
+
+      /* 樹狀圖節點彈窗的 margin 欄位同樣是寫死的估計值。
+         凡是本站 16 檔且有真實財報的，一律用財報覆蓋，避免同一頁兩種數字。 */
+      if (typeof companyDetails === 'object' && companyDetails) {
+        Object.keys(companyDetails).forEach(function (k) {
+          var d = companyDetails[k];
+          var m = d && d.name ? String(d.name).match(/(\d{4})/) : null;
+          if (!m) return;
+          var f = fin.stocks[m[1]];
+          if (!f || !f.latest) return;
+          d.margin = f.latest.grossMargin + '%（' + f.latest.label + ' 實際財報毛利率）';
+        });
+      }
     }
 
     Promise.all([
