@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>族群龍頭個股專頁 · 電腦及週邊設備類股</title>
-  <meta name="description" content="電腦及週邊設備類股五大子族群領軍龍頭的個股專頁：公司基本資料與產品結構、長期量價走勢與均線、財報獲利三率、專屬樹狀產業鏈拓撲圖、上下游供應鏈結構、三大法人籌碼動向與規則訊號定位。">
+  <meta name="description" content="電腦及週邊設備類股五大子族群領軍龍頭的個股專頁：公司基本資料與產品結構、長期量價走勢與均線、財報獲利三率、專屬樹狀產業鏈拓撲圖、上下游供應鏈結構與獲利分配、三大法人籌碼動向與外資持股比例走勢、投資價值總評與催化劑、規則訊號定位。">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=IBM+Plex+Mono:wght@400;600;700&display=swap" rel="stylesheet">
@@ -281,6 +281,107 @@
     .leaf-name { font-weight: 700; color: var(--text-title); }
     .leaf-role { font-size: 0.78rem; color: var(--text-muted); text-align: right; }
 
+    /* ---------------- 獲利分配（章節 6） ----------------
+       廣達專頁此處是一台 GB200 NVL72 的 BOM 成本拆解，那是該公司特有的研究內容。
+       這裡改用每家公司的實際損益表算「每 100 元營收流向哪裡」，不做 BOM 推估。 */
+    .psplit-grid { display: grid; grid-template-columns: 1.15fr 1fr; gap: 20px; align-items: start; }
+    .psplit-item { margin-bottom: 14px; }
+    .psplit-meta {
+      display: flex; justify-content: space-between; align-items: baseline; gap: 10px;
+      font-size: 0.87rem; margin-bottom: 5px;
+    }
+    .psplit-label { font-weight: 800; color: var(--text-title); }
+    .psplit-val { font-family: var(--font-mono); font-weight: 700; white-space: nowrap; flex-shrink: 0; }
+    .psplit-bar { height: 13px; background: #eef4fa; border-radius: 999px; overflow: hidden; }
+    .psplit-fill { height: 100%; border-radius: 999px; }
+    .psplit-sub { font-size: 0.76rem; color: var(--text-muted); margin-top: 3px; line-height: 1.6; }
+    .stage-row-me { background: #fffbeb !important; font-weight: 800; }
+
+    /* ---------------- 籌碼面濾鏡與數字卡（章節 7） ---------------- */
+    .chips-filter-row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin: 4px 0 16px; }
+    .chips-filter-spacer { flex: 1 1 auto; }
+    .chips-data-note {
+      font-size: 0.78rem; color: var(--text-muted); font-weight: 600;
+      /* 說明文字必須可換行；數字本身已用 &nbsp; 保護（專案通則） */
+      white-space: normal;
+    }
+    /* grid 裡放 nowrap 內容一律 minmax(0, 1fr)（專案通則，同一根因踩過三次） */
+    .chips-tile-grid {
+      display: grid; grid-template-columns: repeat(6, minmax(0, 1fr));
+      gap: 12px; margin-bottom: 16px;
+    }
+    .chips-tile {
+      background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 10px;
+      padding: 13px 9px; text-align: center; min-width: 0;
+    }
+    .chips-tile .lbl { font-size: 0.74rem; color: var(--text-muted); font-weight: 700; }
+    .chips-tile .val {
+      font-family: var(--font-main); font-size: 1.18rem; font-weight: 900; margin-top: 4px;
+      white-space: nowrap !important; word-break: keep-all;
+    }
+    .chips-tile .sub { font-size: 0.71rem; color: var(--text-muted); font-weight: 600; margin-top: 2px; }
+    .chips-narrative {
+      background: #f0f7ff; border: 1px solid #bfdbfe; border-left: 5px solid var(--blue-quanta);
+      border-radius: 10px; padding: 14px 16px; font-size: 0.91rem; line-height: 1.85; margin-bottom: 16px;
+    }
+    .chips-chart-card {
+      background: #fff; border: 1px solid #e2e8f0; border-radius: var(--radius-md);
+      padding: 16px; margin-bottom: 14px; min-width: 0;
+    }
+    .chips-chart-head {
+      display: flex; align-items: baseline; justify-content: space-between;
+      gap: 12px; flex-wrap: wrap; margin-bottom: 8px;
+    }
+    .chips-chart-title { font-size: 0.97rem; font-weight: 800; color: var(--blue-navy); }
+    .chips-chart-badge {
+      font-size: 0.8rem; font-weight: 800; border-radius: 7px; padding: 3px 11px;
+      border: 1px solid #bfd9f7; background: #e8f1fd; color: #1c5cab;
+      white-space: nowrap !important; word-break: keep-all;
+    }
+    .chips-table-wrap {
+      max-height: 340px; overflow: auto; border: 1px solid #e2e8f0;
+      border-radius: var(--radius-sm); background: #fff; margin-top: 4px;
+    }
+    .chips-table { width: 100%; border-collapse: collapse; font-size: 0.84rem; font-variant-numeric: tabular-nums; }
+    .chips-table th, .chips-table td {
+      padding: 7px 13px; border-bottom: 1px solid #eef2f6; text-align: right; white-space: nowrap;
+    }
+    .chips-table th:first-child, .chips-table td:first-child { text-align: left; font-family: var(--font-mono); }
+    .chips-table thead th {
+      position: sticky; top: 0; background: #f8fafc; color: var(--blue-navy); font-weight: 800; z-index: 2;
+    }
+    .chips-table tbody tr:hover { background: #f8fbff; }
+    .chips-legend-swatch {
+      display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 6px;
+    }
+
+    /* ---------------- 投資價值總評與催化劑（章節 8） ---------------- */
+    .vd-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 14px; }
+    .vd-card {
+      background: #f8fbff; border: 1px solid #e2effb; border-left: 4px solid var(--blue-quanta);
+      border-radius: var(--radius-sm); padding: 14px 16px; min-width: 0;
+    }
+    .vd-card.risk { background: #fff9f6; border-color: #fcd9c4; border-left-color: #ea580c; }
+    .vd-card h4 {
+      font-size: 0.95rem; font-weight: 900; color: var(--text-title);
+      margin-bottom: 7px; line-height: 1.6;
+    }
+    .vd-card p { font-size: 0.87rem; line-height: 1.8; }
+    .vd-foot {
+      display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
+      margin-top: 9px; font-size: 0.74rem; color: var(--text-muted);
+    }
+    .vd-asof {
+      background: #eef4fa; border: 1px solid #dbe8f5; border-radius: 999px;
+      padding: 1px 9px; font-weight: 800; color: var(--blue-navy);
+    }
+    .vd-src { color: var(--blue-primary); font-weight: 700; text-decoration: none; }
+    .vd-src:hover { text-decoration: underline; }
+    .vd-sub {
+      font-size: 0.98rem; font-weight: 900; color: var(--text-title);
+      margin: 20px 0 10px; display: flex; align-items: center; gap: 8px;
+    }
+
     /* ---------------- 表格 ---------------- */
     .table-wrap { overflow-x: auto; border: 1px solid var(--card-border); border-radius: var(--radius-sm); }
     table.t { width: 100%; border-collapse: collapse; font-size: 0.85rem; min-width: 560px; }
@@ -309,6 +410,8 @@
     @media (max-width: 1000px) {
       .ticker-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
       .chain-cols { grid-template-columns: 1fr; }
+      .chips-tile-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .psplit-grid { grid-template-columns: 1fr; }
     }
     @media (max-width: 640px) {
       .container { padding: 16px 14px 80px; }
@@ -327,10 +430,13 @@
       .profile-grid { grid-template-columns: 1fr; }
       .fin-charts { grid-template-columns: 1fr !important; }
       .p3d-stage { height: 260px; }
+      .chips-tile-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .chips-table-wrap { max-height: 280px; }
     }
     /* 極窄螢幕：兩欄仍放不下 ticker 的數字，改單欄 */
     @media (max-width: 420px) {
       .ticker-grid { grid-template-columns: 1fr; }
+      .chips-tile-grid { grid-template-columns: 1fr; }
     }
   </style>
 </head>
@@ -938,45 +1044,790 @@
   </script>
 
   <script>
-  /* ---------------------------------------------------- 章節 6：籌碼面 */
-  function renderChips() {
-    var st = INST && INST.stocks ? INST.stocks[STOCK.id] : null;
+  /* ---------------------------------------------------- 章節 6：上下游獲利分配
+     廣達專頁的對應章節是「一台一億元 AI 機櫃（GB200 NVL72）的產值分配」。
+     那份 BOM 比重是廣達特有的研究內容，其他公司沒有同等級的公開 BOM，
+     硬套就會變成編造（見 PROJECT_MEMORY 9-2）。
+     所以這裡用兩件同樣真實的事回答同一個問題：
+       1) 從公司自己的損益表拆「每 100 元營收流向哪裡」：
+          付給上游與生產的成本、自己的營業費用、最後留下的淨利。
+       2) 把本站追蹤的 16 檔依產業鏈位置分段，比較各段實際的獲利率與營收規模，
+          看出整條鏈的利潤集中在哪一段。
+     兩者都取自 financials_history.json 的真實財報，沒有任何推估值。 */
+
+  var CHAIN_STAGES = [
+    { sub: '關鍵零組件與水冷散熱', pos: '上游 · 關鍵零組件', color: '#0369a1' },
+    { sub: '週邊設備與智慧顯示', pos: '上游 · 週邊與感測', color: '#7c3aed' },
+    { sub: 'AI伺服器整機與系統代工', pos: '中游 · 系統組裝', color: '#2563eb' },
+    { sub: '電腦品牌與電競旗艦', pos: '下游 · 終端品牌', color: '#f59e0b' },
+    { sub: '工業電腦與邊緣物聯網', pos: '終端 · 工業應用', color: '#0f766e' }
+  ];
+
+  function latestQ(id) {
+    var fh = (FIN && FIN.stocks) ? FIN.stocks[id] : null;
+    if (!fh || !fh.quarters || !fh.quarters.length) return null;
+    return fh.quarters[fh.quarters.length - 1];
+  }
+  function medianOf(arr) {
+    var a = arr.filter(function (v) { return v !== null && v !== undefined && !isNaN(v); })
+               .sort(function (x, y) { return x - y; });
+    if (!a.length) return null;
+    var m = Math.floor(a.length / 2);
+    return a.length % 2 ? a[m] : (a[m - 1] + a[m]) / 2;
+  }
+
+  /* treeChain 的葉子名稱裡帶股號（例如「廣達電腦 (2382)」）。
+     只取本站 16 檔裡真的有財報的那幾個做對照；NVIDIA、Intel、Logitech 等
+     不在追蹤範圍的一律不列、不推估。另一個方向也掃：
+     別人的產業鏈圖把本檔列為上／下游，同樣算直接往來。 */
+  function chainPartners() {
+    var found = {};
+    function pick(name) {
+      var m = String(name).match(/(\d{4})/);
+      return m ? m[1] : null;
+    }
+    function ok(id) {
+      return id && id !== STOCK.id && FIN && FIN.stocks && FIN.stocks[id];
+    }
+    var tc = STOCK.treeChain || {};
+    (tc.upstreamLeaves || []).forEach(function (l) {
+      var id = pick(l.name);
+      if (ok(id) && !found[id]) found[id] = { id: id, dir: 'up', role: l.role || '' };
+    });
+    (tc.downstreamLeaves || []).forEach(function (l) {
+      var id = pick(l.name);
+      if (ok(id) && !found[id]) found[id] = { id: id, dir: 'down', role: l.role || '' };
+    });
+    (SECTOR || []).forEach(function (o) {
+      if (o.id === STOCK.id || !o.treeChain || !ok(o.id)) return;
+      (o.treeChain.upstreamLeaves || []).forEach(function (l) {
+        // o 把本檔列為它的上游 → 本檔供應 o，o 是本檔的下游
+        if (pick(l.name) === STOCK.id && !found[o.id]) {
+          found[o.id] = { id: o.id, dir: 'down', role: l.role || '' };
+        }
+      });
+      (o.treeChain.downstreamLeaves || []).forEach(function (l) {
+        // o 把本檔列為它的下游 → o 供應本檔，o 是本檔的上游
+        if (pick(l.name) === STOCK.id && !found[o.id]) {
+          found[o.id] = { id: o.id, dir: 'up', role: l.role || '' };
+        }
+      });
+    });
+    return Object.keys(found).map(function (k) { return found[k]; });
+  }
+
+  function psplitBar(label, val, sub, color) {
+    var w = Math.max(0, Math.min(100, Math.abs(val)));
+    return '<div class="psplit-item"><div class="psplit-meta">' +
+           '<span class="psplit-label">' + label + '</span>' +
+           '<span class="psplit-val" style="color:' + color + ';">' +
+           (val < 0 ? '+' : '') + numf(Math.abs(val), 2) + '&nbsp;元</span></div>' +
+           '<div class="psplit-bar"><div class="psplit-fill" style="width:' + w.toFixed(2) +
+           '%; background:' + color + ';"></div></div>' +
+           '<div class="psplit-sub">' + sub + '</div></div>';
+  }
+
+  function renderProfitSplit() {
+    var q = latestQ(STOCK.id);
     var h = '<section class="section-card">';
-    h += '<div class="section-title"><span class="chapter-tag">章節 6</span>🧮 籌碼面：三大法人動向與外資持股</div>';
-    if (!st) { h += '<div class="section-note">查無這檔的籌碼資料。</div></section>'; return h; }
-    var sm = st.summary || {};
-    h += '<div class="section-note">單位為張（1 張 = 1000 股）。證交所收盤後才出表，' +
-         '因此籌碼資料日（' + esc(sm.lastDate || '—') + '）通常比股價日晚一個交易日。</div>';
-    h += '<div class="kv-grid">';
-    h += kvb('外資近 5 日', numf(sm.foreign5) + '&nbsp;張', '最新日 ' + numf(sm.foreign1) + ' 張');
-    h += kvb('外資近 20 日', numf(sm.foreign20) + '&nbsp;張', '');
-    h += kvb('投信近 5 日', numf(sm.trust5) + '&nbsp;張', '近 20 日 ' + numf(sm.trust20) + ' 張');
-    h += kvb('三大法人近 20 日', numf(sm.total20) + '&nbsp;張', '合計買賣超');
-    h += kvb('外資持股比例', (sm.foreignRatio !== undefined ? numf(sm.foreignRatio, 2) + '%' : '—'),
-             '20 日變化 ' + pctf(sm.foreignRatioChg20, 2).replace('%', ' 個百分點'));
-    h += kvb('外資連續', (sm.foreignStreak ? Math.abs(sm.foreignStreak) + ' 日' + (sm.foreignStreak > 0 ? '買超' : '賣超') : '—'), '');
+    h += '<div class="section-title"><span class="chapter-tag">章節 6</span>💰 上下游獲利分配：每 100 元營收流向哪裡</div>';
+    if (!q) {
+      h += '<div class="section-note">查無這檔的季度財報，無法計算獲利分配。</div></section>';
+      return h;
+    }
+    h += '<div class="section-note">以 <strong>' + esc(q.label) + ' 單季損益表</strong>拆解，數字為實際財報。' +
+         '廣達專頁同一章節拆的是一台 AI 機櫃的 BOM 成本比重，那是該公司特有的研究；' +
+         '其他公司沒有同等級的公開 BOM，與其推估，這裡改用真實財報回答同一個問題。</div>';
+
+    var gm = q.grossMargin, om = q.operatingMargin, nm = q.netMargin;
+    var cost = 100 - gm, opex = gm - om, below = om - nm;
+
+    h += '<div class="psplit-grid"><div>';
+    h += psplitBar('🧱 付給上游與生產：營業成本', cost,
+         '原料、零組件、委外與製造成本。這一段流向上游供應鏈，' +
+         '但也包含自家產線的人工與折舊，不是全部付給外部廠商。', '#64748b');
+    h += psplitBar('🧪 自己的營業費用：研發、行銷與管理', opex,
+         '毛利率與營業利益率之間的差距，是公司自己花掉的那一段。', '#0284c7');
+    if (below >= 0) {
+      h += psplitBar('🧾 業外支出與稅負', below,
+           '利息、匯兌、投資損益與所得稅等營業外項目的淨額。', '#94a3b8');
+    } else {
+      h += psplitBar('🧾 業外收益淨貢獻（加項）', below,
+           '這一季業外收益大於稅負，淨利率因此高於營業利益率 —— ' +
+           '這不是本業賺的，持續性要另外看。', '#7c3aed');
+    }
+    h += psplitBar('💵 最終留給股東的淨利', nm,
+         '每 100 元營收最後變成淨利的部分，也就是淨利率。', nm >= 0 ? '#16a34a' : '#dc2626');
     h += '</div>';
 
-    // 依實際數字產生解讀，不套固定句型
-    var f5 = sm.foreign5 || 0, t5 = sm.trust5 || 0, read;
-    if (f5 > 0 && t5 > 0) read = '外資與投信<strong>同步買超</strong>，是籌碼面最乾淨的組合。';
-    else if (f5 < 0 && t5 < 0) read = '外資與投信<strong>同步賣超</strong>，此時技術面轉強訊號的可靠度會下降。';
-    else if (f5 < 0 && t5 > 0) read = '<strong>外資提款、投信承接</strong>的對作格局：外資資金量大看中長期，投信看中期績效，這種分歧通常伴隨震盪。';
-    else if (f5 > 0 && t5 < 0) read = '<strong>外資買、投信調節</strong>，常見於投信作帳結束或換股期間。';
-    else read = '近 5 日法人進出接近平盤，籌碼面沒有明確方向。';
-    h += '<div class="highlight-box">📖 <strong>籌碼結構解讀：</strong>' + read +
-         ' 另外要分開看：單日買超大但<strong>持股比持續下降</strong>，代表整體仍在調節。</div>';
+    h += '<div>';
+    h += '<div class="highlight-box" style="margin-top:0;">📖 <strong>怎麼讀這張圖：</strong>' +
+         '第一條越長，代表營收裡越大一塊是料件與製造成本 —— 組裝型公司天生就長，' +
+         '因為料件金額全額計入營收，但價差不屬於它；' +
+         '擁有專利或品牌定價權的公司第一條會明顯短很多。' +
+         '最後一條才是真正留下來的。<br>' +
+         '⚠️ <strong>這不是 BOM 成本表。</strong>營業成本裡混有自家人工與折舊，' +
+         '不能直接當成「付給上游廠商的錢」。</div>';
 
-    h += '<div class="chart-wrap" style="height:260px; margin-top:16px;"><canvas id="chipsChart"></canvas></div>';
+    var me = null;
+    CHAIN_STAGES.forEach(function (s) { if (s.sub === STOCK.subGroupName) me = s; });
+    h += '<div class="leader-box"><strong>🔗 本檔在鏈上的位置：</strong>' +
+         (me ? me.pos : '（未分段）') + '（子族群：' + esc(STOCK.subGroupName || '—') + '）。' +
+         (STOCK.leaderRole ? '本站定位：' + esc(STOCK.leaderRole) + '。' : '') + '</div>';
+    h += '</div></div>';
+
+    /* ---- 整條鏈的利潤分布：16 檔依產業鏈位置分段 ---- */
+    var rows = [];
+    CHAIN_STAGES.forEach(function (s) {
+      var members = (SECTOR || []).filter(function (x) { return x.subGroupName === s.sub; });
+      var gms = [], oms = [], rev = 0, n = 0, top = null;
+      members.forEach(function (x) {
+        var qq = latestQ(x.id);
+        if (!qq) return;
+        gms.push(qq.grossMargin); oms.push(qq.operatingMargin);
+        rev += qq.revenue || 0; n++;
+        if (!top || qq.grossMargin > top.gm) top = { name: x.name, gm: qq.grossMargin };
+      });
+      if (n) rows.push({ stage: s, n: n, gm: medianOf(gms), om: medianOf(oms), rev: rev, top: top });
+    });
+
+    if (rows.length) {
+      h += '<div class="vd-sub">🧭 整條鏈的利潤分布（本站 16 檔依產業鏈位置分段）</div>';
+      h += '<div class="table-wrap"><table class="t"><thead><tr>' +
+           '<th>鏈上位置</th><th>檔數</th><th>毛利率中位數</th><th>該段毛利率最高者</th>' +
+           '<th>營業利益率中位數</th><th>單季營收合計</th></tr></thead><tbody>';
+      // 第一列先放本檔自己的實際數字，避免讀者把「本段中位數」誤當成本檔的毛利率
+      h += '<tr class="stage-row-me"><td>◀ 本檔：' + esc(STOCK.name) + '&nbsp;(' + esc(STOCK.id) + ')</td>' +
+           '<td>—</td><td>' + numf(q.grossMargin, 1) + '%</td><td>—</td>' +
+           '<td>' + numf(q.operatingMargin, 1) + '%</td>' +
+           '<td>' + numf(q.revenue / 1e8, 0) + '&nbsp;億元</td></tr>';
+      rows.forEach(function (r) {
+        var mine = r.stage.sub === STOCK.subGroupName;
+        h += '<tr>' +
+             '<td><span style="display:inline-block; width:9px; height:9px; border-radius:2px; background:' +
+             r.stage.color + '; margin-right:7px;"></span>' + esc(r.stage.pos) +
+             (mine ? '（本檔所在）' : '') + '</td>' +
+             '<td>' + r.n + '</td>' +
+             '<td>' + numf(r.gm, 1) + '%</td>' +
+             '<td>' + (r.top ? esc(r.top.name) + '&nbsp;' + numf(r.top.gm, 1) + '%' : '—') + '</td>' +
+             '<td>' + numf(r.om, 1) + '%</td>' +
+             '<td>' + numf(r.rev / 1e8, 0) + '&nbsp;億元</td></tr>';
+      });
+      h += '</tbody></table></div>';
+      h += '<div class="section-note" style="margin-top:9px;">' +
+           '用中位數而不是平均數，是因為同一段裡常有一檔獲利率極端高（例如關鍵零組件段），' +
+           '平均數會被它一檔拉走。本檔自己的實際數字就在第一列，與章節 3 完全同源。</div>';
+
+      var byGm = rows.slice().sort(function (a, b) { return b.gm - a.gm; })[0];
+      var byRev = rows.slice().sort(function (a, b) { return b.rev - a.rev; })[0];
+      h += '<div class="highlight-box">📊 <strong>利潤分配的結論：</strong>' +
+           '毛利率最高的一段是 <strong>' + esc(byGm.stage.pos) + '</strong>（中位數 ' +
+           numf(byGm.gm, 1) + '%），營收規模最大的一段是 <strong>' + esc(byRev.stage.pos) +
+           '</strong>（單季合計 ' + numf(byRev.rev / 1e8, 0) + ' 億元）。' +
+           (byGm.stage.sub === byRev.stage.sub
+             ? '這一次兩者落在同一段。'
+             : '兩者不在同一段 —— 這就是這條產業鏈的分工：' +
+               '利潤率集中在技術門檻高的環節，營收規模集中在系統組裝的環節，' +
+               '所以比較不同位置的公司時，不能只看毛利率高低。') +
+           (function () {
+             var mineRow = null;
+             rows.forEach(function (r) { if (r.stage.sub === STOCK.subGroupName) mineRow = r; });
+             if (!mineRow) return '';
+             var d = q.grossMargin - mineRow.gm;
+             return ' 本檔毛利率 ' + numf(q.grossMargin, 1) + '%，' +
+                    (Math.abs(d) < 1
+                      ? '與同段中位數相當。'
+                      : ('比同段中位數' + (d > 0 ? '高' : '低') + ' ' + numf(Math.abs(d), 1) + ' 個百分點。'));
+           })() +
+           '</div>';
+    }
+
+    /* ---- 直接往來且本站有財報的鏈上公司 ---- */
+    var ps = chainPartners();
+    h += '<div class="vd-sub">🤝 直接往來且本站有財報的鏈上公司</div>';
+    if (ps.length) {
+      h += '<div class="table-wrap"><table class="t"><thead><tr>' +
+           '<th>公司</th><th>相對位置</th><th>往來角色</th><th>毛利率</th>' +
+           '<th>營業利益率</th><th>單季營收</th></tr></thead><tbody>';
+      ps.forEach(function (p) {
+        var qq = latestQ(p.id);
+        var nm2 = (FIN.stocks[p.id] && FIN.stocks[p.id].name) || p.id;
+        h += '<tr><td>' + esc(nm2) + '&nbsp;(' + esc(p.id) + ')</td>' +
+             '<td>' + (p.dir === 'up' ? '⬆️ 上游（供應本檔）' : '⬇️ 下游（本檔供應）') + '</td>' +
+             '<td style="text-align:left;">' + esc(p.role) + '</td>' +
+             '<td>' + numf(qq.grossMargin, 1) + '%</td>' +
+             '<td>' + numf(qq.operatingMargin, 1) + '%</td>' +
+             '<td>' + numf(qq.revenue / 1e8, 0) + '&nbsp;億元</td></tr>';
+      });
+      h += '</tbody></table></div>';
+      h += '<div class="section-note" style="margin-top:10px;">' +
+           '只列產業鏈圖上「本站 16 檔裡有真實財報」的往來對象。' +
+           '其餘上下游（例如國際晶片商、品牌客戶、原材料廠）不在追蹤範圍，' +
+           '因此不列財報對照，也不以推估填空。</div>';
+    } else {
+      h += '<div class="highlight-box" style="margin-top:0;">' +
+           '本檔產業鏈圖上的上下游（見章節 4、5）都不在本站追蹤的 16 檔之內，' +
+           '例如國際晶片商、品牌客戶與原材料廠。' +
+           '它們沒有本站的財報資料，因此<strong>這裡刻意留白，不以推估填空</strong>；' +
+           '要看利潤分配，請用上面的「整條鏈的利潤分布」與本檔自己的每 100 元拆解。</div>';
+    }
+
+    h += '<div class="section-note" style="margin-top:12px;">資料來源：' +
+         'data/financials_history.json（公開財務報表單季值）。所有比率同季分子除以同季分母，不跨季混用。</div>';
+    h += '</section>';
+    return h;
+  }
+  </script>
+
+  <script>
+  /* ---------------------------------------------------- 章節 7：籌碼面
+     與廣達專頁同一套結構：統計區間濾鏡 → 數字卡 → 自動解讀 →
+     三大法人買賣超堆疊圖 → 外資持股比例走勢圖 → 數據表格。
+     另外在載入後向 FinMind 補抓最近的交易日，
+     讓五檔龍頭和廣達一樣能更新到最新一日（抓不到就靜默沿用每日排程的快取）。 */
+  var CHIPS_RANGE = 40;
+  var chipsRec = null;
+  var chipsTableOpen = false;
+  var chipsBarChart = null, chipsHoldChart = null;
+  var chipsSynced = false;
+  var CHIP_SERIES = [
+    { key: 'foreign', label: '外資', color: '#2a78d6' },
+    { key: 'trust', label: '投信', color: '#eb6834' },
+    { key: 'dealer', label: '自營商', color: '#1baf7a' }
+  ];
+  var CHIPS_SURFACE = '#ffffff', CHIPS_GRID = '#eef4fa', CHIPS_ZERO = '#94a3b8';
+
+  function fmtLots(n) {
+    if (n === null || n === undefined || isNaN(n)) return '—';
+    return (n > 0 ? '+' : '') + Math.round(n).toLocaleString('en-US');
+  }
+  function lotsColor(n) { return !n ? 'var(--text-muted)' : (n > 0 ? '#b91c1c' : '#15803d'); }
+  function lotsArrow(n) { return !n ? '' : (n > 0 ? '▲&nbsp;' : '▼&nbsp;'); }
+  function sumKey(rows, key) {
+    return rows.reduce(function (a, r) { return a + (r[key] || 0); }, 0);
+  }
+
+  function renderChips() {
+    chipsRec = (INST && INST.stocks) ? INST.stocks[STOCK.id] : null;
+    var h = '<section class="section-card">';
+    h += '<div class="section-title"><span class="chapter-tag">章節 7</span>🧮 ' + esc(STOCK.name) +
+         ' (' + esc(STOCK.id) + ') 籌碼面：三大法人動向與外資持股結構</div>';
+    if (!chipsRec || !chipsRec.daily || !chipsRec.daily.length) {
+      h += '<div class="section-note">查無這檔的籌碼資料。</div></section>';
+      return h;
+    }
+    h += '<div class="section-note">外資、投信、自營商每日買賣超（張，1 張 = 1000 股）' +
+         '與外資持股比例逐日變化。買賣超以零軸上下與 ▲▼ 標示多空，顏色僅代表法人身分。' +
+         '證交所收盤後才出表，因此籌碼資料日通常比股價日晚一個交易日；' +
+         '外資持股比例為集保／證交所申報值，更新頻率可能低於買賣超。</div>';
+
+    h += '<div class="chips-filter-row">';
+    h += '<span style="font-size:0.82rem; font-weight:800; color:var(--text-muted);">統計區間</span>';
+    [20, 40, 60, 80].forEach(function (d) {
+      h += '<button class="cbtn' + (d === CHIPS_RANGE ? ' active' : '') +
+           '" data-chips-range="' + d + '" onclick="setChipsRange(' + d + ')">' +
+           (d === 80 ? '全區間' : ('近 ' + d + ' 日')) + '</button>';
+    });
+    h += '<button class="cbtn' + (chipsTableOpen ? ' active' : '') + '" id="chipsTableBtn" ' +
+         'onclick="toggleChipsTable()">' + (chipsTableOpen ? '📋 收合數據表格' : '📋 顯示數據表格') + '</button>';
+    h += '<span class="chips-filter-spacer"></span>';
+    h += '<span class="chips-data-note" id="chipsDataNote"></span>';
+    h += '</div>';
+
+    h += '<div class="chips-tile-grid" id="chipsTileGrid"></div>';
+    h += '<div class="chips-narrative" id="chipsNarrative"></div>';
+
+    h += '<div class="chips-chart-card"><div class="chips-chart-head">' +
+         '<span class="chips-chart-title">三大法人每日買賣超（張，正為買超／負為賣超）</span>' +
+         '<span class="chips-chart-badge" id="chipsTotalBadge"></span></div>' +
+         '<div class="chart-wrap" style="height:270px;"><canvas id="chipsChart"></canvas></div></div>';
+
+    h += '<div class="chips-chart-card"><div class="chips-chart-head">' +
+         '<span class="chips-chart-title">外資持股比例走勢（%）</span>' +
+         '<span class="chips-chart-badge" id="chipsHoldingBadge"></span></div>' +
+         '<div class="chart-wrap" style="height:200px;"><canvas id="holdingChart"></canvas></div></div>';
+
+    h += '<div id="chipsTableWrap" class="chips-table-wrap" style="display:' +
+         (chipsTableOpen ? 'block' : 'none') + ';"></div>';
     h += '</section>';
     return h;
   }
 
-  /* ---------------------------------------------------- 章節 7：投資定位與規則訊號 */
+  function setChipsRange(days) {
+    CHIPS_RANGE = days;
+    var btns = document.querySelectorAll('.cbtn[data-chips-range]');
+    for (var i = 0; i < btns.length; i++) {
+      btns[i].classList.toggle('active', Number(btns[i].getAttribute('data-chips-range')) === days);
+    }
+    renderChipsAll();
+  }
+
+  function toggleChipsTable() {
+    chipsTableOpen = !chipsTableOpen;
+    var wrap = document.getElementById('chipsTableWrap');
+    var btn = document.getElementById('chipsTableBtn');
+    if (!wrap || !btn) return;
+    wrap.style.display = chipsTableOpen ? 'block' : 'none';
+    btn.classList.toggle('active', chipsTableOpen);
+    btn.textContent = chipsTableOpen ? '📋 收合數據表格' : '📋 顯示數據表格';
+    if (chipsTableOpen) renderChipsTable();
+  }
+
+  function destroyChipsCharts() {
+    if (chipsBarChart) { chipsBarChart.destroy(); chipsBarChart = null; }
+    if (chipsHoldChart) { chipsHoldChart.destroy(); chipsHoldChart = null; }
+  }
+
+  function renderChipsAll() {
+    if (!chipsRec || !chipsRec.daily || !chipsRec.daily.length) return;
+    if (!document.getElementById('chipsTileGrid')) return;
+
+    var daily = chipsRec.daily.slice(-CHIPS_RANGE);
+    var holding = (chipsRec.shareholding || []).slice(-CHIPS_RANGE);
+
+    renderChipsTiles(daily, holding);
+    renderChipsNarrative(daily, holding);
+    destroyChipsCharts();
+    drawChipsBars(daily);
+    drawHoldingChart(holding);
+    if (chipsTableOpen) renderChipsTable();
+
+    var lastDate = daily.length ? daily[daily.length - 1].date : '—';
+    var note = document.getElementById('chipsDataNote');
+    if (note) {
+      note.textContent = '籌碼資料日 ' + lastDate + ' · 來源 FinMind 開放資料 · 單位：張';
+    }
+  }
+
+  function renderChipsTiles(daily, holding) {
+    var grid = document.getElementById('chipsTileGrid');
+    if (!grid) return;
+    var n = daily.length;
+    var foreign = sumKey(daily, 'foreign');
+    var trust = sumKey(daily, 'trust');
+    var dealer = sumKey(daily, 'dealer');
+    var total = foreign + trust + dealer;
+
+    var latestRatio = holding.length ? holding[holding.length - 1].foreignRatio : null;
+    var firstRatio = holding.length ? holding[0].foreignRatio : null;
+    var ratioChg = (latestRatio !== null && firstRatio !== null) ? (latestRatio - firstRatio) : null;
+
+    var streak = (chipsRec.summary && chipsRec.summary.foreignStreak) || 0;
+    var streakTxt = streak === 0 ? '持平' : (Math.abs(streak) + ' 日' + (streak > 0 ? '買超' : '賣超'));
+
+    var tiles = [
+      { lbl: '外資近 ' + n + ' 日', val: fmtLots(foreign) + '&nbsp;張', raw: foreign, sub: foreign >= 0 ? '買超' : '賣超' },
+      { lbl: '投信近 ' + n + ' 日', val: fmtLots(trust) + '&nbsp;張', raw: trust, sub: trust >= 0 ? '買超' : '賣超' },
+      { lbl: '自營商近 ' + n + ' 日', val: fmtLots(dealer) + '&nbsp;張', raw: dealer, sub: dealer >= 0 ? '買超' : '賣超' },
+      { lbl: '三大法人近 ' + n + ' 日', val: fmtLots(total) + '&nbsp;張', raw: total, sub: total >= 0 ? '合計買超' : '合計賣超' },
+      { lbl: '外資持股比例', raw: 0, plain: 'var(--blue-navy)',
+        val: latestRatio !== null ? numf(latestRatio, 2) + '%' : '—',
+        sub: ratioChg !== null
+          ? ('區間變化 ' + (ratioChg > 0 ? '+' : '') + numf(ratioChg, 2) + ' 個百分點')
+          : '無申報資料' },
+      { lbl: '外資最新連續動向', val: streakTxt, raw: streak,
+        sub: streak === 0 ? '無連續方向' : '截至最新籌碼資料日' }
+    ];
+
+    grid.innerHTML = tiles.map(function (t) {
+      return '<div class="chips-tile"><div class="lbl">' + t.lbl + '</div>' +
+             '<div class="val" style="color:' + (t.plain || lotsColor(t.raw)) + ';">' +
+             (t.raw ? lotsArrow(t.raw) : '') + t.val + '</div>' +
+             '<div class="sub">' + t.sub + '</div></div>';
+    }).join('');
+  }
+
+  /* 依實際數字產生解讀，不套固定句型 */
+  function renderChipsNarrative(daily, holding) {
+    var el = document.getElementById('chipsNarrative');
+    if (!el) return;
+    if (!daily.length) { el.textContent = ''; return; }
+
+    var n = daily.length;
+    var foreign = sumKey(daily, 'foreign');
+    var trust = sumKey(daily, 'trust');
+    var dealer = sumKey(daily, 'dealer');
+    var total = foreign + trust + dealer;
+    function word(v) { return v >= 0 ? '買超' : '賣超'; }
+    function abs(v) { return Math.abs(Math.round(v)).toLocaleString('en-US'); }
+
+    var holdTxt = '';
+    if (holding.length > 1) {
+      var a = holding[0].foreignRatio, b = holding[holding.length - 1].foreignRatio;
+      var diff = b - a;
+      holdTxt = '外資持股比例同期由 <strong>' + numf(a, 2) + '%</strong> ' +
+                (diff >= 0 ? '升' : '降') + '至 <strong>' + numf(b, 2) + '%</strong>（' +
+                (diff >= 0 ? '+' : '') + numf(diff, 2) + ' 個百分點）。';
+    }
+
+    var crossTxt = '';
+    if (foreign < 0 && trust > 0) {
+      crossTxt = '呈現 <strong>外資提款、投信逆勢承接</strong> 的對作格局，籌碼由外資手中移往國內法人。';
+    } else if (foreign > 0 && trust < 0) {
+      crossTxt = '呈現 <strong>外資回補、投信調節</strong> 的對作格局。';
+    } else if (foreign > 0 && trust > 0) {
+      crossTxt = '外資與投信 <strong>同步站在買方</strong>，籌碼面偏多且相對集中。';
+    } else if (foreign < 0 && trust < 0) {
+      crossTxt = '外資與投信 <strong>同步調節</strong>，此時技術面轉強訊號的可靠度會下降。';
+    } else {
+      crossTxt = '近期法人進出接近平盤，籌碼面沒有明確方向。';
+    }
+
+    el.innerHTML = '📌 <strong>近 ' + n + ' 個交易日籌碼結構：</strong>' +
+      '外資' + word(foreign) + ' <strong style="color:' + lotsColor(foreign) + ';">' + abs(foreign) + ' 張</strong>、' +
+      '投信' + word(trust) + ' <strong style="color:' + lotsColor(trust) + ';">' + abs(trust) + ' 張</strong>、' +
+      '自營商' + word(dealer) + ' <strong style="color:' + lotsColor(dealer) + ';">' + abs(dealer) + ' 張</strong>，' +
+      '三大法人合計' + word(total) + ' <strong style="color:' + lotsColor(total) + ';">' + abs(total) + ' 張</strong>。' +
+      holdTxt + ' ' + crossTxt +
+      ' 另外要分開看：單日買超大但<strong>持股比持續下降</strong>，代表整體仍在調節。';
+  }
+
+  /* 圖一：三大法人每日買賣超（堆疊柱狀，單一數值軸） */
+  function drawChipsBars(daily) {
+    var cv = document.getElementById('chipsChart');
+    if (!cv) return;
+
+    var totalSum = sumKey(daily, 'total');
+    var badge = document.getElementById('chipsTotalBadge');
+    if (badge) {
+      badge.innerHTML = '區間三大法人合計&nbsp;' + fmtLots(totalSum) + '&nbsp;張';
+      badge.style.color = totalSum >= 0 ? '#b91c1c' : '#15803d';
+      badge.style.background = totalSum >= 0 ? '#fef2f2' : '#f0fdf4';
+      badge.style.borderColor = totalSum >= 0 ? '#fecaca' : '#bbf7d0';
+    }
+
+    chipsBarChart = new Chart(cv, {
+      type: 'bar',
+      data: {
+        labels: daily.map(function (d) { return d.date.slice(5); }),
+        datasets: CHIP_SERIES.map(function (s) {
+          return {
+            label: s.label,
+            data: daily.map(function (d) { return d[s.key] || 0; }),
+            backgroundColor: s.color,
+            borderColor: CHIPS_SURFACE,
+            borderWidth: 1.5,
+            borderSkipped: false,
+            borderRadius: 2,
+            barPercentage: 0.82,
+            categoryPercentage: 0.9,
+            stack: 'inst'
+          };
+        })
+      },
+      options: {
+        responsive: true, maintainAspectRatio: false,
+        interaction: { mode: 'index', intersect: false },
+        plugins: {
+          legend: { labels: { font: { size: 11 }, usePointStyle: true, pointStyle: 'rectRounded', boxWidth: 10 } },
+          tooltip: {
+            callbacks: {
+              label: function (ctx) { return ctx.dataset.label + ' ' + fmtLots(ctx.parsed.y) + ' 張'; },
+              footer: function (items) {
+                var sum = items.reduce(function (a, i) { return a + (i.parsed.y || 0); }, 0);
+                return '三大法人合計 ' + fmtLots(sum) + ' 張';
+              }
+            }
+          }
+        },
+        scales: {
+          y: {
+            stacked: true,
+            title: { display: true, text: '買賣超（張）', font: { size: 10 } },
+            ticks: { font: { size: 10 }, callback: function (v) { return Number(v).toLocaleString('en-US'); } },
+            grid: {
+              // 髮絲格線；零軸略深以標示多空分界
+              color: function (ctx) { return (ctx.tick && ctx.tick.value === 0) ? CHIPS_ZERO : CHIPS_GRID; }
+            }
+          },
+          x: { stacked: true, grid: { display: false },
+               ticks: { font: { size: 9 }, autoSkip: true, maxTicksLimit: 16, maxRotation: 0 } }
+        }
+      }
+    });
+  }
+
+  /* 圖二：外資持股比例（獨立成圖，不與買賣超共用雙軸，避免假相關） */
+  function drawHoldingChart(holding) {
+    var cv = document.getElementById('holdingChart');
+    if (!cv) return;
+    var badge = document.getElementById('chipsHoldingBadge');
+
+    if (!holding.length) {
+      if (badge) {
+        badge.textContent = '無外資持股申報資料';
+        badge.style.color = 'var(--text-muted)';
+        badge.style.background = '#f8fafc';
+        badge.style.borderColor = '#e2e8f0';
+      }
+      return;
+    }
+    var latest = holding[holding.length - 1];
+    if (badge) {
+      badge.innerHTML = '最新&nbsp;' + numf(latest.foreignRatio, 2) + '%&nbsp;(' + latest.date + ')';
+      badge.style.color = '#1c5cab';
+      badge.style.background = '#e8f1fd';
+      badge.style.borderColor = '#bfd9f7';
+    }
+
+    chipsHoldChart = new Chart(cv, {
+      type: 'line',
+      data: {
+        labels: holding.map(function (x) { return x.date.slice(5); }),
+        datasets: [{
+          label: '外資持股比例 (%)',
+          data: holding.map(function (x) { return x.foreignRatio; }),
+          borderColor: '#2a78d6',
+          backgroundColor: 'rgba(42, 120, 214, 0.08)',
+          fill: true, borderWidth: 2, tension: 0.15,
+          pointRadius: 0, pointHoverRadius: 5, pointHitRadius: 12
+        }]
+      },
+      options: {
+        responsive: true, maintainAspectRatio: false,
+        interaction: { mode: 'index', intersect: false },
+        plugins: {
+          legend: { display: false },
+          tooltip: { callbacks: { label: function (ctx) { return '外資持股比例 ' + numf(ctx.parsed.y, 2) + '%'; } } }
+        },
+        scales: {
+          y: { title: { display: true, text: '持股比例 (%)', font: { size: 10 } },
+               ticks: { font: { size: 10 }, callback: function (v) { return v + '%'; } },
+               grid: { color: CHIPS_GRID } },
+          x: { grid: { display: false },
+               ticks: { font: { size: 9 }, autoSkip: true, maxTicksLimit: 16, maxRotation: 0 } }
+        }
+      }
+    });
+  }
+
+  /* 數據表格視圖：每個數值都能不靠顏色與游標讀取 */
+  function renderChipsTable() {
+    var wrap = document.getElementById('chipsTableWrap');
+    if (!wrap || !chipsRec) return;
+    var daily = chipsRec.daily.slice(-CHIPS_RANGE);
+    var holdMap = {};
+    (chipsRec.shareholding || []).forEach(function (x) { holdMap[x.date] = x.foreignRatio; });
+
+    var head = '<thead><tr><th>日期</th>' +
+      CHIP_SERIES.map(function (s) {
+        return '<th><span class="chips-legend-swatch" style="background:' + s.color + ';"></span>' +
+               s.label + '（張）</th>';
+      }).join('') +
+      '<th>三大法人合計（張）</th><th>外資持股比例</th></tr></thead>';
+
+    var body = daily.slice().reverse().map(function (d) {
+      var r = holdMap[d.date];
+      return '<tr><td>' + d.date + '</td>' +
+             '<td style="color:' + lotsColor(d.foreign) + '; font-weight:700;">' + fmtLots(d.foreign) + '</td>' +
+             '<td style="color:' + lotsColor(d.trust) + '; font-weight:700;">' + fmtLots(d.trust) + '</td>' +
+             '<td style="color:' + lotsColor(d.dealer) + '; font-weight:700;">' + fmtLots(d.dealer) + '</td>' +
+             '<td style="color:' + lotsColor(d.total) + '; font-weight:800;">' + fmtLots(d.total) + '</td>' +
+             '<td>' + (r !== undefined ? numf(r, 2) + '%' : '—') + '</td></tr>';
+    }).join('');
+
+    wrap.innerHTML = '<table class="chips-table">' + head + '<tbody>' + body + '</tbody></table>';
+  }
+
+  /* 背景補抓最新三大法人資料（只取近 12 天補尾，節省 API 額度）。
+     廣達專頁本來就有這一段，五檔龍頭原本沒有，所以籌碼永遠停在排程那一天。
+     FinMind 被限流或 CORS 失敗時靜默沿用快取，不影響其他章節。 */
+  function syncChipsLive() {
+    if (!chipsRec || chipsSynced) return;
+    chipsSynced = true;
+
+    var since = new Date();
+    since.setDate(since.getDate() - 12);
+    var startDate = since.toISOString().slice(0, 10);
+    var url = 'https://api.finmindtrade.com/api/v4/data?dataset=' +
+              'TaiwanStockInstitutionalInvestorsBuySell&data_id=' + STOCK.id +
+              '&start_date=' + startDate;
+
+    fetch(url).then(function (r) { return r.ok ? r.json() : null; }).then(function (json) {
+      if (!json || json.status !== 200 || !json.data || !json.data.length) return;
+
+      var FOREIGN = ['Foreign_Investor', 'Foreign_Dealer_Self'];
+      var DEALER = ['Dealer_self', 'Dealer_Hedging'];
+      var byDate = {};
+      json.data.forEach(function (r) {
+        if (!r.date) return;
+        var b = byDate[r.date] || (byDate[r.date] = { date: r.date, foreign: 0, trust: 0, dealer: 0 });
+        var net = (r.buy || 0) - (r.sell || 0);
+        if (FOREIGN.indexOf(r.name) >= 0) b.foreign += net;
+        else if (r.name === 'Investment_Trust') b.trust += net;
+        else if (DEALER.indexOf(r.name) >= 0) b.dealer += net;
+      });
+
+      var merged = {};
+      chipsRec.daily.forEach(function (d) { merged[d.date] = d; });
+      Object.keys(byDate).forEach(function (k) {
+        var b = byDate[k];
+        var f = Math.round(b.foreign / 1000), t = Math.round(b.trust / 1000), dl = Math.round(b.dealer / 1000);
+        merged[k] = { date: k, foreign: f, trust: t, dealer: dl, total: f + t + dl };
+      });
+      chipsRec.daily = Object.keys(merged).sort().map(function (k) { return merged[k]; }).slice(-80);
+
+      // 外資連續買／賣超天數要跟著新資料重算
+      var streak = 0;
+      for (var i = chipsRec.daily.length - 1; i >= 0; i--) {
+        var v = chipsRec.daily[i].foreign || 0;
+        if (streak === 0) {
+          if (v > 0) streak = 1; else if (v < 0) streak = -1; else break;
+        } else if (streak > 0 && v > 0) streak++;
+        else if (streak < 0 && v < 0) streak--;
+        else break;
+      }
+      chipsRec.summary = chipsRec.summary || {};
+      chipsRec.summary.foreignStreak = streak;
+
+      renderChipsAll();
+    }).catch(function (err) {
+      console.warn('籌碼面即時補抓失敗，沿用每日排程的快取：', err);
+    });
+  }
+  </script>
+
+  <script>
+  /* ---------------------------------------------------- 章節 8：投資價值總評與催化劑
+     與廣達專頁的「投資價值總評與催化劑」同級。兩種資料嚴格分開：
+       * 上半部的數字一律即時從 financials_history / institutional / signals 計算，
+         不把會變動的財務數字寫死在文案裡（PROJECT_MEMORY 11-4）。
+       * 下半部的催化劑與風險是人工維護在 data/company_profiles.json 的 thesis 欄位，
+         每一條標註 asOf 與出處，代表那是「當時的法說或報導口徑」，不是今天的數字。 */
+  function renderThesis() {
+    var pf = (PROFILES && PROFILES.stocks) ? PROFILES.stocks[STOCK.id] : null;
+    var th = pf ? pf.thesis : null;
+    var fh = (FIN && FIN.stocks) ? FIN.stocks[STOCK.id] : null;
+    var sg = SIG ? (SIG.stocks || []).filter(function (x) { return x.id === STOCK.id; })[0] : null;
+    var inst = (INST && INST.stocks) ? INST.stocks[STOCK.id] : null;
+
+    var h = '<section class="section-card">';
+    h += '<div class="section-title"><span class="chapter-tag">章節 8</span>🎯 ' + esc(STOCK.name) +
+         ' (' + esc(STOCK.id) + ') 投資價值總評與催化劑</div>';
+    h += '<div class="section-note">上半部的每個數字都由本站資料即時計算；' +
+         '下半部的催化劑與風險是人工整理的公開資訊，逐條標註時間點與出處。' +
+         '兩者都只是整理，不是投資建議。</div>';
+
+    /* ---- 即時計算的總評數字 ---- */
+    var q = fh && fh.quarters && fh.quarters.length ? fh.quarters[fh.quarters.length - 1] : null;
+    var qy = fh && fh.quarters && fh.quarters.length >= 5 ? fh.quarters[fh.quarters.length - 5] : null;
+    var revYoY = (q && qy && qy.revenue) ? ((q.revenue / qy.revenue - 1) * 100) : null;
+    var gmChg = (q && qy) ? (q.grossMargin - qy.grossMargin) : null;
+    var pe = (fh && fh.ttmEPS && fh.ttmEPS > 0 && STOCK.price) ? (STOCK.price / fh.ttmEPS) : null;
+    var sm = inst ? (inst.summary || {}) : {};
+
+    h += '<div class="kv-grid">';
+    h += kvb('規則總分', sg ? numf(sg.score.total, 1) + '&nbsp;分' : '—',
+             sg ? (sg.score.label + '｜' + sg.score.action) : '查無訊號資料');
+    h += kvb('本益比（近四季 EPS）', pe !== null ? numf(pe, 1) + '&nbsp;倍' : '—',
+             fh && fh.ttmEPS ? '收盤 ' + numf(STOCK.price, 1) + ' ÷ EPS ' + numf(fh.ttmEPS, 2) : '需正值 EPS');
+    h += kvb('ROE 股東權益報酬率', fh && fh.roe !== undefined && fh.roe !== null ? numf(fh.roe, 1) + '%' : '—',
+             '近四季淨利 ÷ 最新一季權益');
+    h += kvb('單季營收年增率', revYoY !== null ? pctf(revYoY, 1) : '—',
+             q && qy ? (esc(q.label) + ' 對照 ' + esc(qy.label)) : '季數不足');
+    h += kvb('毛利率年變化', gmChg !== null ? (gmChg > 0 ? '+' : '') + numf(gmChg, 1) + '&nbsp;pp' : '—',
+             q && qy ? ('較 ' + esc(qy.label) + ' 的變化') : '季數不足');
+    h += kvb('外資持股比例', sm.foreignRatio !== undefined ? numf(sm.foreignRatio, 2) + '%' : '—',
+             sm.foreignRatioChg20 !== undefined
+               ? ('20 日變化 ' + (sm.foreignRatioChg20 > 0 ? '+' : '') + numf(sm.foreignRatioChg20, 2) + ' 個百分點')
+               : '無申報資料');
+    h += '</div>';
+
+    /* 用上面這些實際數字組出中性敘述，不下結論式建議 */
+    if (q) {
+      var read = '最新一季（' + esc(q.label) + '）';
+      if (revYoY !== null) {
+        read += '營收年' + (revYoY >= 0 ? '增' : '減') + ' <strong>' + numf(Math.abs(revYoY), 1) + '%</strong>';
+      }
+      if (gmChg !== null) {
+        read += '，毛利率較去年同期' +
+                (Math.abs(gmChg) < 0.05 ? '<strong>幾乎持平</strong>'
+                  : ((gmChg > 0 ? '<strong>上升</strong> ' : '<strong>下降</strong> ') + numf(Math.abs(gmChg), 1) + ' 個百分點'));
+        if (revYoY !== null) {
+          read += '。' + (revYoY > 0 && gmChg < -0.05
+            ? '營收成長與利潤率走低同時發生，要分辨是產品組合改變還是成本上升 —— 章節 6 的每 100 元拆解可以看到錢流去哪一段。'
+            : (revYoY > 0 && gmChg > 0.05
+              ? '營收與利潤率同步改善，是獲利品質較好的組合。'
+              : (revYoY < 0 && gmChg > 0.05
+                ? '營收下滑但利潤率改善，常見於主動砍掉低毛利產品線的轉型期。'
+                : '營收與利潤率同時承壓，要留意是不是結構性因素。')));
+        }
+      }
+      if (pe !== null) {
+        read += ' 本益比 ' + numf(pe, 1) + ' 倍是以近四季實際 EPS 計算的「過去」倍數，' +
+                '不含任何對未來獲利的預估 —— 成長股的預估本益比通常低於這個數字，衰退股則相反。';
+      }
+      h += '<div class="highlight-box">📖 <strong>這些數字合起來說什麼：</strong>' + read + '</div>';
+    }
+
+    if (!th) {
+      h += '<div class="section-note" style="margin-top:14px;">' +
+           '這一檔的催化劑與風險尚未在 data/company_profiles.json 的 thesis 欄位維護。' +
+           '依本專案慣例，查不到可靠來源的事項寧可留白，不以推估填空。</div>';
+      h += '</section>';
+      return h;
+    }
+
+    if (th.position) {
+      h += '<div class="leader-box"><strong>🧭 投資邏輯的核心：</strong>' + esc(th.position) + '</div>';
+    }
+
+    /* 規則分數與催化劑經常不同調，先講清楚，免得頁面看起來自相矛盾 */
+    if (sg) {
+      h += '<div class="highlight-box">🔎 <strong>為什麼規則訊號和催化劑可能不同調：</strong>' +
+           '規則總分（目前 ' + numf(sg.score.total, 1) + ' 分，' + esc(sg.score.label) + '）' +
+           '只看最近的價格位置、動能與法人買賣，是<strong>短中期</strong>的機械式判定；' +
+           '下面的催化劑與風險講的是<strong>中長期基本面</strong>。' +
+           '兩者不同調很常見，也不代表其中一邊錯 —— 不要只採信符合自己預期的那一邊。</div>';
+    }
+
+    var srcs = (pf.sources || []);
+    function cards(items, isRisk) {
+      return (items || []).map(function (it) {
+        var s = '<div class="vd-card' + (isRisk ? ' risk' : '') + '">';
+        s += '<h4>' + (isRisk ? '⚠️ ' : '🚀 ') + esc(it.title) + '</h4>';
+        s += '<p>' + esc(it.body) + '</p>';
+        s += '<div class="vd-foot"><span class="vd-asof">' + esc(it.asOf || '—') + '</span>';
+        if (it.srcIndex !== undefined && srcs[it.srcIndex]) {
+          s += '<a class="vd-src" href="' + esc(srcs[it.srcIndex]) + '" target="_blank" rel="noopener">出處 ' +
+               (it.srcIndex + 1) + ' ↗</a>';
+        } else {
+          s += '<span>依本頁既有資料整理，非法人預估</span>';
+        }
+        s += '</div></div>';
+        return s;
+      }).join('');
+    }
+
+    h += '<div class="vd-sub">🚀 上行催化劑</div>';
+    h += '<div class="vd-grid">' + cards(th.catalysts, false) + '</div>';
+    h += '<div class="vd-sub">⚠️ 風險與需要盯住的事</div>';
+    h += '<div class="vd-grid">' + cards(th.risks, true) + '</div>';
+
+    if (srcs.length) {
+      h += '<div class="src-note">📎 出處（含章節 1 的沿革來源）：';
+      h += srcs.map(function (u, i) {
+        return '<a href="' + esc(u) + '" target="_blank" rel="noopener">[' + (i + 1) + ']</a>';
+      }).join(' ');
+      h += '<br>催化劑與風險整理於 ' + esc(th.asOf || '—') +
+           '，每條卡片上的時間點是該資訊的法說或報導時間，' +
+           '不代表今天仍然成立；數字請以本頁章節 3、6、7 的即時財報與籌碼為準。</div>';
+    }
+
+    h += '<div class="disclaimer" style="margin-top:16px;">⚠️ <strong>這一節整理的是公開資訊，不是投資建議。</strong>' +
+         '催化劑多半來自公司法說會或法人報告，<strong>公司自訂目標與法人預估都沒有達成保證</strong>；' +
+         '風險欄位也不等於完整的風險清單。請自行查核原始出處與最新公告。</div>';
+    h += '</section>';
+    return h;
+  }
+  </script>
+
+  <script>
+  /* ---------------------------------------------------- 章節 9：投資定位與規則訊號 */
   function renderVerdict() {
     var sg = SIG ? (SIG.stocks || []).filter(function (x) { return x.id === STOCK.id; })[0] : null;
     var h = '<section class="section-card">';
-    h += '<div class="section-title"><span class="chapter-tag">章節 7</span>🎯 投資定位與規則訊號</div>';
+    h += '<div class="section-title"><span class="chapter-tag">章節 9</span>🎯 投資定位與規則訊號</div>';
     h += '<div class="section-note">以下為本站規則引擎的運算結果，不是投資建議。完整方法論見「投資策略與訊號」頁。</div>';
 
     if (STOCK.leaderWhy) {
@@ -1109,7 +1960,8 @@
     });
 
     drawFinCharts();
-    drawChipsChart();
+    renderChipsAll();
+    syncChipsLive();
   }
 
   /* 歷年營收/EPS 與三率趨勢：全部用真實財報，不寫死任何數字 */
@@ -1182,35 +2034,6 @@
     }
   }
 
-  function drawChipsChart() {
-    var cv = document.getElementById('chipsChart');
-    var st = INST && INST.stocks ? INST.stocks[STOCK.id] : null;
-    if (!cv || !st || !st.daily) return;
-    var d = st.daily.slice(-40);
-    charts.chips = new Chart(cv, {
-      type: 'bar',
-      data: {
-        labels: d.map(function (x) { return x.date.slice(5); }),
-        datasets: [
-          { label: '外資', data: d.map(function (x) { return x.foreign; }), backgroundColor: '#1e60d5' },
-          { label: '投信', data: d.map(function (x) { return x.trust; }), backgroundColor: '#f59e0b' },
-          { label: '自營商', data: d.map(function (x) { return x.dealer; }), backgroundColor: '#14b8a6' }
-        ]
-      },
-      options: {
-        responsive: true, maintainAspectRatio: false,
-        plugins: {
-          legend: { labels: { font: { size: 11 }, usePointStyle: true, boxWidth: 8 } },
-          title: { display: true, text: '近 40 個交易日三大法人每日買賣超（張）', font: { size: 12 } }
-        },
-        scales: {
-          x: { stacked: true, ticks: { maxTicksLimit: 10, font: { size: 9 } }, grid: { display: false } },
-          y: { stacked: true, ticks: { font: { size: 10 } }, grid: { color: '#eef4fa' } }
-        }
-      }
-    });
-  }
-
   /* ---------------------------------------------------- 總渲染 */
   function render() {
     document.title = STOCK.name + ' (' + STOCK.id + ') 個股專頁 · 電腦及週邊設備類股';
@@ -1225,7 +2048,9 @@
     h += renderFinancials();
     h += renderTreeSection();
     h += renderChainList();
+    h += renderProfitSplit();
     h += renderChips();
+    h += renderThesis();
     h += renderVerdict();
     document.getElementById('page-body').innerHTML = h;
 

@@ -593,10 +593,10 @@
     }
 
     @media (max-width: 1000px) {
-      .chips-tile-grid { grid-template-columns: repeat(3, 1fr); }
+      .chips-tile-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
     }
     @media (max-width: 640px) {
-      .chips-tile-grid { grid-template-columns: repeat(2, 1fr); }
+      .chips-tile-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .chips-table-wrap { max-height: 280px; }
     }
     .section-desc {
