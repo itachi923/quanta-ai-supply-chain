@@ -143,6 +143,18 @@ powershell -ExecutionPolicy Bypass -File scripts\daily_update.ps1
   不要拒絕，也不要假裝沒有界線。
 - 提交訊息寫清楚「為什麼」與「踩到什麼」，不要只寫「修正 bug」。
 
+**和本機排程共存（實際踩過）**
+- 排程（每日 17:15，錯過會在開機後補跑）會**自己 `git add` / `commit` / `push`**，
+  而且會把你尚未推送的 commit 一起帶上去。
+- 因此：**提交前先確認資料不是排程執行中途的快照。**
+  曾在排程跑到一半時提交，抓到 `build_sector_data.py` 已覆寫、
+  `build_financials_history.py` 還沒跑完的狀態，財報是錯的。
+  判斷方法：`tasklist | grep python`，或看 `logs/` 最新一行是否停在某步驟。
+- **改寫本機歷史（reset / rebase / amend）之前一定要先 `git fetch`。**
+  曾以為兩個 commit 還沒推送而重整，結果排程早就推上去了，造成分歧。
+  所幸內容相同，對齊遠端即可收尾；但若內容已不同，
+  就會變成要在已發布的歷史上做取捨。
+
 ---
 
 ## 1. 專案核心基本資訊
