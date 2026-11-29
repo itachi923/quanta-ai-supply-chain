@@ -1335,8 +1335,11 @@
       <div class="section-header">
         <div>
           <span class="section-tag">ACTUAL FINANCIAL STATEMENTS</span>
-          <h2 class="section-title">📊 廣達財報核心指標：營收、EPS 與「獲利三率三升」</h2>
-          <p class="section-desc">更新至 2026 最新季度財務報告！單季營收衝破 1.1 兆元，累計四季度 EPS 突破 25 元大關：</p>
+          <h2 class="section-title">📊 廣達財報核心指標：營收、EPS 與獲利三率</h2>
+          <p class="section-desc">數字取自公開財務報表（單季值），每日隨資料更新。
+          單季營收衝破 1.1 兆元、近四季 EPS 突破 25 元，
+          但<strong>獲利三率同期是往下走的</strong> —— 營收爆發與利潤率走低同時發生，
+          正是下一章節「低毛利為何仍是龍頭」要解釋的現象。</p>
         </div>
       </div>
 
@@ -1368,14 +1371,14 @@
       <div class="financials-grid" style="margin-top:24px;">
         <div class="chart-box">
           <div style="font-weight:800; color:var(--blue-navy); margin-bottom:8px; font-size:1.02rem;">
-            📈 歷年營收與每股盈餘 (EPS) 爆發增長
+            📈 歷年營收與每股盈餘 (EPS)
           </div>
           <canvas id="revenueEpsChart" height="150"></canvas>
         </div>
 
         <div class="chart-box">
           <div style="font-weight:800; color:var(--blue-navy); margin-bottom:8px; font-size:1.02rem;">
-            🎯 獲利三率走勢 (毛利率 / 營業利益率 / 淨利率)
+            🎯 獲利三率走勢 (毛利率 / 營業利益率 / 淨利率) · 近 12 季
           </div>
           <canvas id="marginsChart" height="150"></canvas>
         </div>
@@ -1399,70 +1402,14 @@
 
       <div style="background:#fffbeb; border:1px solid #fcd34d; border-left:5px solid #f59e0b; border-radius:12px; padding:16px 18px; font-size:0.95rem; line-height:1.85; margin-bottom:22px;">
         <strong>一句話的答案：毛利率衡量的是「單位價差」，不是「股東賺到多少」。</strong><br>
-        廣達的毛利率只有川湖的 <strong>1/8</strong>，但<strong>股東權益報酬率（ROE）幾乎一樣高</strong> ——
-        廣達 27.6%、川湖 29.8%，在六檔龍頭裡排名第二。
-        差別在於：川湖靠<strong>高價差</strong>賺錢，廣達靠<strong>極高的週轉與規模</strong>賺錢。
+        <span id="mp-headline">載入中…</span>
       </div>
 
       <h3 style="font-size:1.08rem; font-weight:900; color:var(--blue-navy); margin-bottom:10px;">
         ① 先看同類股六檔龍頭的實際數字
       </h3>
-      <div style="overflow-x:auto; border:1px solid #e2e8f0; border-radius:10px; margin-bottom:10px;">
-        <table style="width:100%; border-collapse:collapse; font-size:0.88rem; min-width:620px;">
-          <thead>
-            <tr style="background:#0f2c4d; color:#fff;">
-              <th style="padding:10px 12px; text-align:left; white-space:nowrap;">公司</th>
-              <th style="padding:10px 12px; text-align:right; white-space:nowrap;">毛利率</th>
-              <th style="padding:10px 12px; text-align:right; white-space:nowrap;">營業利益率</th>
-              <th style="padding:10px 12px; text-align:right; white-space:nowrap;">ROE</th>
-              <th style="padding:10px 12px; text-align:right; white-space:nowrap;">單季營收</th>
-            </tr>
-          </thead>
-          <tbody style="font-family:var(--font-mono);">
-            <tr style="border-bottom:1px solid #eef4fa;">
-              <td style="padding:9px 12px; font-family:var(--font-main);">川湖 (2059)</td>
-              <td style="padding:9px 12px; text-align:right; color:#b91c1c; font-weight:700;">68.2%</td>
-              <td style="padding:9px 12px; text-align:right;">57.1%</td>
-              <td style="padding:9px 12px; text-align:right; font-weight:700;">29.8%</td>
-              <td style="padding:9px 12px; text-align:right; white-space:nowrap;">28.5&nbsp;億</td>
-            </tr>
-            <tr style="background:#fffbeb; border-bottom:1px solid #eef4fa;">
-              <td style="padding:9px 12px; font-family:var(--font-main); font-weight:900;">廣達 (2382)</td>
-              <td style="padding:9px 12px; text-align:right; color:#16a34a; font-weight:700;">8.7%</td>
-              <td style="padding:9px 12px; text-align:right;">5.2%</td>
-              <td style="padding:9px 12px; text-align:right; font-weight:900; color:#b91c1c;">27.6%</td>
-              <td style="padding:9px 12px; text-align:right; white-space:nowrap; font-weight:900;">11,100&nbsp;億</td>
-            </tr>
-            <tr style="border-bottom:1px solid #eef4fa;">
-              <td style="padding:9px 12px; font-family:var(--font-main);">奇鋐 (3017)</td>
-              <td style="padding:9px 12px; text-align:right;">24.2%</td>
-              <td style="padding:9px 12px; text-align:right;">13.8%</td>
-              <td style="padding:9px 12px; text-align:right; font-weight:700;">26.5%</td>
-              <td style="padding:9px 12px; text-align:right; white-space:nowrap;">191&nbsp;億</td>
-            </tr>
-            <tr style="border-bottom:1px solid #eef4fa;">
-              <td style="padding:9px 12px; font-family:var(--font-main);">研華 (2395)</td>
-              <td style="padding:9px 12px; text-align:right;">40.5%</td>
-              <td style="padding:9px 12px; text-align:right;">16.8%</td>
-              <td style="padding:9px 12px; text-align:right;">20.2%</td>
-              <td style="padding:9px 12px; text-align:right; white-space:nowrap;">150&nbsp;億</td>
-            </tr>
-            <tr style="border-bottom:1px solid #eef4fa;">
-              <td style="padding:9px 12px; font-family:var(--font-main);">華碩 (2357)</td>
-              <td style="padding:9px 12px; text-align:right;">17.2%</td>
-              <td style="padding:9px 12px; text-align:right;">7.8%</td>
-              <td style="padding:9px 12px; text-align:right;">16.8%</td>
-              <td style="padding:9px 12px; text-align:right; white-space:nowrap;">1,665&nbsp;億</td>
-            </tr>
-            <tr>
-              <td style="padding:9px 12px; font-family:var(--font-main);">致伸 (4915)</td>
-              <td style="padding:9px 12px; text-align:right;">16.8%</td>
-              <td style="padding:9px 12px; text-align:right;">4.6%</td>
-              <td style="padding:9px 12px; text-align:right;">14.2%</td>
-              <td style="padding:9px 12px; text-align:right; white-space:nowrap;">160&nbsp;億</td>
-            </tr>
-          </tbody>
-        </table>
+      <div id="mp-table-wrap" style="overflow-x:auto; border:1px solid #e2e8f0; border-radius:10px; margin-bottom:10px;">
+        <div style="padding:16px; color:#5e768d; font-size:0.9rem;">⏳ 正在載入六檔龍頭的實際財報…</div>
       </div>
       <p style="font-size:0.86rem; color:var(--text-muted); margin-bottom:22px;">
         關鍵對比：廣達的毛利率在六檔裡<strong>最低</strong>，ROE 卻<strong>排名第二</strong>。
@@ -1472,29 +1419,12 @@
       <h3 style="font-size:1.08rem; font-weight:900; color:var(--blue-navy); margin-bottom:10px;">
         ② 規模把薄毛利放大成巨額獲利
       </h3>
-      <div style="display:grid; grid-template-columns:repeat(auto-fill,minmax(200px,1fr)); gap:12px; margin-bottom:12px;">
-        <div style="background:#f8fbff; border:1px solid #e2effb; border-radius:10px; padding:13px 15px;">
-          <div style="font-size:0.78rem; color:var(--text-muted); font-weight:700;">廣達單季營收</div>
-          <div style="font-family:var(--font-mono); font-size:1.4rem; font-weight:700; color:var(--blue-navy); white-space:nowrap;">1.11&nbsp;兆元</div>
-        </div>
-        <div style="background:#f8fbff; border:1px solid #e2effb; border-radius:10px; padding:13px 15px;">
-          <div style="font-size:0.78rem; color:var(--text-muted); font-weight:700;">是川湖營收的</div>
-          <div style="font-family:var(--font-mono); font-size:1.4rem; font-weight:700; color:#b91c1c; white-space:nowrap;">389&nbsp;倍</div>
-        </div>
-        <div style="background:#f8fbff; border:1px solid #e2effb; border-radius:10px; padding:13px 15px;">
-          <div style="font-size:0.78rem; color:var(--text-muted); font-weight:700;">是奇鋐營收的</div>
-          <div style="font-family:var(--font-mono); font-size:1.4rem; font-weight:700; color:#b91c1c; white-space:nowrap;">58&nbsp;倍</div>
-        </div>
-        <div style="background:#f8fbff; border:1px solid #e2effb; border-radius:10px; padding:13px 15px;">
-          <div style="font-size:0.78rem; color:var(--text-muted); font-weight:700;">近四季 EPS</div>
-          <div style="font-family:var(--font-mono); font-size:1.4rem; font-weight:700; color:var(--blue-navy); white-space:nowrap;">25.76&nbsp;元</div>
-        </div>
-      </div>
+      <div id="mp-scale" style="display:grid; grid-template-columns:repeat(auto-fill,minmax(200px,1fr)); gap:12px; margin-bottom:12px;"></div>
       <p style="font-size:0.93rem; line-height:1.85; margin-bottom:22px;">
         ROE 可以拆成三個部分：<strong>淨利率 × 資產週轉率 × 權益乘數</strong>。
         川湖走的是第一項 —— 靠專利壁壘把價差拉到 68.2%；
         廣達走的是第二項 —— 同一塊資本一年轉非常多次。
-        <strong>8.7% 的毛利率乘上 1.11 兆的營收，絕對金額遠大於 68.2% 乘上 28.5 億。</strong>
+        <strong id="mp-compare">薄毛利乘上極大的營收，絕對金額遠大於高毛利乘上小營收。</strong>
         這就是代工業「薄利多銷、以量換利」的本質，不是經營效率不佳。
       </p>
 
@@ -1542,9 +1472,9 @@
         ⑤ 但這個模式的風險也要講清楚
       </h3>
       <div style="background:#fef2f2; border:1px solid #fecaca; border-left:5px solid #dc2626; border-radius:10px; padding:15px 17px; font-size:0.93rem; line-height:1.85;">
-        <strong>營業利益率只有 5.2%，代表緩衝非常薄。</strong>
+        <strong><span id="mp-om">營業利益率偏低</span>，代表緩衝非常薄。</strong>
         匯率波動、料件漲價、良率不如預期、或客戶殺價，只要吃掉幾個百分點，獲利就會明顯縮水 ——
-        同樣的衝擊落在毛利率 68.2% 的川湖身上，只是刮傷。<br><br>
+        同樣的衝擊落在高毛利的川湖身上，只是刮傷。<br><br>
         所以追蹤廣達時，<strong>該盯的是「營收規模能不能維持」與「營益率有沒有被侵蝕」，
         而不是期待毛利率提升</strong>。以這個商業模式來說，毛利率大幅上升反而不太可能發生。
         另一個結構性風險是客戶集中：營收高度依賴少數幾家 CSP 的資本支出循環，
@@ -2314,100 +2244,71 @@
     // 初始化財務核心圖表 (更新至 2026 最新季度)
     function initFinancialCharts() {
       // 圖表 A: 歷年營收與每股盈餘 (更新至 2026 最新實績)
-      const ctxRev = document.getElementById('revenueEpsChart').getContext('2d');
-      new Chart(ctxRev, {
-        type: 'bar',
-        data: {
-          labels: ['2022', '2023', '2024', '2025', '2026 (最新年化)'],
-          datasets: [
-            {
-              type: 'bar',
-              label: '合併營收 (億元)',
-              data: [12815, 10856, 14100, 21500, 36000],
-              backgroundColor: '#3b82f6',
-              borderRadius: 6,
-              yAxisID: 'yRev'
-            },
-            {
-              type: 'line',
-              label: '每股盈餘 EPS (元)',
-              data: [7.51, 10.29, 15.54, 21.80, 25.76],
-              borderColor: '#dc2626',
-              backgroundColor: '#dc2626',
-              borderWidth: 3,
-              pointRadius: 5,
-              tension: 0.2,
-              yAxisID: 'yEps'
-            }
-          ]
-        },
-        options: {
-          responsive: true,
-          interaction: { mode: 'index', intersect: false },
-          scales: {
-            yRev: {
-              position: 'left',
-              title: { display: true, text: '營收 (億元)' },
-              grid: { color: '#f1f5f9' }
-            },
-            yEps: {
-              position: 'right',
-              title: { display: true, text: 'EPS (元)' },
-              grid: { drawOnChartArea: false }
-            }
-          }
-        }
-      });
+      // 歷年營收/EPS 與獲利三率：改讀 data/financials_history.json 的真實財報。
+      // 原本這兩張圖的數字是寫死的，與實際財報不符（毛利率寫 8.72%，實際 4.75%）。
+      fetch('data/financials_history.json?t=' + Date.now())
+        .then(function (r) { return r.ok ? r.json() : null; })
+        .then(function (fin) {
+          var f = fin && fin.stocks ? fin.stocks['2382'] : null;
+          if (!f) return;
 
-      // 圖表 B: 獲利三率 (實際季報走勢)
-      const ctxMargins = document.getElementById('marginsChart').getContext('2d');
-      new Chart(ctxMargins, {
-        type: 'line',
-        data: {
-          labels: ['25Q1', '25Q2', '25Q3', '25Q4', '26Q1', '26Q2', '26Q3 (最新)'],
-          datasets: [
-            {
-              label: '毛利率 (%)',
-              data: [8.48, 8.58, 8.33, 8.45, 8.20, 8.65, 8.72],
-              borderColor: '#0284c7',
-              backgroundColor: '#0284c7',
-              borderWidth: 3,
-              tension: 0.25,
-              pointRadius: 4
+          var ann = (f.annual || []);
+          new Chart(document.getElementById('revenueEpsChart').getContext('2d'), {
+            data: {
+              labels: ann.map(function (a) { return a.year + (a.partial ? '*' : ''); }),
+              datasets: [
+                { type: 'bar', label: '年營收（兆元）', yAxisID: 'y',
+                  data: ann.map(function (a) { return +(a.revenue / 1e12).toFixed(3); }),
+                  backgroundColor: '#0284c7', borderRadius: 4, order: 2 },
+                { type: 'line', label: '年 EPS（元）', yAxisID: 'y1',
+                  data: ann.map(function (a) { return a.eps; }),
+                  borderColor: '#f59e0b', backgroundColor: '#f59e0b',
+                  borderWidth: 2.5, pointRadius: 4, tension: 0.2, order: 1 }
+              ]
             },
-            {
-              label: '營業利益率 (%)',
-              data: [4.52, 4.91, 4.60, 4.75, 4.85, 5.12, 5.25],
-              borderColor: '#10b981',
-              backgroundColor: '#10b981',
-              borderWidth: 2.5,
-              tension: 0.25,
-              pointRadius: 4
+            options: {
+              responsive: true,
+              plugins: {
+                legend: { labels: { font: { size: 11 }, usePointStyle: true, boxWidth: 8 } },
+                tooltip: { callbacks: { afterTitle: function (c) {
+                  var a = ann[c[0].dataIndex];
+                  return a && a.partial ? '* 該年度僅 ' + a.quarters + ' 季，非完整年度' : '';
+                } } }
+              },
+              scales: {
+                x: { grid: { display: false } },
+                y: { position: 'left', title: { display: true, text: '營收（兆元）' } },
+                y1: { position: 'right', title: { display: true, text: 'EPS（元）' }, grid: { display: false } }
+              }
+            }
+          });
+
+          var q = f.quarters || [];
+          new Chart(document.getElementById('marginsChart').getContext('2d'), {
+            type: 'line',
+            data: {
+              labels: q.map(function (x) { return x.label; }),
+              datasets: [
+                { label: '毛利率 (%)', data: q.map(function (x) { return x.grossMargin; }),
+                  borderColor: '#0284c7', backgroundColor: '#0284c7', borderWidth: 3, tension: 0.25, pointRadius: 3 },
+                { label: '營業利益率 (%)', data: q.map(function (x) { return x.operatingMargin; }),
+                  borderColor: '#10b981', backgroundColor: '#10b981', borderWidth: 2.5, tension: 0.25, pointRadius: 3 },
+                { label: '淨利率 (%)', data: q.map(function (x) { return x.netMargin; }),
+                  borderColor: '#f59e0b', backgroundColor: '#f59e0b', borderWidth: 2.5, tension: 0.25, pointRadius: 3 }
+              ]
             },
-            {
-              label: '稅後淨利率 (%)',
-              data: [4.12, 4.05, 3.92, 4.00, 4.10, 4.35, 4.40],
-              borderColor: '#d97706',
-              backgroundColor: '#d97706',
-              borderWidth: 2,
-              tension: 0.25,
-              pointRadius: 4
+            options: {
+              responsive: true,
+              interaction: { mode: 'index', intersect: false },
+              plugins: { legend: { labels: { font: { size: 11 }, usePointStyle: true, boxWidth: 8 } } },
+              scales: {
+                x: { grid: { display: false }, ticks: { maxTicksLimit: 12 } },
+                y: { ticks: { callback: function (v) { return v + '%'; } } }
+              }
             }
-          ]
-        },
-        options: {
-          responsive: true,
-          interaction: { mode: 'index', intersect: false },
-          scales: {
-            y: {
-              title: { display: true, text: '比率 (%)' },
-              grid: { color: '#f1f5f9' },
-              min: 0,
-              max: 12
-            }
-          }
-        }
-      });
+          });
+        })
+        .catch(function () { /* 抓不到財報就維持空白，不影響本頁其他內容 */ });
     }
 
     // ==========================================
@@ -3398,13 +3299,118 @@
       el.innerHTML = h;
     }
 
+    /* 低毛利悖論章節：全部用真實財報算，不寫死任何數字。
+       原本這一段的六檔對照表與規模倍數是手寫的，2026-11-29 發現站上的
+       獲利三率是人工估計值、與實際財報有明顯落差（廣達 8.7% vs 實際 4.8%、
+       川湖 68.2% vs 實際 88.2%），因此改為從 financials_history.json 計算。 */
+    function renderMarginParadox(sector, fin) {
+      var wrap = document.getElementById('mp-table-wrap');
+      if (!wrap) return;
+      if (!fin || !fin.stocks) {
+        wrap.innerHTML = '<div style="padding:16px; color:#5e768d; font-size:0.9rem;">' +
+          '抓不到財報資料（data/financials_history.json）。</div>';
+        return;
+      }
+      var leaders = sector.filter(function (x) { return x.isLeader && fin.stocks[x.id]; })
+        .map(function (x) {
+          var f = fin.stocks[x.id];
+          return { id: x.id, name: x.name, gm: f.latest.grossMargin, om: f.latest.operatingMargin,
+                   roe: f.roe, rev: f.latest.revenue, revText: f.latest.revenueText,
+                   eps: f.ttmEPS, q: f.latest.label };
+        });
+      if (!leaders.length) return;
+      leaders.sort(function (a, b) { return (b.roe || 0) - (a.roe || 0); });
+
+      var me = leaders.filter(function (x) { return x.id === '2382'; })[0];
+      if (!me) return;
+      var roeRank = leaders.indexOf(me) + 1;
+      var gms = leaders.map(function (x) { return x.gm; });
+      var minGm = Math.min.apply(null, gms), maxGm = Math.max.apply(null, gms);
+      var topGm = leaders.filter(function (x) { return x.gm === maxGm; })[0];
+
+      var h = '<table style="width:100%; border-collapse:collapse; font-size:0.88rem; min-width:620px;">';
+      h += '<thead><tr style="background:#0f2c4d; color:#fff;">' +
+           '<th style="padding:10px 12px; text-align:left; white-space:nowrap;">公司</th>' +
+           '<th style="padding:10px 12px; text-align:right; white-space:nowrap;">毛利率</th>' +
+           '<th style="padding:10px 12px; text-align:right; white-space:nowrap;">營業利益率</th>' +
+           '<th style="padding:10px 12px; text-align:right; white-space:nowrap;">ROE</th>' +
+           '<th style="padding:10px 12px; text-align:right; white-space:nowrap;">單季營收</th></tr></thead><tbody>';
+      leaders.forEach(function (x) {
+        var mine = x.id === '2382';
+        h += '<tr style="' + (mine ? 'background:#fffbeb;' : '') + ' border-bottom:1px solid #eef4fa;">';
+        h += '<td style="padding:9px 12px;' + (mine ? ' font-weight:900;' : '') + '">' + x.name + ' (' + x.id + ')</td>';
+        h += '<td style="padding:9px 12px; text-align:right; font-family:var(--font-mono);' +
+             (x.gm === minGm ? ' color:#16a34a; font-weight:700;' : (x.gm === maxGm ? ' color:#b91c1c; font-weight:700;' : '')) +
+             '">' + x.gm + '%</td>';
+        h += '<td style="padding:9px 12px; text-align:right; font-family:var(--font-mono);">' + x.om + '%</td>';
+        h += '<td style="padding:9px 12px; text-align:right; font-family:var(--font-mono);' +
+             (mine ? ' font-weight:900; color:#b91c1c;' : '') + '">' + (x.roe === null ? '—' : x.roe + '%') + '</td>';
+        h += '<td style="padding:9px 12px; text-align:right; font-family:var(--font-mono); white-space:nowrap;' +
+             (mine ? ' font-weight:900;' : '') + '">' + x.revText + '</td>';
+        h += '</tr>';
+      });
+      h += '</tbody></table>';
+      wrap.innerHTML = h;
+
+      var hl = document.getElementById('mp-headline');
+      if (hl && topGm) {
+        var ratio = (topGm.gm / me.gm).toFixed(0);
+        var beaten = leaders.filter(function (x) {
+          return x.id !== '2382' && x.gm > me.gm && (x.roe || 0) < (me.roe || 0);
+        });
+        hl.innerHTML = '廣達的毛利率是六檔中<strong>最低的 ' + me.gm + '%</strong>，只有' + topGm.name +
+          '（' + topGm.gm + '%）的 <strong>1/' + ratio + '</strong>；' +
+          '但 ROE 仍有 <strong>' + me.roe + '%</strong>，在六檔裡排第 ' + roeRank + ' 名' +
+          (beaten.length ? '，而且贏過 ' + beaten.map(function (x) {
+            return x.name + '（毛利 ' + x.gm + '%）';
+          }).join('、') : '') +
+          '。<br>差別在於：' + topGm.name + '靠<strong>高價差</strong>賺錢，廣達靠<strong>極高的週轉與規模</strong>賺錢。' +
+          '<span style="font-size:0.84rem; opacity:0.85;">（' + me.q + ' 實際財報）</span>';
+      }
+
+      var sc = document.getElementById('mp-scale');
+      if (sc) {
+        function card(l, v, color) {
+          return '<div style="background:#f8fbff; border:1px solid #e2effb; border-radius:10px; padding:13px 15px;">' +
+                 '<div style="font-size:0.78rem; color:var(--text-muted); font-weight:700;">' + l + '</div>' +
+                 '<div style="font-family:var(--font-mono); font-size:1.4rem; font-weight:700; color:' +
+                 (color || 'var(--blue-navy)') + '; white-space:nowrap;">' + v + '</div></div>';
+        }
+        var others = leaders.filter(function (x) { return x.id !== '2382'; })
+          .sort(function (a, b) { return a.rev - b.rev; });
+        var smallest = others[0];
+        var g = card('廣達單季營收', me.revText.replace(' ', '&nbsp;'));
+        if (smallest) {
+          g += card('是' + smallest.name + '營收的',
+                    Math.round(me.rev / smallest.rev).toLocaleString('zh-TW') + '&nbsp;倍', '#b91c1c');
+        }
+        if (topGm && smallest && topGm.id !== smallest.id) {
+          g += card('是' + topGm.name + '營收的',
+                    Math.round(me.rev / topGm.rev).toLocaleString('zh-TW') + '&nbsp;倍', '#b91c1c');
+        }
+        g += card('近四季 EPS', me.eps + '&nbsp;元');
+        sc.innerHTML = g;
+      }
+
+      var cmp = document.getElementById('mp-compare');
+      if (cmp && topGm) {
+        cmp.textContent = me.gm + '% 的毛利率乘上 ' + me.revText + ' 的營收，絕對金額遠大於 ' +
+          topGm.gm + '% 乘上 ' + topGm.revText + '。';
+      }
+      var om = document.getElementById('mp-om');
+      if (om) om.textContent = '營業利益率只有 ' + me.om + '%';
+    }
+
     Promise.all([
       fetch('data/sector_stocks.json?t=' + Date.now()).then(function (r) { return r.json(); }),
       fetch('data/signals.json?t=' + Date.now())
+        .then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; }),
+      fetch('data/financials_history.json?t=' + Date.now())
         .then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; })
     ]).then(function (res) {
       renderSwitch(res[0]);
       renderSignal(res[0], res[1]);
+      renderMarginParadox(res[0], res[2]);
     }).catch(function (e) {
       var el = document.getElementById('rule-signal-body');
       if (el) el.innerHTML = '<div style="color:var(--text-muted); font-size:0.9rem;">資料載入失敗：' + esc(e.message) + '</div>';

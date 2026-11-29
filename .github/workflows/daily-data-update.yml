@@ -60,6 +60,11 @@ jobs:
         continue-on-error: true
         run: python scripts/build_sector_data.py
 
+      # 必須緊接在 build_sector_data.py 之後，否則 financials 會被硬寫值蓋回去
+      - name: 更新歷年財報（真實三率）
+        continue-on-error: true
+        run: python scripts/build_financials_history.py
+
       - name: 更新類股指數對照資料
         run: python scripts/build_index_compare.py
 
@@ -86,7 +91,7 @@ jobs:
         run: |
           set -euo pipefail
 
-          FILES="data/realtime.json data/quanta_latest.json data/sector_stocks.json data/index_compare.json data/institutional.json data/news.json data/signals.json data/leaders_history.json"
+          FILES="data/realtime.json data/quanta_latest.json data/sector_stocks.json data/financials_history.json data/index_compare.json data/institutional.json data/news.json data/signals.json data/leaders_history.json"
 
           if git diff --quiet -- $FILES; then
             echo "資料無變動（可能非交易日或尚未收盤），略過提交"

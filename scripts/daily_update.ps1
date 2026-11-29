@@ -72,6 +72,9 @@ $Steps = @(
     @{ Name = '收盤報價（證交所 MIS）'; Script = 'scripts\fetch_realtime_quotes.py' },
     @{ Name = '廣達日線（提供交易日曆）'; Script = 'scripts\update_stock.py' },
     @{ Name = '16 檔類股資料';           Script = 'scripts\build_sector_data.py' },
+    # 必須緊接在 build_sector_data.py 之後：後者會用 STOCKS_CONFIG 的硬寫值
+    # 覆寫 financials，本步驟再把它換成真實財報算出來的數字。
+    @{ Name = '歷年財報（真實三率）';     Script = 'scripts\build_financials_history.py' },
     @{ Name = '類股指數對照';             Script = 'scripts\build_index_compare.py' },
     @{ Name = '三大法人買賣超';           Script = 'scripts\build_institutional_data.py' },
     @{ Name = '類股新聞';                 Script = 'scripts\build_news.py' },
@@ -97,6 +100,7 @@ $DataFiles = @(
     'data/realtime.json',
     'data/quanta_latest.json',
     'data/sector_stocks.json',
+    'data/financials_history.json',
     'data/index_compare.json',
     'data/institutional.json',
     'data/news.json',

@@ -173,6 +173,47 @@
       border-radius: var(--radius-sm); padding: 14px 16px; margin-top: 14px; font-size: 0.9rem; line-height: 1.8;
     }
 
+    /* ---------------- 公司沿革與營收拆解 ---------------- */
+    .profile-grid { display: grid; grid-template-columns: 1.15fr 1fr; gap: 20px; }
+    .pf-block h4 {
+      font-size: 1rem; font-weight: 900; color: var(--text-title);
+      margin-bottom: 10px; display: flex; align-items: center; gap: 8px;
+    }
+    .timeline { list-style: none; position: relative; padding-left: 22px; }
+    .timeline::before {
+      content: ''; position: absolute; left: 6px; top: 6px; bottom: 6px;
+      width: 2px; background: #d9e9f8;
+    }
+    .timeline li {
+      position: relative; padding: 0 0 13px 0; font-size: 0.88rem; line-height: 1.8;
+    }
+    .timeline li::before {
+      content: ''; position: absolute; left: -20px; top: 8px;
+      width: 9px; height: 9px; border-radius: 50%;
+      background: var(--blue-quanta); border: 2px solid #fff; box-shadow: 0 0 0 2px #d9e9f8;
+    }
+    .fact-row {
+      display: flex; gap: 10px; padding: 7px 0; border-bottom: 1px dashed #e8f2fb; font-size: 0.88rem;
+    }
+    .fact-row:last-child { border-bottom: none; }
+    .fact-row .fk { color: var(--text-muted); font-weight: 700; min-width: 76px; flex-shrink: 0; }
+    .rev-item { margin-bottom: 13px; }
+    .rev-head {
+      display: flex; justify-content: space-between; align-items: baseline;
+      gap: 10px; margin-bottom: 5px; font-size: 0.89rem;
+    }
+    .rev-name { font-weight: 800; color: var(--text-title); }
+    .rev-pct { font-family: var(--font-mono); font-weight: 700; white-space: nowrap; }
+    .rev-bar { height: 10px; background: #eef4fa; border-radius: 999px; overflow: hidden; }
+    .rev-fill { height: 100%; border-radius: 999px; }
+    .edge-list { list-style: none; display: flex; flex-direction: column; gap: 9px; }
+    .edge-list li {
+      background: #f8fbff; border: 1px solid #e2effb; border-left: 3px solid var(--blue-quanta);
+      border-radius: var(--radius-sm); padding: 10px 13px; font-size: 0.88rem; line-height: 1.75;
+    }
+    .src-note { font-size: 0.76rem; color: var(--text-muted); margin-top: 12px; line-height: 1.7; }
+    .src-note a { color: var(--blue-primary); word-break: break-all; }
+
     /* ---------------- 代表產品 3D ---------------- */
     .p3d-wrap { display: grid; grid-template-columns: 1.25fr 1fr; gap: 18px; align-items: stretch; }
     .p3d-stage {
@@ -283,6 +324,8 @@
       .section-title { font-size: 1.06rem; }
       .chart-price { height: 260px; }
       .p3d-wrap { grid-template-columns: 1fr; }
+      .profile-grid { grid-template-columns: 1fr; }
+      .fin-charts { grid-template-columns: 1fr !important; }
       .p3d-stage { height: 260px; }
     }
     /* 極窄螢幕：兩欄仍放不下 ticker 的數字，改單欄 */
@@ -345,7 +388,7 @@
        data/signals.json          規則評分與進出場參考（strategy.html 同一份）
      ===================================================================== */
 
-  var SECTOR = null, HIST = null, INST = null, SIG = null;
+  var SECTOR = null, HIST = null, INST = null, SIG = null, PROFILES = null, FIN = null;
   var STOCK = null;          // 目前顯示的個股
   var LEADERS = [];
   var CHART_MODE = 'line';   // line | candle
@@ -391,10 +434,13 @@
       fetch('data/sector_stocks.json?t=' + Date.now()).then(function (r) { return r.json(); }),
       fetch('data/leaders_history.json?t=' + Date.now()).then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; }),
       fetch('data/institutional.json?t=' + Date.now()).then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; }),
-      fetch('data/signals.json?t=' + Date.now()).then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; })
+      fetch('data/signals.json?t=' + Date.now()).then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; }),
+      fetch('data/company_profiles.json?t=' + Date.now()).then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; }),
+      fetch('data/financials_history.json?t=' + Date.now()).then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; })
     ];
     Promise.all(tasks).then(function (res) {
       SECTOR = res[0]; HIST = res[1]; INST = res[2]; SIG = res[3];
+      PROFILES = res[4]; FIN = res[5];
       LEADERS = SECTOR.filter(function (s) { return s.isLeader; });
       renderSwitch();
       var id = new URLSearchParams(location.search).get('id');
@@ -472,20 +518,92 @@
     });
   }
 
-  /* ---------------------------------------------------- 章節 1：公司基本資料 */
+  /* ---------------------------------------------------- 章節 1：公司基本資料與沿革
+     比照廣達專頁的配置：左欄公司沿革與創辦人，右欄營收佔比拆解，
+     下方產業特點與龍頭之道。沿革文字來自 data/company_profiles.json
+     （人工維護、附出處），查不到來源的事項一律留白不寫。 */
+  function parseProducts(text) {
+    // "AI伺服器整機櫃(55%)、筆記型電腦(32%)" -> [{name, pct}]
+    var out = [];
+    String(text || '').split(/[、,]/).forEach(function (seg) {
+      var m = seg.match(/^(.*?)[（(](\d+(?:\.\d+)?)%[)）]\s*$/);
+      if (m) out.push({ name: m[1].trim(), pct: parseFloat(m[2]) });
+    });
+    return out;
+  }
+
   function renderProfile() {
     var s = STOCK;
+    var pf = (PROFILES && PROFILES.stocks) ? PROFILES.stocks[s.id] : null;
+    var prods = parseProducts(s.mainProducts);
+    var colors = ['#0284c7', '#1e60d5', '#f59e0b', '#14b8a6', '#8b5cf6', '#ef4444'];
+
     var h = '<section class="section-card">';
     h += '<div class="section-title"><span class="chapter-tag">章節 1</span>🏢 ' + esc(s.name) +
-         ' 是做什麼的？核心業務與產品結構</div>';
-    h += '<div class="section-note">資料為本站整理的公司定位說明，非即時公告；財報數字見章節 3。</div>';
-    h += '<div class="prose">' + esc(s.description || '') + '</div>';
-    if (s.mainProducts) {
-      h += '<div class="highlight-box"><strong>主要產品與營收結構：</strong><br>' + esc(s.mainProducts) + '</div>';
+         ' 是做什麼的？公司沿革與營收結構</div>';
+    h += '<div class="section-note">沿革整理自公開資料並附出處；營收佔比取自本站的產品結構資料。財報數字見章節 3。</div>';
+
+    h += '<div class="profile-grid">';
+
+    /* 左欄：公司簡介 + 基本資料 + 歷史沿革 */
+    h += '<div class="pf-block">';
+    h += '<h4>📖 公司簡介與歷史沿革</h4>';
+    h += '<div class="prose" style="margin-bottom:14px;">' + esc(s.description || '') + '</div>';
+    if (pf) {
+      h += '<div style="background:#f8fbff; border:1px solid #e2effb; border-radius:var(--radius-sm); padding:12px 14px; margin-bottom:14px;">';
+      if (pf.founded) h += '<div class="fact-row"><span class="fk">成立時間</span><span>' + esc(pf.founded) + '</span></div>';
+      if (pf.founderNote) h += '<div class="fact-row"><span class="fk">創辦</span><span>' + esc(pf.founderNote) + '</span></div>';
+      if (pf.chairman) h += '<div class="fact-row"><span class="fk">董事長</span><span>' + esc(pf.chairman) + '</span></div>';
+      if (pf.hq) h += '<div class="fact-row"><span class="fk">總部</span><span>' + esc(pf.hq) + '</span></div>';
+      h += '</div>';
+      if (pf.history && pf.history.length) {
+        h += '<ul class="timeline">';
+        pf.history.forEach(function (x) { h += '<li>' + esc(x) + '</li>'; });
+        h += '</ul>';
+      }
+    } else {
+      h += '<div class="section-note">這檔尚未建立沿革資料（data/company_profiles.json）。</div>';
+    }
+    h += '</div>';
+
+    /* 右欄：營收佔比拆解 */
+    h += '<div class="pf-block">';
+    h += '<h4>💰 核心商品項目與營收佔比拆解</h4>';
+    if (prods.length) {
+      prods.forEach(function (p, i) {
+        h += '<div class="rev-item">';
+        h += '<div class="rev-head"><span class="rev-name">' + esc(p.name) + '</span>' +
+             '<span class="rev-pct" style="color:' + colors[i % colors.length] + ';">' + p.pct + '%</span></div>';
+        h += '<div class="rev-bar"><div class="rev-fill" style="width:' + p.pct + '%; background:' +
+             colors[i % colors.length] + ';"></div></div>';
+        h += '</div>';
+      });
+    } else {
+      h += '<div class="prose">' + esc(s.mainProducts || '—') + '</div>';
+    }
+    if (pf && pf.industryEdge && pf.industryEdge.length) {
+      h += '<h4 style="margin-top:18px;">⚙️ 在產業中的特點</h4>';
+      h += '<ul class="edge-list">';
+      pf.industryEdge.forEach(function (x) { h += '<li>' + esc(x) + '</li>'; });
+      h += '</ul>';
+    }
+    h += '</div>';
+    h += '</div>';
+
+    /* 龍頭之道 */
+    if (pf && pf.leaderPath) {
+      h += '<div class="leader-box"><strong>🏆 它是怎麼當上' + esc(s.subGroupName || '') + '龍頭的：</strong><br>' +
+           esc(pf.leaderPath) + '</div>';
     }
     if (s.leaderWhy) {
-      h += '<div class="leader-box"><strong>🏆 為什麼它是' + esc(s.subGroupName || '') + '的龍頭：</strong><br>' +
-           esc(s.leaderWhy) + '</div>';
+      h += '<div class="highlight-box"><strong>本站的龍頭標記依據：</strong>' + esc(s.leaderWhy) + '</div>';
+    }
+    if (pf && pf.sources && pf.sources.length) {
+      h += '<div class="src-note">📌 沿革與產業定位的出處：';
+      h += pf.sources.map(function (u) {
+        return '<a href="' + esc(u) + '" target="_blank" rel="noopener">' + esc(u.replace(/^https?:\/\//, '').split('/')[0]) + '</a>';
+      }).join('、');
+      h += '　內容為公開資料整理，未能查證者（例如部分公司的創辦人身分）一律未列出。</div>';
     }
     h += '</section>';
     return h;
@@ -552,6 +670,20 @@
     h += kvb('ROE 股東權益報酬率', esc(f.roe || '—'), '股東每投入 1 元的回報');
     h += kvb('現金殖利率', esc(f.dividendYield || '—'), '年配息 ÷ 股價');
     h += '</div>';
+
+    // 歷年營收 / EPS 與獲利三率趨勢（真實財報，非估計值）
+    var fh = (FIN && FIN.stocks) ? FIN.stocks[STOCK.id] : null;
+    if (fh) {
+      h += '<div style="display:grid; grid-template-columns:1fr 1fr; gap:16px; margin-top:18px;" class="fin-charts">';
+      h += '<div><div style="font-weight:900; color:var(--blue-navy); margin-bottom:8px; font-size:0.96rem;">' +
+           '📊 歷年營收與 EPS</div><div class="chart-wrap" style="height:250px;"><canvas id="revEpsChart"></canvas></div></div>';
+      h += '<div><div style="font-weight:900; color:var(--blue-navy); margin-bottom:8px; font-size:0.96rem;">' +
+           '🎯 獲利三率趨勢（近 12 季）</div><div class="chart-wrap" style="height:250px;"><canvas id="marginChart"></canvas></div></div>';
+      h += '</div>';
+      h += '<div class="section-note" style="margin-top:10px;">資料來源：公開財務報表（單季值）。' +
+           '最新一季為 ' + esc(fh.latest.label) + '；ROE 以近四季淨利除以最新一季歸屬母公司權益計算；' +
+           '現金殖利率以近 12 個月實際發放的現金股利除以最新收盤價計算。</div>';
+    }
 
     // 三率的相對關係解讀 —— 用實際數字講，不套樣板
     var gm = parseFloat(f.grossMargin), om = parseFloat(f.operatingMargin), roe = parseFloat(f.roe);
@@ -976,7 +1108,78 @@
       }
     });
 
+    drawFinCharts();
     drawChipsChart();
+  }
+
+  /* 歷年營收/EPS 與三率趨勢：全部用真實財報，不寫死任何數字 */
+  function drawFinCharts() {
+    var fh = (FIN && FIN.stocks) ? FIN.stocks[STOCK.id] : null;
+    if (!fh) return;
+
+    var cv1 = document.getElementById('revEpsChart');
+    if (cv1 && fh.annual && fh.annual.length) {
+      var ann = fh.annual.filter(function (a) { return !a.partial || a === fh.annual[fh.annual.length - 1]; });
+      charts.revEps = new Chart(cv1, {
+        data: {
+          labels: ann.map(function (a) { return a.year + (a.partial ? '*' : ''); }),
+          datasets: [
+            { type: 'bar', label: '年營收（億元）', yAxisID: 'y',
+              data: ann.map(function (a) { return +(a.revenue / 1e8).toFixed(0); }),
+              backgroundColor: '#0284c7', borderRadius: 4, order: 2 },
+            { type: 'line', label: '年 EPS（元）', yAxisID: 'y1',
+              data: ann.map(function (a) { return a.eps; }),
+              borderColor: '#f59e0b', backgroundColor: '#f59e0b',
+              borderWidth: 2.5, pointRadius: 4, tension: 0.2, order: 1 }
+          ]
+        },
+        options: {
+          responsive: true, maintainAspectRatio: false,
+          plugins: {
+            legend: { labels: { font: { size: 11 }, usePointStyle: true, boxWidth: 8 } },
+            tooltip: { callbacks: { afterTitle: function (c) {
+              var a = ann[c[0].dataIndex];
+              return a.partial ? '* 該年度僅 ' + a.quarters + ' 季，非完整年度' : '';
+            } } }
+          },
+          scales: {
+            x: { grid: { display: false }, ticks: { font: { size: 10 } } },
+            y: { position: 'left', title: { display: true, text: '營收（億元）', font: { size: 10 } },
+                 ticks: { font: { size: 10 } }, grid: { color: '#eef4fa' } },
+            y1: { position: 'right', title: { display: true, text: 'EPS（元）', font: { size: 10 } },
+                  ticks: { font: { size: 10 } }, grid: { display: false } }
+          }
+        }
+      });
+    }
+
+    var cv2 = document.getElementById('marginChart');
+    if (cv2 && fh.quarters && fh.quarters.length) {
+      var q = fh.quarters;
+      charts.margin = new Chart(cv2, {
+        type: 'line',
+        data: {
+          labels: q.map(function (x) { return x.label; }),
+          datasets: [
+            { label: '毛利率 %', data: q.map(function (x) { return x.grossMargin; }),
+              borderColor: '#0284c7', backgroundColor: '#0284c7', borderWidth: 2.5, pointRadius: 3, tension: 0.25 },
+            { label: '營業利益率 %', data: q.map(function (x) { return x.operatingMargin; }),
+              borderColor: '#10b981', backgroundColor: '#10b981', borderWidth: 2, pointRadius: 3, tension: 0.25 },
+            { label: '淨利率 %', data: q.map(function (x) { return x.netMargin; }),
+              borderColor: '#f59e0b', backgroundColor: '#f59e0b', borderWidth: 2, pointRadius: 3, tension: 0.25 }
+          ]
+        },
+        options: {
+          responsive: true, maintainAspectRatio: false,
+          interaction: { mode: 'index', intersect: false },
+          plugins: { legend: { labels: { font: { size: 11 }, usePointStyle: true, boxWidth: 8 } } },
+          scales: {
+            x: { grid: { display: false }, ticks: { font: { size: 10 }, maxTicksLimit: 12 } },
+            y: { ticks: { font: { size: 10 }, callback: function (v) { return v + '%'; } }, grid: { color: '#eef4fa' } }
+          }
+        }
+      });
+    }
   }
 
   function drawChipsChart() {
