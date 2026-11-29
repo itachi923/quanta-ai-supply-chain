@@ -955,7 +955,7 @@
     /* 4. 機櫃 BOM 表成本結構 */
     .bom-grid {
       display: grid;
-      grid-template-columns: 1fr 1fr;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
       gap: 24px;
       align-items: center;
       margin-top: 15px;
@@ -1611,7 +1611,39 @@
     </section>
 
     <!-- ========================================================
-         章節 6：籌碼面 —— 三大法人動向與外資持股結構
+         章節 6：真實財報的獲利分配
+         上一節（章節 5）是一台機櫃 BOM 的成本比重，那是「整櫃產值怎麼分」的估算；
+         這一節是整家公司損益表的實際分配，以及整條鏈的利潤分布。
+         與 stock.html 的章節 6 同源，讓六檔龍頭在這一段的資訊結構一致。
+         ======================================================== -->
+    <section id="profit-split" class="section-card">
+      <div class="section-header">
+        <div>
+          <span class="section-tag">REAL P&amp;L DISTRIBUTION</span>
+          <h2 class="section-title">💵 上下游獲利分配：每 100 元營收流向哪裡</h2>
+          <p class="section-desc" id="ps-desc">以最新一季損益表拆解，全部是實際財報數字。</p>
+        </div>
+      </div>
+
+      <div class="bom-grid">
+        <div class="bom-bars" id="ps-bars"></div>
+        <div id="ps-note" style="background:#f8fafc; border:1px solid #e2e8f0; border-radius:12px; padding:22px; font-size:0.92rem; line-height:1.75;"></div>
+      </div>
+
+      <h3 style="font-size:1.08rem; font-weight:900; color:var(--blue-navy); margin:26px 0 10px;">
+        🧭 整條鏈的利潤分布（本站 16 檔依產業鏈位置分段）</h3>
+      <div id="ps-stage-wrap" style="overflow-x:auto; border:1px solid #e2e8f0; border-radius:10px;"></div>
+      <div id="ps-stage-note" style="font-size:0.82rem; color:var(--text-muted); margin-top:9px; line-height:1.7;"></div>
+      <div id="ps-stage-read" style="background:#f0f7ff; border:1px solid #bfdbfe; border-left:5px solid var(--blue-quanta); border-radius:10px; padding:14px 18px; font-size:0.92rem; line-height:1.85; margin-top:12px;"></div>
+
+      <h3 style="font-size:1.08rem; font-weight:900; color:var(--blue-navy); margin:26px 0 10px;">
+        🤝 直接往來且本站有財報的鏈上公司</h3>
+      <div id="ps-partner-wrap" style="overflow-x:auto; border:1px solid #e2e8f0; border-radius:10px;"></div>
+      <div id="ps-partner-note" style="font-size:0.82rem; color:var(--text-muted); margin-top:9px; line-height:1.7;"></div>
+    </section>
+
+    <!-- ========================================================
+         章節 7：籌碼面 —— 三大法人動向與外資持股結構
          濾鏡列置於所有圖表上方，統一切換下方數字卡、解讀、兩張圖與數據表格
          ======================================================== -->
     <section id="chips-area" class="section-card">
@@ -1665,7 +1697,7 @@
     </section>
 
     <!-- ========================================================
-         章節 7：投資價值評估與法人觀點
+         章節 8：投資價值評估與法人觀點
          ======================================================== -->
     <section id="investment-verdict" class="section-card">
       <div class="section-header">
@@ -1699,8 +1731,8 @@
     </section>
 
     <!-- ========================================================
-         章節 8：投資定位與規則訊號
-         與 stock.html 的章節 7 同源（都讀 data/signals.json），
+         章節 9：投資定位與規則訊號
+         與 stock.html 的章節 9 同源（都讀 data/signals.json），
          讓六檔龍頭的頁面在這一段的資訊結構一致。
          ======================================================== -->
     <section id="rule-signal" class="section-card">
@@ -1734,6 +1766,7 @@
         <a href="#margin-paradox">為何低毛利仍是龍頭</a>
         <a href="#tree-area">產業鏈樹狀圖</a>
         <a href="#bom-area">機櫃BOM成本</a>
+        <a href="#profit-split">上下游獲利分配</a>
         <a href="#chips-area">籌碼面法人動向</a>
       </div>
     </div>
@@ -3299,6 +3332,256 @@
       el.innerHTML = h;
     }
 
+
+    /* ---------------------------------------------------------------
+       章節 6：真實財報的獲利分配（與 stock.html 的章節 6 同源）
+       (1) 每 100 元營收流向哪裡 —— 直接從損益表拆，不是 BOM 推估
+       (2) 本站 16 檔依產業鏈位置分五段的實際獲利率與營收規模
+       (3) 產業鏈圖上本站有財報的往來公司
+       廣達特別適合把這一節和上一節的 BOM 並陳：BOM 說核心晶片吃掉整櫃
+       成本的大半，損益表就會看到同一件事在財務報表上長什麼樣子。
+       --------------------------------------------------------------- */
+    var CHAIN_STAGES = [
+      { sub: '關鍵零組件與水冷散熱', pos: '上游 · 關鍵零組件', color: '#0369a1' },
+      { sub: '週邊設備與智慧顯示', pos: '上游 · 週邊與感測', color: '#7c3aed' },
+      { sub: 'AI伺服器整機與系統代工', pos: '中游 · 系統組裝', color: '#2563eb' },
+      { sub: '電腦品牌與電競旗艦', pos: '下游 · 終端品牌', color: '#f59e0b' },
+      { sub: '工業電腦與邊緣物聯網', pos: '終端 · 工業應用', color: '#0f766e' }
+    ];
+
+    function psMedian(arr) {
+      var a = arr.filter(function (v) { return v !== null && v !== undefined && !isNaN(v); })
+                 .sort(function (x, y) { return x - y; });
+      if (!a.length) return null;
+      var m = Math.floor(a.length / 2);
+      return a.length % 2 ? a[m] : (a[m - 1] + a[m]) / 2;
+    }
+
+    function psBar(label, val, sub, color) {
+      var w = Math.max(0, Math.min(100, Math.abs(val)));
+      return '<div class="bom-item"><div class="bom-meta">' +
+             '<span>' + label + '</span>' +
+             '<span style="color:' + color + '; white-space:nowrap;">' +
+             (val < 0 ? '+' : '') + numf(Math.abs(val), 2) + '&nbsp;元</span></div>' +
+             '<div class="bom-progress"><div class="bom-fill" style="width:' + w.toFixed(2) +
+             '%; background:' + color + ';"></div></div>' +
+             '<div style="font-size:0.78rem; color:var(--text-muted); line-height:1.65;">' + sub + '</div></div>';
+    }
+
+    /* treeChain 葉子名稱裡帶股號（例如「川湖 (2059)」）。兩個方向都掃：
+       本頁的產業鏈圖，以及別人的圖把廣達列為上／下游。
+       只取本站 16 檔裡真的有財報的，其餘（NVIDIA、Intel…）不列也不推估。 */
+    function psPartners(sector, fin) {
+      var found = {};
+      function code(name) {
+        var m = String(name).match(/(\d{4})/);
+        return m ? m[1] : null;
+      }
+      function ok(id) { return id && id !== ME && fin.stocks[id]; }
+      var me = sector.filter(function (x) { return x.id === ME; })[0];
+      var tc = (me && me.treeChain) || {};
+      (tc.upstreamLeaves || []).forEach(function (l) {
+        var id = code(l.name);
+        if (ok(id) && !found[id]) found[id] = { id: id, dir: 'up', role: l.role || '' };
+      });
+      (tc.downstreamLeaves || []).forEach(function (l) {
+        var id = code(l.name);
+        if (ok(id) && !found[id]) found[id] = { id: id, dir: 'down', role: l.role || '' };
+      });
+      sector.forEach(function (o) {
+        if (o.id === ME || !o.treeChain || !ok(o.id)) return;
+        (o.treeChain.upstreamLeaves || []).forEach(function (l) {
+          // o 把廣達列為它的上游 → 廣達供應 o，o 是下游
+          if (code(l.name) === ME && !found[o.id]) found[o.id] = { id: o.id, dir: 'down', role: l.role || '' };
+        });
+        (o.treeChain.downstreamLeaves || []).forEach(function (l) {
+          // o 把廣達列為它的下游 → o 供應廣達，o 是上游
+          if (code(l.name) === ME && !found[o.id]) found[o.id] = { id: o.id, dir: 'up', role: l.role || '' };
+        });
+      });
+      return Object.keys(found).map(function (k) { return found[k]; });
+    }
+
+    function psTable(headers, rows) {
+      var h = '<table style="width:100%; border-collapse:collapse; font-size:0.88rem; min-width:640px;">';
+      h += '<thead><tr style="background:#0f2c4d; color:#fff;">';
+      headers.forEach(function (t, i) {
+        h += '<th style="padding:10px 12px; white-space:nowrap; text-align:' +
+             (i === 0 ? 'left' : 'right') + ';">' + t + '</th>';
+      });
+      h += '</tr></thead><tbody>';
+      rows.forEach(function (r) {
+        h += '<tr style="' + (r.mine ? 'background:#fffbeb; font-weight:800;' : '') +
+             ' border-bottom:1px solid #eef4fa;">';
+        r.cells.forEach(function (c, i) {
+          h += '<td style="padding:9px 12px; white-space:nowrap; text-align:' +
+               (i === 0 ? 'left' : 'right') + ';' +
+               (i === 0 ? '' : ' font-family:var(--font-mono);') + '">' + c + '</td>';
+        });
+        h += '</tr>';
+      });
+      return h + '</tbody></table>';
+    }
+
+    function renderProfitSplit(sector, fin) {
+      var bars = document.getElementById('ps-bars');
+      if (!bars) return;
+      if (!fin || !fin.stocks || !fin.stocks[ME]) {
+        bars.innerHTML = '<div style="color:var(--text-muted); font-size:0.9rem;">' +
+          '抓不到財報資料（data/financials_history.json），本節暫不顯示。</div>';
+        return;
+      }
+      var q = fin.stocks[ME].latest;
+      var gm = q.grossMargin, om = q.operatingMargin, nm = q.netMargin;
+      var cost = 100 - gm, opex = gm - om, below = om - nm;
+
+      var desc = document.getElementById('ps-desc');
+      if (desc) {
+        desc.innerHTML = '以 <strong>' + esc(q.label) + ' 單季損益表</strong>拆解，全部是實際財報數字。' +
+          '上一節拆的是一台機櫃的 BOM 成本比重（整櫃產值怎麼分），這一節是整家公司的錢實際怎麼分 —— ' +
+          '兩者是同一件事的兩個角度。';
+      }
+
+      var h = '';
+      h += psBar('🧱 付給上游與生產：營業成本', cost,
+           '料件、零組件、委外與製造成本。AI 機櫃裡的 GPU／CPU 與記憶體就落在這一段 —— ' +
+           '料件金額全額計入營收，但價差不屬於組裝廠。這一段也包含自家產線的人工與折舊。', '#64748b');
+      h += psBar('🧪 自己的營業費用：研發、行銷與管理', opex,
+           '毛利率與營業利益率之間的差距，是公司自己花掉的那一段。', '#0284c7');
+      if (below >= 0) {
+        h += psBar('🧾 業外支出與稅負', below,
+             '利息、匯兌、投資損益與所得稅等營業外項目的淨額。', '#94a3b8');
+      } else {
+        h += psBar('🧾 業外收益淨貢獻（加項）', below,
+             '這一季業外收益大於稅負，淨利率因此高於營業利益率 —— 這不是本業賺的，持續性要另外看。', '#7c3aed');
+      }
+      h += psBar('💵 最終留給股東的淨利', nm,
+           '每 100 元營收最後變成淨利的部分，也就是淨利率。', nm >= 0 ? '#16a34a' : '#dc2626');
+      bars.innerHTML = h;
+
+      var note = document.getElementById('ps-note');
+      if (note) {
+        note.innerHTML =
+          '<h4 style="color:var(--blue-navy); margin-bottom:10px; font-size:1.08rem;">💡 這張圖和上一節的 BOM 怎麼對起來：</h4>' +
+          '<p>• <strong>BOM 是「一台機櫃的價值怎麼分」</strong>，核心運算晶片就吃掉大半，' +
+          '組裝環節佔比個位數。<br>' +
+          '• <strong>這張圖是「公司收到的每 100 元怎麼分」</strong>：營業成本 ' +
+          numf(cost, 2) + ' 元，正是那些料件在財務報表上的樣子。<br>' +
+          '• 兩者互相印證：<strong>低毛利不是經營不善，是會計結構</strong>。' +
+          '詳細的同業對照見本頁章節 3.5「低毛利率為何仍是龍頭」。</p>' +
+          '<p style="margin-top:10px; color:#92400e; background:#fffbeb; border:1px solid #fcd34d;' +
+          ' border-radius:8px; padding:10px 12px; font-size:0.86rem;">' +
+          '⚠️ <strong>這不是 BOM 成本表。</strong>營業成本裡混有自家人工與折舊，' +
+          '不能直接當成「付給上游廠商的錢」。</p>';
+      }
+
+      /* ---- 整條鏈的利潤分布 ---- */
+      var rows = [];
+      CHAIN_STAGES.forEach(function (s) {
+        var members = sector.filter(function (x) { return x.subGroupName === s.sub; });
+        var gms = [], oms = [], rev = 0, n = 0, top = null;
+        members.forEach(function (x) {
+          var f = fin.stocks[x.id];
+          if (!f || !f.latest) return;
+          gms.push(f.latest.grossMargin); oms.push(f.latest.operatingMargin);
+          rev += f.latest.revenue || 0; n++;
+          if (!top || f.latest.grossMargin > top.gm) top = { name: x.name, gm: f.latest.grossMargin };
+        });
+        if (n) rows.push({ stage: s, n: n, gm: psMedian(gms), om: psMedian(oms), rev: rev, top: top });
+      });
+
+      var meStock = sector.filter(function (x) { return x.id === ME; })[0] || {};
+      var stageWrap = document.getElementById('ps-stage-wrap');
+      if (stageWrap && rows.length) {
+        var trs = [{
+          mine: true,
+          cells: ['◀ 本檔：廣達 (2382)', '—', numf(gm, 1) + '%', '—',
+                  numf(om, 1) + '%', numf(q.revenue / 1e8, 0) + '&nbsp;億元']
+        }];
+        rows.forEach(function (r) {
+          var mine = r.stage.sub === meStock.subGroupName;
+          trs.push({
+            mine: false,
+            cells: [
+              '<span style="display:inline-block; width:9px; height:9px; border-radius:2px; background:' +
+                r.stage.color + '; margin-right:7px;"></span>' + esc(r.stage.pos) +
+                (mine ? '（本檔所在）' : ''),
+              String(r.n),
+              numf(r.gm, 1) + '%',
+              r.top ? esc(r.top.name) + '&nbsp;' + numf(r.top.gm, 1) + '%' : '—',
+              numf(r.om, 1) + '%',
+              numf(r.rev / 1e8, 0) + '&nbsp;億元'
+            ]
+          });
+        });
+        stageWrap.innerHTML = psTable(
+          ['鏈上位置', '檔數', '毛利率中位數', '該段毛利率最高者', '營業利益率中位數', '單季營收合計'], trs);
+
+        var sn = document.getElementById('ps-stage-note');
+        if (sn) {
+          sn.textContent = '用中位數而不是平均數，是因為同一段裡常有一檔獲利率極端高（例如關鍵零組件段），' +
+            '平均數會被它一檔拉走。廣達自己的實際數字就在第一列，與章節 3、3.5 完全同源。';
+        }
+
+        var byGm = rows.slice().sort(function (a, b) { return b.gm - a.gm; })[0];
+        var byRev = rows.slice().sort(function (a, b) { return b.rev - a.rev; })[0];
+        var mineRow = null;
+        rows.forEach(function (r) { if (r.stage.sub === meStock.subGroupName) mineRow = r; });
+        var read = document.getElementById('ps-stage-read');
+        if (read) {
+          read.innerHTML = '📊 <strong>利潤分配的結論：</strong>' +
+            '毛利率最高的一段是 <strong>' + esc(byGm.stage.pos) + '</strong>（中位數 ' +
+            numf(byGm.gm, 1) + '%），營收規模最大的一段是 <strong>' + esc(byRev.stage.pos) +
+            '</strong>（單季合計 ' + numf(byRev.rev / 1e8, 0) + ' 億元）。' +
+            (byGm.stage.sub === byRev.stage.sub
+              ? '這一次兩者落在同一段。'
+              : '兩者不在同一段 —— 這就是這條產業鏈的分工：利潤率集中在技術門檻高的環節，' +
+                '營收規模集中在系統組裝的環節，所以比較不同位置的公司時，不能只看毛利率高低。') +
+            (mineRow
+              ? (' 廣達毛利率 ' + numf(gm, 1) + '%，' +
+                 (Math.abs(gm - mineRow.gm) < 1
+                   ? '與同段中位數相當。'
+                   : ('比同段中位數' + (gm > mineRow.gm ? '高' : '低') + ' ' +
+                      numf(Math.abs(gm - mineRow.gm), 1) + ' 個百分點。')))
+              : '');
+        }
+      }
+
+      /* ---- 直接往來且本站有財報的鏈上公司 ---- */
+      var pw = document.getElementById('ps-partner-wrap');
+      var pn = document.getElementById('ps-partner-note');
+      var ps = psPartners(sector, fin);
+      if (pw) {
+        if (ps.length) {
+          pw.innerHTML = psTable(
+            ['公司', '相對位置', '往來角色', '毛利率', '營業利益率', '單季營收'],
+            ps.map(function (p) {
+              var f = fin.stocks[p.id];
+              return {
+                mine: false,
+                cells: [
+                  esc(f.name) + '&nbsp;(' + esc(p.id) + ')',
+                  p.dir === 'up' ? '⬆️ 上游（供應本檔）' : '⬇️ 下游（本檔供應）',
+                  esc(p.role),
+                  numf(f.latest.grossMargin, 1) + '%',
+                  numf(f.latest.operatingMargin, 1) + '%',
+                  numf(f.latest.revenue / 1e8, 0) + '&nbsp;億元'
+                ]
+              };
+            }));
+          if (pn) {
+            pn.textContent = '只列產業鏈圖上「本站 16 檔裡有真實財報」的往來對象。' +
+              '其餘上下游（NVIDIA、Intel、記憶體原廠、四大 CSP 等）不在追蹤範圍，' +
+              '因此不列財報對照，也不以推估填空。這也說明了為什麼章節 5 的 BOM 只有廣達做得出來。';
+          }
+        } else {
+          pw.innerHTML = '<div style="padding:16px; color:var(--text-muted); font-size:0.9rem;">' +
+            '本頁產業鏈圖上的上下游都不在本站追蹤的 16 檔之內，這裡刻意留白，不以推估填空。</div>';
+          if (pn) pn.textContent = '';
+        }
+      }
+    }
+
     /* 低毛利悖論章節：全部用真實財報算，不寫死任何數字。
        原本這一段的六檔對照表與規模倍數是手寫的，2026-11-29 發現站上的
        獲利三率是人工估計值、與實際財報有明顯落差（廣達 8.7% vs 實際 4.8%、
@@ -3411,6 +3694,7 @@
       renderSwitch(res[0]);
       renderSignal(res[0], res[1]);
       renderMarginParadox(res[0], res[2]);
+      renderProfitSplit(res[0], res[2]);
     }).catch(function (e) {
       var el = document.getElementById('rule-signal-body');
       if (el) el.innerHTML = '<div style="color:var(--text-muted); font-size:0.9rem;">資料載入失敗：' + esc(e.message) + '</div>';
