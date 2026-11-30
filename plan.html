@@ -667,13 +667,24 @@
 
         <div class="field">
           <label>波動度目標（可選的曝險調整）</label>
-          <span class="hint">Moreira &amp; Muir (2017)：用前期已實現波動縮放曝險。本站<strong>只縮不放</strong>，不使用槓桿。</span>
+          <span class="hint">
+            這裡的百分比是<strong>年化波動度</strong>的目標，<strong>不是報酬目標</strong>，
+            也不是「最多賠多少」。波動度衡量的是價格上下擺動的劇烈程度：
+            年化波動 20% 大約代表一年內的報酬有三分之二的機會落在 <strong>+20% ~ −20%</strong> 之間，
+            波動越大，兩個方向的擺幅都越大。<br>
+            做法（Moreira &amp; Muir 2017）：先算這個組合最近 20 個交易日的實際波動，
+            再按 <strong>曝險 = 目標波動 ÷ 實際波動</strong> 決定要投入多少、留多少現金。
+            實際波動比目標高就少投入；比目標低時本站<strong>維持 100%、不放大槓桿</strong>
+            （論文允許曝險大於 1，本站刻意不做）。<br>
+            數字選越小代表你越想要平穩，投入的比例就越低。
+          </span>
           <div class="opt-row" id="aca-vt">
             <label class="opt sel" data-k="off"><input type="radio" name="acaVt" value="off" checked><div class="ot">不調整</div><div class="od">全額投入</div></label>
             <label class="opt" data-k="15"><input type="radio" name="acaVt" value="15"><div class="ot">目標 15%</div><div class="od">較保守</div></label>
             <label class="opt" data-k="20"><input type="radio" name="acaVt" value="20"><div class="ot">目標 20%</div><div class="od">中等</div></label>
             <label class="opt" data-k="30"><input type="radio" name="acaVt" value="30"><div class="ot">目標 30%</div><div class="od">較寬鬆</div></label>
           </div>
+          <div class="note-box" id="aca-vt-preview" style="margin-top:10px; font-size:0.83rem;"></div>
         </div>
 
         <div class="field full">
@@ -1037,6 +1048,7 @@
     var tn = document.getElementById('acaTopN');
     tn.addEventListener('input', function () {
       document.getElementById('acaTopNVal').textContent = tn.value + ' 檔';
+      syncVtPreview();
     });
 
     document.getElementById('btn-aca').addEventListener('click', generateAca);
@@ -1239,11 +1251,39 @@
     syncAcaPaper();
   }
 
+  /* 用目前選的方法算出組合實際波動，把三個目標換算成具體的投入比例。
+     不這樣做的話，「目標 20%」對使用者只是一個沒有感覺的數字。 */
+  function syncVtPreview() {
+    var el = document.getElementById('aca-vt-preview');
+    if (!el) return;
+    if (!SECTOR) { el.innerHTML = '資料載入中…'; return; }
+    var stats = acaStats();
+    var topN = Number((document.getElementById('acaTopN') || {}).value || 5);
+    var rr = acaWeights(stats, ACA_METHOD, topN);
+    var pv = acaPortfolioVol(rr.picked, rr.w);
+    if (!pv) { el.innerHTML = '資料不足，無法估算組合波動。'; return; }
+
+    var h = '📐 <strong>用目前的資料試算：</strong>「' + esc(ACA_METHODS[ACA_METHOD].name) +
+            '」組合最近 20 個交易日的年化波動是 <strong>' + numf(pv * 100, 1) + '%</strong>。' +
+            '照這個波動，三個目標分別會投入：<br>';
+    h += [15, 20, 30].map(function (t) {
+      var ex = Math.min(1, (t / 100) / pv);
+      return '目標 ' + t + '% → <strong>' + numf(ex * 100, 0) + '%</strong>';
+    }).join('　·　');
+    h += '　（不調整 → <strong>100%</strong>）';
+    if (pv * 100 > 30) {
+      h += '<br><span style="color:var(--warn-text);">⚠️ 這個組合目前的波動遠高於三個目標，' +
+           '所以不管選哪一個都會大幅減碼、留下很多現金。這是這個方法在高波動時本來就會有的行為。</span>';
+    }
+    el.innerHTML = h;
+  }
+
   function syncAcaPaper() {
     var el = document.getElementById('aca-paper');
     if (el) el.innerHTML = acaPaperHtml(ACA_METHODS[ACA_METHOD].paper);
     var tf = document.getElementById('aca-topn-field');
     if (tf) tf.style.display = (ACA_METHOD === 'mom') ? '' : 'none';
+    syncVtPreview();
   }
 
   /* ---- 產生學術方法的配置 ---- */
