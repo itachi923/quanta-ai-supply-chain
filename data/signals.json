@@ -1,9 +1,9 @@
 {
- "updated_at": "2026-11-30 22:10:09",
+ "updated_at": "2026-12-01 03:05:10",
  "updated_at_tz": "+08:00",
  "dataDate": "2026-11-30",
  "instDate": "2026-11-30",
- "newsUpdatedAt": "2026-11-30 22:09:52",
+ "newsUpdatedAt": "2026-12-01 03:04:51",
  "quoteDate": "2026-11-30",
  "quoteTime": "13:30:00",
  "weights": {
@@ -87,26 +87,26 @@
  "sector": {
   "name": "電腦及週邊設備類指數",
   "marketName": "發行量加權股價指數",
-  "date": "2026-11-27",
-  "sectorClose": 372.21,
-  "marketClose": 39308.08,
-  "sectorMa20": 377.7,
-  "sectorMa60": 434.7,
-  "sectorRet20": -13.69,
-  "marketRet20": -13.06,
-  "sectorRet60": -21.26,
-  "marketRet60": -15.16,
-  "rs20": -0.63,
-  "rs60": -6.1,
+  "date": "2026-11-30",
+  "sectorClose": 384.39,
+  "marketClose": 41119.55,
+  "sectorMa20": 375.44,
+  "sectorMa60": 433.16,
+  "sectorRet20": -10.54,
+  "marketRet20": -8.46,
+  "sectorRet60": -19.31,
+  "marketRet60": -10.86,
+  "rs20": -2.08,
+  "rs60": -8.45,
   "breadth": 5,
   "breadthTotal": 16,
   "breadthPct": 31.2,
-  "phase": "收縮期",
-  "phaseKey": "contract",
+  "phase": "整理期",
+  "phaseKey": "range",
   "reasons": [
    {
-    "tone": "bear",
-    "text": "類股指數跌破自身 MA20"
+    "tone": "bull",
+    "text": "類股指數站上自身 MA20"
    },
    {
     "tone": "bear",
@@ -114,14 +114,14 @@
    },
    {
     "tone": "bear",
-    "text": "近 20 日輸大盤 -0.6 個百分點（資金流出本類股）"
+    "text": "近 20 日輸大盤 -2.1 個百分點（資金流出本類股）"
    },
    {
     "tone": "bear",
     "text": "16 檔中有 5 檔站上 MA20（市場廣度 31%）"
    }
   ],
-  "outlook": "類股指數跌破月線，且站上月線的個股不到四成 —— 屬於資金撤出的收縮格局。這種環境下任何個股訊號的可靠度都會下降，建議降低持股比重、縮小單筆部位，等指數重新站回月線且廣度回到五成以上再談加碼。"
+  "outlook": "類股指數與均線糾結、個股強弱分歧 —— 屬於整理格局。這種環境下類股整體不提供方向，報酬主要來自選股而非押注類股，應嚴守個股的停損條件，避免因為「類股會漲」而放寬紀律。"
  },
  "stocks": [
   {
@@ -306,7 +306,7 @@
     },
     {
      "tone": "bull",
-     "text": "近 20 日贏類股指數 +9.0 個百分點",
+     "text": "近 20 日贏類股指數 +5.9 個百分點",
      "weight": 40,
      "facet": "相對強度"
     },
@@ -489,7 +489,7 @@
      ]
     }
    ],
-   "rs20": 9.02
+   "rs20": 5.87
   },
   {
    "id": "2395",
@@ -679,7 +679,7 @@
     },
     {
      "tone": "bull",
-     "text": "近 20 日贏類股指數 +7.9 個百分點",
+     "text": "近 20 日贏類股指數 +4.7 個百分點",
      "weight": 40,
      "facet": "相對強度"
     },
@@ -868,7 +868,7 @@
      ]
     }
    ],
-   "rs20": 7.89
+   "rs20": 4.74
   },
   {
    "id": "3017",
@@ -1052,7 +1052,7 @@
     },
     {
      "tone": "bull",
-     "text": "近 20 日贏類股指數 +12.4 個百分點",
+     "text": "近 20 日贏類股指數 +9.2 個百分點",
      "weight": 40,
      "facet": "相對強度"
     },
@@ -1237,7 +1237,7 @@
      ]
     }
    ],
-   "rs20": 12.38
+   "rs20": 9.23
   },
   {
    "id": "3231",
@@ -1421,7 +1421,7 @@
     },
     {
      "tone": "bull",
-     "text": "近 20 日贏類股指數 +5.7 個百分點",
+     "text": "近 20 日贏類股指數 +2.5 個百分點",
      "weight": 40,
      "facet": "相對強度"
     },
@@ -1606,7 +1606,7 @@
      ]
     }
    ],
-   "rs20": 5.7
+   "rs20": 2.55
   },
   {
    "id": "2357",
@@ -1796,7 +1796,7 @@
     },
     {
      "tone": "bull",
-     "text": "近 20 日贏類股指數 +3.4 個百分點",
+     "text": "近 20 日贏類股指數 +0.2 個百分點",
      "weight": 40,
      "facet": "相對強度"
     },
@@ -1979,7 +1979,7 @@
      ]
     }
    ],
-   "rs20": 3.38
+   "rs20": 0.23
   },
   {
    "id": "2059",
@@ -2163,7 +2163,7 @@
     },
     {
      "tone": "bear",
-     "text": "近 20 日輸類股指數 -5.6 個百分點",
+     "text": "近 20 日輸類股指數 -8.7 個百分點",
      "weight": 40,
      "facet": "相對強度"
     },
@@ -2354,7 +2354,7 @@
      ]
     }
    ],
-   "rs20": -5.58
+   "rs20": -8.73
   },
   {
    "id": "8210",
@@ -2538,7 +2538,7 @@
     },
     {
      "tone": "bear",
-     "text": "近 20 日輸類股指數 -16.5 個百分點",
+     "text": "近 20 日輸類股指數 -19.7 個百分點",
      "weight": 40,
      "facet": "相對強度"
     },
@@ -2714,7 +2714,7 @@
      ]
     }
    ],
-   "rs20": -16.52
+   "rs20": -19.67
   },
   {
    "id": "2376",
@@ -2904,7 +2904,7 @@
     },
     {
      "tone": "bear",
-     "text": "近 20 日輸類股指數 -6.6 個百分點",
+     "text": "近 20 日輸類股指數 -9.8 個百分點",
      "weight": 40,
      "facet": "相對強度"
     },
@@ -3118,361 +3118,7 @@
      ]
     }
    ],
-   "rs20": -6.63
-  },
-  {
-   "id": "2382",
-   "name": "廣達",
-   "fullName": "廣達電腦股份有限公司",
-   "subGroup": "odm",
-   "subGroupName": "AI伺服器整機與系統代工",
-   "isLeader": true,
-   "leaderRole": "全球AI伺服器代工龍頭 · 兆元權值旗艦",
-   "description": "創立於1988年，全球最大筆記型電腦研發製造廠，亦為全球最大雲端資料中心與AI伺服器ODM直供商。深度攜手NVIDIA首發GB200 NVL72整機櫃，直供微軟、Google、AWS、Meta。",
-   "date": "2026-11-30",
-   "close": 277.5,
-   "pct": -0.18,
-   "volume": 17227662,
-   "financials": {
-    "trailingEPS": 25.76,
-    "q3Revenue": "1.12 兆元",
-    "grossMargin": "4.75%",
-    "operatingMargin": "2.89%",
-    "netMargin": "2.57%",
-    "roe": "29.4%",
-    "dividendYield": "5.6%",
-    "reportQuarter": "26Q3"
-   },
-   "ind": {
-    "date": "2026-11-30",
-    "close": 277.5,
-    "prevClose": 278.0,
-    "pct": -0.18,
-    "volume": 17227662.0,
-    "ma5": 276.0,
-    "ma10": 267.9,
-    "ma20": 279.8,
-    "ma60": 314.48,
-    "ma20Slope": -11.57,
-    "rsi14": 41.73,
-    "macd": -11.41,
-    "macdSignal": -13.73,
-    "macdHist": 2.32,
-    "macdHistPrev": 1.74,
-    "kdK": 69.92,
-    "kdD": 54.45,
-    "atr14": 14.61,
-    "atrPct": 5.26,
-    "bias20": -0.82,
-    "volRatio": 0.93,
-    "avgVol20": 18460392,
-    "high60": 347.5,
-    "low60": 252.0,
-    "low10": 252.0,
-    "pricePos60": 0.27,
-    "ret5": 7.98,
-    "ret20": -12.74,
-    "ret60": -18.86,
-    "bars": 60
-   },
-   "chips": {
-    "date": "2026-11-30",
-    "foreign1": -29,
-    "foreign5": -11587,
-    "foreign20": -44452,
-    "trust1": -1408,
-    "trust5": 3673,
-    "trust20": 15854,
-    "dealer1": 101,
-    "dealer5": 478,
-    "dealer20": 10630,
-    "total1": -1336,
-    "total5": -7436,
-    "total20": -17968,
-    "foreignRatio": 21.97,
-    "foreignRatioChg20": -0.96,
-    "foreignStreak": -2,
-    "trustStreak": -2,
-    "foreignAbsAvg20": 3194.5,
-    "shareholdingLast": {
-     "date": "2026-11-30",
-     "foreignRatio": 21.97
-    }
-   },
-   "score": {
-    "total": 38.0,
-    "trend": 15,
-    "momentum": 87,
-    "chips": 20,
-    "strength": 40,
-    "key": "weak",
-    "label": "中性偏弱",
-    "action": "減碼或暫避"
-   },
-   "reasons": [
-    {
-     "tone": "bear",
-     "text": "收盤跌破 MA20 月線",
-     "weight": 25,
-     "facet": "趨勢"
-    },
-    {
-     "tone": "bear",
-     "text": "MA5 跌破 MA20（短空排列）",
-     "weight": 20,
-     "facet": "趨勢"
-    },
-    {
-     "tone": "bear",
-     "text": "MA20 近 5 日向下（月線下彎）",
-     "weight": 20,
-     "facet": "趨勢"
-    },
-    {
-     "tone": "bear",
-     "text": "收盤跌破 MA60 季線",
-     "weight": 20,
-     "facet": "趨勢"
-    },
-    {
-     "tone": "bull",
-     "text": "MA5 在 MA10 之上",
-     "weight": 15,
-     "facet": "趨勢"
-    },
-    {
-     "tone": "bull",
-     "text": "MACD 柱狀體為正（多方動能）",
-     "weight": 25,
-     "facet": "動能"
-    },
-    {
-     "tone": "bull",
-     "text": "MACD 柱狀體放大（動能增強）",
-     "weight": 15,
-     "facet": "動能"
-    },
-    {
-     "tone": "watch",
-     "text": "RSI 42 位於多空分界，方向未明",
-     "weight": 25,
-     "facet": "動能"
-    },
-    {
-     "tone": "bull",
-     "text": "KD 多方交叉（K 70 / D 54）",
-     "weight": 20,
-     "facet": "動能"
-    },
-    {
-     "tone": "bull",
-     "text": "近 5 日報酬 +8.0%",
-     "weight": 15,
-     "facet": "動能"
-    },
-    {
-     "tone": "bear",
-     "text": "外資近 5 日賣超 11,587 張",
-     "weight": 25,
-     "facet": "籌碼"
-    },
-    {
-     "tone": "bull",
-     "text": "投信近 5 日買超 3,673 張",
-     "weight": 20,
-     "facet": "籌碼"
-    },
-    {
-     "tone": "bear",
-     "text": "三大法人近 20 日合計賣超 17,968 張",
-     "weight": 20,
-     "facet": "籌碼"
-    },
-    {
-     "tone": "bear",
-     "text": "外資持股比 20 日減少 -0.96 個百分點",
-     "weight": 15,
-     "facet": "籌碼"
-    },
-    {
-     "tone": "bull",
-     "text": "近 20 日贏類股指數 +0.9 個百分點",
-     "weight": 40,
-     "facet": "相對強度"
-    },
-    {
-     "tone": "bear",
-     "text": "股價位於 60 日區間 27% 低檔",
-     "weight": 30,
-     "facet": "相對強度"
-    },
-    {
-     "tone": "bear",
-     "text": "近 20 日報酬 -12.7%",
-     "weight": 20,
-     "facet": "相對強度"
-    },
-    {
-     "tone": "watch",
-     "text": "成交量僅 20 日均量 0.93 倍（量能偏縮）",
-     "weight": 10,
-     "facet": "相對強度"
-    }
-   ],
-   "plans": {
-    "steady": {
-     "profile": "steady",
-     "entryLow": 277.0,
-     "entryHigh": 284.0,
-     "entryMid": 280.5,
-     "trigger": "目前收盤在 MA20 之下，屬於等待訊號轉強的狀態。須等到「收盤站回 MA20（NT$ 279.8）並連續 2 個交易日守住」才視為進場條件成立，在 NT$ 277.0~284.0 區間分批進場。",
-     "stop": 247.8,
-     "stopPct": -11.7,
-     "target1": 309.7,
-     "target1Pct": 10.4,
-     "target1Basis": "進場中值加 2.0 倍 ATR（上方 60 日內無明顯壓力可參考）",
-     "target2": 357.9,
-     "target2Pct": 27.6,
-     "rr": 0.89,
-     "rrWarning": true,
-     "tightResistance": null,
-     "atr": 14.61,
-     "atrPct": 5.21,
-     "volatile": true,
-     "holdDaysMin": 6,
-     "holdDaysMax": 13,
-     "reviewBy": "2026-12-18",
-     "needsConfirm": true,
-     "exitRules": [
-      "收盤跌破停損價 NT$ 247.8 → 當日或隔日開盤無條件出場，不等反彈。",
-      "觸及第一目標 NT$ 309.7 → 先減碼一半，剩餘改用 MA20 當移動停利（跌破就走）。",
-      "觸及第二目標 NT$ 357.9 → 全部了結，不留倉過高位階。",
-      "連續 2 個交易日收盤跌破 MA20（目前 NT$ 279.8）→ 趨勢條件已失效，減碼。",
-      "MACD 柱狀體由正翻負 → 動能轉空，減碼。",
-      "外資連 3 個交易日賣超 → 籌碼條件失效，減碼。",
-      "持有超過 13 個交易日（約至 2026-12-18）仍未觸及第一目標 → 資金效率不佳，換股處理。"
-     ]
-    },
-    "balanced": {
-     "profile": "balanced",
-     "entryLow": 277.0,
-     "entryHigh": 284.0,
-     "entryMid": 280.5,
-     "trigger": "目前收盤在 MA20 之下，屬於等待訊號轉強的狀態。須等到「收盤站回 MA20（NT$ 279.8）並連續 2 個交易日守住」才視為進場條件成立，在 NT$ 277.0~284.0 區間分批進場。",
-     "stop": 253.6,
-     "stopPct": -9.6,
-     "target1": 312.6,
-     "target1Pct": 11.5,
-     "target1Basis": "進場中值加 2.2 倍 ATR（上方 60 日內無明顯壓力可參考）",
-     "target2": 357.9,
-     "target2Pct": 27.6,
-     "rr": 1.2,
-     "rrWarning": true,
-     "tightResistance": null,
-     "atr": 14.61,
-     "atrPct": 5.21,
-     "volatile": true,
-     "holdDaysMin": 6,
-     "holdDaysMax": 13,
-     "reviewBy": "2026-12-18",
-     "needsConfirm": true,
-     "exitRules": [
-      "收盤跌破停損價 NT$ 253.6 → 當日或隔日開盤無條件出場，不等反彈。",
-      "觸及第一目標 NT$ 312.6 → 先減碼一半，剩餘改用 MA20 當移動停利（跌破就走）。",
-      "觸及第二目標 NT$ 357.9 → 全部了結，不留倉過高位階。",
-      "連續 2 個交易日收盤跌破 MA20（目前 NT$ 279.8）→ 趨勢條件已失效，減碼。",
-      "MACD 柱狀體由正翻負 → 動能轉空，減碼。",
-      "外資連 3 個交易日賣超 → 籌碼條件失效，減碼。",
-      "持有超過 13 個交易日（約至 2026-12-18）仍未觸及第一目標 → 資金效率不佳，換股處理。"
-     ]
-    },
-    "aggressive": {
-     "profile": "aggressive",
-     "entryLow": 277.0,
-     "entryHigh": 284.0,
-     "entryMid": 280.5,
-     "trigger": "目前收盤在 MA20 之下，屬於等待訊號轉強的狀態。須等到「收盤站回 MA20（NT$ 279.8）並連續 2 個交易日守住」才視為進場條件成立，在 NT$ 277.0~284.0 區間分批進場。",
-     "stop": 258.0,
-     "stopPct": -8.0,
-     "target1": 314.5,
-     "target1Pct": 12.1,
-     "target1Basis": "MA60 季線 NT$ 314.5 —— 這是上方第一道壓力，先在此停利一半",
-     "target2": 357.9,
-     "target2Pct": 27.6,
-     "rr": 1.51,
-     "rrWarning": false,
-     "tightResistance": null,
-     "atr": 14.61,
-     "atrPct": 5.21,
-     "volatile": true,
-     "holdDaysMin": 6,
-     "holdDaysMax": 13,
-     "reviewBy": "2026-12-18",
-     "needsConfirm": true,
-     "exitRules": [
-      "收盤跌破停損價 NT$ 258.0 → 當日或隔日開盤無條件出場，不等反彈。",
-      "觸及第一目標 NT$ 314.5 → 先減碼一半，剩餘改用 MA20 當移動停利（跌破就走）。",
-      "觸及第二目標 NT$ 357.9 → 全部了結，不留倉過高位階。",
-      "連續 2 個交易日收盤跌破 MA20（目前 NT$ 279.8）→ 趨勢條件已失效，減碼。",
-      "MACD 柱狀體由正翻負 → 動能轉空，減碼。",
-      "外資連 3 個交易日賣超 → 籌碼條件失效，減碼。",
-      "持有超過 13 個交易日（約至 2026-12-18）仍未觸及第一目標 → 資金效率不佳，換股處理。"
-     ]
-    }
-   },
-   "forecast": {
-    "sigmaDaily": 4.11,
-    "sigma20": 18.4,
-    "band68Low": 226.4,
-    "band68High": 328.6,
-    "band90Low": 193.5,
-    "band90High": 361.5,
-    "note": "以近 20 日實際日波動度年化推算的統計區間（68% / 90% 信賴區間），代表「若波動型態不變」的合理震盪範圍，不是方向預測，也不保證不會超出。"
-   },
-   "events": [],
-   "news": [
-    {
-     "title": "廣達（2382）佈局美國兩地 AI 伺服器產能，砸 3.67 億美元自建微電網",
-     "link": "https://abmedia.io/quanta-bloom-fuel-cell",
-     "date": "2026-11-26 03:13:44",
-     "sources": [
-      "鏈新聞 ABMedia"
-     ]
-    },
-    {
-     "title": "AI伺服器代工｜同樣出貨一櫃，為何盈餘預估會變？從廣達與鴻海的寄售模式看起",
-     "link": "https://uanalyze.com.tw/articles/2476361421",
-     "date": "2026-11-26 02:01:29",
-     "sources": [
-      "優分析 UAnalyze"
-     ]
-    },
-    {
-     "title": "廣達、緯創跌深能撿便宜？戴爾AI訂單飆破4兆元 5家投顧揭估值：這檔本益比不到5倍",
-     "link": "https://wantrich.chinatimes.com/news/20261126900008-420101",
-     "date": "2026-11-25 22:47:52",
-     "sources": [
-      "旺得富理財網"
-     ]
-    },
-    {
-     "title": "廣達、緯創跌深能撿便宜？戴爾AI訂單飆破4兆元5家投顧揭估值：這檔本益比不到5倍 - 上市櫃",
-     "link": "https://wantrich.chinatimes.com/news/20261126900008-420101",
-     "date": "2026-11-25 22:47:52",
-     "sources": [
-      "旺得富理財網"
-     ]
-    },
-    {
-     "title": "廣達(2382)砸3.67億美元買燃料電池微電網 供電布局由加州擴至田納西州",
-     "link": "https://uanalyze.com.tw/articles/6069061244",
-     "date": "2026-11-25 08:13:23",
-     "sources": [
-      "優分析 UAnalyze"
-     ]
-    }
-   ],
-   "rs20": 0.95
+   "rs20": -9.78
   },
   {
    "id": "2356",
@@ -3656,7 +3302,7 @@
     },
     {
      "tone": "bear",
-     "text": "近 20 日輸類股指數 -15.2 個百分點",
+     "text": "近 20 日輸類股指數 -18.3 個百分點",
      "weight": 40,
      "facet": "相對強度"
     },
@@ -3839,7 +3485,7 @@
      ]
     }
    ],
-   "rs20": -15.17
+   "rs20": -18.32
   },
   {
    "id": "2377",
@@ -4029,7 +3675,7 @@
     },
     {
      "tone": "bear",
-     "text": "近 20 日輸類股指數 -2.0 個百分點",
+     "text": "近 20 日輸類股指數 -5.1 個百分點",
      "weight": 40,
      "facet": "相對強度"
     },
@@ -4212,7 +3858,7 @@
      ]
     }
    ],
-   "rs20": -1.96
+   "rs20": -5.11
   },
   {
    "id": "3706",
@@ -4390,7 +4036,7 @@
     },
     {
      "tone": "bear",
-     "text": "近 20 日輸類股指數 -8.7 個百分點",
+     "text": "近 20 日輸類股指數 -11.8 個百分點",
      "weight": 40,
      "facet": "相對強度"
     },
@@ -4573,7 +4219,7 @@
      ]
     }
    ],
-   "rs20": -8.65
+   "rs20": -11.8
   },
   {
    "id": "4915",
@@ -4751,7 +4397,7 @@
     },
     {
      "tone": "bear",
-     "text": "近 20 日輸類股指數 -5.2 個百分點",
+     "text": "近 20 日輸類股指數 -8.3 個百分點",
      "weight": 40,
      "facet": "相對強度"
     },
@@ -4935,7 +4581,7 @@
      ]
     }
    ],
-   "rs20": -5.15
+   "rs20": -8.3
   },
   {
    "id": "3324",
@@ -5119,7 +4765,7 @@
     },
     {
      "tone": "bear",
-     "text": "近 20 日輸類股指數 -23.8 個百分點",
+     "text": "近 20 日輸類股指數 -27.0 個百分點",
      "weight": 40,
      "facet": "相對強度"
     },
@@ -5302,7 +4948,361 @@
      ]
     }
    ],
-   "rs20": -23.8
+   "rs20": -26.95
+  },
+  {
+   "id": "2382",
+   "name": "廣達",
+   "fullName": "廣達電腦股份有限公司",
+   "subGroup": "odm",
+   "subGroupName": "AI伺服器整機與系統代工",
+   "isLeader": true,
+   "leaderRole": "全球AI伺服器代工龍頭 · 兆元權值旗艦",
+   "description": "創立於1988年，全球最大筆記型電腦研發製造廠，亦為全球最大雲端資料中心與AI伺服器ODM直供商。深度攜手NVIDIA首發GB200 NVL72整機櫃，直供微軟、Google、AWS、Meta。",
+   "date": "2026-11-30",
+   "close": 277.5,
+   "pct": -0.18,
+   "volume": 17227662,
+   "financials": {
+    "trailingEPS": 25.76,
+    "q3Revenue": "1.12 兆元",
+    "grossMargin": "4.75%",
+    "operatingMargin": "2.89%",
+    "netMargin": "2.57%",
+    "roe": "29.4%",
+    "dividendYield": "5.6%",
+    "reportQuarter": "26Q3"
+   },
+   "ind": {
+    "date": "2026-11-30",
+    "close": 277.5,
+    "prevClose": 278.0,
+    "pct": -0.18,
+    "volume": 17227662.0,
+    "ma5": 276.0,
+    "ma10": 267.9,
+    "ma20": 279.8,
+    "ma60": 314.48,
+    "ma20Slope": -11.57,
+    "rsi14": 41.73,
+    "macd": -11.41,
+    "macdSignal": -13.73,
+    "macdHist": 2.32,
+    "macdHistPrev": 1.74,
+    "kdK": 69.92,
+    "kdD": 54.45,
+    "atr14": 14.61,
+    "atrPct": 5.26,
+    "bias20": -0.82,
+    "volRatio": 0.93,
+    "avgVol20": 18460392,
+    "high60": 347.5,
+    "low60": 252.0,
+    "low10": 252.0,
+    "pricePos60": 0.27,
+    "ret5": 7.98,
+    "ret20": -12.74,
+    "ret60": -18.86,
+    "bars": 60
+   },
+   "chips": {
+    "date": "2026-11-30",
+    "foreign1": -29,
+    "foreign5": -11587,
+    "foreign20": -44452,
+    "trust1": -1408,
+    "trust5": 3673,
+    "trust20": 15854,
+    "dealer1": 101,
+    "dealer5": 478,
+    "dealer20": 10630,
+    "total1": -1336,
+    "total5": -7436,
+    "total20": -17968,
+    "foreignRatio": 21.97,
+    "foreignRatioChg20": -0.96,
+    "foreignStreak": -2,
+    "trustStreak": -2,
+    "foreignAbsAvg20": 3194.5,
+    "shareholdingLast": {
+     "date": "2026-11-30",
+     "foreignRatio": 21.97
+    }
+   },
+   "score": {
+    "total": 32.0,
+    "trend": 15,
+    "momentum": 87,
+    "chips": 20,
+    "strength": 0,
+    "key": "bad",
+    "label": "弱勢",
+    "action": "建議回避"
+   },
+   "reasons": [
+    {
+     "tone": "bear",
+     "text": "收盤跌破 MA20 月線",
+     "weight": 25,
+     "facet": "趨勢"
+    },
+    {
+     "tone": "bear",
+     "text": "MA5 跌破 MA20（短空排列）",
+     "weight": 20,
+     "facet": "趨勢"
+    },
+    {
+     "tone": "bear",
+     "text": "MA20 近 5 日向下（月線下彎）",
+     "weight": 20,
+     "facet": "趨勢"
+    },
+    {
+     "tone": "bear",
+     "text": "收盤跌破 MA60 季線",
+     "weight": 20,
+     "facet": "趨勢"
+    },
+    {
+     "tone": "bull",
+     "text": "MA5 在 MA10 之上",
+     "weight": 15,
+     "facet": "趨勢"
+    },
+    {
+     "tone": "bull",
+     "text": "MACD 柱狀體為正（多方動能）",
+     "weight": 25,
+     "facet": "動能"
+    },
+    {
+     "tone": "bull",
+     "text": "MACD 柱狀體放大（動能增強）",
+     "weight": 15,
+     "facet": "動能"
+    },
+    {
+     "tone": "watch",
+     "text": "RSI 42 位於多空分界，方向未明",
+     "weight": 25,
+     "facet": "動能"
+    },
+    {
+     "tone": "bull",
+     "text": "KD 多方交叉（K 70 / D 54）",
+     "weight": 20,
+     "facet": "動能"
+    },
+    {
+     "tone": "bull",
+     "text": "近 5 日報酬 +8.0%",
+     "weight": 15,
+     "facet": "動能"
+    },
+    {
+     "tone": "bear",
+     "text": "外資近 5 日賣超 11,587 張",
+     "weight": 25,
+     "facet": "籌碼"
+    },
+    {
+     "tone": "bull",
+     "text": "投信近 5 日買超 3,673 張",
+     "weight": 20,
+     "facet": "籌碼"
+    },
+    {
+     "tone": "bear",
+     "text": "三大法人近 20 日合計賣超 17,968 張",
+     "weight": 20,
+     "facet": "籌碼"
+    },
+    {
+     "tone": "bear",
+     "text": "外資持股比 20 日減少 -0.96 個百分點",
+     "weight": 15,
+     "facet": "籌碼"
+    },
+    {
+     "tone": "bear",
+     "text": "近 20 日輸類股指數 -2.2 個百分點",
+     "weight": 40,
+     "facet": "相對強度"
+    },
+    {
+     "tone": "bear",
+     "text": "股價位於 60 日區間 27% 低檔",
+     "weight": 30,
+     "facet": "相對強度"
+    },
+    {
+     "tone": "bear",
+     "text": "近 20 日報酬 -12.7%",
+     "weight": 20,
+     "facet": "相對強度"
+    },
+    {
+     "tone": "watch",
+     "text": "成交量僅 20 日均量 0.93 倍（量能偏縮）",
+     "weight": 10,
+     "facet": "相對強度"
+    }
+   ],
+   "plans": {
+    "steady": {
+     "profile": "steady",
+     "entryLow": 277.0,
+     "entryHigh": 284.0,
+     "entryMid": 280.5,
+     "trigger": "目前收盤在 MA20 之下，屬於等待訊號轉強的狀態。須等到「收盤站回 MA20（NT$ 279.8）並連續 2 個交易日守住」才視為進場條件成立，在 NT$ 277.0~284.0 區間分批進場。",
+     "stop": 247.8,
+     "stopPct": -11.7,
+     "target1": 309.7,
+     "target1Pct": 10.4,
+     "target1Basis": "進場中值加 2.0 倍 ATR（上方 60 日內無明顯壓力可參考）",
+     "target2": 357.9,
+     "target2Pct": 27.6,
+     "rr": 0.89,
+     "rrWarning": true,
+     "tightResistance": null,
+     "atr": 14.61,
+     "atrPct": 5.21,
+     "volatile": true,
+     "holdDaysMin": 6,
+     "holdDaysMax": 13,
+     "reviewBy": "2026-12-18",
+     "needsConfirm": true,
+     "exitRules": [
+      "收盤跌破停損價 NT$ 247.8 → 當日或隔日開盤無條件出場，不等反彈。",
+      "觸及第一目標 NT$ 309.7 → 先減碼一半，剩餘改用 MA20 當移動停利（跌破就走）。",
+      "觸及第二目標 NT$ 357.9 → 全部了結，不留倉過高位階。",
+      "連續 2 個交易日收盤跌破 MA20（目前 NT$ 279.8）→ 趨勢條件已失效，減碼。",
+      "MACD 柱狀體由正翻負 → 動能轉空，減碼。",
+      "外資連 3 個交易日賣超 → 籌碼條件失效，減碼。",
+      "持有超過 13 個交易日（約至 2026-12-18）仍未觸及第一目標 → 資金效率不佳，換股處理。"
+     ]
+    },
+    "balanced": {
+     "profile": "balanced",
+     "entryLow": 277.0,
+     "entryHigh": 284.0,
+     "entryMid": 280.5,
+     "trigger": "目前收盤在 MA20 之下，屬於等待訊號轉強的狀態。須等到「收盤站回 MA20（NT$ 279.8）並連續 2 個交易日守住」才視為進場條件成立，在 NT$ 277.0~284.0 區間分批進場。",
+     "stop": 253.6,
+     "stopPct": -9.6,
+     "target1": 312.6,
+     "target1Pct": 11.5,
+     "target1Basis": "進場中值加 2.2 倍 ATR（上方 60 日內無明顯壓力可參考）",
+     "target2": 357.9,
+     "target2Pct": 27.6,
+     "rr": 1.2,
+     "rrWarning": true,
+     "tightResistance": null,
+     "atr": 14.61,
+     "atrPct": 5.21,
+     "volatile": true,
+     "holdDaysMin": 6,
+     "holdDaysMax": 13,
+     "reviewBy": "2026-12-18",
+     "needsConfirm": true,
+     "exitRules": [
+      "收盤跌破停損價 NT$ 253.6 → 當日或隔日開盤無條件出場，不等反彈。",
+      "觸及第一目標 NT$ 312.6 → 先減碼一半，剩餘改用 MA20 當移動停利（跌破就走）。",
+      "觸及第二目標 NT$ 357.9 → 全部了結，不留倉過高位階。",
+      "連續 2 個交易日收盤跌破 MA20（目前 NT$ 279.8）→ 趨勢條件已失效，減碼。",
+      "MACD 柱狀體由正翻負 → 動能轉空，減碼。",
+      "外資連 3 個交易日賣超 → 籌碼條件失效，減碼。",
+      "持有超過 13 個交易日（約至 2026-12-18）仍未觸及第一目標 → 資金效率不佳，換股處理。"
+     ]
+    },
+    "aggressive": {
+     "profile": "aggressive",
+     "entryLow": 277.0,
+     "entryHigh": 284.0,
+     "entryMid": 280.5,
+     "trigger": "目前收盤在 MA20 之下，屬於等待訊號轉強的狀態。須等到「收盤站回 MA20（NT$ 279.8）並連續 2 個交易日守住」才視為進場條件成立，在 NT$ 277.0~284.0 區間分批進場。",
+     "stop": 258.0,
+     "stopPct": -8.0,
+     "target1": 314.5,
+     "target1Pct": 12.1,
+     "target1Basis": "MA60 季線 NT$ 314.5 —— 這是上方第一道壓力，先在此停利一半",
+     "target2": 357.9,
+     "target2Pct": 27.6,
+     "rr": 1.51,
+     "rrWarning": false,
+     "tightResistance": null,
+     "atr": 14.61,
+     "atrPct": 5.21,
+     "volatile": true,
+     "holdDaysMin": 6,
+     "holdDaysMax": 13,
+     "reviewBy": "2026-12-18",
+     "needsConfirm": true,
+     "exitRules": [
+      "收盤跌破停損價 NT$ 258.0 → 當日或隔日開盤無條件出場，不等反彈。",
+      "觸及第一目標 NT$ 314.5 → 先減碼一半，剩餘改用 MA20 當移動停利（跌破就走）。",
+      "觸及第二目標 NT$ 357.9 → 全部了結，不留倉過高位階。",
+      "連續 2 個交易日收盤跌破 MA20（目前 NT$ 279.8）→ 趨勢條件已失效，減碼。",
+      "MACD 柱狀體由正翻負 → 動能轉空，減碼。",
+      "外資連 3 個交易日賣超 → 籌碼條件失效，減碼。",
+      "持有超過 13 個交易日（約至 2026-12-18）仍未觸及第一目標 → 資金效率不佳，換股處理。"
+     ]
+    }
+   },
+   "forecast": {
+    "sigmaDaily": 4.11,
+    "sigma20": 18.4,
+    "band68Low": 226.4,
+    "band68High": 328.6,
+    "band90Low": 193.5,
+    "band90High": 361.5,
+    "note": "以近 20 日實際日波動度年化推算的統計區間（68% / 90% 信賴區間），代表「若波動型態不變」的合理震盪範圍，不是方向預測，也不保證不會超出。"
+   },
+   "events": [],
+   "news": [
+    {
+     "title": "廣達（2382）佈局美國兩地 AI 伺服器產能，砸 3.67 億美元自建微電網",
+     "link": "https://abmedia.io/quanta-bloom-fuel-cell",
+     "date": "2026-11-26 03:13:44",
+     "sources": [
+      "鏈新聞 ABMedia"
+     ]
+    },
+    {
+     "title": "AI伺服器代工｜同樣出貨一櫃，為何盈餘預估會變？從廣達與鴻海的寄售模式看起",
+     "link": "https://uanalyze.com.tw/articles/2476361421",
+     "date": "2026-11-26 02:01:29",
+     "sources": [
+      "優分析 UAnalyze"
+     ]
+    },
+    {
+     "title": "廣達、緯創跌深能撿便宜？戴爾AI訂單飆破4兆元 5家投顧揭估值：這檔本益比不到5倍",
+     "link": "https://wantrich.chinatimes.com/news/20261126900008-420101",
+     "date": "2026-11-25 22:47:52",
+     "sources": [
+      "旺得富理財網"
+     ]
+    },
+    {
+     "title": "廣達、緯創跌深能撿便宜？戴爾AI訂單飆破4兆元5家投顧揭估值：這檔本益比不到5倍 - 上市櫃",
+     "link": "https://wantrich.chinatimes.com/news/20261126900008-420101",
+     "date": "2026-11-25 22:47:52",
+     "sources": [
+      "旺得富理財網"
+     ]
+    },
+    {
+     "title": "廣達(2382)砸3.67億美元買燃料電池微電網 供電布局由加州擴至田納西州",
+     "link": "https://uanalyze.com.tw/articles/6069061244",
+     "date": "2026-11-25 08:13:23",
+     "sources": [
+      "優分析 UAnalyze"
+     ]
+    }
+   ],
+   "rs20": -2.2
   },
   {
    "id": "2352",
@@ -5480,7 +5480,7 @@
     },
     {
      "tone": "bear",
-     "text": "近 20 日輸類股指數 -6.8 個百分點",
+     "text": "近 20 日輸類股指數 -10.0 個百分點",
      "weight": 40,
      "facet": "相對強度"
     },
@@ -5669,7 +5669,7 @@
      ]
     }
    ],
-   "rs20": -6.81
+   "rs20": -9.96
   },
   {
    "id": "6414",
@@ -5853,7 +5853,7 @@
     },
     {
      "tone": "bear",
-     "text": "近 20 日輸類股指數 -1.5 個百分點",
+     "text": "近 20 日輸類股指數 -4.7 個百分點",
      "weight": 40,
      "facet": "相對強度"
     },
@@ -6030,7 +6030,7 @@
      ]
     }
    ],
-   "rs20": -1.53
+   "rs20": -4.68
   }
  ],
  "picks": {
