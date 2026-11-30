@@ -647,6 +647,15 @@
       <div id="aca-paper"></div>
 
       <div class="form-grid" style="margin-top:14px;">
+        <div class="field full">
+          <label for="acaCapital">打算投入這個類股的金額（新台幣）</label>
+          <span class="hint">
+            與頁面上方<strong>同一筆金額</strong>，改這裡上面也會跟著改 ——
+            不是另外一筆預算。請填你可以長期放著、全部虧光也不影響生活的閒置資金。
+          </span>
+          <input type="number" id="acaCapital" value="500000" min="0" step="10000" inputmode="numeric">
+        </div>
+
         <div class="field" id="aca-topn-field">
           <label for="acaTopN">取前幾名（只有動能法用得到）</label>
           <span class="hint">論文做的是多空組合；這裡只做多，取動能排名前幾名等權持有。</span>
@@ -668,11 +677,38 @@
         </div>
 
         <div class="field full">
+          <div class="gate-row">
+            <input type="checkbox" id="acaGateIdle">
+            <label for="acaGateIdle">
+              我確認這是<strong>閒置資金</strong>
+              <span class="hint">
+                —— 半年內不會用到，全部虧光也不影響生活。
+                這一區的方法沒有停損設計，等待的能力比上半部那一套更重要。
+              </span>
+            </label>
+          </div>
+        </div>
+
+        <div class="field full">
+          <div class="gate-row">
+            <input type="checkbox" id="acaGateOwn">
+            <label for="acaGateOwn">
+              我確認這筆錢<strong>不是借來的</strong>
+              <span class="hint">
+                —— 沒有使用融資、質押、信貸或向親友借貸。
+                波動度目標那一項之所以只減不加、不放大槓桿，就是因為這個前提。
+              </span>
+            </label>
+          </div>
+        </div>
+
+        <div class="field full">
           <button class="btn-primary" id="btn-aca" style="background:linear-gradient(135deg,#4338ca,#6d28d9);">
             用這個方法算配置
           </button>
           <span class="hint" style="text-align:center; margin-top:8px;">
-            沿用上面填的<strong>投入金額</strong>與三道勾選。一樣全部在你的瀏覽器裡運算。
+            這兩道勾選與金額和頁面上方<strong>連動</strong>，填哪一邊都可以。
+            一樣全部在你的瀏覽器裡運算，不會送出任何資料。
           </span>
         </div>
       </div>
@@ -955,8 +991,29 @@
     syncHints();
   }
 
+  /* 上下兩組輸入是同一份狀態的兩個介面，雙向同步。
+     真正的來源仍是上面那組（readInput/checkGates 讀的是它），
+     下面這組只是鏡像 —— 這樣不會出現兩個地方數字不一致。 */
+  function linkPair(topId, acaId, prop) {
+    var top = document.getElementById(topId);
+    var aca = document.getElementById(acaId);
+    if (!top || !aca) return;
+    aca[prop] = top[prop];
+    var ev = (prop === 'checked') ? 'change' : 'input';
+    top.addEventListener(ev, function () { aca[prop] = top[prop]; });
+    aca.addEventListener(ev, function () {
+      top[prop] = aca[prop];
+      // 上面那組的提示字（單筆風險金額等）要跟著重算
+      if (typeof syncHints === 'function') syncHints();
+    });
+  }
+
   function initAcaForm() {
     renderAcaMethods();
+
+    linkPair('capital', 'acaCapital', 'value');
+    linkPair('gateIdle', 'acaGateIdle', 'checked');
+    linkPair('gateOwn', 'acaGateOwn', 'checked');
 
     document.getElementById('aca-methods').addEventListener('click', function (e) {
       var opt = e.target.closest('.aca-m');
