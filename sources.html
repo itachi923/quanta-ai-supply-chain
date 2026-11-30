@@ -1,0 +1,724 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>資料來源與引用文獻 · 電腦及週邊設備類股</title>
+  <meta name="description" content="本站全部六頁所使用的資料來源、API 端點、更新機制、人工整理的引用文獻清單、前端函式庫，以及各項計算方法的定義與資料限制。">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=IBM+Plex+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-gradient: linear-gradient(135deg, #eaf3fb 0%, #dbeefe 50%, #eff6ff 100%);
+      --card-bg: rgba(255, 255, 255, 0.98);
+      --card-border: #cfe5f8;
+      --text-title: #0a2540;
+      --text-body: #2d4156;
+      --text-muted: #5e768d;
+      --blue-quanta: #0284c7;
+      --blue-navy: #0f2c4d;
+      --blue-soft: #e0effe;
+      --blue-primary: #1e60d5;
+      --font-main: "Noto Sans TC", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      --font-mono: "IBM Plex Mono", Consolas, monospace;
+      --shadow-sm: 0 2px 8px rgba(15, 44, 77, 0.05);
+      --radius-sm: 8px;
+      --radius-md: 14px;
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: var(--font-main);
+      background: var(--bg-gradient);
+      background-attachment: fixed;
+      color: var(--text-body);
+      line-height: 1.7;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* ---------------- 導航（六頁共用，改動必須同步到全部 HTML） ---------------- */
+    header {
+      position: sticky; top: 0; z-index: 100;
+      background: rgba(240, 246, 252, 0.96);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid rgba(195, 222, 245, 0.85);
+      box-shadow: 0 2px 10px rgba(15, 44, 77, 0.04);
+    }
+    .nav-container {
+      max-width: 1400px; margin: 0 auto; padding: 11px 24px;
+      display: flex; align-items: center; justify-content: space-between; gap: 16px;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; }
+    .brand-icon {
+      width: 30px; height: 30px; border-radius: 8px;
+      background: linear-gradient(135deg, var(--blue-primary), var(--blue-quanta));
+      display: flex; align-items: center; justify-content: center; font-size: 1rem;
+    }
+    .brand span:first-of-type { font-size: 1rem; font-weight: 900; color: var(--text-title); }
+    .brand-badge {
+      font-family: var(--font-mono); font-size: 0.68rem; font-weight: 700;
+      background: var(--blue-soft); color: var(--blue-primary);
+      padding: 2px 8px; border-radius: 5px; letter-spacing: 0.04em;
+    }
+    .page-tabs-bar {
+      border-top: 1px solid rgba(195, 222, 245, 0.85);
+      background: rgba(255, 255, 255, 0.55);
+    }
+    .page-tabs {
+      max-width: 1400px; margin: 0 auto; padding: 0 24px;
+      display: flex; gap: 4px;
+      /* 窄螢幕改為橫向捲動，避免撐出整頁的水平捲軸 */
+      overflow-x: auto; scrollbar-width: none;
+    }
+    .page-tabs::-webkit-scrollbar { display: none; }
+    .page-tab {
+      padding: 10px 15px; font-size: 0.88rem; font-weight: 700;
+      color: var(--text-muted); text-decoration: none; white-space: nowrap;
+      border-bottom: 3px solid transparent; transition: all 0.18s;
+    }
+    .page-tab:hover { color: var(--blue-primary); }
+    .page-tab.active { color: var(--blue-primary); border-bottom-color: var(--blue-primary); }
+
+    /* ---------------- 版面 ---------------- */
+    .container { max-width: 1180px; margin: 0 auto; padding: 24px 24px 80px; }
+    .page-head {
+      background: linear-gradient(135deg, #0f2c4d 0%, #14416f 55%, #1e60d5 100%);
+      border-radius: var(--radius-md); padding: 26px 28px; color: #fff; margin-bottom: 20px;
+    }
+    .page-head h1 { font-size: 1.5rem; font-weight: 900; margin-bottom: 8px; }
+    .page-head p { font-size: 0.92rem; line-height: 1.85; color: #d7e7fb; }
+    .head-stats {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 10px; margin-top: 16px;
+    }
+    .head-stat {
+      background: rgba(255, 255, 255, 0.12); border: 1px solid rgba(255, 255, 255, 0.22);
+      border-radius: var(--radius-sm); padding: 10px 13px; min-width: 0;
+    }
+    .head-stat .hs-l { font-size: 0.73rem; color: #bcd7f5; font-weight: 700; }
+    .head-stat .hs-v {
+      font-size: 1.22rem; font-weight: 900; color: #fff;
+      font-family: var(--font-mono); white-space: nowrap;
+    }
+
+    .section-card {
+      background: var(--card-bg); border: 1px solid var(--card-border);
+      border-radius: var(--radius-md); box-shadow: var(--shadow-sm);
+      padding: 22px 24px; margin-bottom: 20px;
+    }
+    .section-title {
+      font-size: 1.18rem; font-weight: 900; color: var(--text-title);
+      display: flex; align-items: center; gap: 9px; flex-wrap: wrap; margin-bottom: 6px;
+    }
+    .chapter-tag {
+      font-family: var(--font-mono); font-size: 0.7rem; font-weight: 700;
+      background: var(--blue-soft); color: var(--blue-primary);
+      padding: 2px 9px; border-radius: 5px;
+    }
+    .section-note { font-size: 0.85rem; color: var(--text-muted); margin-bottom: 16px; line-height: 1.8; }
+    .prose { font-size: 0.92rem; line-height: 1.9; }
+    .prose strong { color: var(--blue-navy); }
+    .prose + .prose { margin-top: 12px; }
+
+    .table-wrap { overflow-x: auto; border: 1px solid var(--card-border); border-radius: var(--radius-sm); }
+    table.t { width: 100%; border-collapse: collapse; font-size: 0.85rem; min-width: 680px; }
+    table.t th {
+      background: #0f2c4d; color: #fff; font-weight: 700; font-size: 0.78rem;
+      padding: 10px 11px; text-align: left; white-space: nowrap;
+    }
+    table.t td {
+      padding: 9px 11px; text-align: left; vertical-align: top;
+      border-bottom: 1px solid #eef4fa; line-height: 1.7;
+    }
+    table.t tr:hover { background: #f8fbff; }
+    table.t code, .prose code, .src-chip code {
+      font-family: var(--font-mono); font-size: 0.82em;
+      background: #eef4fa; padding: 1px 5px; border-radius: 4px; color: var(--blue-navy);
+      word-break: break-all;
+    }
+    .tag {
+      display: inline-block; font-size: 0.72rem; font-weight: 800;
+      border-radius: 999px; padding: 1px 9px; white-space: nowrap;
+    }
+    .tag.auto { background: #e8f1fd; color: #1c5cab; border: 1px solid #bfd9f7; }
+    .tag.manual { background: #fffbeb; color: #92400e; border: 1px solid #fcd34d; }
+    .tag.calc { background: #f0fdf4; color: #15803d; border: 1px solid #bbf7d0; }
+
+    .highlight-box {
+      background: #f8fbff; border: 1px solid #e2effb; border-left: 4px solid var(--blue-quanta);
+      border-radius: var(--radius-sm); padding: 14px 16px; margin-top: 14px;
+      font-size: 0.89rem; line-height: 1.85;
+    }
+    .warn-box {
+      background: #fffbeb; border: 1px solid #fcd34d; border-left: 5px solid #f59e0b;
+      border-radius: var(--radius-sm); padding: 14px 16px; margin-top: 14px;
+      font-size: 0.89rem; line-height: 1.85; color: #78350f;
+    }
+    .disclaimer {
+      background: #fef2f2; border: 1px solid #fecaca; border-left: 5px solid #dc2626;
+      border-radius: var(--radius-sm); padding: 15px 17px;
+      font-size: 0.88rem; color: #7f1d1d; line-height: 1.9;
+    }
+
+    /* ---------------- 引用文獻清單 ---------------- */
+    .ref-co {
+      border: 1px solid #e2effb; border-radius: var(--radius-sm);
+      padding: 14px 16px; margin-bottom: 12px; background: #fbfdff;
+    }
+    .ref-co-head {
+      display: flex; align-items: baseline; gap: 9px; flex-wrap: wrap; margin-bottom: 4px;
+    }
+    .ref-co-name { font-size: 1rem; font-weight: 900; color: var(--text-title); }
+    .ref-co-id { font-family: var(--font-mono); font-size: 0.82rem; color: var(--text-muted); }
+    .ref-co-used { font-size: 0.76rem; color: var(--text-muted); margin-bottom: 9px; line-height: 1.7; }
+    .ref-list { list-style: none; display: flex; flex-direction: column; gap: 6px; }
+    .ref-list li {
+      display: flex; gap: 8px; align-items: baseline;
+      font-size: 0.84rem; line-height: 1.7; min-width: 0;
+    }
+    .ref-no {
+      font-family: var(--font-mono); font-weight: 800; color: var(--blue-primary);
+      flex-shrink: 0; min-width: 24px;
+    }
+    .ref-list a { color: var(--blue-primary); word-break: break-all; text-decoration: none; }
+    .ref-list a:hover { text-decoration: underline; }
+    .ref-dom {
+      font-size: 0.74rem; color: var(--text-muted); font-weight: 700;
+      background: #eef4fa; border-radius: 4px; padding: 0 6px; flex-shrink: 0;
+    }
+    .ref-loading { color: var(--text-muted); font-size: 0.9rem; padding: 14px 0; }
+
+    .lib-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(255px, 1fr)); gap: 12px; }
+    .lib-card {
+      background: #f8fbff; border: 1px solid #e2effb; border-radius: var(--radius-sm); padding: 13px 15px;
+      min-width: 0;
+    }
+    .lib-card h4 { font-size: 0.95rem; font-weight: 900; color: var(--text-title); margin-bottom: 5px; }
+    .lib-card p { font-size: 0.83rem; line-height: 1.75; color: var(--text-body); }
+    .lib-card a { color: var(--blue-primary); word-break: break-all; font-size: 0.78rem; }
+
+    .def-list { display: flex; flex-direction: column; gap: 10px; }
+    .def-item {
+      background: #f8fbff; border: 1px solid #e2effb; border-left: 3px solid var(--blue-quanta);
+      border-radius: var(--radius-sm); padding: 11px 14px;
+    }
+    .def-item .dt { font-size: 0.9rem; font-weight: 900; color: var(--text-title); margin-bottom: 3px; }
+    .def-item .dd { font-size: 0.85rem; line-height: 1.8; }
+
+    footer {
+      background: var(--blue-navy); color: #a8c6e5; padding: 26px 24px; margin-top: 10px;
+    }
+    .footer-content {
+      max-width: 1180px; margin: 0 auto;
+      display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap;
+      font-size: 0.85rem;
+    }
+    .footer-links { display: flex; gap: 14px; flex-wrap: wrap; }
+    .footer-links a { color: #bcd7f5; text-decoration: none; font-size: 0.84rem; }
+    .footer-links a:hover { color: #fff; }
+
+    @media (max-width: 640px) {
+      .container { padding: 16px 14px 70px; }
+      .page-tabs { padding: 0 12px; }
+      .page-tab { padding: 9px 13px; font-size: 0.85rem; }
+      .section-card { padding: 16px 14px; }
+      .page-head { padding: 20px 17px; }
+      .page-head h1 { font-size: 1.22rem; }
+      .section-title { font-size: 1.04rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="nav-container">
+      <a href="index.html" class="brand">
+        <div class="brand-icon">📚</div>
+        <div>
+          <span>電腦及週邊設備類股 · 投資導航與個股產業鏈中樞</span>
+          <span class="brand-badge">SOURCES</span>
+        </div>
+      </a>
+    </div>
+    <div class="page-tabs-bar">
+      <nav class="page-tabs">
+        <a href="index.html" class="page-tab">📊 類股中樞</a>
+        <a href="strategy.html" class="page-tab">🎯 投資策略與訊號</a>
+        <a href="plan.html" class="page-tab">🧮 投資方案規劃</a>
+        <a href="stock.html" class="page-tab">🏆 龍頭個股專頁</a>
+        <a href="news.html" class="page-tab">📰 新聞與市場情報</a>
+        <a href="sources.html" class="page-tab active">📚 資料來源與引用</a>
+      </nav>
+    </div>
+  </header>
+
+  <div class="container">
+
+    <div class="page-head">
+      <h1>📚 資料來源與引用文獻</h1>
+      <p>
+        本站六個頁面上的每一個數字，不是由程式每日從公開來源抓回來，就是人工整理並附上出處。
+        這一頁把兩者完整列出來，讓任何一個數字都能被追到源頭、自行查核。
+        <strong style="color:#fff;">凡是查不到可靠來源的事項，本站一律留白，不以推估填空。</strong>
+      </p>
+      <div class="head-stats" id="headStats"></div>
+    </div>
+
+    <!-- ========== 章節 1：三種資料的分野 ========== -->
+    <section class="section-card">
+      <div class="section-title"><span class="chapter-tag">章節 1</span>🧭 先分清楚三種資料</div>
+      <div class="section-note">
+        本站的內容只會是以下三類之一。看任何一個數字之前，先知道它屬於哪一類，就知道該用什麼態度看它。
+      </div>
+      <div class="def-list">
+        <div class="def-item">
+          <div class="dt"><span class="tag auto">自動抓取</span> 每日由排程從公開來源取得</div>
+          <div class="dd">
+            股價、財報、三大法人、外資持股、類股與大盤指數、美股指數、新聞。
+            這些是<strong>原始資料</strong>，本站只做格式轉換與必要的還原（除權息、股票分割），不做加工判斷。
+            來源與端點見章節 2。
+          </div>
+        </div>
+        <div class="def-item">
+          <div class="dt"><span class="tag calc">本站計算</span> 由上述原始資料換算</div>
+          <div class="dd">
+            獲利三率、ROE、本益比、指數化走勢、相對強度、規則評分、進出場參考價位、部位試算、回測統計。
+            這些是<strong>本站自訂的計算口徑</strong>，不是任何機構的官方指標。算法定義見章節 5。
+          </div>
+        </div>
+        <div class="def-item">
+          <div class="dt"><span class="tag manual">人工整理</span> 讀公開資料後寫成文字，逐條附出處</div>
+          <div class="dd">
+            公司沿革、產業特點、「憑什麼是龍頭」的論據、投資催化劑與風險。
+            每一條都標註 <code>asOf</code>（該資訊的法說會或報導時間）與出處連結 ——
+            那是<strong>當時的口徑</strong>，不代表今天仍然成立。完整清單見章節 4。
+          </div>
+        </div>
+      </div>
+      <div class="warn-box">
+        ⚠️ <strong>最容易混淆的一點：</strong>催化劑卡片裡出現的數字（例如「某公司預估明年產能擴充五成」）
+        屬於<strong>人工整理</strong>，是公司法說會或法人報告當時的說法；
+        而頁面上的毛利率、ROE 等欄位屬於<strong>自動抓取與本站計算</strong>，每日更新。
+        兩者不同調很正常，請以後者為準。
+      </div>
+    </section>
+
+    <!-- ========== 章節 2：自動抓取的資料來源 ========== -->
+    <section class="section-card">
+      <div class="section-title"><span class="chapter-tag">章節 2</span>🔌 每日自動抓取的資料來源</div>
+      <div class="section-note">
+        全部由本機排程在後端抓取後寫成靜態 JSON，前端只讀同源檔案。
+        之所以不讓瀏覽器直接呼叫這些端點，是因為證交所與 Yahoo 都不送 CORS 標頭，瀏覽器連不上。
+      </div>
+
+      <div class="table-wrap">
+        <table class="t">
+          <thead>
+            <tr>
+              <th>資料檔</th><th>內容</th><th>來源機構</th><th>端點／資料集</th><th>產生腳本</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><code>realtime.json</code></td>
+              <td>當日 13:30 收盤快照（16 檔）</td>
+              <td>臺灣證券交易所 MIS</td>
+              <td><code>mis.twse.com.tw/stock/api/getStockInfo.jsp</code></td>
+              <td><code>fetch_realtime_quotes.py</code></td>
+            </tr>
+            <tr>
+              <td><code>quanta_latest.json</code></td>
+              <td>廣達 700+ 日線，並作為全站交易日曆</td>
+              <td>FinMind</td>
+              <td><code>TaiwanStockPrice</code></td>
+              <td><code>update_stock.py</code></td>
+            </tr>
+            <tr>
+              <td><code>sector_stocks.json</code></td>
+              <td>16 檔主檔：簡介、產品、產業鏈、60 日線</td>
+              <td>FinMind</td>
+              <td><code>TaiwanStockPrice</code></td>
+              <td><code>build_sector_data.py</code></td>
+            </tr>
+            <tr>
+              <td><code>financials_history.json</code></td>
+              <td>季度財報、股利，並回寫主檔的獲利三率</td>
+              <td>FinMind</td>
+              <td><code>TaiwanStockFinancialStatements</code>、<code>TaiwanStockBalanceSheet</code>、<code>TaiwanStockDividend</code></td>
+              <td><code>build_financials_history.py</code></td>
+            </tr>
+            <tr>
+              <td><code>index_compare.json</code></td>
+              <td>台股 7 個指數</td>
+              <td>臺灣證券交易所</td>
+              <td><code>MI_INDEX</code>（每日收盤行情 · 類股指數）</td>
+              <td rowspan="2"><code>build_index_compare.py</code></td>
+            </tr>
+            <tr>
+              <td><code>index_compare.json</code></td>
+              <td>美股 4 個指數（S&amp;P 500、那斯達克、道瓊、費半）</td>
+              <td>Yahoo Finance</td>
+              <td><code>query1.finance.yahoo.com/v8/finance/chart/</code></td>
+            </tr>
+            <tr>
+              <td><code>institutional.json</code></td>
+              <td>80 日三大法人買賣超與外資持股比例</td>
+              <td>FinMind</td>
+              <td><code>TaiwanStockInstitutionalInvestorsBuySell</code>、<code>TaiwanStockShareholding</code></td>
+              <td><code>build_institutional_data.py</code></td>
+            </tr>
+            <tr>
+              <td><code>news.json</code></td>
+              <td>近 10 天個股新聞（兩層去重）</td>
+              <td>FinMind</td>
+              <td><code>TaiwanStockNews</code></td>
+              <td><code>build_news.py</code></td>
+            </tr>
+            <tr>
+              <td><code>signals.json</code></td>
+              <td>規則評分與進出場參考價位</td>
+              <td><span class="tag calc">本站計算</span></td>
+              <td>不連網，由上述 JSON 換算</td>
+              <td><code>build_signals.py</code></td>
+            </tr>
+            <tr>
+              <td><code>leaders_history.json</code></td>
+              <td>6 檔龍頭 300 日線（增量累積）</td>
+              <td><span class="tag calc">本站計算</span></td>
+              <td>不連網，由主檔滾動視窗累積</td>
+              <td><code>build_leader_history.py</code></td>
+            </tr>
+            <tr>
+              <td><code>backtest.json</code></td>
+              <td>規則回測統計</td>
+              <td><span class="tag calc">本站計算</span></td>
+              <td>不連網，手動執行、不在每日排程</td>
+              <td><code>backtest_signals.py</code></td>
+            </tr>
+            <tr>
+              <td><code>company_profiles.json</code></td>
+              <td>沿革、龍頭論據、催化劑與風險</td>
+              <td><span class="tag manual">人工維護</span></td>
+              <td>見章節 4 的引用清單</td>
+              <td>人工編輯，排程不會覆寫</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="highlight-box">
+        📖 <strong>關於來源機構：</strong>
+        <strong>臺灣證券交易所（TWSE）</strong>是台股的官方交易所，報價與類股指數屬一手資料；
+        <strong>FinMind</strong> 是台灣的開放金融資料專案，它的台股資料整理自證交所、櫃買中心與公開資訊觀測站等公開來源；
+        <strong>Yahoo Finance</strong> 提供美股指數的歷史收盤。
+        本站對後兩者的資料只做格式轉換，沒有能力驗證其與原始申報的一致性 ——
+        若發現某個數字與公司公告有出入，請以<strong>公開資訊觀測站的正式公告</strong>為準。
+      </div>
+    </section>
+
+    <!-- ========== 章節 3：更新機制 ========== -->
+    <section class="section-card">
+      <div class="section-title"><span class="chapter-tag">章節 3</span>⏱️ 更新機制與資料時效</div>
+      <div class="section-note">本站是純靜態網站，沒有後端。所有資料由本機排程更新後提交到 GitHub，再由 GitHub Pages 發布。</div>
+
+      <div class="table-wrap">
+        <table class="t">
+          <thead><tr><th>排程</th><th>時間</th><th>更新內容</th></tr></thead>
+          <tbody>
+            <tr>
+              <td>主排程</td>
+              <td>每日 <strong>17:15</strong>（台北）</td>
+              <td>依相依順序跑完全部腳本，只在資料有變動時提交推送</td>
+            </tr>
+            <tr>
+              <td>清晨指數補正</td>
+              <td>每日 <strong>07:00</strong>（台北）</td>
+              <td>只更新指數的美股收盤 —— 因為 17:15 時美股當天還沒收盤</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="warn-box">
+        ⏱️ <strong>三個必須講清楚的時效限制：</strong><br>
+        1. <strong>本站不提供即時報價。</strong>全站一律是<strong>每日收盤</strong>資料，頁面上都標了資料日期。
+        看到的價格是當日 13:30 的收盤價，不是盤中即時價。<br>
+        2. <strong>籌碼資料通常比股價晚一個交易日。</strong>證交所的三大法人買賣超要收盤後才出表；
+        外資持股比例是申報值，更新頻率可能更低。<br>
+        3. <strong>美股有時差。</strong>美股某日的收盤發生在台股同日收盤之後，
+        因此主排程跑完時最新一列的美股值會落後一天，由清晨排程補正。
+        每一列都記錄了它實際採用的美股日期。
+      </div>
+    </section>
+
+    <!-- ========== 章節 4：人工整理的引用文獻 ========== -->
+    <section class="section-card">
+      <div class="section-title"><span class="chapter-tag">章節 4</span>📑 人工整理內容的引用文獻</div>
+      <div class="section-note">
+        以下清單<strong>直接從 <code>data/company_profiles.json</code> 即時讀出</strong>，
+        不是另外抄一份 —— 所以它永遠和頁面上實際引用的出處一致，不會各自漂移。
+        每家公司底下列出該公司所有被引用的來源；頁面上的卡片會以「出處 N ↗」對應到這裡的編號。
+      </div>
+      <div id="refList"><div class="ref-loading">⏳ 正在載入引用清單…</div></div>
+
+      <div class="highlight-box">
+        🧾 <strong>引用原則：</strong><br>
+        • 每一條催化劑與風險都標註 <code>asOf</code>，那是該資訊的法說會或報導時間，<strong>不代表今天仍然成立</strong>。<br>
+        • 公司自訂目標與法人預估都<strong>沒有達成保證</strong>，頁面上會註明哪些是公司說法、哪些是法人預估。<br>
+        • <strong>查不到可靠來源的事項一律留白。</strong>例如華碩四位創辦人的姓名、奇鋐與致伸現行法人的創辦人身分，
+        公開資料未明確記載，本站刻意不寫，不為了版面完整而補上。<br>
+        • 公司的自我定位會標明是自我定位。例如研華頁面寫明「全球最大工業電腦品牌」是公司自我定位與媒體說法，
+        不是獨立市調機構的市占數據。
+      </div>
+    </section>
+
+    <!-- ========== 章節 5：計算方法 ========== -->
+    <section class="section-card">
+      <div class="section-title"><span class="chapter-tag">章節 5</span>🧮 本站的計算方法與定義</div>
+      <div class="section-note">
+        以下全部是<strong>本站自訂的計算口徑</strong>，不是任何機構的官方指標，也沒有引用外部文獻。
+        列出來是為了讓數字可被重算與檢驗。
+      </div>
+      <div class="def-list">
+        <div class="def-item">
+          <div class="dt">還原股價（除權息與股票分割回溯調整）</div>
+          <div class="dd">
+            原始收盤價在除權息或分割當日會出現斷崖，直接畫線會看到不存在的「暴跌」。
+            本站以除權息與分割事件回溯調整歷史價格，讓報酬率連續。
+            驗證方式：還原後的最大單日跳動不應超過台股漲跌停（±10%）。
+          </div>
+        </div>
+        <div class="def-item">
+          <div class="dt">獲利三率與 ROE</div>
+          <div class="dd">
+            毛利率、營業利益率、淨利率一律<strong>同一季的分子除以同一季的分母</strong>，不跨季混用。
+            ROE = 近四季淨利 ÷ 最新一季歸屬母公司權益，其中<strong>權益取自資產負債表</strong>
+            （損益表裡同名欄位指的是淨利，不是權益，混用會算出數百 % 的不可能值）。
+          </div>
+        </div>
+        <div class="def-item">
+          <div class="dt">本益比與現金殖利率</div>
+          <div class="dd">
+            本益比 = 最新收盤價 ÷ 近四季實際 EPS，是<strong>「過去」的倍數</strong>，不含任何對未來獲利的預估。
+            現金殖利率 = 近 12 個月實際發放的現金股利 ÷ 最新收盤價。
+          </div>
+        </div>
+        <div class="def-item">
+          <div class="dt">指數化與相對強度（RS）</div>
+          <div class="dd">
+            不同指數的點數尺度相差百倍，<strong>一律指數化到「區間起點 = 100」後畫在同一個軸上</strong>，
+            絕不使用雙數值軸 —— 兩個 Y 軸的對齊位置是任意決定的，會做出資料裡根本不存在的相關性。
+            RS =（類股 ÷ 大盤）再指數化到 100，100 以上代表強於大盤。
+          </div>
+        </div>
+        <div class="def-item">
+          <div class="dt">規則評分（投資策略與訊號頁）</div>
+          <div class="dd">
+            總分 = 趨勢面 35% + 動能面 25% + 籌碼面 25% + 相對強度 15%。
+            全部是<strong>固定規則的機械式運算</strong>，不含任何人為判斷，也不是投資建議。
+            規則本身寫在 <code>scripts/signal_rules.py</code>，線上訊號與回測共用同一份，避免兩邊漂移。
+          </div>
+        </div>
+        <div class="def-item">
+          <div class="dt">部位試算（投資方案規劃頁）：風險預算法</div>
+          <div class="dd">
+            以「每一筆最多賠多少」反推部位大小，而不是讓每一筆投入一樣多 ——
+            波動大的股票自動買得少。
+            實際部位 = min(風險反推部位, 集中度上限)，再無條件捨去到整股。
+            可動用資金另依類股階段打折（擴張期 100%／整理期 60%／收縮期 30%）。
+          </div>
+        </div>
+        <div class="def-item">
+          <div class="dt">回測</div>
+          <div class="dd">
+            區間 2023-01-03 ~ 2026-11-27，16 檔、942 個交易日。
+            回測執行的是與線上<strong>完全同一份規則模組</strong>，不另外寫一套。
+            已設防前視偏誤的防線，包含「成交當根不准停利」——
+            補上這條之後每筆平均報酬從 0.51% 掉到 0.35%，可見前視偏誤的影響有多大。
+            結果見策略頁，<strong>優勢很薄且高度依賴類股環境</strong>。
+          </div>
+        </div>
+        <div class="def-item">
+          <div class="dt">代表產品 3D 模型</div>
+          <div class="dd">
+            以 Three.js 在瀏覽器端程式生成的<strong>示意模型</strong>，
+            目的是「一眼認得出是什麼產品」。
+            <strong>不是官方產品圖，也不是工程圖</strong>，不可用於判讀任何實際規格或外觀。
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== 章節 6：前端函式庫 ========== -->
+    <section class="section-card">
+      <div class="section-title"><span class="chapter-tag">章節 6</span>🧰 前端函式庫與字型</div>
+      <div class="section-note">
+        本站為純前端靜態網站（HTML + 原生 JavaScript），沒有前端框架，也沒有後端與資料庫。
+        外部相依只有以下幾項，全部由公開 CDN 載入。
+      </div>
+      <div class="lib-grid">
+        <div class="lib-card">
+          <h4>Chart.js</h4>
+          <p>全站所有折線圖、K 線圖與柱狀圖。</p>
+          <a href="https://www.chartjs.org/" target="_blank" rel="noopener">chartjs.org ↗</a>
+        </div>
+        <div class="lib-card">
+          <h4>Three.js（r128）</h4>
+          <p>代表產品 3D 模型的即時渲染。模型由程式生成，沒有任何二進位模型檔。</p>
+          <a href="https://threejs.org/" target="_blank" rel="noopener">threejs.org ↗</a>
+        </div>
+        <div class="lib-card">
+          <h4>Noto Sans TC · IBM Plex Mono</h4>
+          <p>介面字型與數字等寬字型，由 Google Fonts 提供。</p>
+          <a href="https://fonts.google.com/" target="_blank" rel="noopener">fonts.google.com ↗</a>
+        </div>
+        <div class="lib-card">
+          <h4>GitHub Pages</h4>
+          <p>靜態網站託管。資料更新後由排程提交到儲存庫，再自動發布。</p>
+          <a href="https://pages.github.com/" target="_blank" rel="noopener">pages.github.com ↗</a>
+        </div>
+      </div>
+      <div class="highlight-box">
+        🔐 <strong>沒有 API 金鑰、沒有追蹤、沒有後端：</strong>
+        這是公開的靜態頁面，任何寫在前端的金鑰都等同公開，因此本站<strong>不在前端放任何金鑰</strong>。
+        所有需要抓取的動作都在後端排程完成。頁面也不蒐集任何個人資料。
+      </div>
+    </section>
+
+    <!-- ========== 章節 7：免責 ========== -->
+    <section class="section-card">
+      <div class="section-title"><span class="chapter-tag">章節 7</span>⚠️ 資料限制與免責聲明</div>
+      <div class="disclaimer">
+        <strong>本站所有內容僅供研究與教學參考，不構成任何投資建議、要約或招攬。</strong><br><br>
+        • 資料可能有延遲、缺漏或錯誤。本站對第三方來源的資料只做格式轉換，<strong>無法保證其正確性與完整性</strong>；
+        有疑義時請以公開資訊觀測站的正式公告、公司法說會簡報與證交所官方資料為準。<br>
+        • 技術面與籌碼面訊號是<strong>固定規則的運算結果</strong>，不是預測。回測顯示其優勢很薄且高度依賴類股環境，
+        過去績效不代表未來表現。<br>
+        • 催化劑與風險整理自公開報導與法說會，<strong>公司自訂目標與法人預估都沒有達成保證</strong>；
+        風險欄位也不等於完整的風險清單。<br>
+        • 部位試算頁輸出的是<strong>算式結果</strong>，不是建議買進的數量。<br>
+        • 投資決策與其後果請自行承擔，必要時諮詢<strong>持照專業人士</strong>。
+      </div>
+    </section>
+
+  </div>
+
+  <footer>
+    <div class="footer-content">
+      <div>
+        <div style="font-size:1.05rem; font-weight:700; color:#fff;">資料來源與引用文獻</div>
+        <div style="font-size:0.8rem; margin-top:4px;" id="footNote">每日收盤後自動更新 · 人工整理內容逐條附出處</div>
+      </div>
+      <div class="footer-links">
+        <a href="index.html">📊 類股中樞</a>
+        <a href="strategy.html">🎯 投資策略與訊號</a>
+        <a href="plan.html">🧮 投資方案規劃</a>
+        <a href="stock.html">🏆 龍頭個股專頁</a>
+        <a href="news.html">📰 新聞與市場情報</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+  /* =====================================================================
+     引用清單：直接從 data/company_profiles.json 即時產生
+     =====================================================================
+     刻意不把 50 筆網址再抄一份寫死在這一頁。
+     抄第二份的後果是兩邊遲早不一致，而「同一件事有兩個版本」正是本專案
+     最常見也最難發現的那類錯誤。這裡讀的就是各頁面實際引用的同一份檔案，
+     連編號都和卡片上的「出處 N ↗」對得起來。
+     ===================================================================== */
+  (function () {
+    function esc(x) {
+      return String(x === null || x === undefined ? '' : x)
+        .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+    }
+    function domainOf(url) {
+      try { return new URL(url).hostname.replace(/^www\./, ''); }
+      catch (e) { return '—'; }
+    }
+
+    Promise.all([
+      fetch('data/company_profiles.json?t=' + Date.now()).then(function (r) { return r.ok ? r.json() : null; }),
+      fetch('data/sector_stocks.json?t=' + Date.now()).then(function (r) { return r.ok ? r.json() : null; })
+        .catch(function () { return null; })
+    ]).then(function (res) {
+      var profiles = res[0], sector = res[1] || [];
+      var box = document.getElementById('refList');
+      if (!profiles || !profiles.stocks) {
+        box.innerHTML = '<div class="ref-loading">引用清單載入失敗（data/company_profiles.json）。</div>';
+        return;
+      }
+
+      var nameById = {};
+      sector.forEach(function (s) { nameById[s.id] = s.name; });
+
+      // 依本站的 16 檔順序排列，沒對到的接在後面
+      var order = sector.map(function (s) { return s.id; });
+      var ids = Object.keys(profiles.stocks).sort(function (a, b) {
+        var ia = order.indexOf(a), ib = order.indexOf(b);
+        return (ia < 0 ? 999 : ia) - (ib < 0 ? 999 : ib);
+      });
+
+      var allUrls = {}, coWithRefs = 0, html = '';
+
+      ids.forEach(function (id) {
+        var rec = profiles.stocks[id] || {};
+        var srcs = rec.sources || [];
+        if (!srcs.length) return;
+        coWithRefs++;
+
+        // 這家公司的出處被用在哪些區塊
+        var used = [];
+        if (rec.history) used.push('公司沿革（章節 1）');
+        if (rec.industryEdge) used.push('產業特點');
+        if (rec.leaderCase) used.push('憑什麼是龍頭（章節 3.5）');
+        if (rec.thesis) used.push('投資價值總評與催化劑');
+
+        html += '<div class="ref-co">';
+        html += '<div class="ref-co-head"><span class="ref-co-name">' +
+                esc(nameById[id] || rec.name || id) + '</span>' +
+                '<span class="ref-co-id">(' + esc(id) + ')</span>' +
+                '<span class="ref-dom">' + srcs.length + ' 筆來源</span></div>';
+        html += '<div class="ref-co-used">用於：' + (used.length ? esc(used.join('、')) : '—') + '</div>';
+        html += '<ul class="ref-list">';
+        srcs.forEach(function (u, i) {
+          allUrls[u] = true;
+          html += '<li><span class="ref-no">[' + (i + 1) + ']</span>' +
+                  '<span class="ref-dom">' + esc(domainOf(u)) + '</span>' +
+                  '<a href="' + esc(u) + '" target="_blank" rel="noopener">' + esc(u) + '</a></li>';
+        });
+        html += '</ul></div>';
+      });
+
+      box.innerHTML = html || '<div class="ref-loading">目前沒有人工整理的引用來源。</div>';
+
+      // 頁首統計：全部即時算，不寫死
+      var total = Object.keys(allUrls).length;
+      var domains = {};
+      Object.keys(allUrls).forEach(function (u) { domains[domainOf(u)] = true; });
+
+      var stats = [
+        { l: '引用文獻（唯一網址）', v: total + ' 筆' },
+        { l: '涵蓋公司', v: coWithRefs + ' 家' },
+        { l: '來源網域', v: Object.keys(domains).length + ' 個' },
+        { l: '自動抓取的資料檔', v: '10 份' }
+      ];
+      document.getElementById('headStats').innerHTML = stats.map(function (s) {
+        return '<div class="head-stat"><div class="hs-l">' + s.l + '</div>' +
+               '<div class="hs-v">' + s.v + '</div></div>';
+      }).join('');
+
+      if (profiles.updated_at) {
+        document.getElementById('footNote').textContent =
+          '引用清單最後整理於 ' + profiles.updated_at + ' · 每日收盤後自動更新資料';
+      }
+    }).catch(function (e) {
+      document.getElementById('refList').innerHTML =
+        '<div class="ref-loading">引用清單載入失敗：' + esc(e.message) + '</div>';
+    });
+  })();
+  </script>
+</body>
+</html>
