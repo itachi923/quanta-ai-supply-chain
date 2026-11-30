@@ -1,11 +1,11 @@
 {
- "updated_at": "2026-11-29 20:44:26",
+ "updated_at": "2026-11-30 17:25:53",
  "updated_at_tz": "+08:00",
  "dataDate": "2026-11-27",
- "instDate": "2026-11-27",
- "newsUpdatedAt": "2026-11-29 20:44:08",
- "quoteDate": "2026-11-27",
- "quoteTime": "13:30:00",
+ "instDate": "2026-11-30",
+ "newsUpdatedAt": "2026-11-30 17:25:36",
+ "quoteDate": null,
+ "quoteTime": null,
  "weights": {
   "trend": 0.35,
   "momentum": 0.25,
@@ -138,14 +138,12 @@
    "pct": 6.37,
    "volume": 7372979,
    "financials": {
-    "trailingEPS": 272.05,
-    "q3Revenue": "4,346 億元",
-    "grossMargin": "8.87%",
-    "operatingMargin": "7.47%",
-    "netMargin": "5.38%",
-    "roe": "35.2%",
-    "dividendYield": "8.6%",
-    "reportQuarter": "26Q3"
+    "trailingEPS": 118.5,
+    "q3Revenue": "970 億元",
+    "grossMargin": "10.8%",
+    "operatingMargin": "7.9%",
+    "roe": "34.2%",
+    "dividendYield": "3.2%"
    },
    "ind": {
     "date": "2026-11-27",
@@ -180,24 +178,24 @@
     "bars": 60
    },
    "chips": {
-    "date": "2026-11-27",
-    "foreign1": -254,
-    "foreign5": -2326,
-    "foreign20": 3529,
-    "trust1": 358,
-    "trust5": 2035,
-    "trust20": 84,
-    "dealer1": 2,
-    "dealer5": -2,
-    "dealer20": 292,
-    "total1": 106,
-    "total5": -293,
-    "total20": 3905,
+    "date": "2026-11-30",
+    "foreign1": -1017,
+    "foreign5": -2798,
+    "foreign20": 2766,
+    "trust1": 444,
+    "trust5": 2406,
+    "trust20": 741,
+    "dealer1": -50,
+    "dealer5": -60,
+    "dealer20": 247,
+    "total1": -623,
+    "total5": -452,
+    "total20": 3754,
     "foreignRatio": 26.91,
     "foreignRatioChg20": 0.16,
-    "foreignStreak": -5,
-    "trustStreak": 6,
-    "foreignAbsAvg20": 534.8,
+    "foreignStreak": -6,
+    "trustStreak": 7,
+    "foreignAbsAvg20": 572.9,
     "shareholdingLast": {
      "date": "2026-11-27",
      "foreignRatio": 26.91
@@ -276,19 +274,19 @@
     },
     {
      "tone": "bear",
-     "text": "外資近 5 日賣超 2,326 張",
+     "text": "外資近 5 日賣超 2,798 張",
      "weight": 25,
      "facet": "籌碼"
     },
     {
      "tone": "bull",
-     "text": "投信近 5 日買超 2,035 張",
+     "text": "投信近 5 日買超 2,406 張",
      "weight": 20,
      "facet": "籌碼"
     },
     {
      "tone": "bull",
-     "text": "三大法人近 20 日合計買超 3,905 張",
+     "text": "三大法人近 20 日合計買超 3,754 張",
      "weight": 20,
      "facet": "籌碼"
     },
@@ -300,7 +298,7 @@
     },
     {
      "tone": "bull",
-     "text": "投信連 6 日買超",
+     "text": "投信連 7 日買超",
      "weight": 10,
      "facet": "籌碼"
     },
@@ -467,11 +465,19 @@
     {
      "severity": "low",
      "direction": "bullish",
-     "title": "投信連 6 日買超",
+     "title": "投信連 7 日買超",
      "detail": "投信具有作帳與追蹤績效的動機，連續買超常見於中期看好的標的，但月底季底也可能出現調節。"
     }
    ],
    "news": [
+    {
+     "title": "6669 緯穎 - 兄弟繼續撐好 今天吃肉肉😊 - 股市爆料同學會",
+     "link": "https://www.cmoney.tw/forum/article/190230843",
+     "date": "2026-11-30 04:16:27",
+     "sources": [
+      "CMoney"
+     ]
+    },
     {
      "title": "緯穎從眾多 ODM 廠脫穎而出 早盤一度逼近漲停",
      "link": "https://udn.com/news/story/7252/9905796",
@@ -503,17 +509,380 @@
      "sources": [
       "CMoney投資網誌"
      ]
-    },
-    {
-     "title": "【即時新聞】緯穎有望納0056盤中飆漲逾7%，主力積極卡位還能追？",
-     "link": "https://cmnews.com.tw/article/newsyoudeservetoknow-0e62e29c-ea0c-11f1-8cf1-b1d133ce551c",
-     "date": "2026-11-27 02:41:32",
-     "sources": [
-      "CMoney投資網誌"
-     ]
     }
    ],
    "rs20": 5.96
+  },
+  {
+   "id": "2395",
+   "name": "研華",
+   "fullName": "研華股份有限公司",
+   "subGroup": "ipc_iot",
+   "subGroupName": "工業電腦與邊緣物聯網",
+   "isLeader": true,
+   "leaderRole": "全球工業電腦第一品牌 · 工業物聯網霸主",
+   "description": "創立於1983年，全球工業電腦(IPC)市占率超過35%，長年穩居全球第一。產品廣泛應用於智慧工廠、醫療設備、軌道交通、機器人控制器及邊緣AI推論運算。",
+   "date": "2026-11-27",
+   "close": 601.0,
+   "pct": 2.04,
+   "volume": 1628295,
+   "financials": {
+    "trailingEPS": 11.2,
+    "q3Revenue": "150 億元",
+    "grossMargin": "40.5%",
+    "operatingMargin": "16.8%",
+    "roe": "20.2%",
+    "dividendYield": "3.2%"
+   },
+   "ind": {
+    "date": "2026-11-27",
+    "close": 601.0,
+    "prevClose": 589.0,
+    "pct": 2.04,
+    "volume": 1628295.0,
+    "ma5": 574.0,
+    "ma10": 567.7,
+    "ma20": 586.4,
+    "ma60": 659.8,
+    "ma20Slope": -26.45,
+    "rsi14": 52.73,
+    "macd": -24.03,
+    "macdSignal": -28.91,
+    "macdHist": 4.88,
+    "macdHistPrev": 2.09,
+    "kdK": 65.58,
+    "kdD": 48.4,
+    "atr14": 38.14,
+    "atrPct": 6.35,
+    "bias20": 2.49,
+    "volRatio": 0.59,
+    "avgVol20": 2768982,
+    "high60": 740.0,
+    "low60": 520.0,
+    "low10": 520.0,
+    "pricePos60": 0.37,
+    "ret5": 15.58,
+    "ret20": -11.62,
+    "ret60": -11.23,
+    "bars": 60
+   },
+   "chips": {
+    "date": "2026-11-30",
+    "foreign1": 155,
+    "foreign5": -1162,
+    "foreign20": 36,
+    "trust1": 4,
+    "trust5": 1002,
+    "trust20": 1356,
+    "dealer1": -42,
+    "dealer5": 49,
+    "dealer20": 885,
+    "total1": 117,
+    "total5": -111,
+    "total20": 2277,
+    "foreignRatio": 36.0,
+    "foreignRatioChg20": -0.13,
+    "foreignStreak": 1,
+    "trustStreak": 4,
+    "foreignAbsAvg20": 301.7,
+    "shareholdingLast": {
+     "date": "2026-11-27",
+     "foreignRatio": 36.0
+    }
+   },
+   "score": {
+    "total": 61.5,
+    "trend": 40,
+    "momentum": 100,
+    "chips": 60,
+    "strength": 50,
+    "key": "good",
+    "label": "中性偏多",
+    "action": "可分批布局"
+   },
+   "reasons": [
+    {
+     "tone": "bull",
+     "text": "收盤站上 MA20 月線",
+     "weight": 25,
+     "facet": "趨勢"
+    },
+    {
+     "tone": "bear",
+     "text": "MA5 跌破 MA20（短空排列）",
+     "weight": 20,
+     "facet": "趨勢"
+    },
+    {
+     "tone": "bear",
+     "text": "MA20 近 5 日向下（月線下彎）",
+     "weight": 20,
+     "facet": "趨勢"
+    },
+    {
+     "tone": "bear",
+     "text": "收盤跌破 MA60 季線",
+     "weight": 20,
+     "facet": "趨勢"
+    },
+    {
+     "tone": "bull",
+     "text": "MA5 在 MA10 之上",
+     "weight": 15,
+     "facet": "趨勢"
+    },
+    {
+     "tone": "bull",
+     "text": "MACD 柱狀體為正（多方動能）",
+     "weight": 25,
+     "facet": "動能"
+    },
+    {
+     "tone": "bull",
+     "text": "MACD 柱狀體放大（動能增強）",
+     "weight": 15,
+     "facet": "動能"
+    },
+    {
+     "tone": "bull",
+     "text": "RSI 53 位於 50~70 健康多方區",
+     "weight": 25,
+     "facet": "動能"
+    },
+    {
+     "tone": "bull",
+     "text": "KD 多方交叉（K 66 / D 48）",
+     "weight": 20,
+     "facet": "動能"
+    },
+    {
+     "tone": "bull",
+     "text": "近 5 日報酬 +15.6%",
+     "weight": 15,
+     "facet": "動能"
+    },
+    {
+     "tone": "bear",
+     "text": "外資近 5 日賣超 1,162 張",
+     "weight": 25,
+     "facet": "籌碼"
+    },
+    {
+     "tone": "bull",
+     "text": "投信近 5 日買超 1,002 張",
+     "weight": 20,
+     "facet": "籌碼"
+    },
+    {
+     "tone": "bull",
+     "text": "三大法人近 20 日合計買超 2,277 張",
+     "weight": 20,
+     "facet": "籌碼"
+    },
+    {
+     "tone": "bear",
+     "text": "外資持股比 20 日減少 -0.13 個百分點",
+     "weight": 15,
+     "facet": "籌碼"
+    },
+    {
+     "tone": "bull",
+     "text": "外資最新交易日買超 155 張",
+     "weight": 10,
+     "facet": "籌碼"
+    },
+    {
+     "tone": "bull",
+     "text": "投信連 4 日買超",
+     "weight": 10,
+     "facet": "籌碼"
+    },
+    {
+     "tone": "bull",
+     "text": "近 20 日贏類股指數 +2.1 個百分點",
+     "weight": 40,
+     "facet": "相對強度"
+    },
+    {
+     "tone": "watch",
+     "text": "股價位於 60 日區間 37% 中下",
+     "weight": 30,
+     "facet": "相對強度"
+    },
+    {
+     "tone": "bear",
+     "text": "近 20 日報酬 -11.6%",
+     "weight": 20,
+     "facet": "相對強度"
+    },
+    {
+     "tone": "watch",
+     "text": "成交量僅 20 日均量 0.59 倍（量能偏縮）",
+     "weight": 10,
+     "facet": "相對強度"
+    }
+   ],
+   "plans": {
+    "steady": {
+     "profile": "steady",
+     "entryLow": 586.4,
+     "entryHigh": 607.0,
+     "entryMid": 596.7,
+     "trigger": "股價回測 NT$ 586.4~607.0 區間、且回測當日成交量縮小至 20 日均量以下時分批進場；若直接跳空向上不回測，則不追價。",
+     "stop": 525.1,
+     "stopPct": -12.0,
+     "target1": 659.8,
+     "target1Pct": 10.6,
+     "target1Basis": "MA60 季線 NT$ 659.8 —— 這是上方第一道壓力，先在此停利一半",
+     "target2": 762.2,
+     "target2Pct": 27.7,
+     "rr": 0.88,
+     "rrWarning": true,
+     "tightResistance": null,
+     "atr": 38.14,
+     "atrPct": 6.39,
+     "volatile": true,
+     "holdDaysMin": 5,
+     "holdDaysMax": 11,
+     "reviewBy": "2026-12-12",
+     "needsConfirm": false,
+     "exitRules": [
+      "收盤跌破停損價 NT$ 525.1 → 當日或隔日開盤無條件出場，不等反彈。",
+      "觸及第一目標 NT$ 659.8 → 先減碼一半，剩餘改用 MA20 當移動停利（跌破就走）。",
+      "觸及第二目標 NT$ 762.2 → 全部了結，不留倉過高位階。",
+      "連續 2 個交易日收盤跌破 MA20（目前 NT$ 586.4）→ 趨勢條件已失效，減碼。",
+      "MACD 柱狀體由正翻負 → 動能轉空，減碼。",
+      "外資連 3 個交易日賣超 → 籌碼條件失效，減碼。",
+      "持有超過 11 個交易日（約至 2026-12-12）仍未觸及第一目標 → 資金效率不佳，換股處理。"
+     ]
+    },
+    "balanced": {
+     "profile": "balanced",
+     "entryLow": 586.4,
+     "entryHigh": 607.0,
+     "entryMid": 596.7,
+     "trigger": "股價回測 NT$ 586.4~607.0 區間、且回測當日成交量縮小至 20 日均量以下時分批進場；若直接跳空向上不回測，則不追價。",
+     "stop": 525.4,
+     "stopPct": -12.0,
+     "target1": 659.8,
+     "target1Pct": 10.6,
+     "target1Basis": "MA60 季線 NT$ 659.8 —— 這是上方第一道壓力，先在此停利一半",
+     "target2": 762.2,
+     "target2Pct": 27.7,
+     "rr": 0.88,
+     "rrWarning": true,
+     "tightResistance": null,
+     "atr": 38.14,
+     "atrPct": 6.39,
+     "volatile": true,
+     "holdDaysMin": 5,
+     "holdDaysMax": 11,
+     "reviewBy": "2026-12-12",
+     "needsConfirm": false,
+     "exitRules": [
+      "收盤跌破停損價 NT$ 525.4 → 當日或隔日開盤無條件出場，不等反彈。",
+      "觸及第一目標 NT$ 659.8 → 先減碼一半，剩餘改用 MA20 當移動停利（跌破就走）。",
+      "觸及第二目標 NT$ 762.2 → 全部了結，不留倉過高位階。",
+      "連續 2 個交易日收盤跌破 MA20（目前 NT$ 586.4）→ 趨勢條件已失效，減碼。",
+      "MACD 柱狀體由正翻負 → 動能轉空，減碼。",
+      "外資連 3 個交易日賣超 → 籌碼條件失效，減碼。",
+      "持有超過 11 個交易日（約至 2026-12-12）仍未觸及第一目標 → 資金效率不佳，換股處理。"
+     ]
+    },
+    "aggressive": {
+     "profile": "aggressive",
+     "entryLow": 586.4,
+     "entryHigh": 607.0,
+     "entryMid": 596.7,
+     "trigger": "股價回測 NT$ 586.4~607.0 區間、且回測當日成交量縮小至 20 日均量以下時分批進場；若直接跳空向上不回測，則不追價。",
+     "stop": 536.8,
+     "stopPct": -10.0,
+     "target1": 659.8,
+     "target1Pct": 10.6,
+     "target1Basis": "MA60 季線 NT$ 659.8 —— 這是上方第一道壓力，先在此停利一半",
+     "target2": 762.2,
+     "target2Pct": 27.7,
+     "rr": 1.05,
+     "rrWarning": true,
+     "tightResistance": null,
+     "atr": 38.14,
+     "atrPct": 6.39,
+     "volatile": true,
+     "holdDaysMin": 5,
+     "holdDaysMax": 11,
+     "reviewBy": "2026-12-12",
+     "needsConfirm": false,
+     "exitRules": [
+      "收盤跌破停損價 NT$ 536.8 → 當日或隔日開盤無條件出場，不等反彈。",
+      "觸及第一目標 NT$ 659.8 → 先減碼一半，剩餘改用 MA20 當移動停利（跌破就走）。",
+      "觸及第二目標 NT$ 762.2 → 全部了結，不留倉過高位階。",
+      "連續 2 個交易日收盤跌破 MA20（目前 NT$ 586.4）→ 趨勢條件已失效，減碼。",
+      "MACD 柱狀體由正翻負 → 動能轉空，減碼。",
+      "外資連 3 個交易日賣超 → 籌碼條件失效，減碼。",
+      "持有超過 11 個交易日（約至 2026-12-12）仍未觸及第一目標 → 資金效率不佳，換股處理。"
+     ]
+    }
+   },
+   "forecast": {
+    "sigmaDaily": 4.99,
+    "sigma20": 22.3,
+    "band68Low": 467.0,
+    "band68High": 735.0,
+    "band90Low": 380.5,
+    "band90High": 821.5,
+    "note": "以近 20 日實際日波動度年化推算的統計區間（68% / 90% 信賴區間），代表「若波動型態不變」的合理震盪範圍，不是方向預測，也不保證不會超出。"
+   },
+   "events": [
+    {
+     "severity": "medium",
+     "direction": "bullish",
+     "title": "今日正面消息",
+     "detail": "排除漲價因素，研華明年營收仍看增逾兩成- 新聞"
+    }
+   ],
+   "news": [
+    {
+     "title": "TWA00 加權指數- 研華(2395)受惠半導體、資料中心、邊緣 AI 三大動能- 股市爆料同學會",
+     "link": "https://www.cmoney.tw/forum/article/190209447",
+     "date": "2026-11-30 02:17:01",
+     "sources": [
+      "CMoney"
+     ]
+    },
+    {
+     "title": "研華(2395)受惠半導體、資料中心、邊緣 AI 三大動能齊發-不敗教主陳重銘",
+     "link": "https://cmnews.com.tw/article/bubuypope-0deb4673-ec62-11f1-bf4b-a454d3519d30",
+     "date": "2026-11-30 02:02:10",
+     "sources": [
+      "CMoney投資網誌"
+     ]
+    },
+    {
+     "title": "【12:09 即時新聞】研華(2395)盤中走強，法人與主力同步偏多布局",
+     "link": "https://cmnews.com.tw/article/cmoneyairesearcher-67f90ad8-ea18-11f1-aaf3-0f4c5cc7fa99",
+     "date": "2026-11-27 04:09:56",
+     "sources": [
+      "CMoney投資網誌"
+     ]
+    },
+    {
+     "title": "排除漲價因素，研華明年營收仍看增逾兩成- 新聞",
+     "link": "https://www.moneydj.com/kmdj/news/newsviewer.aspx?a=0d0ecf16-0b6e-4ea4-97e7-99e013959dfc",
+     "date": "2026-11-27 01:21:00",
+     "sources": [
+      "MoneyDJ"
+     ]
+    },
+    {
+     "title": "研華 (2395) - 半導體設備、資料中心建置、自動化相關需求強勁；2026-2027獲利勁揚｜豐雲學堂2026 年 11 月",
+     "link": "https://www.sinotrade.com.tw/richclub/StockNavigator/%E7%A0%94%E8%8F%AF--2395----%E5%8D%8A%E5%B0%8E%E9%AB%94%E8%A8%AD%E5%82%99-%E8%B3%87%E6%96%99%E4%B8%AD%E5%BF%83%E5%BB%BA%E7%BD%AE-%E8%87%AA%E5%8B%95%E5%8C%96%E7%9B%B8%E9%97%9C%E9%9C%80%E6%B1%82%E5%BC%B7%E5%8B%81-2026-2027%E7%8D%B2%E5%88%A9%E5%8B%81%E6%8F%9A-6b0781a7e03d63013dbeb743",
+     "date": "2026-11-26 01:32:56",
+     "sources": [
+      "永豐金證券"
+     ]
+    }
+   ],
+   "rs20": 2.07
   },
   {
    "id": "3017",
@@ -529,14 +898,12 @@
    "pct": 0.36,
    "volume": 4647052,
    "financials": {
-    "trailingEPS": 90.78,
-    "q3Revenue": "591 億元",
-    "grossMargin": "33.86%",
-    "operatingMargin": "28.53%",
-    "netMargin": "21.3%",
-    "roe": "57.7%",
-    "dividendYield": "0.6%",
-    "reportQuarter": "26Q3"
+    "trailingEPS": 22.4,
+    "q3Revenue": "191 億元",
+    "grossMargin": "24.2%",
+    "operatingMargin": "13.8%",
+    "roe": "26.5%",
+    "dividendYield": "2.5%"
    },
    "ind": {
     "date": "2026-11-27",
@@ -571,24 +938,24 @@
     "bars": 60
    },
    "chips": {
-    "date": "2026-11-27",
-    "foreign1": -647,
-    "foreign5": -2123,
-    "foreign20": -6882,
-    "trust1": 830,
-    "trust5": 2641,
-    "trust20": 7258,
-    "dealer1": -202,
-    "dealer5": -297,
-    "dealer20": -70,
-    "total1": -19,
-    "total5": 221,
-    "total20": 306,
+    "date": "2026-11-30",
+    "foreign1": -489,
+    "foreign5": -2501,
+    "foreign20": -7242,
+    "trust1": 636,
+    "trust5": 3450,
+    "trust20": 7781,
+    "dealer1": -83,
+    "dealer5": -478,
+    "dealer20": -146,
+    "total1": 64,
+    "total5": 471,
+    "total20": 393,
     "foreignRatio": 50.54,
     "foreignRatioChg20": -1.82,
-    "foreignStreak": -1,
-    "trustStreak": 3,
-    "foreignAbsAvg20": 436.6,
+    "foreignStreak": -2,
+    "trustStreak": 4,
+    "foreignAbsAvg20": 454.6,
     "shareholdingLast": {
      "date": "2026-11-27",
      "foreignRatio": 50.54
@@ -667,19 +1034,19 @@
     },
     {
      "tone": "bear",
-     "text": "外資近 5 日賣超 2,123 張",
+     "text": "外資近 5 日賣超 2,501 張",
      "weight": 25,
      "facet": "籌碼"
     },
     {
      "tone": "bull",
-     "text": "投信近 5 日買超 2,641 張",
+     "text": "投信近 5 日買超 3,450 張",
      "weight": 20,
      "facet": "籌碼"
     },
     {
      "tone": "bull",
-     "text": "三大法人近 20 日合計買超 306 張",
+     "text": "三大法人近 20 日合計買超 393 張",
      "weight": 20,
      "facet": "籌碼"
     },
@@ -691,7 +1058,7 @@
     },
     {
      "tone": "bull",
-     "text": "投信連 3 日買超",
+     "text": "投信連 4 日買超",
      "weight": 10,
      "facet": "籌碼"
     },
@@ -885,98 +1252,96 @@
    "rs20": 4.32
   },
   {
-   "id": "2395",
-   "name": "研華",
-   "fullName": "研華股份有限公司",
-   "subGroup": "ipc_iot",
-   "subGroupName": "工業電腦與邊緣物聯網",
-   "isLeader": true,
-   "leaderRole": "全球工業電腦第一品牌 · 工業物聯網霸主",
-   "description": "創立於1983年，全球工業電腦(IPC)市占率超過35%，長年穩居全球第一。產品廣泛應用於智慧工廠、醫療設備、軌道交通、機器人控制器及邊緣AI推論運算。",
+   "id": "3231",
+   "name": "緯創",
+   "fullName": "緯創資通股份有限公司",
+   "subGroup": "odm",
+   "subGroupName": "AI伺服器整機與系統代工",
+   "isLeader": false,
+   "leaderRole": "NVIDIA GPU 運算基板獨家/主力製造商",
+   "description": "全球領先的電子代工大廠，近年大舉處分iPhone組裝廠，全面轉型進軍AI伺服器。掌握技術門檻最高的NVIDIA GPU基板(Baseboard/OAM)，為全球AI算力不可或缺的基石。",
    "date": "2026-11-27",
-   "close": 601.0,
-   "pct": 2.04,
-   "volume": 1628295,
+   "close": 162.0,
+   "pct": -2.99,
+   "volume": 19902991,
    "financials": {
-    "trailingEPS": 19.78,
-    "q3Revenue": "324 億元",
-    "grossMargin": "36.67%",
-    "operatingMargin": "20.95%",
-    "netMargin": "19.12%",
-    "roe": "27.3%",
-    "dividendYield": "1.5%",
-    "reportQuarter": "26Q3"
+    "trailingEPS": 6.85,
+    "q3Revenue": "2,725 億元",
+    "grossMargin": "8.3%",
+    "operatingMargin": "4.4%",
+    "roe": "18.5%",
+    "dividendYield": "3.5%"
    },
    "ind": {
     "date": "2026-11-27",
-    "close": 601.0,
-    "prevClose": 589.0,
-    "pct": 2.04,
-    "volume": 1628295.0,
-    "ma5": 574.0,
-    "ma10": 567.7,
-    "ma20": 586.4,
-    "ma60": 659.8,
-    "ma20Slope": -26.45,
-    "rsi14": 52.73,
-    "macd": -24.03,
-    "macdSignal": -28.91,
-    "macdHist": 4.88,
-    "macdHistPrev": 2.09,
-    "kdK": 65.58,
-    "kdD": 48.4,
-    "atr14": 38.14,
-    "atrPct": 6.35,
-    "bias20": 2.49,
-    "volRatio": 0.59,
-    "avgVol20": 2768982,
-    "high60": 740.0,
-    "low60": 520.0,
-    "low10": 520.0,
-    "pricePos60": 0.37,
-    "ret5": 15.58,
-    "ret20": -11.62,
-    "ret60": -11.23,
+    "close": 162.0,
+    "prevClose": 167.0,
+    "pct": -2.99,
+    "volume": 19902991.0,
+    "ma5": 158.5,
+    "ma10": 157.35,
+    "ma20": 164.55,
+    "ma60": 179.16,
+    "ma20Slope": -7.72,
+    "rsi14": 46.49,
+    "macd": -6.09,
+    "macdSignal": -6.54,
+    "macdHist": 0.45,
+    "macdHistPrev": -0.0,
+    "kdK": 59.09,
+    "kdD": 43.14,
+    "atr14": 10.21,
+    "atrPct": 6.31,
+    "bias20": -1.55,
+    "volRatio": 0.66,
+    "avgVol20": 30382230,
+    "high60": 198.0,
+    "low60": 147.0,
+    "low10": 147.0,
+    "pricePos60": 0.29,
+    "ret5": 10.2,
+    "ret20": -11.72,
+    "ret60": -8.99,
     "bars": 60
    },
    "chips": {
-    "date": "2026-11-27",
-    "foreign1": -321,
-    "foreign5": -2068,
-    "foreign20": -304,
-    "trust1": 496,
-    "trust5": 1220,
-    "trust20": 1258,
-    "dealer1": 33,
-    "dealer5": 173,
-    "dealer20": 873,
-    "total1": 208,
-    "total5": -675,
-    "total20": 1827,
-    "foreignRatio": 36.0,
-    "foreignRatioChg20": -0.13,
-    "foreignStreak": -3,
-    "trustStreak": 3,
-    "foreignAbsAvg20": 303.2,
+    "date": "2026-11-30",
+    "foreign1": 3185,
+    "foreign5": -5727,
+    "foreign20": -60425,
+    "trust1": -83,
+    "trust5": 2180,
+    "trust20": 17741,
+    "dealer1": 197,
+    "dealer5": 1603,
+    "dealer20": 10701,
+    "total1": 3299,
+    "total5": -1944,
+    "total20": -31983,
+    "foreignRatio": 33.4,
+    "foreignRatioChg20": -2.1,
+    "foreignStreak": 2,
+    "trustStreak": -2,
+    "foreignAbsAvg20": 4793.8,
     "shareholdingLast": {
      "date": "2026-11-27",
-     "foreignRatio": 36.0
+     "foreignRatio": 33.4
     }
    },
    "score": {
-    "total": 59.0,
-    "trend": 40,
-    "momentum": 100,
-    "chips": 50,
-    "strength": 50,
-    "key": "neutral",
-    "label": "中性整理",
-    "action": "觀望為宜"
+    "total": 40.5,
+    "trend": 15,
+    "momentum": 87,
+    "chips": 30,
+    "strength": 40,
+    "key": "weak",
+    "label": "中性偏弱",
+    "action": "減碼或暫避"
    },
    "reasons": [
     {
-     "tone": "bull",
-     "text": "收盤站上 MA20 月線",
+     "tone": "bear",
+     "text": "收盤跌破 MA20 月線",
      "weight": 25,
      "facet": "趨勢"
     },
@@ -1017,74 +1382,74 @@
      "facet": "動能"
     },
     {
-     "tone": "bull",
-     "text": "RSI 53 位於 50~70 健康多方區",
+     "tone": "watch",
+     "text": "RSI 46 位於多空分界，方向未明",
      "weight": 25,
      "facet": "動能"
     },
     {
      "tone": "bull",
-     "text": "KD 多方交叉（K 66 / D 48）",
+     "text": "KD 多方交叉（K 59 / D 43）",
      "weight": 20,
      "facet": "動能"
     },
     {
      "tone": "bull",
-     "text": "近 5 日報酬 +15.6%",
+     "text": "近 5 日報酬 +10.2%",
      "weight": 15,
      "facet": "動能"
     },
     {
      "tone": "bear",
-     "text": "外資近 5 日賣超 2,068 張",
+     "text": "外資近 5 日賣超 5,727 張",
      "weight": 25,
      "facet": "籌碼"
     },
     {
      "tone": "bull",
-     "text": "投信近 5 日買超 1,220 張",
-     "weight": 20,
-     "facet": "籌碼"
-    },
-    {
-     "tone": "bull",
-     "text": "三大法人近 20 日合計買超 1,827 張",
+     "text": "投信近 5 日買超 2,180 張",
      "weight": 20,
      "facet": "籌碼"
     },
     {
      "tone": "bear",
-     "text": "外資持股比 20 日減少 -0.13 個百分點",
+     "text": "三大法人近 20 日合計賣超 31,983 張",
+     "weight": 20,
+     "facet": "籌碼"
+    },
+    {
+     "tone": "bear",
+     "text": "外資持股比 20 日減少 -2.10 個百分點",
      "weight": 15,
      "facet": "籌碼"
     },
     {
      "tone": "bull",
-     "text": "投信連 3 日買超",
+     "text": "外資最新交易日買超 3,185 張",
      "weight": 10,
      "facet": "籌碼"
     },
     {
      "tone": "bull",
-     "text": "近 20 日贏類股指數 +2.1 個百分點",
+     "text": "近 20 日贏類股指數 +2.0 個百分點",
      "weight": 40,
      "facet": "相對強度"
     },
     {
-     "tone": "watch",
-     "text": "股價位於 60 日區間 37% 中下",
+     "tone": "bear",
+     "text": "股價位於 60 日區間 29% 低檔",
      "weight": 30,
      "facet": "相對強度"
     },
     {
      "tone": "bear",
-     "text": "近 20 日報酬 -11.6%",
+     "text": "近 20 日報酬 -11.7%",
      "weight": 20,
      "facet": "相對強度"
     },
     {
      "tone": "watch",
-     "text": "成交量僅 20 日均量 0.59 倍（量能偏縮）",
+     "text": "成交量僅 20 日均量 0.66 倍（量能偏縮）",
      "weight": 10,
      "facet": "相對強度"
     }
@@ -1092,32 +1457,400 @@
    "plans": {
     "steady": {
      "profile": "steady",
-     "entryLow": 586.4,
-     "entryHigh": 607.0,
-     "entryMid": 596.7,
-     "trigger": "股價回測 NT$ 586.4~607.0 區間、且回測當日成交量縮小至 20 日均量以下時分批進場；若直接跳空向上不回測，則不追價。",
-     "stop": 525.1,
+     "entryLow": 162.9,
+     "entryHigh": 167.0,
+     "entryMid": 165.0,
+     "trigger": "目前收盤在 MA20 之下，屬於等待訊號轉強的狀態。須等到「收盤站回 MA20（NT$ 164.6）並連續 2 個交易日守住」才視為進場條件成立，在 NT$ 162.9~167.0 區間分批進場。",
+     "stop": 145.2,
      "stopPct": -12.0,
-     "target1": 659.8,
-     "target1Pct": 10.6,
-     "target1Basis": "MA60 季線 NT$ 659.8 —— 這是上方第一道壓力，先在此停利一半",
-     "target2": 762.2,
-     "target2Pct": 27.7,
-     "rr": 0.88,
+     "target1": 179.2,
+     "target1Pct": 8.6,
+     "target1Basis": "MA60 季線 NT$ 179.2 —— 這是上方第一道壓力，先在此停利一半",
+     "target2": 203.9,
+     "target2Pct": 23.6,
+     "rr": 0.72,
      "rrWarning": true,
      "tightResistance": null,
-     "atr": 38.14,
-     "atrPct": 6.39,
+     "atr": 10.21,
+     "atrPct": 6.19,
+     "volatile": true,
+     "holdDaysMin": 4,
+     "holdDaysMax": 9,
+     "reviewBy": "2026-12-10",
+     "needsConfirm": true,
+     "exitRules": [
+      "收盤跌破停損價 NT$ 145.2 → 當日或隔日開盤無條件出場，不等反彈。",
+      "觸及第一目標 NT$ 179.2 → 先減碼一半，剩餘改用 MA20 當移動停利（跌破就走）。",
+      "觸及第二目標 NT$ 203.9 → 全部了結，不留倉過高位階。",
+      "連續 2 個交易日收盤跌破 MA20（目前 NT$ 164.6）→ 趨勢條件已失效，減碼。",
+      "MACD 柱狀體由正翻負 → 動能轉空，減碼。",
+      "外資連 3 個交易日賣超 → 籌碼條件失效，減碼。",
+      "持有超過 9 個交易日（約至 2026-12-10）仍未觸及第一目標 → 資金效率不佳，換股處理。"
+     ]
+    },
+    "balanced": {
+     "profile": "balanced",
+     "entryLow": 162.9,
+     "entryHigh": 167.0,
+     "entryMid": 165.0,
+     "trigger": "目前收盤在 MA20 之下，屬於等待訊號轉強的狀態。須等到「收盤站回 MA20（NT$ 164.6）並連續 2 個交易日守住」才視為進場條件成立，在 NT$ 162.9~167.0 區間分批進場。",
+     "stop": 146.6,
+     "stopPct": -11.1,
+     "target1": 179.2,
+     "target1Pct": 8.6,
+     "target1Basis": "MA60 季線 NT$ 179.2 —— 這是上方第一道壓力，先在此停利一半",
+     "target2": 203.9,
+     "target2Pct": 23.6,
+     "rr": 0.77,
+     "rrWarning": true,
+     "tightResistance": null,
+     "atr": 10.21,
+     "atrPct": 6.19,
+     "volatile": true,
+     "holdDaysMin": 4,
+     "holdDaysMax": 9,
+     "reviewBy": "2026-12-10",
+     "needsConfirm": true,
+     "exitRules": [
+      "收盤跌破停損價 NT$ 146.6 → 當日或隔日開盤無條件出場，不等反彈。",
+      "觸及第一目標 NT$ 179.2 → 先減碼一半，剩餘改用 MA20 當移動停利（跌破就走）。",
+      "觸及第二目標 NT$ 203.9 → 全部了結，不留倉過高位階。",
+      "連續 2 個交易日收盤跌破 MA20（目前 NT$ 164.6）→ 趨勢條件已失效，減碼。",
+      "MACD 柱狀體由正翻負 → 動能轉空，減碼。",
+      "外資連 3 個交易日賣超 → 籌碼條件失效，減碼。",
+      "持有超過 9 個交易日（約至 2026-12-10）仍未觸及第一目標 → 資金效率不佳，換股處理。"
+     ]
+    },
+    "aggressive": {
+     "profile": "aggressive",
+     "entryLow": 162.9,
+     "entryHigh": 167.0,
+     "entryMid": 165.0,
+     "trigger": "目前收盤在 MA20 之下，屬於等待訊號轉強的狀態。須等到「收盤站回 MA20（NT$ 164.6）並連續 2 個交易日守住」才視為進場條件成立，在 NT$ 162.9~167.0 區間分批進場。",
+     "stop": 149.6,
+     "stopPct": -9.3,
+     "target1": 179.2,
+     "target1Pct": 8.6,
+     "target1Basis": "MA60 季線 NT$ 179.2 —— 這是上方第一道壓力，先在此停利一半",
+     "target2": 207.8,
+     "target2Pct": 26.0,
+     "rr": 0.93,
+     "rrWarning": true,
+     "tightResistance": null,
+     "atr": 10.21,
+     "atrPct": 6.19,
+     "volatile": true,
+     "holdDaysMin": 4,
+     "holdDaysMax": 9,
+     "reviewBy": "2026-12-10",
+     "needsConfirm": true,
+     "exitRules": [
+      "收盤跌破停損價 NT$ 149.6 → 當日或隔日開盤無條件出場，不等反彈。",
+      "觸及第一目標 NT$ 179.2 → 先減碼一半，剩餘改用 MA20 當移動停利（跌破就走）。",
+      "觸及第二目標 NT$ 207.8 → 全部了結，不留倉過高位階。",
+      "連續 2 個交易日收盤跌破 MA20（目前 NT$ 164.6）→ 趨勢條件已失效，減碼。",
+      "MACD 柱狀體由正翻負 → 動能轉空，減碼。",
+      "外資連 3 個交易日賣超 → 籌碼條件失效，減碼。",
+      "持有超過 9 個交易日（約至 2026-12-10）仍未觸及第一目標 → 資金效率不佳，換股處理。"
+     ]
+    }
+   },
+   "forecast": {
+    "sigmaDaily": 4.84,
+    "sigma20": 21.65,
+    "band68Low": 126.9,
+    "band68High": 197.1,
+    "band90Low": 104.3,
+    "band90High": 219.7,
+    "note": "以近 20 日實際日波動度年化推算的統計區間（68% / 90% 信賴區間），代表「若波動型態不變」的合理震盪範圍，不是方向預測，也不保證不會超出。"
+   },
+   "events": [
+    {
+     "severity": "medium",
+     "direction": "bearish",
+     "title": "今日失守 MA20 月線",
+     "detail": "由月線之上跌到之下，是短線趨勢轉弱的第一個訊號。觀察明日能否立刻收復，連 2 日站不回去就該減碼。"
+    },
+    {
+     "severity": "medium",
+     "direction": "neutral",
+     "title": "今日重要事件消息",
+     "detail": "【即時新聞】緯創(3231)最新營收翻倍，主力大買9千張要轉強了？"
+    }
+   ],
+   "news": [
+    {
+     "title": "緯創(3231) 個股概覽 | 個股 - 股市",
+     "link": "https://www.cmoney.tw/finance/3231/f00025",
+     "date": "2026-11-30 02:04:13",
+     "sources": [
+      "CMoney"
+     ]
+    },
+    {
+     "title": "瑤池金母最新操作！00981A單日加碼11檔「狂敲緯創、日月光逾4千張」",
+     "link": "http://news.tvbs.com.tw/money/4056880",
+     "date": "2026-11-27 03:39:00",
+     "sources": [
+      "TVBS新聞",
+      "TVBS"
+     ]
+    },
+    {
+     "title": "【即時新聞】美關稅警報解除！緯創拉回整理，這「3檔筆電概念股」大戶積極卡位！",
+     "link": "https://cmnews.com.tw/article/newsyoudeservetoknow-bc53dd7d-ea13-11f1-bfbc-74c92134159f",
+     "date": "2026-11-27 03:36:31",
+     "sources": [
+      "CMoney投資網誌",
+      "CMoney"
+     ]
+    },
+    {
+     "title": "3231 緯創- 昨日漲停沒有賣- 股市爆料同學會",
+     "link": "https://www.cmoney.tw/forum/article/190088493",
+     "date": "2026-11-27 03:32:57",
+     "sources": [
+      "CMoney"
+     ]
+    },
+    {
+     "title": "【即時新聞】緯創(3231)最新營收翻倍，主力大買9千張要轉強了？",
+     "link": "https://cmnews.com.tw/article/newsyoudeservetoknow-f6636dfc-ea0c-11f1-8ac2-0e7fab3ef01e",
+     "date": "2026-11-27 02:48:01",
+     "sources": [
+      "CMoney投資網誌",
+      "CMoney"
+     ]
+    }
+   ],
+   "rs20": 1.97
+  },
+  {
+   "id": "2382",
+   "name": "廣達",
+   "fullName": "廣達電腦股份有限公司",
+   "subGroup": "odm",
+   "subGroupName": "AI伺服器整機與系統代工",
+   "isLeader": true,
+   "leaderRole": "全球AI伺服器代工龍頭 · 兆元權值旗艦",
+   "description": "創立於1988年，全球最大筆記型電腦研發製造廠，亦為全球最大雲端資料中心與AI伺服器ODM直供商。深度攜手NVIDIA首發GB200 NVL72整機櫃，直供微軟、Google、AWS、Meta。",
+   "date": "2026-11-27",
+   "close": 278.0,
+   "pct": -1.07,
+   "volume": 9299802,
+   "financials": {
+    "trailingEPS": 25.76,
+    "q3Revenue": "1.11 兆元",
+    "grossMargin": "8.7%",
+    "operatingMargin": "5.2%",
+    "roe": "27.6%",
+    "dividendYield": "3.8%"
+   },
+   "ind": {
+    "date": "2026-11-27",
+    "close": 278.0,
+    "prevClose": 281.0,
+    "pct": -1.07,
+    "volume": 9299802.0,
+    "ma5": 271.9,
+    "ma10": 266.6,
+    "ma20": 281.82,
+    "ma60": 315.5,
+    "ma20Slope": -12.8,
+    "rsi14": 42.8,
+    "macd": -12.53,
+    "macdSignal": -14.26,
+    "macdHist": 1.73,
+    "macdHistPrev": 0.82,
+    "kdK": 64.2,
+    "kdD": 46.14,
+    "atr14": 14.64,
+    "atrPct": 5.27,
+    "bias20": -1.36,
+    "volRatio": 0.52,
+    "avgVol20": 18005378,
+    "high60": 347.5,
+    "low60": 252.0,
+    "low10": 252.0,
+    "pricePos60": 0.27,
+    "ret5": 10.32,
+    "ret20": -12.58,
+    "ret60": -17.87,
+    "bars": 60
+   },
+   "chips": {
+    "date": "2026-11-30",
+    "foreign1": -29,
+    "foreign5": -11587,
+    "foreign20": -44452,
+    "trust1": -1408,
+    "trust5": 3673,
+    "trust20": 15854,
+    "dealer1": 101,
+    "dealer5": 478,
+    "dealer20": 10630,
+    "total1": -1336,
+    "total5": -7436,
+    "total20": -17968,
+    "foreignRatio": 21.96,
+    "foreignRatioChg20": -1.09,
+    "foreignStreak": -2,
+    "trustStreak": -2,
+    "foreignAbsAvg20": 3194.5,
+    "shareholdingLast": {
+     "date": "2026-11-27",
+     "foreignRatio": 21.96
+    }
+   },
+   "score": {
+    "total": 38.0,
+    "trend": 15,
+    "momentum": 87,
+    "chips": 20,
+    "strength": 40,
+    "key": "weak",
+    "label": "中性偏弱",
+    "action": "減碼或暫避"
+   },
+   "reasons": [
+    {
+     "tone": "bear",
+     "text": "收盤跌破 MA20 月線",
+     "weight": 25,
+     "facet": "趨勢"
+    },
+    {
+     "tone": "bear",
+     "text": "MA5 跌破 MA20（短空排列）",
+     "weight": 20,
+     "facet": "趨勢"
+    },
+    {
+     "tone": "bear",
+     "text": "MA20 近 5 日向下（月線下彎）",
+     "weight": 20,
+     "facet": "趨勢"
+    },
+    {
+     "tone": "bear",
+     "text": "收盤跌破 MA60 季線",
+     "weight": 20,
+     "facet": "趨勢"
+    },
+    {
+     "tone": "bull",
+     "text": "MA5 在 MA10 之上",
+     "weight": 15,
+     "facet": "趨勢"
+    },
+    {
+     "tone": "bull",
+     "text": "MACD 柱狀體為正（多方動能）",
+     "weight": 25,
+     "facet": "動能"
+    },
+    {
+     "tone": "bull",
+     "text": "MACD 柱狀體放大（動能增強）",
+     "weight": 15,
+     "facet": "動能"
+    },
+    {
+     "tone": "watch",
+     "text": "RSI 43 位於多空分界，方向未明",
+     "weight": 25,
+     "facet": "動能"
+    },
+    {
+     "tone": "bull",
+     "text": "KD 多方交叉（K 64 / D 46）",
+     "weight": 20,
+     "facet": "動能"
+    },
+    {
+     "tone": "bull",
+     "text": "近 5 日報酬 +10.3%",
+     "weight": 15,
+     "facet": "動能"
+    },
+    {
+     "tone": "bear",
+     "text": "外資近 5 日賣超 11,587 張",
+     "weight": 25,
+     "facet": "籌碼"
+    },
+    {
+     "tone": "bull",
+     "text": "投信近 5 日買超 3,673 張",
+     "weight": 20,
+     "facet": "籌碼"
+    },
+    {
+     "tone": "bear",
+     "text": "三大法人近 20 日合計賣超 17,968 張",
+     "weight": 20,
+     "facet": "籌碼"
+    },
+    {
+     "tone": "bear",
+     "text": "外資持股比 20 日減少 -1.09 個百分點",
+     "weight": 15,
+     "facet": "籌碼"
+    },
+    {
+     "tone": "bull",
+     "text": "近 20 日贏類股指數 +1.1 個百分點",
+     "weight": 40,
+     "facet": "相對強度"
+    },
+    {
+     "tone": "bear",
+     "text": "股價位於 60 日區間 27% 低檔",
+     "weight": 30,
+     "facet": "相對強度"
+    },
+    {
+     "tone": "bear",
+     "text": "近 20 日報酬 -12.6%",
+     "weight": 20,
+     "facet": "相對強度"
+    },
+    {
+     "tone": "watch",
+     "text": "成交量僅 20 日均量 0.52 倍（量能偏縮）",
+     "weight": 10,
+     "facet": "相對強度"
+    }
+   ],
+   "plans": {
+    "steady": {
+     "profile": "steady",
+     "entryLow": 279.0,
+     "entryHigh": 286.0,
+     "entryMid": 282.5,
+     "trigger": "目前收盤在 MA20 之下，屬於等待訊號轉強的狀態。須等到「收盤站回 MA20（NT$ 281.8）並連續 2 個交易日守住」才視為進場條件成立，在 NT$ 279.0~286.0 區間分批進場。",
+     "stop": 249.7,
+     "stopPct": -11.6,
+     "target1": 311.8,
+     "target1Pct": 10.4,
+     "target1Basis": "進場中值加 2.0 倍 ATR（上方 60 日內無明顯壓力可參考）",
+     "target2": 357.9,
+     "target2Pct": 26.7,
+     "rr": 0.89,
+     "rrWarning": true,
+     "tightResistance": null,
+     "atr": 14.64,
+     "atrPct": 5.18,
      "volatile": true,
      "holdDaysMin": 5,
      "holdDaysMax": 11,
      "reviewBy": "2026-12-12",
-     "needsConfirm": false,
+     "needsConfirm": true,
      "exitRules": [
-      "收盤跌破停損價 NT$ 525.1 → 當日或隔日開盤無條件出場，不等反彈。",
-      "觸及第一目標 NT$ 659.8 → 先減碼一半，剩餘改用 MA20 當移動停利（跌破就走）。",
-      "觸及第二目標 NT$ 762.2 → 全部了結，不留倉過高位階。",
-      "連續 2 個交易日收盤跌破 MA20（目前 NT$ 586.4）→ 趨勢條件已失效，減碼。",
+      "收盤跌破停損價 NT$ 249.7 → 當日或隔日開盤無條件出場，不等反彈。",
+      "觸及第一目標 NT$ 311.8 → 先減碼一半，剩餘改用 MA20 當移動停利（跌破就走）。",
+      "觸及第二目標 NT$ 357.9 → 全部了結，不留倉過高位階。",
+      "連續 2 個交易日收盤跌破 MA20（目前 NT$ 281.8）→ 趨勢條件已失效，減碼。",
       "MACD 柱狀體由正翻負 → 動能轉空，減碼。",
       "外資連 3 個交易日賣超 → 籌碼條件失效，減碼。",
       "持有超過 11 個交易日（約至 2026-12-12）仍未觸及第一目標 → 資金效率不佳，換股處理。"
@@ -1125,132 +1858,855 @@
     },
     "balanced": {
      "profile": "balanced",
-     "entryLow": 586.4,
-     "entryHigh": 607.0,
-     "entryMid": 596.7,
-     "trigger": "股價回測 NT$ 586.4~607.0 區間、且回測當日成交量縮小至 20 日均量以下時分批進場；若直接跳空向上不回測，則不追價。",
-     "stop": 525.4,
-     "stopPct": -12.0,
-     "target1": 659.8,
-     "target1Pct": 10.6,
-     "target1Basis": "MA60 季線 NT$ 659.8 —— 這是上方第一道壓力，先在此停利一半",
-     "target2": 762.2,
-     "target2Pct": 27.7,
-     "rr": 0.88,
+     "entryLow": 279.0,
+     "entryHigh": 286.0,
+     "entryMid": 282.5,
+     "trigger": "目前收盤在 MA20 之下，屬於等待訊號轉強的狀態。須等到「收盤站回 MA20（NT$ 281.8）並連續 2 個交易日守住」才視為進場條件成立，在 NT$ 279.0~286.0 區間分批進場。",
+     "stop": 255.6,
+     "stopPct": -9.5,
+     "target1": 314.7,
+     "target1Pct": 11.4,
+     "target1Basis": "進場中值加 2.2 倍 ATR（上方 60 日內無明顯壓力可參考）",
+     "target2": 357.9,
+     "target2Pct": 26.7,
+     "rr": 1.2,
      "rrWarning": true,
      "tightResistance": null,
-     "atr": 38.14,
-     "atrPct": 6.39,
+     "atr": 14.64,
+     "atrPct": 5.18,
+     "volatile": true,
+     "holdDaysMin": 6,
+     "holdDaysMax": 13,
+     "reviewBy": "2026-12-15",
+     "needsConfirm": true,
+     "exitRules": [
+      "收盤跌破停損價 NT$ 255.6 → 當日或隔日開盤無條件出場，不等反彈。",
+      "觸及第一目標 NT$ 314.7 → 先減碼一半，剩餘改用 MA20 當移動停利（跌破就走）。",
+      "觸及第二目標 NT$ 357.9 → 全部了結，不留倉過高位階。",
+      "連續 2 個交易日收盤跌破 MA20（目前 NT$ 281.8）→ 趨勢條件已失效，減碼。",
+      "MACD 柱狀體由正翻負 → 動能轉空，減碼。",
+      "外資連 3 個交易日賣超 → 籌碼條件失效，減碼。",
+      "持有超過 13 個交易日（約至 2026-12-15）仍未觸及第一目標 → 資金效率不佳，換股處理。"
+     ]
+    },
+    "aggressive": {
+     "profile": "aggressive",
+     "entryLow": 279.0,
+     "entryHigh": 286.0,
+     "entryMid": 282.5,
+     "trigger": "目前收盤在 MA20 之下，屬於等待訊號轉強的狀態。須等到「收盤站回 MA20（NT$ 281.8）並連續 2 個交易日守住」才視為進場條件成立，在 NT$ 279.0~286.0 區間分批進場。",
+     "stop": 260.0,
+     "stopPct": -8.0,
+     "target1": 315.5,
+     "target1Pct": 11.7,
+     "target1Basis": "MA60 季線 NT$ 315.5 —— 這是上方第一道壓力，先在此停利一半",
+     "target2": 357.9,
+     "target2Pct": 26.7,
+     "rr": 1.46,
+     "rrWarning": true,
+     "tightResistance": null,
+     "atr": 14.64,
+     "atrPct": 5.18,
+     "volatile": true,
+     "holdDaysMin": 6,
+     "holdDaysMax": 13,
+     "reviewBy": "2026-12-15",
+     "needsConfirm": true,
+     "exitRules": [
+      "收盤跌破停損價 NT$ 260.0 → 當日或隔日開盤無條件出場，不等反彈。",
+      "觸及第一目標 NT$ 315.5 → 先減碼一半，剩餘改用 MA20 當移動停利（跌破就走）。",
+      "觸及第二目標 NT$ 357.9 → 全部了結，不留倉過高位階。",
+      "連續 2 個交易日收盤跌破 MA20（目前 NT$ 281.8）→ 趨勢條件已失效，減碼。",
+      "MACD 柱狀體由正翻負 → 動能轉空，減碼。",
+      "外資連 3 個交易日賣超 → 籌碼條件失效，減碼。",
+      "持有超過 13 個交易日（約至 2026-12-15）仍未觸及第一目標 → 資金效率不佳，換股處理。"
+     ]
+    }
+   },
+   "forecast": {
+    "sigmaDaily": 4.11,
+    "sigma20": 18.4,
+    "band68Low": 226.8,
+    "band68High": 329.2,
+    "band90Low": 193.8,
+    "band90High": 362.2,
+    "note": "以近 20 日實際日波動度年化推算的統計區間（68% / 90% 信賴區間），代表「若波動型態不變」的合理震盪範圍，不是方向預測，也不保證不會超出。"
+   },
+   "events": [],
+   "news": [
+    {
+     "title": "廣達（2382）佈局美國兩地 AI 伺服器產能，砸 3.67 億美元自建微電網",
+     "link": "https://abmedia.io/quanta-bloom-fuel-cell",
+     "date": "2026-11-26 03:13:44",
+     "sources": [
+      "鏈新聞 ABMedia"
+     ]
+    },
+    {
+     "title": "AI伺服器代工｜同樣出貨一櫃，為何盈餘預估會變？從廣達與鴻海的寄售模式看起",
+     "link": "https://uanalyze.com.tw/articles/2476361421",
+     "date": "2026-11-26 02:01:29",
+     "sources": [
+      "優分析 UAnalyze"
+     ]
+    },
+    {
+     "title": "廣達、緯創跌深能撿便宜？戴爾AI訂單飆破4兆元 5家投顧揭估值：這檔本益比不到5倍",
+     "link": "https://wantrich.chinatimes.com/news/20261126900008-420101",
+     "date": "2026-11-25 22:47:52",
+     "sources": [
+      "旺得富理財網"
+     ]
+    },
+    {
+     "title": "廣達、緯創跌深能撿便宜？戴爾AI訂單飆破4兆元5家投顧揭估值：這檔本益比不到5倍 - 上市櫃",
+     "link": "https://wantrich.chinatimes.com/news/20261126900008-420101",
+     "date": "2026-11-25 22:47:52",
+     "sources": [
+      "旺得富理財網"
+     ]
+    },
+    {
+     "title": "廣達(2382)砸3.67億美元買燃料電池微電網 供電布局由加州擴至田納西州",
+     "link": "https://uanalyze.com.tw/articles/6069061244",
+     "date": "2026-11-25 08:13:23",
+     "sources": [
+      "優分析 UAnalyze"
+     ]
+    }
+   ],
+   "rs20": 1.11
+  },
+  {
+   "id": "2376",
+   "name": "技嘉",
+   "fullName": "技嘉科技股份有限公司",
+   "subGroup": "odm",
+   "subGroupName": "AI伺服器整機與系統代工",
+   "isLeader": false,
+   "leaderRole": "企業端與二線CSP AI伺服器爆發黑馬",
+   "description": "早期以主機板與顯示卡聞名，近年藉由子公司技鋼科技(Giga Computing)大展身手。以極高客製化彈性與熱管理技術，快速滿足歐美二線Tier-2 CSP、科研機構及企業生成式AI私有雲訂單。",
+   "date": "2026-11-27",
+   "close": 273.5,
+   "pct": 0.0,
+   "volume": 5754258,
+   "financials": {
+    "trailingEPS": 15.2,
+    "q3Revenue": "704 億元",
+    "grossMargin": "11.1%",
+    "operatingMargin": "5.1%",
+    "roe": "23.4%",
+    "dividendYield": "3.3%"
+   },
+   "ind": {
+    "date": "2026-11-27",
+    "close": 273.5,
+    "prevClose": 273.5,
+    "pct": 0.0,
+    "volume": 5754258.0,
+    "ma5": 267.8,
+    "ma10": 267.55,
+    "ma20": 288.5,
+    "ma60": 334.76,
+    "ma20Slope": -20.45,
+    "rsi14": 35.71,
+    "macd": -20.06,
+    "macdSignal": -20.8,
+    "macdHist": 0.74,
+    "macdHistPrev": -0.43,
+    "kdK": 52.63,
+    "kdD": 36.92,
+    "atr14": 16.04,
+    "atrPct": 5.86,
+    "bias20": -5.2,
+    "volRatio": 0.71,
+    "avgVol20": 8048457,
+    "high60": 388.5,
+    "low60": 248.0,
+    "low10": 248.0,
+    "pricePos60": 0.18,
+    "ret5": 10.28,
+    "ret20": -18.6,
+    "ret60": -23.6,
+    "bars": 60
+   },
+   "chips": {
+    "date": "2026-11-30",
+    "foreign1": 352,
+    "foreign5": 312,
+    "foreign20": -7957,
+    "trust1": -1440,
+    "trust5": -3927,
+    "trust20": -2687,
+    "dealer1": -311,
+    "dealer5": 131,
+    "dealer20": 3438,
+    "total1": -1399,
+    "total5": -3484,
+    "total20": -7206,
+    "foreignRatio": 25.24,
+    "foreignRatioChg20": 3.06,
+    "foreignStreak": 1,
+    "trustStreak": -9,
+    "foreignAbsAvg20": 1111.2,
+    "shareholdingLast": {
+     "date": "2026-11-27",
+     "foreignRatio": 25.24
+    }
+   },
+   "score": {
+    "total": 38.0,
+    "trend": 15,
+    "momentum": 81,
+    "chips": 50,
+    "strength": 0,
+    "key": "weak",
+    "label": "中性偏弱",
+    "action": "減碼或暫避"
+   },
+   "reasons": [
+    {
+     "tone": "bear",
+     "text": "收盤跌破 MA20 月線",
+     "weight": 25,
+     "facet": "趨勢"
+    },
+    {
+     "tone": "bear",
+     "text": "MA5 跌破 MA20（短空排列）",
+     "weight": 20,
+     "facet": "趨勢"
+    },
+    {
+     "tone": "bear",
+     "text": "MA20 近 5 日向下（月線下彎）",
+     "weight": 20,
+     "facet": "趨勢"
+    },
+    {
+     "tone": "bear",
+     "text": "收盤跌破 MA60 季線",
+     "weight": 20,
+     "facet": "趨勢"
+    },
+    {
+     "tone": "bull",
+     "text": "MA5 在 MA10 之上",
+     "weight": 15,
+     "facet": "趨勢"
+    },
+    {
+     "tone": "bull",
+     "text": "MACD 柱狀體為正（多方動能）",
+     "weight": 25,
+     "facet": "動能"
+    },
+    {
+     "tone": "bull",
+     "text": "MACD 柱狀體放大（動能增強）",
+     "weight": 15,
+     "facet": "動能"
+    },
+    {
+     "tone": "bear",
+     "text": "RSI 36 偏弱",
+     "weight": 25,
+     "facet": "動能"
+    },
+    {
+     "tone": "bull",
+     "text": "KD 多方交叉（K 53 / D 37）",
+     "weight": 20,
+     "facet": "動能"
+    },
+    {
+     "tone": "bull",
+     "text": "近 5 日報酬 +10.3%",
+     "weight": 15,
+     "facet": "動能"
+    },
+    {
+     "tone": "bull",
+     "text": "外資近 5 日買超 312 張",
+     "weight": 25,
+     "facet": "籌碼"
+    },
+    {
+     "tone": "bear",
+     "text": "投信近 5 日賣超 3,927 張",
+     "weight": 20,
+     "facet": "籌碼"
+    },
+    {
+     "tone": "bear",
+     "text": "三大法人近 20 日合計賣超 7,206 張",
+     "weight": 20,
+     "facet": "籌碼"
+    },
+    {
+     "tone": "bull",
+     "text": "外資持股比 20 日增加 +3.06 個百分點",
+     "weight": 15,
+     "facet": "籌碼"
+    },
+    {
+     "tone": "bull",
+     "text": "外資最新交易日買超 352 張",
+     "weight": 10,
+     "facet": "籌碼"
+    },
+    {
+     "tone": "bear",
+     "text": "投信連 9 日賣超",
+     "weight": 10,
+     "facet": "籌碼"
+    },
+    {
+     "tone": "bear",
+     "text": "近 20 日輸類股指數 -4.9 個百分點",
+     "weight": 40,
+     "facet": "相對強度"
+    },
+    {
+     "tone": "bear",
+     "text": "股價位於 60 日區間 18% 低檔",
+     "weight": 30,
+     "facet": "相對強度"
+    },
+    {
+     "tone": "bear",
+     "text": "近 20 日報酬 -18.6%",
+     "weight": 20,
+     "facet": "相對強度"
+    },
+    {
+     "tone": "watch",
+     "text": "成交量僅 20 日均量 0.71 倍（量能偏縮）",
+     "weight": 10,
+     "facet": "相對強度"
+    }
+   ],
+   "plans": {
+    "steady": {
+     "profile": "steady",
+     "entryLow": 285.6,
+     "entryHigh": 292.8,
+     "entryMid": 289.2,
+     "trigger": "目前收盤在 MA20 之下，屬於等待訊號轉強的狀態。須等到「收盤站回 MA20（NT$ 288.5）並連續 2 個交易日守住」才視為進場條件成立，在 NT$ 285.6~292.8 區間分批進場。",
+     "stop": 254.5,
+     "stopPct": -12.0,
+     "target1": 321.3,
+     "target1Pct": 11.1,
+     "target1Basis": "進場中值加 2.0 倍 ATR（上方 60 日內無明顯壓力可參考）",
+     "target2": 400.2,
+     "target2Pct": 38.4,
+     "rr": 0.92,
+     "rrWarning": true,
+     "tightResistance": null,
+     "atr": 16.04,
+     "atrPct": 5.55,
      "volatile": true,
      "holdDaysMin": 5,
      "holdDaysMax": 11,
      "reviewBy": "2026-12-12",
-     "needsConfirm": false,
+     "needsConfirm": true,
      "exitRules": [
-      "收盤跌破停損價 NT$ 525.4 → 當日或隔日開盤無條件出場，不等反彈。",
-      "觸及第一目標 NT$ 659.8 → 先減碼一半，剩餘改用 MA20 當移動停利（跌破就走）。",
-      "觸及第二目標 NT$ 762.2 → 全部了結，不留倉過高位階。",
-      "連續 2 個交易日收盤跌破 MA20（目前 NT$ 586.4）→ 趨勢條件已失效，減碼。",
+      "收盤跌破停損價 NT$ 254.5 → 當日或隔日開盤無條件出場，不等反彈。",
+      "觸及第一目標 NT$ 321.3 → 先減碼一半，剩餘改用 MA20 當移動停利（跌破就走）。",
+      "觸及第二目標 NT$ 400.2 → 全部了結，不留倉過高位階。",
+      "連續 2 個交易日收盤跌破 MA20（目前 NT$ 288.5）→ 趨勢條件已失效，減碼。",
       "MACD 柱狀體由正翻負 → 動能轉空，減碼。",
       "外資連 3 個交易日賣超 → 籌碼條件失效，減碼。",
       "持有超過 11 個交易日（約至 2026-12-12）仍未觸及第一目標 → 資金效率不佳，換股處理。"
      ]
     },
-    "aggressive": {
-     "profile": "aggressive",
-     "entryLow": 586.4,
-     "entryHigh": 607.0,
-     "entryMid": 596.7,
-     "trigger": "股價回測 NT$ 586.4~607.0 區間、且回測當日成交量縮小至 20 日均量以下時分批進場；若直接跳空向上不回測，則不追價。",
-     "stop": 536.8,
-     "stopPct": -10.0,
-     "target1": 659.8,
-     "target1Pct": 10.6,
-     "target1Basis": "MA60 季線 NT$ 659.8 —— 這是上方第一道壓力，先在此停利一半",
-     "target2": 762.2,
-     "target2Pct": 27.7,
-     "rr": 1.05,
+    "balanced": {
+     "profile": "balanced",
+     "entryLow": 285.6,
+     "entryHigh": 292.8,
+     "entryMid": 289.2,
+     "trigger": "目前收盤在 MA20 之下，屬於等待訊號轉強的狀態。須等到「收盤站回 MA20（NT$ 288.5）並連續 2 個交易日守住」才視為進場條件成立，在 NT$ 285.6~292.8 區間分批進場。",
+     "stop": 260.0,
+     "stopPct": -10.1,
+     "target1": 324.5,
+     "target1Pct": 12.2,
+     "target1Basis": "進場中值加 2.2 倍 ATR（上方 60 日內無明顯壓力可參考）",
+     "target2": 400.2,
+     "target2Pct": 38.4,
+     "rr": 1.21,
      "rrWarning": true,
      "tightResistance": null,
-     "atr": 38.14,
-     "atrPct": 6.39,
+     "atr": 16.04,
+     "atrPct": 5.55,
      "volatile": true,
-     "holdDaysMin": 5,
-     "holdDaysMax": 11,
-     "reviewBy": "2026-12-12",
-     "needsConfirm": false,
+     "holdDaysMin": 6,
+     "holdDaysMax": 13,
+     "reviewBy": "2026-12-15",
+     "needsConfirm": true,
      "exitRules": [
-      "收盤跌破停損價 NT$ 536.8 → 當日或隔日開盤無條件出場，不等反彈。",
-      "觸及第一目標 NT$ 659.8 → 先減碼一半，剩餘改用 MA20 當移動停利（跌破就走）。",
-      "觸及第二目標 NT$ 762.2 → 全部了結，不留倉過高位階。",
-      "連續 2 個交易日收盤跌破 MA20（目前 NT$ 586.4）→ 趨勢條件已失效，減碼。",
+      "收盤跌破停損價 NT$ 260.0 → 當日或隔日開盤無條件出場，不等反彈。",
+      "觸及第一目標 NT$ 324.5 → 先減碼一半，剩餘改用 MA20 當移動停利（跌破就走）。",
+      "觸及第二目標 NT$ 400.2 → 全部了結，不留倉過高位階。",
+      "連續 2 個交易日收盤跌破 MA20（目前 NT$ 288.5）→ 趨勢條件已失效，減碼。",
       "MACD 柱狀體由正翻負 → 動能轉空，減碼。",
       "外資連 3 個交易日賣超 → 籌碼條件失效，減碼。",
-      "持有超過 11 個交易日（約至 2026-12-12）仍未觸及第一目標 → 資金效率不佳，換股處理。"
+      "持有超過 13 個交易日（約至 2026-12-15）仍未觸及第一目標 → 資金效率不佳，換股處理。"
+     ]
+    },
+    "aggressive": {
+     "profile": "aggressive",
+     "entryLow": 285.6,
+     "entryHigh": 292.8,
+     "entryMid": 289.2,
+     "trigger": "目前收盤在 MA20 之下，屬於等待訊號轉強的狀態。須等到「收盤站回 MA20（NT$ 288.5）並連續 2 個交易日守住」才視為進場條件成立，在 NT$ 285.6~292.8 區間分批進場。",
+     "stop": 264.8,
+     "stopPct": -8.5,
+     "target1": 329.3,
+     "target1Pct": 13.9,
+     "target1Basis": "進場中值加 2.5 倍 ATR（上方 60 日內無明顯壓力可參考）",
+     "target2": 400.2,
+     "target2Pct": 38.4,
+     "rr": 1.64,
+     "rrWarning": false,
+     "tightResistance": null,
+     "atr": 16.04,
+     "atrPct": 5.55,
+     "volatile": true,
+     "holdDaysMin": 7,
+     "holdDaysMax": 15,
+     "reviewBy": "2026-12-18",
+     "needsConfirm": true,
+     "exitRules": [
+      "收盤跌破停損價 NT$ 264.8 → 當日或隔日開盤無條件出場，不等反彈。",
+      "觸及第一目標 NT$ 329.3 → 先減碼一半，剩餘改用 MA20 當移動停利（跌破就走）。",
+      "觸及第二目標 NT$ 400.2 → 全部了結，不留倉過高位階。",
+      "連續 2 個交易日收盤跌破 MA20（目前 NT$ 288.5）→ 趨勢條件已失效，減碼。",
+      "MACD 柱狀體由正翻負 → 動能轉空，減碼。",
+      "外資連 3 個交易日賣超 → 籌碼條件失效，減碼。",
+      "持有超過 15 個交易日（約至 2026-12-18）仍未觸及第一目標 → 資金效率不佳，換股處理。"
      ]
     }
    },
    "forecast": {
-    "sigmaDaily": 4.99,
-    "sigma20": 22.3,
-    "band68Low": 467.0,
-    "band68High": 735.0,
-    "band90Low": 380.5,
-    "band90High": 821.5,
+    "sigmaDaily": 4.01,
+    "sigma20": 17.94,
+    "band68Low": 224.4,
+    "band68High": 322.6,
+    "band90Low": 192.8,
+    "band90High": 354.2,
     "note": "以近 20 日實際日波動度年化推算的統計區間（68% / 90% 信賴區間），代表「若波動型態不變」的合理震盪範圍，不是方向預測，也不保證不會超出。"
    },
    "events": [
     {
      "severity": "medium",
      "direction": "bullish",
-     "title": "今日正面消息",
-     "detail": "排除漲價因素，研華明年營收仍看增逾兩成- 新聞"
+     "title": "MACD 翻多（柱狀體由負轉正）",
+     "detail": "中期動能由空轉多，常是波段起漲的早期訊號，但需搭配均線與籌碼確認。"
     }
    ],
    "news": [
     {
-     "title": "【12:09 即時新聞】研華(2395)盤中走強，法人與主力同步偏多布局",
-     "link": "https://cmnews.com.tw/article/cmoneyairesearcher-67f90ad8-ea18-11f1-aaf3-0f4c5cc7fa99",
-     "date": "2026-11-27 04:09:56",
+     "title": "2376 技嘉 - 技嘉捲輝達GB300流入中國疑雲公司高喊「我們也是受害者」 - 股市爆料同學會",
+     "link": "https://www.cmoney.tw/forum/article/190259976",
+     "date": "2026-11-30 07:39:28",
+     "sources": [
+      "CMoney"
+     ]
+    },
+    {
+     "title": "技嘉捲輝達GB300流入中國疑雲 公司高喊「我們也是受害者」",
+     "link": "https://money.udn.com/money/story/5612/9910982",
+     "date": "2026-11-30 07:19:00",
+     "sources": [
+      "經濟日報",
+      "聚財網"
+     ]
+    },
+    {
+     "title": "2376 技嘉 - 💬技嘉捲入疑雲，股價獨垂淚！浩鼎、鼎晉同步停牌，重大訊息待... - 股市爆料同學會",
+     "link": "https://www.cmoney.tw/forum/article/190253435",
+     "date": "2026-11-30 06:58:54",
+     "sources": [
+      "CMoney"
+     ]
+    },
+    {
+     "title": "2376 技嘉 - 11-12月營收? - 股市爆料同學會",
+     "link": "https://www.cmoney.tw/forum/article/190243977",
+     "date": "2026-11-30 05:42:03",
+     "sources": [
+      "CMoney"
+     ]
+    },
+    {
+     "title": "技嘉捲輝達GB300流中疑雲 記者會喊「我們也是受害者」",
+     "link": "https://www.teepr.com/1960690/teepr/%E6%8A%80%E5%98%89%E6%8D%B2%E8%BC%9D%E9%81%94gb300%E4%BC%BA%E6%9C%8D%E5%99%A8%E6%B5%81%E4%B8%AD%E7%96%91%E9%9B%B2%EF%BC%81%E6%80%A5%E9%96%8B%E8%A8%98%E8%80%85%E6%9C%83%E5%96%8A%E3%80%8C%E6%88%91/",
+     "date": "2026-11-30 05:10:21",
+     "sources": [
+      "TEEPR 亮新聞"
+     ]
+    }
+   ],
+   "rs20": -4.91
+  },
+  {
+   "id": "8210",
+   "name": "勤誠",
+   "fullName": "勤誠興業股份有限公司",
+   "subGroup": "components",
+   "subGroupName": "關鍵零組件與水冷散熱",
+   "isLeader": false,
+   "leaderRole": "全球雲端伺服器機殼與機構件龍頭",
+   "description": "專注於伺服器機殼研發與製造逾40年，全球伺服器機殼市占率第一。從1U/2U/4U標準機箱到GB200龐大的整機櫃機構件，為北美CSP客製化機箱的首選合作夥伴。",
+   "date": "2026-11-27",
+   "close": 474.0,
+   "pct": -1.76,
+   "volume": 949886,
+   "financials": {
+    "trailingEPS": 14.5,
+    "q3Revenue": "42.8 億元",
+    "grossMargin": "25.6%",
+    "operatingMargin": "15.2%",
+    "roe": "28.1%",
+    "dividendYield": "3.1%"
+   },
+   "ind": {
+    "date": "2026-11-27",
+    "close": 474.0,
+    "prevClose": 482.5,
+    "pct": -1.76,
+    "volume": 949886.0,
+    "ma5": 460.9,
+    "ma10": 477.35,
+    "ma20": 542.48,
+    "ma60": 760.84,
+    "ma20Slope": -74.38,
+    "rsi14": 37.28,
+    "macd": -80.95,
+    "macdSignal": -83.11,
+    "macdHist": 2.16,
+    "macdHistPrev": -1.03,
+    "kdK": 39.51,
+    "kdD": 28.42,
+    "atr14": 45.0,
+    "atrPct": 9.49,
+    "bias20": -12.62,
+    "volRatio": 0.47,
+    "avgVol20": 2035706,
+    "high60": 990.0,
+    "low60": 424.0,
+    "low10": 424.0,
+    "pricePos60": 0.09,
+    "ret5": 11.79,
+    "ret20": -33.8,
+    "ret60": -51.08,
+    "bars": 60
+   },
+   "chips": {
+    "date": "2026-11-30",
+    "foreign1": 47,
+    "foreign5": -162,
+    "foreign20": 1092,
+    "trust1": 0,
+    "trust5": 47,
+    "trust20": 512,
+    "dealer1": 0,
+    "dealer5": 4,
+    "dealer20": -23,
+    "total1": 47,
+    "total5": -111,
+    "total20": 1581,
+    "foreignRatio": 6.8,
+    "foreignRatioChg20": 1.28,
+    "foreignStreak": 1,
+    "trustStreak": 0,
+    "foreignAbsAvg20": 318.6,
+    "shareholdingLast": {
+     "date": "2026-11-27",
+     "foreignRatio": 6.8
+    }
+   },
+   "score": {
+    "total": 36.5,
+    "trend": 0,
+    "momentum": 81,
+    "chips": 65,
+    "strength": 0,
+    "key": "weak",
+    "label": "中性偏弱",
+    "action": "減碼或暫避"
+   },
+   "reasons": [
+    {
+     "tone": "bear",
+     "text": "收盤跌破 MA20 月線",
+     "weight": 25,
+     "facet": "趨勢"
+    },
+    {
+     "tone": "bear",
+     "text": "MA5 跌破 MA20（短空排列）",
+     "weight": 20,
+     "facet": "趨勢"
+    },
+    {
+     "tone": "bear",
+     "text": "MA20 近 5 日向下（月線下彎）",
+     "weight": 20,
+     "facet": "趨勢"
+    },
+    {
+     "tone": "bear",
+     "text": "收盤跌破 MA60 季線",
+     "weight": 20,
+     "facet": "趨勢"
+    },
+    {
+     "tone": "bull",
+     "text": "MACD 柱狀體為正（多方動能）",
+     "weight": 25,
+     "facet": "動能"
+    },
+    {
+     "tone": "bull",
+     "text": "MACD 柱狀體放大（動能增強）",
+     "weight": 15,
+     "facet": "動能"
+    },
+    {
+     "tone": "bear",
+     "text": "RSI 37 偏弱",
+     "weight": 25,
+     "facet": "動能"
+    },
+    {
+     "tone": "bull",
+     "text": "KD 多方交叉（K 40 / D 28）",
+     "weight": 20,
+     "facet": "動能"
+    },
+    {
+     "tone": "bull",
+     "text": "近 5 日報酬 +11.8%",
+     "weight": 15,
+     "facet": "動能"
+    },
+    {
+     "tone": "bear",
+     "text": "外資近 5 日賣超 162 張",
+     "weight": 25,
+     "facet": "籌碼"
+    },
+    {
+     "tone": "bull",
+     "text": "投信近 5 日買超 47 張",
+     "weight": 20,
+     "facet": "籌碼"
+    },
+    {
+     "tone": "bull",
+     "text": "三大法人近 20 日合計買超 1,581 張",
+     "weight": 20,
+     "facet": "籌碼"
+    },
+    {
+     "tone": "bull",
+     "text": "外資持股比 20 日增加 +1.28 個百分點",
+     "weight": 15,
+     "facet": "籌碼"
+    },
+    {
+     "tone": "bull",
+     "text": "外資最新交易日買超 47 張",
+     "weight": 10,
+     "facet": "籌碼"
+    },
+    {
+     "tone": "bear",
+     "text": "近 20 日輸類股指數 -20.1 個百分點",
+     "weight": 40,
+     "facet": "相對強度"
+    },
+    {
+     "tone": "bear",
+     "text": "股價位於 60 日區間 9% 低檔",
+     "weight": 30,
+     "facet": "相對強度"
+    },
+    {
+     "tone": "bear",
+     "text": "近 20 日報酬 -33.8%",
+     "weight": 20,
+     "facet": "相對強度"
+    },
+    {
+     "tone": "watch",
+     "text": "成交量僅 20 日均量 0.47 倍（量能偏縮）",
+     "weight": 10,
+     "facet": "相對強度"
+    }
+   ],
+   "plans": {
+    "steady": {
+     "profile": "steady",
+     "entryLow": 537.1,
+     "entryHigh": 550.6,
+     "entryMid": 543.8,
+     "trigger": "目前收盤在 MA20 之下，屬於等待訊號轉強的狀態。須等到「收盤站回 MA20（NT$ 542.5）並連續 2 個交易日守住」才視為進場條件成立，在 NT$ 537.1~550.6 區間分批進場。",
+     "stop": 478.6,
+     "stopPct": -12.0,
+     "target1": 633.8,
+     "target1Pct": 16.5,
+     "target1Basis": "進場中值加 2.0 倍 ATR（上方 60 日內無明顯壓力可參考）",
+     "target2": 1019.7,
+     "target2Pct": 87.5,
+     "rr": 1.38,
+     "rrWarning": true,
+     "tightResistance": null,
+     "atr": 45.0,
+     "atrPct": 8.27,
+     "volatile": true,
+     "holdDaysMin": 5,
+     "holdDaysMax": 11,
+     "reviewBy": "2026-12-12",
+     "needsConfirm": true,
+     "exitRules": [
+      "收盤跌破停損價 NT$ 478.6 → 當日或隔日開盤無條件出場，不等反彈。",
+      "觸及第一目標 NT$ 633.8 → 先減碼一半，剩餘改用 MA20 當移動停利（跌破就走）。",
+      "觸及第二目標 NT$ 1019.7 → 全部了結，不留倉過高位階。",
+      "連續 2 個交易日收盤跌破 MA20（目前 NT$ 542.5）→ 趨勢條件已失效，減碼。",
+      "MACD 柱狀體由正翻負 → 動能轉空，減碼。",
+      "外資連 3 個交易日賣超 → 籌碼條件失效，減碼。",
+      "持有超過 11 個交易日（約至 2026-12-12）仍未觸及第一目標 → 資金效率不佳，換股處理。"
+     ]
+    },
+    "balanced": {
+     "profile": "balanced",
+     "entryLow": 537.1,
+     "entryHigh": 550.6,
+     "entryMid": 543.8,
+     "trigger": "目前收盤在 MA20 之下，屬於等待訊號轉強的狀態。須等到「收盤站回 MA20（NT$ 542.5）並連續 2 個交易日守住」才視為進場條件成立，在 NT$ 537.1~550.6 區間分批進場。",
+     "stop": 478.6,
+     "stopPct": -12.0,
+     "target1": 642.8,
+     "target1Pct": 18.2,
+     "target1Basis": "進場中值加 2.2 倍 ATR（上方 60 日內無明顯壓力可參考）",
+     "target2": 1019.7,
+     "target2Pct": 87.5,
+     "rr": 1.52,
+     "rrWarning": false,
+     "tightResistance": null,
+     "atr": 45.0,
+     "atrPct": 8.27,
+     "volatile": true,
+     "holdDaysMin": 6,
+     "holdDaysMax": 13,
+     "reviewBy": "2026-12-15",
+     "needsConfirm": true,
+     "exitRules": [
+      "收盤跌破停損價 NT$ 478.6 → 當日或隔日開盤無條件出場，不等反彈。",
+      "觸及第一目標 NT$ 642.8 → 先減碼一半，剩餘改用 MA20 當移動停利（跌破就走）。",
+      "觸及第二目標 NT$ 1019.7 → 全部了結，不留倉過高位階。",
+      "連續 2 個交易日收盤跌破 MA20（目前 NT$ 542.5）→ 趨勢條件已失效，減碼。",
+      "MACD 柱狀體由正翻負 → 動能轉空，減碼。",
+      "外資連 3 個交易日賣超 → 籌碼條件失效，減碼。",
+      "持有超過 13 個交易日（約至 2026-12-15）仍未觸及第一目標 → 資金效率不佳，換股處理。"
+     ]
+    },
+    "aggressive": {
+     "profile": "aggressive",
+     "entryLow": 537.1,
+     "entryHigh": 550.6,
+     "entryMid": 543.8,
+     "trigger": "目前收盤在 MA20 之下，屬於等待訊號轉強的狀態。須等到「收盤站回 MA20（NT$ 542.5）並連續 2 個交易日守住」才視為進場條件成立，在 NT$ 537.1~550.6 區間分批進場。",
+     "stop": 478.6,
+     "stopPct": -12.0,
+     "target1": 656.3,
+     "target1Pct": 20.7,
+     "target1Basis": "進場中值加 2.5 倍 ATR（上方 60 日內無明顯壓力可參考）",
+     "target2": 1019.7,
+     "target2Pct": 87.5,
+     "rr": 1.72,
+     "rrWarning": false,
+     "tightResistance": null,
+     "atr": 45.0,
+     "atrPct": 8.27,
+     "volatile": true,
+     "holdDaysMin": 7,
+     "holdDaysMax": 15,
+     "reviewBy": "2026-12-18",
+     "needsConfirm": true,
+     "exitRules": [
+      "收盤跌破停損價 NT$ 478.6 → 當日或隔日開盤無條件出場，不等反彈。",
+      "觸及第一目標 NT$ 656.3 → 先減碼一半，剩餘改用 MA20 當移動停利（跌破就走）。",
+      "觸及第二目標 NT$ 1019.7 → 全部了結，不留倉過高位階。",
+      "連續 2 個交易日收盤跌破 MA20（目前 NT$ 542.5）→ 趨勢條件已失效，減碼。",
+      "MACD 柱狀體由正翻負 → 動能轉空，減碼。",
+      "外資連 3 個交易日賣超 → 籌碼條件失效，減碼。",
+      "持有超過 15 個交易日（約至 2026-12-18）仍未觸及第一目標 → 資金效率不佳，換股處理。"
+     ]
+    }
+   },
+   "forecast": {
+    "sigmaDaily": 6.38,
+    "sigma20": 28.54,
+    "band68Low": 338.7,
+    "band68High": 609.3,
+    "band90Low": 251.5,
+    "band90High": 696.5,
+    "note": "以近 20 日實際日波動度年化推算的統計區間（68% / 90% 信賴區間），代表「若波動型態不變」的合理震盪範圍，不是方向預測，也不保證不會超出。"
+   },
+   "events": [
+    {
+     "severity": "medium",
+     "direction": "bullish",
+     "title": "MACD 翻多（柱狀體由負轉正）",
+     "detail": "中期動能由空轉多，常是波段起漲的早期訊號，但需搭配均線與籌碼確認。"
+    }
+   ],
+   "news": [
+    {
+     "title": "電腦及週邊設備產業鏈／勤誠前三季EPS達29.89元！2027年機櫃營收占比拚兩成",
+     "link": "https://www.technice.com.tw/project/tech-frontline/332275/",
+     "date": "2026-11-26 08:58:12",
+     "sources": [
+      "科技島"
+     ]
+    },
+    {
+     "title": "盤中速報 - 勤誠(8210)股價拉至漲停，漲停價482.5元，成交649張",
+     "link": "https://www.tradingview.com/news/cnyes:cbda6c99eacdf:0/",
+     "date": "2026-11-26 04:29:00",
+     "sources": [
+      "TradingView"
+     ]
+    },
+    {
+     "title": "【12:14 即時新聞】勤誠(8210)盤中走強，AI伺服器機殼題材再受關注",
+     "link": "https://cmnews.com.tw/article/cmoneyairesearcher-ef8d56cd-e94f-11f1-8cec-3fb3b2e811d2",
+     "date": "2026-11-26 04:14:55",
      "sources": [
       "CMoney投資網誌"
      ]
     },
     {
-     "title": "排除漲價因素，研華明年營收仍看增逾兩成- 新聞",
-     "link": "https://www.moneydj.com/kmdj/news/newsviewer.aspx?a=0d0ecf16-0b6e-4ea4-97e7-99e013959dfc",
-     "date": "2026-11-27 01:21:00",
+     "title": "勤誠(8210) 個股概覽 | 個股 - 股市",
+     "link": "https://www.cmoney.tw/finance/8210",
+     "date": "2026-11-25 18:36:38",
      "sources": [
-      "MoneyDJ"
+      "CMoney"
      ]
     },
     {
-     "title": "研華 (2395) - 半導體設備、資料中心建置、自動化相關需求強勁；2026-2027獲利勁揚｜豐雲學堂2026 年 11 月",
-     "link": "https://www.sinotrade.com.tw/richclub/StockNavigator/%E7%A0%94%E8%8F%AF--2395----%E5%8D%8A%E5%B0%8E%E9%AB%94%E8%A8%AD%E5%82%99-%E8%B3%87%E6%96%99%E4%B8%AD%E5%BF%83%E5%BB%BA%E7%BD%AE-%E8%87%AA%E5%8B%95%E5%8C%96%E7%9B%B8%E9%97%9C%E9%9C%80%E6%B1%82%E5%BC%B7%E5%8B%81-2026-2027%E7%8D%B2%E5%88%A9%E5%8B%81%E6%8F%9A-6b0781a7e03d63013dbeb743",
-     "date": "2026-11-26 01:32:56",
+     "title": "勤誠（8210）外資連買投信停損－熱門話題｜股市爆料同學會",
+     "link": "https://mobile.cmoney.tw/forum/stock/8210?s=revenue&trending=4",
+     "date": "2026-11-24 21:04:51",
      "sources": [
-      "永豐金證券"
-     ]
-    },
-    {
-     "title": "工業AI邁向規模化應用 研華三大布局搶商機",
-     "link": "https://stock.ltn.com.tw/article/cfwtkwb948s0",
-     "date": "2026-11-25 11:54:10",
-     "sources": [
-      "自由時報",
-      "自由財經"
-     ]
-    },
-    {
-     "title": "個股：研華(2395)參展德國紐倫堡SPS 2026，攜手生態系加速工業AI落地",
-     "link": "https://ww2.money-link.com.tw/RealtimeNews/NewsContent.aspx?SN=2449865002&PU=0010",
-     "date": "2026-11-25 08:38:00",
-     "sources": [
-      "富聯網"
+      "CMoney"
      ]
     }
    ],
-   "rs20": 2.07
+   "rs20": -20.11
   },
   {
    "id": "2059",
@@ -1266,14 +2722,12 @@
    "pct": -1.82,
    "volume": 1035089,
    "financials": {
-    "trailingEPS": 270.63,
-    "q3Revenue": "173 億元",
-    "grossMargin": "88.2%",
-    "operatingMargin": "82.86%",
-    "netMargin": "67.48%",
-    "roe": "56.7%",
-    "dividendYield": "0.7%",
-    "reportQuarter": "26Q3"
+    "trailingEPS": 62.8,
+    "q3Revenue": "28.5 億元",
+    "grossMargin": "68.2%",
+    "operatingMargin": "57.1%",
+    "roe": "29.8%",
+    "dividendYield": "2.8%"
    },
    "ind": {
     "date": "2026-11-27",
@@ -1308,34 +2762,34 @@
     "bars": 60
    },
    "chips": {
-    "date": "2026-11-27",
-    "foreign1": -213,
-    "foreign5": -900,
-    "foreign20": -837,
-    "trust1": 87,
-    "trust5": 478,
-    "trust20": 944,
-    "dealer1": -14,
-    "dealer5": -47,
-    "dealer20": 8,
-    "total1": -140,
-    "total5": -469,
-    "total20": 115,
+    "date": "2026-11-30",
+    "foreign1": -183,
+    "foreign5": -1004,
+    "foreign20": -1013,
+    "trust1": 59,
+    "trust5": 475,
+    "trust20": 988,
+    "dealer1": 3,
+    "dealer5": -48,
+    "dealer20": -10,
+    "total1": -121,
+    "total5": -577,
+    "total20": -35,
     "foreignRatio": 21.95,
     "foreignRatioChg20": -0.77,
-    "foreignStreak": -5,
-    "trustStreak": 3,
-    "foreignAbsAvg20": 127.8,
+    "foreignStreak": -6,
+    "trustStreak": 4,
+    "foreignAbsAvg20": 136.7,
     "shareholdingLast": {
      "date": "2026-11-27",
      "foreignRatio": 21.95
     }
    },
    "score": {
-    "total": 41.0,
+    "total": 36.0,
     "trend": 15,
     "momentum": 87,
-    "chips": 50,
+    "chips": 30,
     "strength": 10,
     "key": "weak",
     "label": "中性偏弱",
@@ -1404,19 +2858,19 @@
     },
     {
      "tone": "bear",
-     "text": "外資近 5 日賣超 900 張",
+     "text": "外資近 5 日賣超 1,004 張",
      "weight": 25,
      "facet": "籌碼"
     },
     {
      "tone": "bull",
-     "text": "投信近 5 日買超 478 張",
+     "text": "投信近 5 日買超 475 張",
      "weight": 20,
      "facet": "籌碼"
     },
     {
-     "tone": "bull",
-     "text": "三大法人近 20 日合計買超 115 張",
+     "tone": "bear",
+     "text": "三大法人近 20 日合計賣超 35 張",
      "weight": 20,
      "facet": "籌碼"
     },
@@ -1428,7 +2882,7 @@
     },
     {
      "tone": "bull",
-     "text": "投信連 3 日買超",
+     "text": "投信連 4 日買超",
      "weight": 10,
      "facet": "籌碼"
     },
@@ -1622,2188 +3076,6 @@
    "rs20": -13.51
   },
   {
-   "id": "3231",
-   "name": "緯創",
-   "fullName": "緯創資通股份有限公司",
-   "subGroup": "odm",
-   "subGroupName": "AI伺服器整機與系統代工",
-   "isLeader": false,
-   "leaderRole": "NVIDIA GPU 運算基板獨家/主力製造商",
-   "description": "全球領先的電子代工大廠，近年大舉處分iPhone組裝廠，全面轉型進軍AI伺服器。掌握技術門檻最高的NVIDIA GPU基板(Baseboard/OAM)，為全球AI算力不可或缺的基石。",
-   "date": "2026-11-27",
-   "close": 162.0,
-   "pct": -2.99,
-   "volume": 19902991,
-   "financials": {
-    "trailingEPS": 16.13,
-    "q3Revenue": "1.15 兆元",
-    "grossMargin": "5.9%",
-    "operatingMargin": "4.24%",
-    "netMargin": "2.83%",
-    "roe": "34.0%",
-    "dividendYield": "3.4%",
-    "reportQuarter": "26Q3"
-   },
-   "ind": {
-    "date": "2026-11-27",
-    "close": 162.0,
-    "prevClose": 167.0,
-    "pct": -2.99,
-    "volume": 19902991.0,
-    "ma5": 158.5,
-    "ma10": 157.35,
-    "ma20": 164.55,
-    "ma60": 179.16,
-    "ma20Slope": -7.72,
-    "rsi14": 46.49,
-    "macd": -6.09,
-    "macdSignal": -6.54,
-    "macdHist": 0.45,
-    "macdHistPrev": -0.0,
-    "kdK": 59.09,
-    "kdD": 43.14,
-    "atr14": 10.21,
-    "atrPct": 6.31,
-    "bias20": -1.55,
-    "volRatio": 0.66,
-    "avgVol20": 30382230,
-    "high60": 198.0,
-    "low60": 147.0,
-    "low10": 147.0,
-    "pricePos60": 0.29,
-    "ret5": 10.2,
-    "ret20": -11.72,
-    "ret60": -8.99,
-    "bars": 60
-   },
-   "chips": {
-    "date": "2026-11-27",
-    "foreign1": 435,
-    "foreign5": -7576,
-    "foreign20": -68485,
-    "trust1": -1517,
-    "trust5": 2598,
-    "trust20": 18044,
-    "dealer1": -3,
-    "dealer5": 2425,
-    "dealer20": 11114,
-    "total1": -1085,
-    "total5": -2553,
-    "total20": -39327,
-    "foreignRatio": 33.4,
-    "foreignRatioChg20": -2.1,
-    "foreignStreak": 1,
-    "trustStreak": -1,
-    "foreignAbsAvg20": 4878.2,
-    "shareholdingLast": {
-     "date": "2026-11-27",
-     "foreignRatio": 33.4
-    }
-   },
-   "score": {
-    "total": 40.5,
-    "trend": 15,
-    "momentum": 87,
-    "chips": 30,
-    "strength": 40,
-    "key": "weak",
-    "label": "中性偏弱",
-    "action": "減碼或暫避"
-   },
-   "reasons": [
-    {
-     "tone": "bear",
-     "text": "收盤跌破 MA20 月線",
-     "weight": 25,
-     "facet": "趨勢"
-    },
-    {
-     "tone": "bear",
-     "text": "MA5 跌破 MA20（短空排列）",
-     "weight": 20,
-     "facet": "趨勢"
-    },
-    {
-     "tone": "bear",
-     "text": "MA20 近 5 日向下（月線下彎）",
-     "weight": 20,
-     "facet": "趨勢"
-    },
-    {
-     "tone": "bear",
-     "text": "收盤跌破 MA60 季線",
-     "weight": 20,
-     "facet": "趨勢"
-    },
-    {
-     "tone": "bull",
-     "text": "MA5 在 MA10 之上",
-     "weight": 15,
-     "facet": "趨勢"
-    },
-    {
-     "tone": "bull",
-     "text": "MACD 柱狀體為正（多方動能）",
-     "weight": 25,
-     "facet": "動能"
-    },
-    {
-     "tone": "bull",
-     "text": "MACD 柱狀體放大（動能增強）",
-     "weight": 15,
-     "facet": "動能"
-    },
-    {
-     "tone": "watch",
-     "text": "RSI 46 位於多空分界，方向未明",
-     "weight": 25,
-     "facet": "動能"
-    },
-    {
-     "tone": "bull",
-     "text": "KD 多方交叉（K 59 / D 43）",
-     "weight": 20,
-     "facet": "動能"
-    },
-    {
-     "tone": "bull",
-     "text": "近 5 日報酬 +10.2%",
-     "weight": 15,
-     "facet": "動能"
-    },
-    {
-     "tone": "bear",
-     "text": "外資近 5 日賣超 7,576 張",
-     "weight": 25,
-     "facet": "籌碼"
-    },
-    {
-     "tone": "bull",
-     "text": "投信近 5 日買超 2,598 張",
-     "weight": 20,
-     "facet": "籌碼"
-    },
-    {
-     "tone": "bear",
-     "text": "三大法人近 20 日合計賣超 39,327 張",
-     "weight": 20,
-     "facet": "籌碼"
-    },
-    {
-     "tone": "bear",
-     "text": "外資持股比 20 日減少 -2.10 個百分點",
-     "weight": 15,
-     "facet": "籌碼"
-    },
-    {
-     "tone": "bull",
-     "text": "外資最新交易日買超 435 張",
-     "weight": 10,
-     "facet": "籌碼"
-    },
-    {
-     "tone": "bull",
-     "text": "近 20 日贏類股指數 +2.0 個百分點",
-     "weight": 40,
-     "facet": "相對強度"
-    },
-    {
-     "tone": "bear",
-     "text": "股價位於 60 日區間 29% 低檔",
-     "weight": 30,
-     "facet": "相對強度"
-    },
-    {
-     "tone": "bear",
-     "text": "近 20 日報酬 -11.7%",
-     "weight": 20,
-     "facet": "相對強度"
-    },
-    {
-     "tone": "watch",
-     "text": "成交量僅 20 日均量 0.66 倍（量能偏縮）",
-     "weight": 10,
-     "facet": "相對強度"
-    }
-   ],
-   "plans": {
-    "steady": {
-     "profile": "steady",
-     "entryLow": 162.9,
-     "entryHigh": 167.0,
-     "entryMid": 165.0,
-     "trigger": "目前收盤在 MA20 之下，屬於等待訊號轉強的狀態。須等到「收盤站回 MA20（NT$ 164.6）並連續 2 個交易日守住」才視為進場條件成立，在 NT$ 162.9~167.0 區間分批進場。",
-     "stop": 145.2,
-     "stopPct": -12.0,
-     "target1": 179.2,
-     "target1Pct": 8.6,
-     "target1Basis": "MA60 季線 NT$ 179.2 —— 這是上方第一道壓力，先在此停利一半",
-     "target2": 203.9,
-     "target2Pct": 23.6,
-     "rr": 0.72,
-     "rrWarning": true,
-     "tightResistance": null,
-     "atr": 10.21,
-     "atrPct": 6.19,
-     "volatile": true,
-     "holdDaysMin": 4,
-     "holdDaysMax": 9,
-     "reviewBy": "2026-12-10",
-     "needsConfirm": true,
-     "exitRules": [
-      "收盤跌破停損價 NT$ 145.2 → 當日或隔日開盤無條件出場，不等反彈。",
-      "觸及第一目標 NT$ 179.2 → 先減碼一半，剩餘改用 MA20 當移動停利（跌破就走）。",
-      "觸及第二目標 NT$ 203.9 → 全部了結，不留倉過高位階。",
-      "連續 2 個交易日收盤跌破 MA20（目前 NT$ 164.6）→ 趨勢條件已失效，減碼。",
-      "MACD 柱狀體由正翻負 → 動能轉空，減碼。",
-      "外資連 3 個交易日賣超 → 籌碼條件失效，減碼。",
-      "持有超過 9 個交易日（約至 2026-12-10）仍未觸及第一目標 → 資金效率不佳，換股處理。"
-     ]
-    },
-    "balanced": {
-     "profile": "balanced",
-     "entryLow": 162.9,
-     "entryHigh": 167.0,
-     "entryMid": 165.0,
-     "trigger": "目前收盤在 MA20 之下，屬於等待訊號轉強的狀態。須等到「收盤站回 MA20（NT$ 164.6）並連續 2 個交易日守住」才視為進場條件成立，在 NT$ 162.9~167.0 區間分批進場。",
-     "stop": 146.6,
-     "stopPct": -11.1,
-     "target1": 179.2,
-     "target1Pct": 8.6,
-     "target1Basis": "MA60 季線 NT$ 179.2 —— 這是上方第一道壓力，先在此停利一半",
-     "target2": 203.9,
-     "target2Pct": 23.6,
-     "rr": 0.77,
-     "rrWarning": true,
-     "tightResistance": null,
-     "atr": 10.21,
-     "atrPct": 6.19,
-     "volatile": true,
-     "holdDaysMin": 4,
-     "holdDaysMax": 9,
-     "reviewBy": "2026-12-10",
-     "needsConfirm": true,
-     "exitRules": [
-      "收盤跌破停損價 NT$ 146.6 → 當日或隔日開盤無條件出場，不等反彈。",
-      "觸及第一目標 NT$ 179.2 → 先減碼一半，剩餘改用 MA20 當移動停利（跌破就走）。",
-      "觸及第二目標 NT$ 203.9 → 全部了結，不留倉過高位階。",
-      "連續 2 個交易日收盤跌破 MA20（目前 NT$ 164.6）→ 趨勢條件已失效，減碼。",
-      "MACD 柱狀體由正翻負 → 動能轉空，減碼。",
-      "外資連 3 個交易日賣超 → 籌碼條件失效，減碼。",
-      "持有超過 9 個交易日（約至 2026-12-10）仍未觸及第一目標 → 資金效率不佳，換股處理。"
-     ]
-    },
-    "aggressive": {
-     "profile": "aggressive",
-     "entryLow": 162.9,
-     "entryHigh": 167.0,
-     "entryMid": 165.0,
-     "trigger": "目前收盤在 MA20 之下，屬於等待訊號轉強的狀態。須等到「收盤站回 MA20（NT$ 164.6）並連續 2 個交易日守住」才視為進場條件成立，在 NT$ 162.9~167.0 區間分批進場。",
-     "stop": 149.6,
-     "stopPct": -9.3,
-     "target1": 179.2,
-     "target1Pct": 8.6,
-     "target1Basis": "MA60 季線 NT$ 179.2 —— 這是上方第一道壓力，先在此停利一半",
-     "target2": 207.8,
-     "target2Pct": 26.0,
-     "rr": 0.93,
-     "rrWarning": true,
-     "tightResistance": null,
-     "atr": 10.21,
-     "atrPct": 6.19,
-     "volatile": true,
-     "holdDaysMin": 4,
-     "holdDaysMax": 9,
-     "reviewBy": "2026-12-10",
-     "needsConfirm": true,
-     "exitRules": [
-      "收盤跌破停損價 NT$ 149.6 → 當日或隔日開盤無條件出場，不等反彈。",
-      "觸及第一目標 NT$ 179.2 → 先減碼一半，剩餘改用 MA20 當移動停利（跌破就走）。",
-      "觸及第二目標 NT$ 207.8 → 全部了結，不留倉過高位階。",
-      "連續 2 個交易日收盤跌破 MA20（目前 NT$ 164.6）→ 趨勢條件已失效，減碼。",
-      "MACD 柱狀體由正翻負 → 動能轉空，減碼。",
-      "外資連 3 個交易日賣超 → 籌碼條件失效，減碼。",
-      "持有超過 9 個交易日（約至 2026-12-10）仍未觸及第一目標 → 資金效率不佳，換股處理。"
-     ]
-    }
-   },
-   "forecast": {
-    "sigmaDaily": 4.84,
-    "sigma20": 21.65,
-    "band68Low": 126.9,
-    "band68High": 197.1,
-    "band90Low": 104.3,
-    "band90High": 219.7,
-    "note": "以近 20 日實際日波動度年化推算的統計區間（68% / 90% 信賴區間），代表「若波動型態不變」的合理震盪範圍，不是方向預測，也不保證不會超出。"
-   },
-   "events": [
-    {
-     "severity": "medium",
-     "direction": "bearish",
-     "title": "今日失守 MA20 月線",
-     "detail": "由月線之上跌到之下，是短線趨勢轉弱的第一個訊號。觀察明日能否立刻收復，連 2 日站不回去就該減碼。"
-    },
-    {
-     "severity": "medium",
-     "direction": "neutral",
-     "title": "今日重要事件消息",
-     "detail": "【即時新聞】緯創(3231)最新營收翻倍，主力大買9千張要轉強了？"
-    }
-   ],
-   "news": [
-    {
-     "title": "瑤池金母最新操作！00981A單日加碼11檔「狂敲緯創、日月光逾4千張」",
-     "link": "http://news.tvbs.com.tw/money/4056880",
-     "date": "2026-11-27 03:39:00",
-     "sources": [
-      "TVBS新聞",
-      "TVBS"
-     ]
-    },
-    {
-     "title": "【即時新聞】美關稅警報解除！緯創拉回整理，這「3檔筆電概念股」大戶積極卡位！",
-     "link": "https://cmnews.com.tw/article/newsyoudeservetoknow-bc53dd7d-ea13-11f1-bfbc-74c92134159f",
-     "date": "2026-11-27 03:36:31",
-     "sources": [
-      "CMoney投資網誌",
-      "CMoney"
-     ]
-    },
-    {
-     "title": "3231 緯創- 昨日漲停沒有賣- 股市爆料同學會",
-     "link": "https://www.cmoney.tw/forum/article/190088493",
-     "date": "2026-11-27 03:32:57",
-     "sources": [
-      "CMoney"
-     ]
-    },
-    {
-     "title": "【即時新聞】緯創(3231)最新營收翻倍，主力大買9千張要轉強了？",
-     "link": "https://cmnews.com.tw/article/newsyoudeservetoknow-f6636dfc-ea0c-11f1-8ac2-0e7fab3ef01e",
-     "date": "2026-11-27 02:48:01",
-     "sources": [
-      "CMoney投資網誌",
-      "CMoney"
-     ]
-    },
-    {
-     "title": "3231 緯創- 緯創押寶台灣版「鋼鐵人」！外骨骼機器人早鳥價約4.5萬元搶攻全球銀髮商機- 股市爆料同學會",
-     "link": "https://www.cmoney.tw/forum/article/190026831",
-     "date": "2026-11-26 11:13:08",
-     "sources": [
-      "CMoney"
-     ]
-    }
-   ],
-   "rs20": 1.97
-  },
-  {
-   "id": "8210",
-   "name": "勤誠",
-   "fullName": "勤誠興業股份有限公司",
-   "subGroup": "components",
-   "subGroupName": "關鍵零組件與水冷散熱",
-   "isLeader": false,
-   "leaderRole": "全球雲端伺服器機殼與機構件龍頭",
-   "description": "專注於伺服器機殼研發與製造逾40年，全球伺服器機殼市占率第一。從1U/2U/4U標準機箱到GB200龐大的整機櫃機構件，為北美CSP客製化機箱的首選合作夥伴。",
-   "date": "2026-11-27",
-   "close": 474.0,
-   "pct": -1.76,
-   "volume": 949886,
-   "financials": {
-    "trailingEPS": 38.5,
-    "q3Revenue": "74 億元",
-    "grossMargin": "25.83%",
-    "operatingMargin": "18.57%",
-    "netMargin": "13.89%",
-    "roe": "36.2%",
-    "dividendYield": "3.0%",
-    "reportQuarter": "26Q3"
-   },
-   "ind": {
-    "date": "2026-11-27",
-    "close": 474.0,
-    "prevClose": 482.5,
-    "pct": -1.76,
-    "volume": 949886.0,
-    "ma5": 460.9,
-    "ma10": 477.35,
-    "ma20": 542.48,
-    "ma60": 760.84,
-    "ma20Slope": -74.38,
-    "rsi14": 37.28,
-    "macd": -80.95,
-    "macdSignal": -83.11,
-    "macdHist": 2.16,
-    "macdHistPrev": -1.03,
-    "kdK": 39.51,
-    "kdD": 28.42,
-    "atr14": 45.0,
-    "atrPct": 9.49,
-    "bias20": -12.62,
-    "volRatio": 0.47,
-    "avgVol20": 2035706,
-    "high60": 990.0,
-    "low60": 424.0,
-    "low10": 424.0,
-    "pricePos60": 0.09,
-    "ret5": 11.79,
-    "ret20": -33.8,
-    "ret60": -51.08,
-    "bars": 60
-   },
-   "chips": {
-    "date": "2026-11-27",
-    "foreign1": -211,
-    "foreign5": 90,
-    "foreign20": 1528,
-    "trust1": 0,
-    "trust5": 47,
-    "trust20": 453,
-    "dealer1": 0,
-    "dealer5": -4,
-    "dealer20": -22,
-    "total1": -211,
-    "total5": 133,
-    "total20": 1959,
-    "foreignRatio": 6.8,
-    "foreignRatioChg20": 1.28,
-    "foreignStreak": -1,
-    "trustStreak": 0,
-    "foreignAbsAvg20": 340.4,
-    "shareholdingLast": {
-     "date": "2026-11-27",
-     "foreignRatio": 6.8
-    }
-   },
-   "score": {
-    "total": 40.2,
-    "trend": 0,
-    "momentum": 81,
-    "chips": 80,
-    "strength": 0,
-    "key": "weak",
-    "label": "中性偏弱",
-    "action": "減碼或暫避"
-   },
-   "reasons": [
-    {
-     "tone": "bear",
-     "text": "收盤跌破 MA20 月線",
-     "weight": 25,
-     "facet": "趨勢"
-    },
-    {
-     "tone": "bear",
-     "text": "MA5 跌破 MA20（短空排列）",
-     "weight": 20,
-     "facet": "趨勢"
-    },
-    {
-     "tone": "bear",
-     "text": "MA20 近 5 日向下（月線下彎）",
-     "weight": 20,
-     "facet": "趨勢"
-    },
-    {
-     "tone": "bear",
-     "text": "收盤跌破 MA60 季線",
-     "weight": 20,
-     "facet": "趨勢"
-    },
-    {
-     "tone": "bull",
-     "text": "MACD 柱狀體為正（多方動能）",
-     "weight": 25,
-     "facet": "動能"
-    },
-    {
-     "tone": "bull",
-     "text": "MACD 柱狀體放大（動能增強）",
-     "weight": 15,
-     "facet": "動能"
-    },
-    {
-     "tone": "bear",
-     "text": "RSI 37 偏弱",
-     "weight": 25,
-     "facet": "動能"
-    },
-    {
-     "tone": "bull",
-     "text": "KD 多方交叉（K 40 / D 28）",
-     "weight": 20,
-     "facet": "動能"
-    },
-    {
-     "tone": "bull",
-     "text": "近 5 日報酬 +11.8%",
-     "weight": 15,
-     "facet": "動能"
-    },
-    {
-     "tone": "bull",
-     "text": "外資近 5 日買超 90 張",
-     "weight": 25,
-     "facet": "籌碼"
-    },
-    {
-     "tone": "bull",
-     "text": "投信近 5 日買超 47 張",
-     "weight": 20,
-     "facet": "籌碼"
-    },
-    {
-     "tone": "bull",
-     "text": "三大法人近 20 日合計買超 1,959 張",
-     "weight": 20,
-     "facet": "籌碼"
-    },
-    {
-     "tone": "bull",
-     "text": "外資持股比 20 日增加 +1.28 個百分點",
-     "weight": 15,
-     "facet": "籌碼"
-    },
-    {
-     "tone": "bear",
-     "text": "近 20 日輸類股指數 -20.1 個百分點",
-     "weight": 40,
-     "facet": "相對強度"
-    },
-    {
-     "tone": "bear",
-     "text": "股價位於 60 日區間 9% 低檔",
-     "weight": 30,
-     "facet": "相對強度"
-    },
-    {
-     "tone": "bear",
-     "text": "近 20 日報酬 -33.8%",
-     "weight": 20,
-     "facet": "相對強度"
-    },
-    {
-     "tone": "watch",
-     "text": "成交量僅 20 日均量 0.47 倍（量能偏縮）",
-     "weight": 10,
-     "facet": "相對強度"
-    }
-   ],
-   "plans": {
-    "steady": {
-     "profile": "steady",
-     "entryLow": 537.1,
-     "entryHigh": 550.6,
-     "entryMid": 543.8,
-     "trigger": "目前收盤在 MA20 之下，屬於等待訊號轉強的狀態。須等到「收盤站回 MA20（NT$ 542.5）並連續 2 個交易日守住」才視為進場條件成立，在 NT$ 537.1~550.6 區間分批進場。",
-     "stop": 478.6,
-     "stopPct": -12.0,
-     "target1": 633.8,
-     "target1Pct": 16.5,
-     "target1Basis": "進場中值加 2.0 倍 ATR（上方 60 日內無明顯壓力可參考）",
-     "target2": 1019.7,
-     "target2Pct": 87.5,
-     "rr": 1.38,
-     "rrWarning": true,
-     "tightResistance": null,
-     "atr": 45.0,
-     "atrPct": 8.27,
-     "volatile": true,
-     "holdDaysMin": 5,
-     "holdDaysMax": 11,
-     "reviewBy": "2026-12-12",
-     "needsConfirm": true,
-     "exitRules": [
-      "收盤跌破停損價 NT$ 478.6 → 當日或隔日開盤無條件出場，不等反彈。",
-      "觸及第一目標 NT$ 633.8 → 先減碼一半，剩餘改用 MA20 當移動停利（跌破就走）。",
-      "觸及第二目標 NT$ 1019.7 → 全部了結，不留倉過高位階。",
-      "連續 2 個交易日收盤跌破 MA20（目前 NT$ 542.5）→ 趨勢條件已失效，減碼。",
-      "MACD 柱狀體由正翻負 → 動能轉空，減碼。",
-      "外資連 3 個交易日賣超 → 籌碼條件失效，減碼。",
-      "持有超過 11 個交易日（約至 2026-12-12）仍未觸及第一目標 → 資金效率不佳，換股處理。"
-     ]
-    },
-    "balanced": {
-     "profile": "balanced",
-     "entryLow": 537.1,
-     "entryHigh": 550.6,
-     "entryMid": 543.8,
-     "trigger": "目前收盤在 MA20 之下，屬於等待訊號轉強的狀態。須等到「收盤站回 MA20（NT$ 542.5）並連續 2 個交易日守住」才視為進場條件成立，在 NT$ 537.1~550.6 區間分批進場。",
-     "stop": 478.6,
-     "stopPct": -12.0,
-     "target1": 642.8,
-     "target1Pct": 18.2,
-     "target1Basis": "進場中值加 2.2 倍 ATR（上方 60 日內無明顯壓力可參考）",
-     "target2": 1019.7,
-     "target2Pct": 87.5,
-     "rr": 1.52,
-     "rrWarning": false,
-     "tightResistance": null,
-     "atr": 45.0,
-     "atrPct": 8.27,
-     "volatile": true,
-     "holdDaysMin": 6,
-     "holdDaysMax": 13,
-     "reviewBy": "2026-12-15",
-     "needsConfirm": true,
-     "exitRules": [
-      "收盤跌破停損價 NT$ 478.6 → 當日或隔日開盤無條件出場，不等反彈。",
-      "觸及第一目標 NT$ 642.8 → 先減碼一半，剩餘改用 MA20 當移動停利（跌破就走）。",
-      "觸及第二目標 NT$ 1019.7 → 全部了結，不留倉過高位階。",
-      "連續 2 個交易日收盤跌破 MA20（目前 NT$ 542.5）→ 趨勢條件已失效，減碼。",
-      "MACD 柱狀體由正翻負 → 動能轉空，減碼。",
-      "外資連 3 個交易日賣超 → 籌碼條件失效，減碼。",
-      "持有超過 13 個交易日（約至 2026-12-15）仍未觸及第一目標 → 資金效率不佳，換股處理。"
-     ]
-    },
-    "aggressive": {
-     "profile": "aggressive",
-     "entryLow": 537.1,
-     "entryHigh": 550.6,
-     "entryMid": 543.8,
-     "trigger": "目前收盤在 MA20 之下，屬於等待訊號轉強的狀態。須等到「收盤站回 MA20（NT$ 542.5）並連續 2 個交易日守住」才視為進場條件成立，在 NT$ 537.1~550.6 區間分批進場。",
-     "stop": 478.6,
-     "stopPct": -12.0,
-     "target1": 656.3,
-     "target1Pct": 20.7,
-     "target1Basis": "進場中值加 2.5 倍 ATR（上方 60 日內無明顯壓力可參考）",
-     "target2": 1019.7,
-     "target2Pct": 87.5,
-     "rr": 1.72,
-     "rrWarning": false,
-     "tightResistance": null,
-     "atr": 45.0,
-     "atrPct": 8.27,
-     "volatile": true,
-     "holdDaysMin": 7,
-     "holdDaysMax": 15,
-     "reviewBy": "2026-12-18",
-     "needsConfirm": true,
-     "exitRules": [
-      "收盤跌破停損價 NT$ 478.6 → 當日或隔日開盤無條件出場，不等反彈。",
-      "觸及第一目標 NT$ 656.3 → 先減碼一半，剩餘改用 MA20 當移動停利（跌破就走）。",
-      "觸及第二目標 NT$ 1019.7 → 全部了結，不留倉過高位階。",
-      "連續 2 個交易日收盤跌破 MA20（目前 NT$ 542.5）→ 趨勢條件已失效，減碼。",
-      "MACD 柱狀體由正翻負 → 動能轉空，減碼。",
-      "外資連 3 個交易日賣超 → 籌碼條件失效，減碼。",
-      "持有超過 15 個交易日（約至 2026-12-18）仍未觸及第一目標 → 資金效率不佳，換股處理。"
-     ]
-    }
-   },
-   "forecast": {
-    "sigmaDaily": 6.38,
-    "sigma20": 28.54,
-    "band68Low": 338.7,
-    "band68High": 609.3,
-    "band90Low": 251.5,
-    "band90High": 696.5,
-    "note": "以近 20 日實際日波動度年化推算的統計區間（68% / 90% 信賴區間），代表「若波動型態不變」的合理震盪範圍，不是方向預測，也不保證不會超出。"
-   },
-   "events": [
-    {
-     "severity": "medium",
-     "direction": "bullish",
-     "title": "MACD 翻多（柱狀體由負轉正）",
-     "detail": "中期動能由空轉多，常是波段起漲的早期訊號，但需搭配均線與籌碼確認。"
-    }
-   ],
-   "news": [
-    {
-     "title": "電腦及週邊設備產業鏈／勤誠前三季EPS達29.89元！2027年機櫃營收占比拚兩成",
-     "link": "https://www.technice.com.tw/project/tech-frontline/332275/",
-     "date": "2026-11-26 08:58:12",
-     "sources": [
-      "科技島"
-     ]
-    },
-    {
-     "title": "盤中速報 - 勤誠(8210)股價拉至漲停，漲停價482.5元，成交649張",
-     "link": "https://www.tradingview.com/news/cnyes:cbda6c99eacdf:0/",
-     "date": "2026-11-26 04:29:00",
-     "sources": [
-      "TradingView"
-     ]
-    },
-    {
-     "title": "【12:14 即時新聞】勤誠(8210)盤中走強，AI伺服器機殼題材再受關注",
-     "link": "https://cmnews.com.tw/article/cmoneyairesearcher-ef8d56cd-e94f-11f1-8cec-3fb3b2e811d2",
-     "date": "2026-11-26 04:14:55",
-     "sources": [
-      "CMoney投資網誌"
-     ]
-    },
-    {
-     "title": "勤誠(8210) 個股概覽 | 個股 - 股市",
-     "link": "https://www.cmoney.tw/finance/8210",
-     "date": "2026-11-25 18:36:38",
-     "sources": [
-      "CMoney"
-     ]
-    },
-    {
-     "title": "勤誠（8210）外資連買投信停損－熱門話題｜股市爆料同學會",
-     "link": "https://mobile.cmoney.tw/forum/stock/8210?s=revenue&trending=4",
-     "date": "2026-11-24 21:04:51",
-     "sources": [
-      "CMoney"
-     ]
-    }
-   ],
-   "rs20": -20.11
-  },
-  {
-   "id": "2382",
-   "name": "廣達",
-   "fullName": "廣達電腦股份有限公司",
-   "subGroup": "odm",
-   "subGroupName": "AI伺服器整機與系統代工",
-   "isLeader": true,
-   "leaderRole": "全球AI伺服器代工龍頭 · 兆元權值旗艦",
-   "description": "創立於1988年，全球最大筆記型電腦研發製造廠，亦為全球最大雲端資料中心與AI伺服器ODM直供商。深度攜手NVIDIA首發GB200 NVL72整機櫃，直供微軟、Google、AWS、Meta。",
-   "date": "2026-11-27",
-   "close": 278.0,
-   "pct": -1.07,
-   "volume": 9299802,
-   "financials": {
-    "trailingEPS": 25.76,
-    "q3Revenue": "1.12 兆元",
-    "grossMargin": "4.75%",
-    "operatingMargin": "2.89%",
-    "netMargin": "2.57%",
-    "roe": "29.4%",
-    "dividendYield": "5.6%",
-    "reportQuarter": "26Q3"
-   },
-   "ind": {
-    "date": "2026-11-27",
-    "close": 278.0,
-    "prevClose": 281.0,
-    "pct": -1.07,
-    "volume": 9299802.0,
-    "ma5": 271.9,
-    "ma10": 266.6,
-    "ma20": 281.82,
-    "ma60": 315.5,
-    "ma20Slope": -12.8,
-    "rsi14": 42.8,
-    "macd": -12.53,
-    "macdSignal": -14.26,
-    "macdHist": 1.73,
-    "macdHistPrev": 0.82,
-    "kdK": 64.2,
-    "kdD": 46.14,
-    "atr14": 14.64,
-    "atrPct": 5.27,
-    "bias20": -1.36,
-    "volRatio": 0.52,
-    "avgVol20": 18005378,
-    "high60": 347.5,
-    "low60": 252.0,
-    "low10": 252.0,
-    "pricePos60": 0.27,
-    "ret5": 10.32,
-    "ret20": -12.58,
-    "ret60": -17.87,
-    "bars": 60
-   },
-   "chips": {
-    "date": "2026-11-27",
-    "foreign1": -455,
-    "foreign5": -13882,
-    "foreign20": -43833,
-    "trust1": -878,
-    "trust5": 6539,
-    "trust20": 17681,
-    "dealer1": -156,
-    "dealer5": 1109,
-    "dealer20": 10732,
-    "total1": -1489,
-    "total5": -6234,
-    "total20": -15420,
-    "foreignRatio": 21.96,
-    "foreignRatioChg20": -1.09,
-    "foreignStreak": -1,
-    "trustStreak": -1,
-    "foreignAbsAvg20": 3222.6,
-    "shareholdingLast": {
-     "date": "2026-11-27",
-     "foreignRatio": 21.96
-    }
-   },
-   "score": {
-    "total": 38.0,
-    "trend": 15,
-    "momentum": 87,
-    "chips": 20,
-    "strength": 40,
-    "key": "weak",
-    "label": "中性偏弱",
-    "action": "減碼或暫避"
-   },
-   "reasons": [
-    {
-     "tone": "bear",
-     "text": "收盤跌破 MA20 月線",
-     "weight": 25,
-     "facet": "趨勢"
-    },
-    {
-     "tone": "bear",
-     "text": "MA5 跌破 MA20（短空排列）",
-     "weight": 20,
-     "facet": "趨勢"
-    },
-    {
-     "tone": "bear",
-     "text": "MA20 近 5 日向下（月線下彎）",
-     "weight": 20,
-     "facet": "趨勢"
-    },
-    {
-     "tone": "bear",
-     "text": "收盤跌破 MA60 季線",
-     "weight": 20,
-     "facet": "趨勢"
-    },
-    {
-     "tone": "bull",
-     "text": "MA5 在 MA10 之上",
-     "weight": 15,
-     "facet": "趨勢"
-    },
-    {
-     "tone": "bull",
-     "text": "MACD 柱狀體為正（多方動能）",
-     "weight": 25,
-     "facet": "動能"
-    },
-    {
-     "tone": "bull",
-     "text": "MACD 柱狀體放大（動能增強）",
-     "weight": 15,
-     "facet": "動能"
-    },
-    {
-     "tone": "watch",
-     "text": "RSI 43 位於多空分界，方向未明",
-     "weight": 25,
-     "facet": "動能"
-    },
-    {
-     "tone": "bull",
-     "text": "KD 多方交叉（K 64 / D 46）",
-     "weight": 20,
-     "facet": "動能"
-    },
-    {
-     "tone": "bull",
-     "text": "近 5 日報酬 +10.3%",
-     "weight": 15,
-     "facet": "動能"
-    },
-    {
-     "tone": "bear",
-     "text": "外資近 5 日賣超 13,882 張",
-     "weight": 25,
-     "facet": "籌碼"
-    },
-    {
-     "tone": "bull",
-     "text": "投信近 5 日買超 6,539 張",
-     "weight": 20,
-     "facet": "籌碼"
-    },
-    {
-     "tone": "bear",
-     "text": "三大法人近 20 日合計賣超 15,420 張",
-     "weight": 20,
-     "facet": "籌碼"
-    },
-    {
-     "tone": "bear",
-     "text": "外資持股比 20 日減少 -1.09 個百分點",
-     "weight": 15,
-     "facet": "籌碼"
-    },
-    {
-     "tone": "bull",
-     "text": "近 20 日贏類股指數 +1.1 個百分點",
-     "weight": 40,
-     "facet": "相對強度"
-    },
-    {
-     "tone": "bear",
-     "text": "股價位於 60 日區間 27% 低檔",
-     "weight": 30,
-     "facet": "相對強度"
-    },
-    {
-     "tone": "bear",
-     "text": "近 20 日報酬 -12.6%",
-     "weight": 20,
-     "facet": "相對強度"
-    },
-    {
-     "tone": "watch",
-     "text": "成交量僅 20 日均量 0.52 倍（量能偏縮）",
-     "weight": 10,
-     "facet": "相對強度"
-    }
-   ],
-   "plans": {
-    "steady": {
-     "profile": "steady",
-     "entryLow": 279.0,
-     "entryHigh": 286.0,
-     "entryMid": 282.5,
-     "trigger": "目前收盤在 MA20 之下，屬於等待訊號轉強的狀態。須等到「收盤站回 MA20（NT$ 281.8）並連續 2 個交易日守住」才視為進場條件成立，在 NT$ 279.0~286.0 區間分批進場。",
-     "stop": 249.7,
-     "stopPct": -11.6,
-     "target1": 311.8,
-     "target1Pct": 10.4,
-     "target1Basis": "進場中值加 2.0 倍 ATR（上方 60 日內無明顯壓力可參考）",
-     "target2": 357.9,
-     "target2Pct": 26.7,
-     "rr": 0.89,
-     "rrWarning": true,
-     "tightResistance": null,
-     "atr": 14.64,
-     "atrPct": 5.18,
-     "volatile": true,
-     "holdDaysMin": 5,
-     "holdDaysMax": 11,
-     "reviewBy": "2026-12-12",
-     "needsConfirm": true,
-     "exitRules": [
-      "收盤跌破停損價 NT$ 249.7 → 當日或隔日開盤無條件出場，不等反彈。",
-      "觸及第一目標 NT$ 311.8 → 先減碼一半，剩餘改用 MA20 當移動停利（跌破就走）。",
-      "觸及第二目標 NT$ 357.9 → 全部了結，不留倉過高位階。",
-      "連續 2 個交易日收盤跌破 MA20（目前 NT$ 281.8）→ 趨勢條件已失效，減碼。",
-      "MACD 柱狀體由正翻負 → 動能轉空，減碼。",
-      "外資連 3 個交易日賣超 → 籌碼條件失效，減碼。",
-      "持有超過 11 個交易日（約至 2026-12-12）仍未觸及第一目標 → 資金效率不佳，換股處理。"
-     ]
-    },
-    "balanced": {
-     "profile": "balanced",
-     "entryLow": 279.0,
-     "entryHigh": 286.0,
-     "entryMid": 282.5,
-     "trigger": "目前收盤在 MA20 之下，屬於等待訊號轉強的狀態。須等到「收盤站回 MA20（NT$ 281.8）並連續 2 個交易日守住」才視為進場條件成立，在 NT$ 279.0~286.0 區間分批進場。",
-     "stop": 255.6,
-     "stopPct": -9.5,
-     "target1": 314.7,
-     "target1Pct": 11.4,
-     "target1Basis": "進場中值加 2.2 倍 ATR（上方 60 日內無明顯壓力可參考）",
-     "target2": 357.9,
-     "target2Pct": 26.7,
-     "rr": 1.2,
-     "rrWarning": true,
-     "tightResistance": null,
-     "atr": 14.64,
-     "atrPct": 5.18,
-     "volatile": true,
-     "holdDaysMin": 6,
-     "holdDaysMax": 13,
-     "reviewBy": "2026-12-15",
-     "needsConfirm": true,
-     "exitRules": [
-      "收盤跌破停損價 NT$ 255.6 → 當日或隔日開盤無條件出場，不等反彈。",
-      "觸及第一目標 NT$ 314.7 → 先減碼一半，剩餘改用 MA20 當移動停利（跌破就走）。",
-      "觸及第二目標 NT$ 357.9 → 全部了結，不留倉過高位階。",
-      "連續 2 個交易日收盤跌破 MA20（目前 NT$ 281.8）→ 趨勢條件已失效，減碼。",
-      "MACD 柱狀體由正翻負 → 動能轉空，減碼。",
-      "外資連 3 個交易日賣超 → 籌碼條件失效，減碼。",
-      "持有超過 13 個交易日（約至 2026-12-15）仍未觸及第一目標 → 資金效率不佳，換股處理。"
-     ]
-    },
-    "aggressive": {
-     "profile": "aggressive",
-     "entryLow": 279.0,
-     "entryHigh": 286.0,
-     "entryMid": 282.5,
-     "trigger": "目前收盤在 MA20 之下，屬於等待訊號轉強的狀態。須等到「收盤站回 MA20（NT$ 281.8）並連續 2 個交易日守住」才視為進場條件成立，在 NT$ 279.0~286.0 區間分批進場。",
-     "stop": 260.0,
-     "stopPct": -8.0,
-     "target1": 315.5,
-     "target1Pct": 11.7,
-     "target1Basis": "MA60 季線 NT$ 315.5 —— 這是上方第一道壓力，先在此停利一半",
-     "target2": 357.9,
-     "target2Pct": 26.7,
-     "rr": 1.46,
-     "rrWarning": true,
-     "tightResistance": null,
-     "atr": 14.64,
-     "atrPct": 5.18,
-     "volatile": true,
-     "holdDaysMin": 6,
-     "holdDaysMax": 13,
-     "reviewBy": "2026-12-15",
-     "needsConfirm": true,
-     "exitRules": [
-      "收盤跌破停損價 NT$ 260.0 → 當日或隔日開盤無條件出場，不等反彈。",
-      "觸及第一目標 NT$ 315.5 → 先減碼一半，剩餘改用 MA20 當移動停利（跌破就走）。",
-      "觸及第二目標 NT$ 357.9 → 全部了結，不留倉過高位階。",
-      "連續 2 個交易日收盤跌破 MA20（目前 NT$ 281.8）→ 趨勢條件已失效，減碼。",
-      "MACD 柱狀體由正翻負 → 動能轉空，減碼。",
-      "外資連 3 個交易日賣超 → 籌碼條件失效，減碼。",
-      "持有超過 13 個交易日（約至 2026-12-15）仍未觸及第一目標 → 資金效率不佳，換股處理。"
-     ]
-    }
-   },
-   "forecast": {
-    "sigmaDaily": 4.11,
-    "sigma20": 18.4,
-    "band68Low": 226.8,
-    "band68High": 329.2,
-    "band90Low": 193.8,
-    "band90High": 362.2,
-    "note": "以近 20 日實際日波動度年化推算的統計區間（68% / 90% 信賴區間），代表「若波動型態不變」的合理震盪範圍，不是方向預測，也不保證不會超出。"
-   },
-   "events": [],
-   "news": [
-    {
-     "title": "廣達（2382）佈局美國兩地 AI 伺服器產能，砸 3.67 億美元自建微電網",
-     "link": "https://abmedia.io/quanta-bloom-fuel-cell",
-     "date": "2026-11-26 03:13:44",
-     "sources": [
-      "鏈新聞 ABMedia"
-     ]
-    },
-    {
-     "title": "AI伺服器代工｜同樣出貨一櫃，為何盈餘預估會變？從廣達與鴻海的寄售模式看起",
-     "link": "https://uanalyze.com.tw/articles/2476361421",
-     "date": "2026-11-26 02:01:29",
-     "sources": [
-      "優分析 UAnalyze"
-     ]
-    },
-    {
-     "title": "廣達、緯創跌深能撿便宜？戴爾AI訂單飆破4兆元 5家投顧揭估值：這檔本益比不到5倍",
-     "link": "https://wantrich.chinatimes.com/news/20261126900008-420101",
-     "date": "2026-11-25 22:47:52",
-     "sources": [
-      "旺得富理財網"
-     ]
-    },
-    {
-     "title": "廣達、緯創跌深能撿便宜？戴爾AI訂單飆破4兆元5家投顧揭估值：這檔本益比不到5倍 - 上市櫃",
-     "link": "https://wantrich.chinatimes.com/news/20261126900008-420101",
-     "date": "2026-11-25 22:47:52",
-     "sources": [
-      "旺得富理財網"
-     ]
-    },
-    {
-     "title": "廣達(2382)砸3.67億美元買燃料電池微電網 供電布局由加州擴至田納西州",
-     "link": "https://uanalyze.com.tw/articles/6069061244",
-     "date": "2026-11-25 08:13:23",
-     "sources": [
-      "優分析 UAnalyze"
-     ]
-    }
-   ],
-   "rs20": 1.11
-  },
-  {
-   "id": "6414",
-   "name": "樺漢",
-   "fullName": "樺漢科技股份有限公司",
-   "subGroup": "ipc_iot",
-   "subGroupName": "工業電腦與邊緣物聯網",
-   "isLeader": false,
-   "leaderRole": "鴻海集團工業物聯網旗艦 · 軟硬整合",
-   "description": "鴻海集團旗下工業電腦大廠，透過併購歐洲S&T/Kontron具備軟體、韌體與雲端SaaS能力。深度切入智慧零售、智慧工廠、半導體ESG節能監控及邊緣AI機器人領域。",
-   "date": "2026-11-27",
-   "close": 312.5,
-   "pct": -0.95,
-   "volume": 307781,
-   "financials": {
-    "trailingEPS": 26.33,
-    "q3Revenue": "486 億元",
-    "grossMargin": "19.53%",
-    "operatingMargin": "6.11%",
-    "netMargin": "5.1%",
-    "roe": "35.1%",
-    "dividendYield": "4.4%",
-    "reportQuarter": "26Q3"
-   },
-   "ind": {
-    "date": "2026-11-27",
-    "close": 312.5,
-    "prevClose": 315.5,
-    "pct": -0.95,
-    "volume": 307781.0,
-    "ma5": 307.4,
-    "ma10": 310.6,
-    "ma20": 325.2,
-    "ma60": 366.16,
-    "ma20Slope": -18.4,
-    "rsi14": 41.99,
-    "macd": -17.41,
-    "macdSignal": -17.95,
-    "macdHist": 0.54,
-    "macdHistPrev": -0.33,
-    "kdK": 46.12,
-    "kdD": 37.53,
-    "atr14": 18.61,
-    "atrPct": 5.95,
-    "bias20": -3.91,
-    "volRatio": 0.37,
-    "avgVol20": 831107,
-    "high60": 407.5,
-    "low60": 287.5,
-    "low10": 287.5,
-    "pricePos60": 0.21,
-    "ret5": 8.7,
-    "ret20": -16.22,
-    "ret60": -19.77,
-    "bars": 60
-   },
-   "chips": {
-    "date": "2026-11-27",
-    "foreign1": -14,
-    "foreign5": 44,
-    "foreign20": -292,
-    "trust1": -1,
-    "trust5": 31,
-    "trust20": 43,
-    "dealer1": -1,
-    "dealer5": 3,
-    "dealer20": -29,
-    "total1": -16,
-    "total5": 78,
-    "total20": -278,
-    "foreignRatio": 44.58,
-    "foreignRatioChg20": -0.14,
-    "foreignStreak": -1,
-    "trustStreak": -3,
-    "foreignAbsAvg20": 108.6,
-    "shareholdingLast": {
-     "date": "2026-11-27",
-     "foreignRatio": 44.58
-    }
-   },
-   "score": {
-    "total": 33.0,
-    "trend": 0,
-    "momentum": 87,
-    "chips": 45,
-    "strength": 0,
-    "key": "bad",
-    "label": "弱勢",
-    "action": "建議回避"
-   },
-   "reasons": [
-    {
-     "tone": "bear",
-     "text": "收盤跌破 MA20 月線",
-     "weight": 25,
-     "facet": "趨勢"
-    },
-    {
-     "tone": "bear",
-     "text": "MA5 跌破 MA20（短空排列）",
-     "weight": 20,
-     "facet": "趨勢"
-    },
-    {
-     "tone": "bear",
-     "text": "MA20 近 5 日向下（月線下彎）",
-     "weight": 20,
-     "facet": "趨勢"
-    },
-    {
-     "tone": "bear",
-     "text": "收盤跌破 MA60 季線",
-     "weight": 20,
-     "facet": "趨勢"
-    },
-    {
-     "tone": "bull",
-     "text": "MACD 柱狀體為正（多方動能）",
-     "weight": 25,
-     "facet": "動能"
-    },
-    {
-     "tone": "bull",
-     "text": "MACD 柱狀體放大（動能增強）",
-     "weight": 15,
-     "facet": "動能"
-    },
-    {
-     "tone": "watch",
-     "text": "RSI 42 位於多空分界，方向未明",
-     "weight": 25,
-     "facet": "動能"
-    },
-    {
-     "tone": "bull",
-     "text": "KD 多方交叉（K 46 / D 38）",
-     "weight": 20,
-     "facet": "動能"
-    },
-    {
-     "tone": "bull",
-     "text": "近 5 日報酬 +8.7%",
-     "weight": 15,
-     "facet": "動能"
-    },
-    {
-     "tone": "bull",
-     "text": "外資近 5 日買超 44 張",
-     "weight": 25,
-     "facet": "籌碼"
-    },
-    {
-     "tone": "bull",
-     "text": "投信近 5 日買超 31 張",
-     "weight": 20,
-     "facet": "籌碼"
-    },
-    {
-     "tone": "bear",
-     "text": "三大法人近 20 日合計賣超 278 張",
-     "weight": 20,
-     "facet": "籌碼"
-    },
-    {
-     "tone": "bear",
-     "text": "外資持股比 20 日減少 -0.14 個百分點",
-     "weight": 15,
-     "facet": "籌碼"
-    },
-    {
-     "tone": "bear",
-     "text": "投信連 3 日賣超",
-     "weight": 10,
-     "facet": "籌碼"
-    },
-    {
-     "tone": "bear",
-     "text": "近 20 日輸類股指數 -2.5 個百分點",
-     "weight": 40,
-     "facet": "相對強度"
-    },
-    {
-     "tone": "bear",
-     "text": "股價位於 60 日區間 21% 低檔",
-     "weight": 30,
-     "facet": "相對強度"
-    },
-    {
-     "tone": "bear",
-     "text": "近 20 日報酬 -16.2%",
-     "weight": 20,
-     "facet": "相對強度"
-    },
-    {
-     "tone": "watch",
-     "text": "成交量僅 20 日均量 0.37 倍（量能偏縮）",
-     "weight": 10,
-     "facet": "相對強度"
-    }
-   ],
-   "plans": {
-    "steady": {
-     "profile": "steady",
-     "entryLow": 321.9,
-     "entryHigh": 330.1,
-     "entryMid": 326.0,
-     "trigger": "目前收盤在 MA20 之下，屬於等待訊號轉強的狀態。須等到「收盤站回 MA20（NT$ 325.2）並連續 2 個交易日守住」才視為進場條件成立，在 NT$ 321.9~330.1 區間分批進場。",
-     "stop": 286.9,
-     "stopPct": -12.0,
-     "target1": 363.2,
-     "target1Pct": 11.4,
-     "target1Basis": "進場中值加 2.0 倍 ATR（上方 60 日內無明顯壓力可參考）",
-     "target2": 419.7,
-     "target2Pct": 28.7,
-     "rr": 0.95,
-     "rrWarning": true,
-     "tightResistance": null,
-     "atr": 18.61,
-     "atrPct": 5.71,
-     "volatile": true,
-     "holdDaysMin": 5,
-     "holdDaysMax": 11,
-     "reviewBy": "2026-12-12",
-     "needsConfirm": true,
-     "exitRules": [
-      "收盤跌破停損價 NT$ 286.9 → 當日或隔日開盤無條件出場，不等反彈。",
-      "觸及第一目標 NT$ 363.2 → 先減碼一半，剩餘改用 MA20 當移動停利（跌破就走）。",
-      "觸及第二目標 NT$ 419.7 → 全部了結，不留倉過高位階。",
-      "連續 2 個交易日收盤跌破 MA20（目前 NT$ 325.2）→ 趨勢條件已失效，減碼。",
-      "MACD 柱狀體由正翻負 → 動能轉空，減碼。",
-      "外資連 3 個交易日賣超 → 籌碼條件失效，減碼。",
-      "持有超過 11 個交易日（約至 2026-12-12）仍未觸及第一目標 → 資金效率不佳，換股處理。"
-     ]
-    },
-    "balanced": {
-     "profile": "balanced",
-     "entryLow": 321.9,
-     "entryHigh": 330.1,
-     "entryMid": 326.0,
-     "trigger": "目前收盤在 MA20 之下，屬於等待訊號轉強的狀態。須等到「收盤站回 MA20（NT$ 325.2）並連續 2 個交易日守住」才視為進場條件成立，在 NT$ 321.9~330.1 區間分批進場。",
-     "stop": 292.2,
-     "stopPct": -10.4,
-     "target1": 366.2,
-     "target1Pct": 12.3,
-     "target1Basis": "MA60 季線 NT$ 366.2 —— 這是上方第一道壓力，先在此停利一半",
-     "target2": 419.7,
-     "target2Pct": 28.7,
-     "rr": 1.19,
-     "rrWarning": true,
-     "tightResistance": null,
-     "atr": 18.61,
-     "atrPct": 5.71,
-     "volatile": true,
-     "holdDaysMin": 6,
-     "holdDaysMax": 13,
-     "reviewBy": "2026-12-15",
-     "needsConfirm": true,
-     "exitRules": [
-      "收盤跌破停損價 NT$ 292.2 → 當日或隔日開盤無條件出場，不等反彈。",
-      "觸及第一目標 NT$ 366.2 → 先減碼一半，剩餘改用 MA20 當移動停利（跌破就走）。",
-      "觸及第二目標 NT$ 419.7 → 全部了結，不留倉過高位階。",
-      "連續 2 個交易日收盤跌破 MA20（目前 NT$ 325.2）→ 趨勢條件已失效，減碼。",
-      "MACD 柱狀體由正翻負 → 動能轉空，減碼。",
-      "外資連 3 個交易日賣超 → 籌碼條件失效，減碼。",
-      "持有超過 13 個交易日（約至 2026-12-15）仍未觸及第一目標 → 資金效率不佳，換股處理。"
-     ]
-    },
-    "aggressive": {
-     "profile": "aggressive",
-     "entryLow": 321.9,
-     "entryHigh": 330.1,
-     "entryMid": 326.0,
-     "trigger": "目前收盤在 MA20 之下，屬於等待訊號轉強的狀態。須等到「收盤站回 MA20（NT$ 325.2）並連續 2 個交易日守住」才視為進場條件成立，在 NT$ 321.9~330.1 區間分批進場。",
-     "stop": 297.8,
-     "stopPct": -8.7,
-     "target1": 366.2,
-     "target1Pct": 12.3,
-     "target1Basis": "MA60 季線 NT$ 366.2 —— 這是上方第一道壓力，先在此停利一半",
-     "target2": 419.7,
-     "target2Pct": 28.7,
-     "rr": 1.42,
-     "rrWarning": true,
-     "tightResistance": null,
-     "atr": 18.61,
-     "atrPct": 5.71,
-     "volatile": true,
-     "holdDaysMin": 6,
-     "holdDaysMax": 13,
-     "reviewBy": "2026-12-15",
-     "needsConfirm": true,
-     "exitRules": [
-      "收盤跌破停損價 NT$ 297.8 → 當日或隔日開盤無條件出場，不等反彈。",
-      "觸及第一目標 NT$ 366.2 → 先減碼一半，剩餘改用 MA20 當移動停利（跌破就走）。",
-      "觸及第二目標 NT$ 419.7 → 全部了結，不留倉過高位階。",
-      "連續 2 個交易日收盤跌破 MA20（目前 NT$ 325.2）→ 趨勢條件已失效，減碼。",
-      "MACD 柱狀體由正翻負 → 動能轉空，減碼。",
-      "外資連 3 個交易日賣超 → 籌碼條件失效，減碼。",
-      "持有超過 13 個交易日（約至 2026-12-15）仍未觸及第一目標 → 資金效率不佳，換股處理。"
-     ]
-    }
-   },
-   "forecast": {
-    "sigmaDaily": 3.94,
-    "sigma20": 17.62,
-    "band68Low": 257.4,
-    "band68High": 367.6,
-    "band90Low": 221.9,
-    "band90High": 403.1,
-    "note": "以近 20 日實際日波動度年化推算的統計區間（68% / 90% 信賴區間），代表「若波動型態不變」的合理震盪範圍，不是方向預測，也不保證不會超出。"
-   },
-   "events": [
-    {
-     "severity": "medium",
-     "direction": "bullish",
-     "title": "MACD 翻多（柱狀體由負轉正）",
-     "detail": "中期動能由空轉多，常是波段起漲的早期訊號，但需搭配均線與籌碼確認。"
-    }
-   ],
-   "news": [
-    {
-     "title": "6414 樺漢- Kontron發表無風扇工業電腦搶攻機器人視覺AI市場 - 股市爆料同學會",
-     "link": "https://www.cmoney.tw/forum/article/190191364",
-     "date": "2026-11-29 09:20:23",
-     "sources": [
-      "CMoney"
-     ]
-    },
-    {
-     "title": "超恩為重要股東，博來冀與樺漢集團共拓產品線",
-     "link": "https://tw.stock.yahoo.com/news/%E8%B6%85%E6%81%A9%E7%82%BA%E9%87%8D%E8%A6%81%E8%82%A1%E6%9D%B1-%E5%8D%9A%E4%BE%86%E5%86%80%E8%88%87%E6%A8%BA%E6%BC%A2%E9%9B%86%E5%9C%98%E5%85%B1%E6%8B%93%E7%94%A2%E5%93%81%E7%B7%9A-032200635.html",
-     "date": "2026-11-27 04:29:09",
-     "sources": [
-      "Yahoo股市",
-      "台視全球資訊網"
-     ]
-    },
-    {
-     "title": "△興櫃：博來科技1月中旬轉上櫃，躋身樺漢集團前景俏，明年拚雙位數成長",
-     "link": "https://ww2.money-link.com.tw/realtimenews/NewsContent.aspx?SN=2449350002&PU=0010",
-     "date": "2026-11-24 08:58:00",
-     "sources": [
-      "富聯網"
-     ]
-    },
-    {
-     "title": "樺漢Kontron明年見綜效，AI業務占比續升",
-     "link": "https://www.ttv.com.tw/finance/view/112026241000D9964D5FC42C484CB556A363881ACD27EEB5/587",
-     "date": "2026-11-24 03:46:55",
-     "sources": [
-      "台視全球資訊網"
-     ]
-    },
-    {
-     "title": "討論牆 | 盤中速報 - 樺漢(6414)急拉3.17%報413.0元，成交830張",
-     "link": "https://today.line.me/tw/v3/posts/list/article/1DlB3km",
-     "date": "2026-11-23 15:41:23",
-     "sources": [
-      "LINE TODAY"
-     ]
-    }
-   ],
-   "rs20": -2.53
-  },
-  {
-   "id": "2357",
-   "name": "華碩",
-   "fullName": "華碩電腦股份有限公司",
-   "subGroup": "brand_pc",
-   "subGroupName": "電腦品牌與電競旗艦",
-   "isLeader": true,
-   "leaderRole": "全球主機板與電競PC龍頭 · 積極搶攻AI超級電腦",
-   "description": "全球主機板第一品牌、全球前三大消費性筆電廠。旗下ROG品牌穩坐全球電競第一把交椅。近年成立伺服器事業群，獲得國家級AI超級電腦與企業級伺服器大單，目標伺服器營收翻倍成長。",
-   "date": "2026-11-27",
-   "close": 799.0,
-   "pct": 0.0,
-   "volume": 3001792,
-   "financials": {
-    "trailingEPS": 83.32,
-    "q3Revenue": "2,763 億元",
-    "grossMargin": "16.46%",
-    "operatingMargin": "8.42%",
-    "netMargin": "8.41%",
-    "roe": "19.1%",
-    "dividendYield": "5.3%",
-    "reportQuarter": "26Q3"
-   },
-   "ind": {
-    "date": "2026-11-27",
-    "close": 799.0,
-    "prevClose": 799.0,
-    "pct": 0.0,
-    "volume": 3001792.0,
-    "ma5": 789.2,
-    "ma10": 800.5,
-    "ma20": 841.35,
-    "ma60": 927.38,
-    "ma20Slope": -40.55,
-    "rsi14": 41.64,
-    "macd": -40.74,
-    "macdSignal": -38.51,
-    "macdHist": -2.23,
-    "macdHistPrev": -4.46,
-    "kdK": 34.76,
-    "kdD": 29.61,
-    "atr14": 46.36,
-    "atrPct": 5.8,
-    "bias20": -5.03,
-    "volRatio": 0.82,
-    "avgVol20": 3643136,
-    "high60": 1025.0,
-    "low60": 756.0,
-    "low10": 756.0,
-    "pricePos60": 0.16,
-    "ret5": 5.69,
-    "ret20": -11.81,
-    "ret60": -20.02,
-    "bars": 60
-   },
-   "chips": {
-    "date": "2026-11-27",
-    "foreign1": 1927,
-    "foreign5": 2187,
-    "foreign20": 1310,
-    "trust1": -1775,
-    "trust5": -3774,
-    "trust20": -4679,
-    "dealer1": 25,
-    "dealer5": 263,
-    "dealer20": 3087,
-    "total1": 177,
-    "total5": -1324,
-    "total20": -282,
-    "foreignRatio": 39.48,
-    "foreignRatioChg20": -0.09,
-    "foreignStreak": 2,
-    "trustStreak": -3,
-    "foreignAbsAvg20": 486.1,
-    "shareholdingLast": {
-     "date": "2026-11-27",
-     "foreignRatio": 39.48
-    }
-   },
-   "score": {
-    "total": 30.2,
-    "trend": 0,
-    "momentum": 62,
-    "chips": 35,
-    "strength": 40,
-    "key": "bad",
-    "label": "弱勢",
-    "action": "建議回避"
-   },
-   "reasons": [
-    {
-     "tone": "bear",
-     "text": "收盤跌破 MA20 月線",
-     "weight": 25,
-     "facet": "趨勢"
-    },
-    {
-     "tone": "bear",
-     "text": "MA5 跌破 MA20（短空排列）",
-     "weight": 20,
-     "facet": "趨勢"
-    },
-    {
-     "tone": "bear",
-     "text": "MA20 近 5 日向下（月線下彎）",
-     "weight": 20,
-     "facet": "趨勢"
-    },
-    {
-     "tone": "bear",
-     "text": "收盤跌破 MA60 季線",
-     "weight": 20,
-     "facet": "趨勢"
-    },
-    {
-     "tone": "bear",
-     "text": "MACD 柱狀體為負（空方動能）",
-     "weight": 25,
-     "facet": "動能"
-    },
-    {
-     "tone": "bull",
-     "text": "MACD 柱狀體放大（動能增強）",
-     "weight": 15,
-     "facet": "動能"
-    },
-    {
-     "tone": "watch",
-     "text": "RSI 42 位於多空分界，方向未明",
-     "weight": 25,
-     "facet": "動能"
-    },
-    {
-     "tone": "bull",
-     "text": "KD 多方交叉（K 35 / D 30）",
-     "weight": 20,
-     "facet": "動能"
-    },
-    {
-     "tone": "bull",
-     "text": "近 5 日報酬 +5.7%",
-     "weight": 15,
-     "facet": "動能"
-    },
-    {
-     "tone": "bull",
-     "text": "外資近 5 日買超 2,187 張",
-     "weight": 25,
-     "facet": "籌碼"
-    },
-    {
-     "tone": "bear",
-     "text": "投信近 5 日賣超 3,774 張",
-     "weight": 20,
-     "facet": "籌碼"
-    },
-    {
-     "tone": "bear",
-     "text": "三大法人近 20 日合計賣超 282 張",
-     "weight": 20,
-     "facet": "籌碼"
-    },
-    {
-     "tone": "bear",
-     "text": "外資持股比 20 日減少 -0.09 個百分點",
-     "weight": 15,
-     "facet": "籌碼"
-    },
-    {
-     "tone": "bull",
-     "text": "外資最新交易日買超 1,927 張",
-     "weight": 10,
-     "facet": "籌碼"
-    },
-    {
-     "tone": "bear",
-     "text": "投信連 3 日賣超",
-     "weight": 10,
-     "facet": "籌碼"
-    },
-    {
-     "tone": "bull",
-     "text": "近 20 日贏類股指數 +1.9 個百分點",
-     "weight": 40,
-     "facet": "相對強度"
-    },
-    {
-     "tone": "bear",
-     "text": "股價位於 60 日區間 16% 低檔",
-     "weight": 30,
-     "facet": "相對強度"
-    },
-    {
-     "tone": "bear",
-     "text": "近 20 日報酬 -11.8%",
-     "weight": 20,
-     "facet": "相對強度"
-    },
-    {
-     "tone": "watch",
-     "text": "成交量僅 20 日均量 0.82 倍（量能偏縮）",
-     "weight": 10,
-     "facet": "相對強度"
-    }
-   ],
-   "plans": {
-    "steady": {
-     "profile": "steady",
-     "entryLow": 832.9,
-     "entryHigh": 854.0,
-     "entryMid": 843.5,
-     "trigger": "目前收盤在 MA20 之下，屬於等待訊號轉強的狀態。須等到「收盤站回 MA20（NT$ 841.4）並連續 2 個交易日守住」才視為進場條件成立，在 NT$ 832.9~854.0 區間分批進場。",
-     "stop": 742.2,
-     "stopPct": -12.0,
-     "target1": 927.4,
-     "target1Pct": 10.0,
-     "target1Basis": "MA60 季線 NT$ 927.4 —— 這是上方第一道壓力，先在此停利一半",
-     "target2": 1055.8,
-     "target2Pct": 25.2,
-     "rr": 0.83,
-     "rrWarning": true,
-     "tightResistance": null,
-     "atr": 46.36,
-     "atrPct": 5.5,
-     "volatile": true,
-     "holdDaysMin": 5,
-     "holdDaysMax": 11,
-     "reviewBy": "2026-12-12",
-     "needsConfirm": true,
-     "exitRules": [
-      "收盤跌破停損價 NT$ 742.2 → 當日或隔日開盤無條件出場，不等反彈。",
-      "觸及第一目標 NT$ 927.4 → 先減碼一半，剩餘改用 MA20 當移動停利（跌破就走）。",
-      "觸及第二目標 NT$ 1055.8 → 全部了結，不留倉過高位階。",
-      "連續 2 個交易日收盤跌破 MA20（目前 NT$ 841.4）→ 趨勢條件已失效，減碼。",
-      "MACD 柱狀體由正翻負 → 動能轉空，減碼。",
-      "外資連 3 個交易日賣超 → 籌碼條件失效，減碼。",
-      "持有超過 11 個交易日（約至 2026-12-12）仍未觸及第一目標 → 資金效率不佳，換股處理。"
-     ]
-    },
-    "balanced": {
-     "profile": "balanced",
-     "entryLow": 832.9,
-     "entryHigh": 854.0,
-     "entryMid": 843.5,
-     "trigger": "目前收盤在 MA20 之下，屬於等待訊號轉強的狀態。須等到「收盤站回 MA20（NT$ 841.4）並連續 2 個交易日守住」才視為進場條件成立，在 NT$ 832.9~854.0 區間分批進場。",
-     "stop": 758.8,
-     "stopPct": -10.0,
-     "target1": 927.4,
-     "target1Pct": 10.0,
-     "target1Basis": "MA60 季線 NT$ 927.4 —— 這是上方第一道壓力，先在此停利一半",
-     "target2": 1055.8,
-     "target2Pct": 25.2,
-     "rr": 0.99,
-     "rrWarning": true,
-     "tightResistance": null,
-     "atr": 46.36,
-     "atrPct": 5.5,
-     "volatile": true,
-     "holdDaysMin": 5,
-     "holdDaysMax": 11,
-     "reviewBy": "2026-12-12",
-     "needsConfirm": true,
-     "exitRules": [
-      "收盤跌破停損價 NT$ 758.8 → 當日或隔日開盤無條件出場，不等反彈。",
-      "觸及第一目標 NT$ 927.4 → 先減碼一半，剩餘改用 MA20 當移動停利（跌破就走）。",
-      "觸及第二目標 NT$ 1055.8 → 全部了結，不留倉過高位階。",
-      "連續 2 個交易日收盤跌破 MA20（目前 NT$ 841.4）→ 趨勢條件已失效，減碼。",
-      "MACD 柱狀體由正翻負 → 動能轉空，減碼。",
-      "外資連 3 個交易日賣超 → 籌碼條件失效，減碼。",
-      "持有超過 11 個交易日（約至 2026-12-12）仍未觸及第一目標 → 資金效率不佳，換股處理。"
-     ]
-    },
-    "aggressive": {
-     "profile": "aggressive",
-     "entryLow": 832.9,
-     "entryHigh": 854.0,
-     "entryMid": 843.5,
-     "trigger": "目前收盤在 MA20 之下，屬於等待訊號轉強的狀態。須等到「收盤站回 MA20（NT$ 841.4）並連續 2 個交易日守住」才視為進場條件成立，在 NT$ 832.9~854.0 區間分批進場。",
-     "stop": 772.7,
-     "stopPct": -8.4,
-     "target1": 927.4,
-     "target1Pct": 10.0,
-     "target1Basis": "MA60 季線 NT$ 927.4 —— 這是上方第一道壓力，先在此停利一半",
-     "target2": 1055.8,
-     "target2Pct": 25.2,
-     "rr": 1.19,
-     "rrWarning": true,
-     "tightResistance": null,
-     "atr": 46.36,
-     "atrPct": 5.5,
-     "volatile": true,
-     "holdDaysMin": 5,
-     "holdDaysMax": 11,
-     "reviewBy": "2026-12-12",
-     "needsConfirm": true,
-     "exitRules": [
-      "收盤跌破停損價 NT$ 772.7 → 當日或隔日開盤無條件出場，不等反彈。",
-      "觸及第一目標 NT$ 927.4 → 先減碼一半，剩餘改用 MA20 當移動停利（跌破就走）。",
-      "觸及第二目標 NT$ 1055.8 → 全部了結，不留倉過高位階。",
-      "連續 2 個交易日收盤跌破 MA20（目前 NT$ 841.4）→ 趨勢條件已失效，減碼。",
-      "MACD 柱狀體由正翻負 → 動能轉空，減碼。",
-      "外資連 3 個交易日賣超 → 籌碼條件失效，減碼。",
-      "持有超過 11 個交易日（約至 2026-12-12）仍未觸及第一目標 → 資金效率不佳，換股處理。"
-     ]
-    }
-   },
-   "forecast": {
-    "sigmaDaily": 3.47,
-    "sigma20": 15.53,
-    "band68Low": 674.9,
-    "band68High": 923.1,
-    "band90Low": 594.8,
-    "band90High": 1003.2,
-    "note": "以近 20 日實際日波動度年化推算的統計區間（68% / 90% 信賴區間），代表「若波動型態不變」的合理震盪範圍，不是方向預測，也不保證不會超出。"
-   },
-   "events": [
-    {
-     "severity": "medium",
-     "direction": "bullish",
-     "title": "外資異常大買超 1,927 張",
-     "detail": "為近 20 日平均進出量的 4.0 倍，屬於明顯的籌碼異動，通常對應特定消息或法人調整部位。"
-    }
-   ],
-   "news": [
-    {
-     "title": "華碩電競筆電報捷 獲金點「年度最佳設計獎」",
-     "link": "https://www.moneydj.com/kmdj/news/newsviewer.aspx?a=d38a66ea-5bbd-496b-abf3-2298d98783a8",
-     "date": "2026-11-27 04:13:00",
-     "sources": [
-      "MoneyDJ"
-     ]
-    },
-    {
-     "title": "AI Server爆發性成長！華碩、技嘉營運火力全開 法人力挺喊買、目標價一次看",
-     "link": "https://www.ftnn.com.tw/news/599877",
-     "date": "2026-11-26 12:12:00",
-     "sources": [
-      "FTNN 新聞網"
-     ]
-    },
-    {
-     "title": "2357 華碩 - 台股：外資-491.8億，投信+230.5億，自營商+128... - 股市爆料同學會",
-     "link": "https://www.cmoney.tw/forum/article/189999202",
-     "date": "2026-11-26 08:12:21",
-     "sources": [
-      "CMoney"
-     ]
-    },
-    {
-     "title": "華碩打造ProArt未來創藝節，體驗AI、生活與創作- 新聞",
-     "link": "https://www.moneydj.com/kmdj/news/newsviewer.aspx?a=761fe342-a3be-46cf-9d81-7fd02b132505",
-     "date": "2026-11-26 07:00:00",
-     "sources": [
-      "MoneyDJ"
-     ]
-    },
-    {
-     "title": "2357 華碩 - 資誠解析SBTi 淨零標準2.0 企業減碳從設備投資做到供應鏈- 股市爆料同學會",
-     "link": "https://www.cmoney.tw/forum/article/189949187",
-     "date": "2026-11-26 02:56:18",
-     "sources": [
-      "CMoney"
-     ]
-    }
-   ],
-   "rs20": 1.88
-  },
-  {
-   "id": "2376",
-   "name": "技嘉",
-   "fullName": "技嘉科技股份有限公司",
-   "subGroup": "odm",
-   "subGroupName": "AI伺服器整機與系統代工",
-   "isLeader": false,
-   "leaderRole": "企業端與二線CSP AI伺服器爆發黑馬",
-   "description": "早期以主機板與顯示卡聞名，近年藉由子公司技鋼科技(Giga Computing)大展身手。以極高客製化彈性與熱管理技術，快速滿足歐美二線Tier-2 CSP、科研機構及企業生成式AI私有雲訂單。",
-   "date": "2026-11-27",
-   "close": 273.5,
-   "pct": 0.0,
-   "volume": 5754258,
-   "financials": {
-    "trailingEPS": 34.95,
-    "q3Revenue": "1,547 億元",
-    "grossMargin": "14.0%",
-    "operatingMargin": "8.3%",
-    "netMargin": "6.3%",
-    "roe": "35.4%",
-    "dividendYield": "4.4%",
-    "reportQuarter": "26Q3"
-   },
-   "ind": {
-    "date": "2026-11-27",
-    "close": 273.5,
-    "prevClose": 273.5,
-    "pct": 0.0,
-    "volume": 5754258.0,
-    "ma5": 267.8,
-    "ma10": 267.55,
-    "ma20": 288.5,
-    "ma60": 334.76,
-    "ma20Slope": -20.45,
-    "rsi14": 35.71,
-    "macd": -20.06,
-    "macdSignal": -20.8,
-    "macdHist": 0.74,
-    "macdHistPrev": -0.43,
-    "kdK": 52.63,
-    "kdD": 36.92,
-    "atr14": 16.04,
-    "atrPct": 5.86,
-    "bias20": -5.2,
-    "volRatio": 0.71,
-    "avgVol20": 8048457,
-    "high60": 388.5,
-    "low60": 248.0,
-    "low10": 248.0,
-    "pricePos60": 0.18,
-    "ret5": 10.28,
-    "ret20": -18.6,
-    "ret60": -23.6,
-    "bars": 60
-   },
-   "chips": {
-    "date": "2026-11-27",
-    "foreign1": -317,
-    "foreign5": -550,
-    "foreign20": -7764,
-    "trust1": -233,
-    "trust5": -2492,
-    "trust20": -1031,
-    "dealer1": -85,
-    "dealer5": 575,
-    "dealer20": 3788,
-    "total1": -635,
-    "total5": -2467,
-    "total20": -5007,
-    "foreignRatio": 25.24,
-    "foreignRatioChg20": 3.06,
-    "foreignStreak": -1,
-    "trustStreak": -8,
-    "foreignAbsAvg20": 1120.8,
-    "shareholdingLast": {
-     "date": "2026-11-27",
-     "foreignRatio": 25.24
-    }
-   },
-   "score": {
-    "total": 29.2,
-    "trend": 15,
-    "momentum": 81,
-    "chips": 15,
-    "strength": 0,
-    "key": "bad",
-    "label": "弱勢",
-    "action": "建議回避"
-   },
-   "reasons": [
-    {
-     "tone": "bear",
-     "text": "收盤跌破 MA20 月線",
-     "weight": 25,
-     "facet": "趨勢"
-    },
-    {
-     "tone": "bear",
-     "text": "MA5 跌破 MA20（短空排列）",
-     "weight": 20,
-     "facet": "趨勢"
-    },
-    {
-     "tone": "bear",
-     "text": "MA20 近 5 日向下（月線下彎）",
-     "weight": 20,
-     "facet": "趨勢"
-    },
-    {
-     "tone": "bear",
-     "text": "收盤跌破 MA60 季線",
-     "weight": 20,
-     "facet": "趨勢"
-    },
-    {
-     "tone": "bull",
-     "text": "MA5 在 MA10 之上",
-     "weight": 15,
-     "facet": "趨勢"
-    },
-    {
-     "tone": "bull",
-     "text": "MACD 柱狀體為正（多方動能）",
-     "weight": 25,
-     "facet": "動能"
-    },
-    {
-     "tone": "bull",
-     "text": "MACD 柱狀體放大（動能增強）",
-     "weight": 15,
-     "facet": "動能"
-    },
-    {
-     "tone": "bear",
-     "text": "RSI 36 偏弱",
-     "weight": 25,
-     "facet": "動能"
-    },
-    {
-     "tone": "bull",
-     "text": "KD 多方交叉（K 53 / D 37）",
-     "weight": 20,
-     "facet": "動能"
-    },
-    {
-     "tone": "bull",
-     "text": "近 5 日報酬 +10.3%",
-     "weight": 15,
-     "facet": "動能"
-    },
-    {
-     "tone": "bear",
-     "text": "外資近 5 日賣超 550 張",
-     "weight": 25,
-     "facet": "籌碼"
-    },
-    {
-     "tone": "bear",
-     "text": "投信近 5 日賣超 2,492 張",
-     "weight": 20,
-     "facet": "籌碼"
-    },
-    {
-     "tone": "bear",
-     "text": "三大法人近 20 日合計賣超 5,007 張",
-     "weight": 20,
-     "facet": "籌碼"
-    },
-    {
-     "tone": "bull",
-     "text": "外資持股比 20 日增加 +3.06 個百分點",
-     "weight": 15,
-     "facet": "籌碼"
-    },
-    {
-     "tone": "bear",
-     "text": "投信連 8 日賣超",
-     "weight": 10,
-     "facet": "籌碼"
-    },
-    {
-     "tone": "bear",
-     "text": "近 20 日輸類股指數 -4.9 個百分點",
-     "weight": 40,
-     "facet": "相對強度"
-    },
-    {
-     "tone": "bear",
-     "text": "股價位於 60 日區間 18% 低檔",
-     "weight": 30,
-     "facet": "相對強度"
-    },
-    {
-     "tone": "bear",
-     "text": "近 20 日報酬 -18.6%",
-     "weight": 20,
-     "facet": "相對強度"
-    },
-    {
-     "tone": "watch",
-     "text": "成交量僅 20 日均量 0.71 倍（量能偏縮）",
-     "weight": 10,
-     "facet": "相對強度"
-    }
-   ],
-   "plans": {
-    "steady": {
-     "profile": "steady",
-     "entryLow": 285.6,
-     "entryHigh": 292.8,
-     "entryMid": 289.2,
-     "trigger": "目前收盤在 MA20 之下，屬於等待訊號轉強的狀態。須等到「收盤站回 MA20（NT$ 288.5）並連續 2 個交易日守住」才視為進場條件成立，在 NT$ 285.6~292.8 區間分批進場。",
-     "stop": 254.5,
-     "stopPct": -12.0,
-     "target1": 321.3,
-     "target1Pct": 11.1,
-     "target1Basis": "進場中值加 2.0 倍 ATR（上方 60 日內無明顯壓力可參考）",
-     "target2": 400.2,
-     "target2Pct": 38.4,
-     "rr": 0.92,
-     "rrWarning": true,
-     "tightResistance": null,
-     "atr": 16.04,
-     "atrPct": 5.55,
-     "volatile": true,
-     "holdDaysMin": 5,
-     "holdDaysMax": 11,
-     "reviewBy": "2026-12-12",
-     "needsConfirm": true,
-     "exitRules": [
-      "收盤跌破停損價 NT$ 254.5 → 當日或隔日開盤無條件出場，不等反彈。",
-      "觸及第一目標 NT$ 321.3 → 先減碼一半，剩餘改用 MA20 當移動停利（跌破就走）。",
-      "觸及第二目標 NT$ 400.2 → 全部了結，不留倉過高位階。",
-      "連續 2 個交易日收盤跌破 MA20（目前 NT$ 288.5）→ 趨勢條件已失效，減碼。",
-      "MACD 柱狀體由正翻負 → 動能轉空，減碼。",
-      "外資連 3 個交易日賣超 → 籌碼條件失效，減碼。",
-      "持有超過 11 個交易日（約至 2026-12-12）仍未觸及第一目標 → 資金效率不佳，換股處理。"
-     ]
-    },
-    "balanced": {
-     "profile": "balanced",
-     "entryLow": 285.6,
-     "entryHigh": 292.8,
-     "entryMid": 289.2,
-     "trigger": "目前收盤在 MA20 之下，屬於等待訊號轉強的狀態。須等到「收盤站回 MA20（NT$ 288.5）並連續 2 個交易日守住」才視為進場條件成立，在 NT$ 285.6~292.8 區間分批進場。",
-     "stop": 260.0,
-     "stopPct": -10.1,
-     "target1": 324.5,
-     "target1Pct": 12.2,
-     "target1Basis": "進場中值加 2.2 倍 ATR（上方 60 日內無明顯壓力可參考）",
-     "target2": 400.2,
-     "target2Pct": 38.4,
-     "rr": 1.21,
-     "rrWarning": true,
-     "tightResistance": null,
-     "atr": 16.04,
-     "atrPct": 5.55,
-     "volatile": true,
-     "holdDaysMin": 6,
-     "holdDaysMax": 13,
-     "reviewBy": "2026-12-15",
-     "needsConfirm": true,
-     "exitRules": [
-      "收盤跌破停損價 NT$ 260.0 → 當日或隔日開盤無條件出場，不等反彈。",
-      "觸及第一目標 NT$ 324.5 → 先減碼一半，剩餘改用 MA20 當移動停利（跌破就走）。",
-      "觸及第二目標 NT$ 400.2 → 全部了結，不留倉過高位階。",
-      "連續 2 個交易日收盤跌破 MA20（目前 NT$ 288.5）→ 趨勢條件已失效，減碼。",
-      "MACD 柱狀體由正翻負 → 動能轉空，減碼。",
-      "外資連 3 個交易日賣超 → 籌碼條件失效，減碼。",
-      "持有超過 13 個交易日（約至 2026-12-15）仍未觸及第一目標 → 資金效率不佳，換股處理。"
-     ]
-    },
-    "aggressive": {
-     "profile": "aggressive",
-     "entryLow": 285.6,
-     "entryHigh": 292.8,
-     "entryMid": 289.2,
-     "trigger": "目前收盤在 MA20 之下，屬於等待訊號轉強的狀態。須等到「收盤站回 MA20（NT$ 288.5）並連續 2 個交易日守住」才視為進場條件成立，在 NT$ 285.6~292.8 區間分批進場。",
-     "stop": 264.8,
-     "stopPct": -8.5,
-     "target1": 329.3,
-     "target1Pct": 13.9,
-     "target1Basis": "進場中值加 2.5 倍 ATR（上方 60 日內無明顯壓力可參考）",
-     "target2": 400.2,
-     "target2Pct": 38.4,
-     "rr": 1.64,
-     "rrWarning": false,
-     "tightResistance": null,
-     "atr": 16.04,
-     "atrPct": 5.55,
-     "volatile": true,
-     "holdDaysMin": 7,
-     "holdDaysMax": 15,
-     "reviewBy": "2026-12-18",
-     "needsConfirm": true,
-     "exitRules": [
-      "收盤跌破停損價 NT$ 264.8 → 當日或隔日開盤無條件出場，不等反彈。",
-      "觸及第一目標 NT$ 329.3 → 先減碼一半，剩餘改用 MA20 當移動停利（跌破就走）。",
-      "觸及第二目標 NT$ 400.2 → 全部了結，不留倉過高位階。",
-      "連續 2 個交易日收盤跌破 MA20（目前 NT$ 288.5）→ 趨勢條件已失效，減碼。",
-      "MACD 柱狀體由正翻負 → 動能轉空，減碼。",
-      "外資連 3 個交易日賣超 → 籌碼條件失效，減碼。",
-      "持有超過 15 個交易日（約至 2026-12-18）仍未觸及第一目標 → 資金效率不佳，換股處理。"
-     ]
-    }
-   },
-   "forecast": {
-    "sigmaDaily": 4.01,
-    "sigma20": 17.94,
-    "band68Low": 224.4,
-    "band68High": 322.6,
-    "band90Low": 192.8,
-    "band90High": 354.2,
-    "note": "以近 20 日實際日波動度年化推算的統計區間（68% / 90% 信賴區間），代表「若波動型態不變」的合理震盪範圍，不是方向預測，也不保證不會超出。"
-   },
-   "events": [
-    {
-     "severity": "medium",
-     "direction": "bullish",
-     "title": "MACD 翻多（柱狀體由負轉正）",
-     "detail": "中期動能由空轉多，常是波段起漲的早期訊號，但需搭配均線與籌碼確認。"
-    }
-   ],
-   "news": [
-    {
-     "title": "2376 技嘉 - 技嘉澄清115/11/28經濟日報A3版報導- 股市爆料同學會",
-     "link": "https://www.cmoney.tw/forum/article/190192132",
-     "date": "2026-11-29 11:36:08",
-     "sources": [
-      "CMoney"
-     ]
-    },
-    {
-     "title": "外媒追查GB300流入中國 技嘉正式回應了",
-     "link": "https://stock.ltn.com.tw/article/7hm0ftq2sd1p",
-     "date": "2026-11-29 11:35:10",
-     "sources": [
-      "自由時報",
-      "聚財網"
-     ]
-    },
-    {
-     "title": "技嘉(2376) 個股概覽 | 個股 - 股市",
-     "link": "https://www.cmoney.tw/finance/2376/f00025",
-     "date": "2026-11-29 04:41:26",
-     "sources": [
-      "CMoney"
-     ]
-    },
-    {
-     "title": "2376 技嘉 - 戴爾的法說會跟技嘉講的一模一樣華爾街3度調調高財測- 股市爆料同學會",
-     "link": "https://www.cmoney.tw/forum/article/190053590",
-     "date": "2026-11-26 14:12:59",
-     "sources": [
-      "CMoney"
-     ]
-    },
-    {
-     "title": "2376 技嘉 - 今天最重要的是量！ - 股市爆料同學會",
-     "link": "https://www.cmoney.tw/forum/article/189959960",
-     "date": "2026-11-25 11:55:19",
-     "sources": [
-      "CMoney"
-     ]
-    }
-   ],
-   "rs20": -4.91
-  },
-  {
    "id": "3324",
    "name": "雙鴻",
    "fullName": "雙鴻科技股份有限公司",
@@ -3817,14 +3089,12 @@
    "pct": -6.64,
    "volume": 3925823,
    "financials": {
-    "trailingEPS": 44.74,
-    "q3Revenue": "98 億元",
-    "grossMargin": "25.65%",
-    "operatingMargin": "13.92%",
-    "netMargin": "11.13%",
-    "roe": "29.2%",
-    "dividendYield": "1.5%",
-    "reportQuarter": "26Q3"
+    "trailingEPS": 20.8,
+    "q3Revenue": "43.2 億元",
+    "grossMargin": "26.8%",
+    "operatingMargin": "12.5%",
+    "roe": "24.1%",
+    "dividendYield": "2.4%"
    },
    "ind": {
     "date": "2026-11-27",
@@ -3859,34 +3129,34 @@
     "bars": 60
    },
    "chips": {
-    "date": "2026-11-27",
-    "foreign1": -338,
-    "foreign5": 141,
-    "foreign20": 1816,
-    "trust1": -311,
-    "trust5": -713,
-    "trust20": -911,
-    "dealer1": -157,
-    "dealer5": 120,
-    "dealer20": -404,
-    "total1": -806,
-    "total5": -452,
-    "total20": 501,
+    "date": "2026-11-30",
+    "foreign1": 945,
+    "foreign5": 534,
+    "foreign20": 1563,
+    "trust1": -200,
+    "trust5": -897,
+    "trust20": -1112,
+    "dealer1": 49,
+    "dealer5": 27,
+    "dealer20": -438,
+    "total1": 794,
+    "total5": -336,
+    "total20": 13,
     "foreignRatio": 42.68,
     "foreignRatioChg20": 2.83,
-    "foreignStreak": -2,
-    "trustStreak": -2,
-    "foreignAbsAvg20": 417.6,
+    "foreignStreak": 1,
+    "trustStreak": -3,
+    "foreignAbsAvg20": 404.9,
     "shareholdingLast": {
      "date": "2026-11-27",
      "foreignRatio": 42.68
     }
    },
    "score": {
-    "total": 29.0,
+    "total": 31.5,
     "trend": 0,
     "momentum": 56,
-    "chips": 60,
+    "chips": 70,
     "strength": 0,
     "key": "bad",
     "label": "弱勢",
@@ -3949,19 +3219,19 @@
     },
     {
      "tone": "bull",
-     "text": "外資近 5 日買超 141 張",
+     "text": "外資近 5 日買超 534 張",
      "weight": 25,
      "facet": "籌碼"
     },
     {
      "tone": "bear",
-     "text": "投信近 5 日賣超 713 張",
+     "text": "投信近 5 日賣超 897 張",
      "weight": 20,
      "facet": "籌碼"
     },
     {
      "tone": "bull",
-     "text": "三大法人近 20 日合計買超 501 張",
+     "text": "三大法人近 20 日合計買超 13 張",
      "weight": 20,
      "facet": "籌碼"
     },
@@ -3969,6 +3239,18 @@
      "tone": "bull",
      "text": "外資持股比 20 日增加 +2.83 個百分點",
      "weight": 15,
+     "facet": "籌碼"
+    },
+    {
+     "tone": "bull",
+     "text": "外資最新交易日買超 945 張",
+     "weight": 10,
+     "facet": "籌碼"
+    },
+    {
+     "tone": "bear",
+     "text": "投信連 3 日賣超",
+     "weight": 10,
      "facet": "籌碼"
     },
     {
@@ -4116,6 +3398,14 @@
    ],
    "news": [
     {
+     "title": "花旗喊價1800元也救不了！雙鴻、健策跌停 散熱股殺成一片",
+     "link": "https://news.wearn.com/c2144929.html",
+     "date": "2026-11-30 03:41:00",
+     "sources": [
+      "聚財網"
+     ]
+    },
+    {
      "title": "《其他電》雙鴻液冷散熱、ASIC出貨放量 仍遭外資降評至「中立」",
      "link": "https://ww2.money-link.com.tw/realtimenews/NewsContent.aspx?SN=6373642001&PU=1002",
      "date": "2026-11-27 04:23:00",
@@ -4146,17 +3436,367 @@
      "sources": [
       "CMoney"
      ]
-    },
-    {
-     "title": "雙鴻10月營收年月雙增 連16月年增",
-     "link": "https://www.taiwanhot.net/news/1155266/%E9%9B%99%E9%B4%BB10%E6%9C%88%E7%87%9F%E6%94%B6%E5%B9%B4%E6%9C%88%E9%9B%99%E5%A2%9E+%E9%80%A316%E6%9C%88%E5%B9%B4%E5%A2%9E",
-     "date": "2026-11-25 06:18:02",
-     "sources": [
-      "台灣好新聞"
-     ]
     }
    ],
    "rs20": -26.08
+  },
+  {
+   "id": "2357",
+   "name": "華碩",
+   "fullName": "華碩電腦股份有限公司",
+   "subGroup": "brand_pc",
+   "subGroupName": "電腦品牌與電競旗艦",
+   "isLeader": true,
+   "leaderRole": "全球主機板與電競PC龍頭 · 積極搶攻AI超級電腦",
+   "description": "全球主機板第一品牌、全球前三大消費性筆電廠。旗下ROG品牌穩坐全球電競第一把交椅。近年成立伺服器事業群，獲得國家級AI超級電腦與企業級伺服器大單，目標伺服器營收翻倍成長。",
+   "date": "2026-11-27",
+   "close": 799.0,
+   "pct": 0.0,
+   "volume": 3001792,
+   "financials": {
+    "trailingEPS": 42.5,
+    "q3Revenue": "1,665 億元",
+    "grossMargin": "17.2%",
+    "operatingMargin": "7.8%",
+    "roe": "16.8%",
+    "dividendYield": "3.6%"
+   },
+   "ind": {
+    "date": "2026-11-27",
+    "close": 799.0,
+    "prevClose": 799.0,
+    "pct": 0.0,
+    "volume": 3001792.0,
+    "ma5": 789.2,
+    "ma10": 800.5,
+    "ma20": 841.35,
+    "ma60": 927.38,
+    "ma20Slope": -40.55,
+    "rsi14": 41.64,
+    "macd": -40.74,
+    "macdSignal": -38.51,
+    "macdHist": -2.23,
+    "macdHistPrev": -4.46,
+    "kdK": 34.76,
+    "kdD": 29.61,
+    "atr14": 46.36,
+    "atrPct": 5.8,
+    "bias20": -5.03,
+    "volRatio": 0.82,
+    "avgVol20": 3643136,
+    "high60": 1025.0,
+    "low60": 756.0,
+    "low10": 756.0,
+    "pricePos60": 0.16,
+    "ret5": 5.69,
+    "ret20": -11.81,
+    "ret60": -20.02,
+    "bars": 60
+   },
+   "chips": {
+    "date": "2026-11-30",
+    "foreign1": 983,
+    "foreign5": 2416,
+    "foreign20": 1930,
+    "trust1": -1257,
+    "trust5": -4153,
+    "trust20": -6158,
+    "dealer1": -4,
+    "dealer5": 135,
+    "dealer20": 3025,
+    "total1": -278,
+    "total5": -1602,
+    "total20": -1203,
+    "foreignRatio": 39.48,
+    "foreignRatioChg20": -0.09,
+    "foreignStreak": 3,
+    "trustStreak": -4,
+    "foreignAbsAvg20": 517.1,
+    "shareholdingLast": {
+     "date": "2026-11-27",
+     "foreignRatio": 39.48
+    }
+   },
+   "score": {
+    "total": 30.2,
+    "trend": 0,
+    "momentum": 62,
+    "chips": 35,
+    "strength": 40,
+    "key": "bad",
+    "label": "弱勢",
+    "action": "建議回避"
+   },
+   "reasons": [
+    {
+     "tone": "bear",
+     "text": "收盤跌破 MA20 月線",
+     "weight": 25,
+     "facet": "趨勢"
+    },
+    {
+     "tone": "bear",
+     "text": "MA5 跌破 MA20（短空排列）",
+     "weight": 20,
+     "facet": "趨勢"
+    },
+    {
+     "tone": "bear",
+     "text": "MA20 近 5 日向下（月線下彎）",
+     "weight": 20,
+     "facet": "趨勢"
+    },
+    {
+     "tone": "bear",
+     "text": "收盤跌破 MA60 季線",
+     "weight": 20,
+     "facet": "趨勢"
+    },
+    {
+     "tone": "bear",
+     "text": "MACD 柱狀體為負（空方動能）",
+     "weight": 25,
+     "facet": "動能"
+    },
+    {
+     "tone": "bull",
+     "text": "MACD 柱狀體放大（動能增強）",
+     "weight": 15,
+     "facet": "動能"
+    },
+    {
+     "tone": "watch",
+     "text": "RSI 42 位於多空分界，方向未明",
+     "weight": 25,
+     "facet": "動能"
+    },
+    {
+     "tone": "bull",
+     "text": "KD 多方交叉（K 35 / D 30）",
+     "weight": 20,
+     "facet": "動能"
+    },
+    {
+     "tone": "bull",
+     "text": "近 5 日報酬 +5.7%",
+     "weight": 15,
+     "facet": "動能"
+    },
+    {
+     "tone": "bull",
+     "text": "外資近 5 日買超 2,416 張",
+     "weight": 25,
+     "facet": "籌碼"
+    },
+    {
+     "tone": "bear",
+     "text": "投信近 5 日賣超 4,153 張",
+     "weight": 20,
+     "facet": "籌碼"
+    },
+    {
+     "tone": "bear",
+     "text": "三大法人近 20 日合計賣超 1,203 張",
+     "weight": 20,
+     "facet": "籌碼"
+    },
+    {
+     "tone": "bear",
+     "text": "外資持股比 20 日減少 -0.09 個百分點",
+     "weight": 15,
+     "facet": "籌碼"
+    },
+    {
+     "tone": "bull",
+     "text": "外資最新交易日買超 983 張",
+     "weight": 10,
+     "facet": "籌碼"
+    },
+    {
+     "tone": "bear",
+     "text": "投信連 4 日賣超",
+     "weight": 10,
+     "facet": "籌碼"
+    },
+    {
+     "tone": "bull",
+     "text": "近 20 日贏類股指數 +1.9 個百分點",
+     "weight": 40,
+     "facet": "相對強度"
+    },
+    {
+     "tone": "bear",
+     "text": "股價位於 60 日區間 16% 低檔",
+     "weight": 30,
+     "facet": "相對強度"
+    },
+    {
+     "tone": "bear",
+     "text": "近 20 日報酬 -11.8%",
+     "weight": 20,
+     "facet": "相對強度"
+    },
+    {
+     "tone": "watch",
+     "text": "成交量僅 20 日均量 0.82 倍（量能偏縮）",
+     "weight": 10,
+     "facet": "相對強度"
+    }
+   ],
+   "plans": {
+    "steady": {
+     "profile": "steady",
+     "entryLow": 832.9,
+     "entryHigh": 854.0,
+     "entryMid": 843.5,
+     "trigger": "目前收盤在 MA20 之下，屬於等待訊號轉強的狀態。須等到「收盤站回 MA20（NT$ 841.4）並連續 2 個交易日守住」才視為進場條件成立，在 NT$ 832.9~854.0 區間分批進場。",
+     "stop": 742.2,
+     "stopPct": -12.0,
+     "target1": 927.4,
+     "target1Pct": 10.0,
+     "target1Basis": "MA60 季線 NT$ 927.4 —— 這是上方第一道壓力，先在此停利一半",
+     "target2": 1055.8,
+     "target2Pct": 25.2,
+     "rr": 0.83,
+     "rrWarning": true,
+     "tightResistance": null,
+     "atr": 46.36,
+     "atrPct": 5.5,
+     "volatile": true,
+     "holdDaysMin": 5,
+     "holdDaysMax": 11,
+     "reviewBy": "2026-12-12",
+     "needsConfirm": true,
+     "exitRules": [
+      "收盤跌破停損價 NT$ 742.2 → 當日或隔日開盤無條件出場，不等反彈。",
+      "觸及第一目標 NT$ 927.4 → 先減碼一半，剩餘改用 MA20 當移動停利（跌破就走）。",
+      "觸及第二目標 NT$ 1055.8 → 全部了結，不留倉過高位階。",
+      "連續 2 個交易日收盤跌破 MA20（目前 NT$ 841.4）→ 趨勢條件已失效，減碼。",
+      "MACD 柱狀體由正翻負 → 動能轉空，減碼。",
+      "外資連 3 個交易日賣超 → 籌碼條件失效，減碼。",
+      "持有超過 11 個交易日（約至 2026-12-12）仍未觸及第一目標 → 資金效率不佳，換股處理。"
+     ]
+    },
+    "balanced": {
+     "profile": "balanced",
+     "entryLow": 832.9,
+     "entryHigh": 854.0,
+     "entryMid": 843.5,
+     "trigger": "目前收盤在 MA20 之下，屬於等待訊號轉強的狀態。須等到「收盤站回 MA20（NT$ 841.4）並連續 2 個交易日守住」才視為進場條件成立，在 NT$ 832.9~854.0 區間分批進場。",
+     "stop": 758.8,
+     "stopPct": -10.0,
+     "target1": 927.4,
+     "target1Pct": 10.0,
+     "target1Basis": "MA60 季線 NT$ 927.4 —— 這是上方第一道壓力，先在此停利一半",
+     "target2": 1055.8,
+     "target2Pct": 25.2,
+     "rr": 0.99,
+     "rrWarning": true,
+     "tightResistance": null,
+     "atr": 46.36,
+     "atrPct": 5.5,
+     "volatile": true,
+     "holdDaysMin": 5,
+     "holdDaysMax": 11,
+     "reviewBy": "2026-12-12",
+     "needsConfirm": true,
+     "exitRules": [
+      "收盤跌破停損價 NT$ 758.8 → 當日或隔日開盤無條件出場，不等反彈。",
+      "觸及第一目標 NT$ 927.4 → 先減碼一半，剩餘改用 MA20 當移動停利（跌破就走）。",
+      "觸及第二目標 NT$ 1055.8 → 全部了結，不留倉過高位階。",
+      "連續 2 個交易日收盤跌破 MA20（目前 NT$ 841.4）→ 趨勢條件已失效，減碼。",
+      "MACD 柱狀體由正翻負 → 動能轉空，減碼。",
+      "外資連 3 個交易日賣超 → 籌碼條件失效，減碼。",
+      "持有超過 11 個交易日（約至 2026-12-12）仍未觸及第一目標 → 資金效率不佳，換股處理。"
+     ]
+    },
+    "aggressive": {
+     "profile": "aggressive",
+     "entryLow": 832.9,
+     "entryHigh": 854.0,
+     "entryMid": 843.5,
+     "trigger": "目前收盤在 MA20 之下，屬於等待訊號轉強的狀態。須等到「收盤站回 MA20（NT$ 841.4）並連續 2 個交易日守住」才視為進場條件成立，在 NT$ 832.9~854.0 區間分批進場。",
+     "stop": 772.7,
+     "stopPct": -8.4,
+     "target1": 927.4,
+     "target1Pct": 10.0,
+     "target1Basis": "MA60 季線 NT$ 927.4 —— 這是上方第一道壓力，先在此停利一半",
+     "target2": 1055.8,
+     "target2Pct": 25.2,
+     "rr": 1.19,
+     "rrWarning": true,
+     "tightResistance": null,
+     "atr": 46.36,
+     "atrPct": 5.5,
+     "volatile": true,
+     "holdDaysMin": 5,
+     "holdDaysMax": 11,
+     "reviewBy": "2026-12-12",
+     "needsConfirm": true,
+     "exitRules": [
+      "收盤跌破停損價 NT$ 772.7 → 當日或隔日開盤無條件出場，不等反彈。",
+      "觸及第一目標 NT$ 927.4 → 先減碼一半，剩餘改用 MA20 當移動停利（跌破就走）。",
+      "觸及第二目標 NT$ 1055.8 → 全部了結，不留倉過高位階。",
+      "連續 2 個交易日收盤跌破 MA20（目前 NT$ 841.4）→ 趨勢條件已失效，減碼。",
+      "MACD 柱狀體由正翻負 → 動能轉空，減碼。",
+      "外資連 3 個交易日賣超 → 籌碼條件失效，減碼。",
+      "持有超過 11 個交易日（約至 2026-12-12）仍未觸及第一目標 → 資金效率不佳，換股處理。"
+     ]
+    }
+   },
+   "forecast": {
+    "sigmaDaily": 3.47,
+    "sigma20": 15.53,
+    "band68Low": 674.9,
+    "band68High": 923.1,
+    "band90Low": 594.8,
+    "band90High": 1003.2,
+    "note": "以近 20 日實際日波動度年化推算的統計區間（68% / 90% 信賴區間），代表「若波動型態不變」的合理震盪範圍，不是方向預測，也不保證不會超出。"
+   },
+   "events": [],
+   "news": [
+    {
+     "title": "華碩電競筆電報捷 獲金點「年度最佳設計獎」",
+     "link": "https://www.moneydj.com/kmdj/news/newsviewer.aspx?a=d38a66ea-5bbd-496b-abf3-2298d98783a8",
+     "date": "2026-11-27 04:13:00",
+     "sources": [
+      "MoneyDJ"
+     ]
+    },
+    {
+     "title": "AI Server爆發性成長！華碩、技嘉營運火力全開 法人力挺喊買、目標價一次看",
+     "link": "https://www.ftnn.com.tw/news/599877",
+     "date": "2026-11-26 12:12:00",
+     "sources": [
+      "FTNN 新聞網"
+     ]
+    },
+    {
+     "title": "2357 華碩 - 台股：外資-491.8億，投信+230.5億，自營商+128... - 股市爆料同學會",
+     "link": "https://www.cmoney.tw/forum/article/189999202",
+     "date": "2026-11-26 08:12:21",
+     "sources": [
+      "CMoney"
+     ]
+    },
+    {
+     "title": "華碩打造ProArt未來創藝節，體驗AI、生活與創作- 新聞",
+     "link": "https://www.moneydj.com/kmdj/news/newsviewer.aspx?a=761fe342-a3be-46cf-9d81-7fd02b132505",
+     "date": "2026-11-26 07:00:00",
+     "sources": [
+      "MoneyDJ"
+     ]
+    },
+    {
+     "title": "2357 華碩 - 資誠解析SBTi 淨零標準2.0 企業減碳從設備投資做到供應鏈- 股市爆料同學會",
+     "link": "https://www.cmoney.tw/forum/article/189949187",
+     "date": "2026-11-26 02:56:18",
+     "sources": [
+      "CMoney"
+     ]
+    }
+   ],
+   "rs20": 1.88
   },
   {
    "id": "2377",
@@ -4172,14 +3812,12 @@
    "pct": 1.56,
    "volume": 2371720,
    "financials": {
-    "trailingEPS": 14.3,
-    "q3Revenue": "569 億元",
-    "grossMargin": "17.04%",
-    "operatingMargin": "8.25%",
-    "netMargin": "7.08%",
-    "roe": "19.4%",
-    "dividendYield": "3.2%",
-    "reportQuarter": "26Q3"
+    "trailingEPS": 12.3,
+    "q3Revenue": "520 億元",
+    "grossMargin": "12.5%",
+    "operatingMargin": "4.2%",
+    "roe": "14.5%",
+    "dividendYield": "4.1%"
    },
    "ind": {
     "date": "2026-11-27",
@@ -4214,24 +3852,24 @@
     "bars": 60
    },
    "chips": {
-    "date": "2026-11-27",
-    "foreign1": 688,
-    "foreign5": -3388,
-    "foreign20": -6537,
-    "trust1": -158,
-    "trust5": 186,
-    "trust20": 1173,
-    "dealer1": 88,
-    "dealer5": 351,
-    "dealer20": 1162,
-    "total1": 618,
-    "total5": -2851,
-    "total20": -4202,
+    "date": "2026-11-30",
+    "foreign1": 123,
+    "foreign5": -2668,
+    "foreign20": -6352,
+    "trust1": -184,
+    "trust5": 18,
+    "trust20": 592,
+    "dealer1": -1,
+    "dealer5": 247,
+    "dealer20": 1189,
+    "total1": -62,
+    "total5": -2403,
+    "total20": -4571,
     "foreignRatio": 21.17,
     "foreignRatioChg20": -1.35,
-    "foreignStreak": 2,
-    "trustStreak": -2,
-    "foreignAbsAvg20": 904.5,
+    "foreignStreak": 3,
+    "trustStreak": -3,
+    "foreignAbsAvg20": 907.6,
     "shareholdingLast": {
      "date": "2026-11-27",
      "foreignRatio": 21.17
@@ -4310,19 +3948,19 @@
     },
     {
      "tone": "bear",
-     "text": "外資近 5 日賣超 3,388 張",
+     "text": "外資近 5 日賣超 2,668 張",
      "weight": 25,
      "facet": "籌碼"
     },
     {
      "tone": "bull",
-     "text": "投信近 5 日買超 186 張",
+     "text": "投信近 5 日買超 18 張",
      "weight": 20,
      "facet": "籌碼"
     },
     {
      "tone": "bear",
-     "text": "三大法人近 20 日合計賣超 4,202 張",
+     "text": "三大法人近 20 日合計賣超 4,571 張",
      "weight": 20,
      "facet": "籌碼"
     },
@@ -4334,7 +3972,13 @@
     },
     {
      "tone": "bull",
-     "text": "外資最新交易日買超 688 張",
+     "text": "外資最新交易日買超 123 張",
+     "weight": 10,
+     "facet": "籌碼"
+    },
+    {
+     "tone": "bear",
+     "text": "投信連 3 日賣超",
      "weight": 10,
      "facet": "籌碼"
     },
@@ -4519,6 +4163,360 @@
    "rs20": -3.45
   },
   {
+   "id": "2352",
+   "name": "佳世達",
+   "fullName": "佳世達科技股份有限公司",
+   "subGroup": "peripherals",
+   "subGroupName": "週邊設備與智慧顯示",
+   "isLeader": false,
+   "leaderRole": "顯示技術先驅 · 大艦隊智慧醫療佈局",
+   "description": "明基佳世達集團核心旗艦，為全球液晶顯示器與投影機領導製造商。近年推動「價值轉型大艦隊」，高附加價值事業涵蓋智慧醫療(明基醫院)、智慧解決方案及網通事業。",
+   "date": "2026-11-27",
+   "close": 24.6,
+   "pct": 0.0,
+   "volume": 3179332,
+   "financials": {
+    "trailingEPS": 0.98,
+    "q3Revenue": "568 億元",
+    "grossMargin": "17.29%",
+    "operatingMargin": "1.65%",
+    "netMargin": "2.23%",
+    "roe": "6.3%",
+    "dividendYield": "4.1%",
+    "reportQuarter": "26Q3"
+   },
+   "ind": {
+    "date": "2026-11-27",
+    "close": 24.6,
+    "prevClose": 24.6,
+    "pct": 0.0,
+    "volume": 3179332.0,
+    "ma5": 24.63,
+    "ma10": 25.13,
+    "ma20": 26.99,
+    "ma60": 28.49,
+    "ma20Slope": -1.61,
+    "rsi14": 38.13,
+    "macd": -1.31,
+    "macdSignal": -1.04,
+    "macdHist": -0.27,
+    "macdHistPrev": -0.33,
+    "kdK": 31.26,
+    "kdD": 26.49,
+    "atr14": 1.55,
+    "atrPct": 6.3,
+    "bias20": -8.84,
+    "volRatio": 0.26,
+    "avgVol20": 12376866,
+    "high60": 33.8,
+    "low60": 23.6,
+    "low10": 23.6,
+    "pricePos60": 0.1,
+    "ret5": 4.24,
+    "ret20": -27.22,
+    "ret60": -13.23,
+    "bars": 60
+   },
+   "chips": {
+    "date": "2026-11-30",
+    "foreign1": 1373,
+    "foreign5": 2325,
+    "foreign20": 1110,
+    "trust1": -4,
+    "trust5": -11,
+    "trust20": 776,
+    "dealer1": -12,
+    "dealer5": 1,
+    "dealer20": -1071,
+    "total1": 1357,
+    "total5": 2315,
+    "total20": 815,
+    "foreignRatio": 6.92,
+    "foreignRatioChg20": -0.25,
+    "foreignStreak": 2,
+    "trustStreak": -1,
+    "foreignAbsAvg20": 1317.5,
+    "shareholdingLast": {
+     "date": "2026-11-27",
+     "foreignRatio": 6.92
+    }
+   },
+   "score": {
+    "total": 27.8,
+    "trend": 0,
+    "momentum": 56,
+    "chips": 55,
+    "strength": 0,
+    "key": "bad",
+    "label": "弱勢",
+    "action": "建議回避"
+   },
+   "reasons": [
+    {
+     "tone": "bear",
+     "text": "收盤跌破 MA20 月線",
+     "weight": 25,
+     "facet": "趨勢"
+    },
+    {
+     "tone": "bear",
+     "text": "MA5 跌破 MA20（短空排列）",
+     "weight": 20,
+     "facet": "趨勢"
+    },
+    {
+     "tone": "bear",
+     "text": "MA20 近 5 日向下（月線下彎）",
+     "weight": 20,
+     "facet": "趨勢"
+    },
+    {
+     "tone": "bear",
+     "text": "收盤跌破 MA60 季線",
+     "weight": 20,
+     "facet": "趨勢"
+    },
+    {
+     "tone": "bear",
+     "text": "MACD 柱狀體為負（空方動能）",
+     "weight": 25,
+     "facet": "動能"
+    },
+    {
+     "tone": "bull",
+     "text": "MACD 柱狀體放大（動能增強）",
+     "weight": 15,
+     "facet": "動能"
+    },
+    {
+     "tone": "bear",
+     "text": "RSI 38 偏弱",
+     "weight": 25,
+     "facet": "動能"
+    },
+    {
+     "tone": "bull",
+     "text": "KD 多方交叉（K 31 / D 26）",
+     "weight": 20,
+     "facet": "動能"
+    },
+    {
+     "tone": "bull",
+     "text": "近 5 日報酬 +4.2%",
+     "weight": 15,
+     "facet": "動能"
+    },
+    {
+     "tone": "bull",
+     "text": "外資近 5 日買超 2,325 張",
+     "weight": 25,
+     "facet": "籌碼"
+    },
+    {
+     "tone": "bear",
+     "text": "投信近 5 日賣超 11 張",
+     "weight": 20,
+     "facet": "籌碼"
+    },
+    {
+     "tone": "bull",
+     "text": "三大法人近 20 日合計買超 815 張",
+     "weight": 20,
+     "facet": "籌碼"
+    },
+    {
+     "tone": "bear",
+     "text": "外資持股比 20 日減少 -0.25 個百分點",
+     "weight": 15,
+     "facet": "籌碼"
+    },
+    {
+     "tone": "bull",
+     "text": "外資最新交易日買超 1,373 張",
+     "weight": 10,
+     "facet": "籌碼"
+    },
+    {
+     "tone": "bear",
+     "text": "近 20 日輸類股指數 -13.5 個百分點",
+     "weight": 40,
+     "facet": "相對強度"
+    },
+    {
+     "tone": "bear",
+     "text": "股價位於 60 日區間 10% 低檔",
+     "weight": 30,
+     "facet": "相對強度"
+    },
+    {
+     "tone": "bear",
+     "text": "近 20 日報酬 -27.2%",
+     "weight": 20,
+     "facet": "相對強度"
+    },
+    {
+     "tone": "watch",
+     "text": "成交量僅 20 日均量 0.26 倍（量能偏縮）",
+     "weight": 10,
+     "facet": "相對強度"
+    }
+   ],
+   "plans": {
+    "steady": {
+     "profile": "steady",
+     "entryLow": 26.7,
+     "entryHigh": 27.4,
+     "entryMid": 27.1,
+     "trigger": "目前收盤在 MA20 之下，屬於等待訊號轉強的狀態。須等到「收盤站回 MA20（NT$ 27.0）並連續 2 個交易日守住」才視為進場條件成立，在 NT$ 26.7~27.4 區間分批進場。",
+     "stop": 23.8,
+     "stopPct": -12.0,
+     "target1": 30.2,
+     "target1Pct": 11.5,
+     "target1Basis": "進場中值加 2.0 倍 ATR；但請注意 MA60 季線 NT$ 28.5 距進場不到 1 個 ATR，上方壓力很近，突破前獲利空間有限。",
+     "target2": 34.8,
+     "target2Pct": 28.7,
+     "rr": 0.95,
+     "rrWarning": true,
+     "tightResistance": "MA60 季線 NT$ 28.5 距進場不到 1 個 ATR，上方壓力很近，突破前獲利空間有限。",
+     "atr": 1.55,
+     "atrPct": 5.73,
+     "volatile": true,
+     "holdDaysMin": 6,
+     "holdDaysMax": 13,
+     "reviewBy": "2026-12-15",
+     "needsConfirm": true,
+     "exitRules": [
+      "收盤跌破停損價 NT$ 23.8 → 當日或隔日開盤無條件出場，不等反彈。",
+      "觸及第一目標 NT$ 30.2 → 先減碼一半，剩餘改用 MA20 當移動停利（跌破就走）。",
+      "觸及第二目標 NT$ 34.8 → 全部了結，不留倉過高位階。",
+      "連續 2 個交易日收盤跌破 MA20（目前 NT$ 27.0）→ 趨勢條件已失效，減碼。",
+      "MACD 柱狀體由正翻負 → 動能轉空，減碼。",
+      "外資連 3 個交易日賣超 → 籌碼條件失效，減碼。",
+      "持有超過 13 個交易日（約至 2026-12-15）仍未觸及第一目標 → 資金效率不佳，換股處理。"
+     ]
+    },
+    "balanced": {
+     "profile": "balanced",
+     "entryLow": 26.7,
+     "entryHigh": 27.4,
+     "entryMid": 27.1,
+     "trigger": "目前收盤在 MA20 之下，屬於等待訊號轉強的狀態。須等到「收盤站回 MA20（NT$ 27.0）並連續 2 個交易日守住」才視為進場條件成立，在 NT$ 26.7~27.4 區間分批進場。",
+     "stop": 24.2,
+     "stopPct": -10.4,
+     "target1": 30.5,
+     "target1Pct": 12.6,
+     "target1Basis": "進場中值加 2.2 倍 ATR；但請注意 MA60 季線 NT$ 28.5 距進場不到 1 個 ATR，上方壓力很近，突破前獲利空間有限。",
+     "target2": 34.8,
+     "target2Pct": 28.7,
+     "rr": 1.21,
+     "rrWarning": true,
+     "tightResistance": "MA60 季線 NT$ 28.5 距進場不到 1 個 ATR，上方壓力很近，突破前獲利空間有限。",
+     "atr": 1.55,
+     "atrPct": 5.73,
+     "volatile": true,
+     "holdDaysMin": 6,
+     "holdDaysMax": 13,
+     "reviewBy": "2026-12-15",
+     "needsConfirm": true,
+     "exitRules": [
+      "收盤跌破停損價 NT$ 24.2 → 當日或隔日開盤無條件出場，不等反彈。",
+      "觸及第一目標 NT$ 30.5 → 先減碼一半，剩餘改用 MA20 當移動停利（跌破就走）。",
+      "觸及第二目標 NT$ 34.8 → 全部了結，不留倉過高位階。",
+      "連續 2 個交易日收盤跌破 MA20（目前 NT$ 27.0）→ 趨勢條件已失效，減碼。",
+      "MACD 柱狀體由正翻負 → 動能轉空，減碼。",
+      "外資連 3 個交易日賣超 → 籌碼條件失效，減碼。",
+      "持有超過 13 個交易日（約至 2026-12-15）仍未觸及第一目標 → 資金效率不佳，換股處理。"
+     ]
+    },
+    "aggressive": {
+     "profile": "aggressive",
+     "entryLow": 26.7,
+     "entryHigh": 27.4,
+     "entryMid": 27.1,
+     "trigger": "目前收盤在 MA20 之下，屬於等待訊號轉強的狀態。須等到「收盤站回 MA20（NT$ 27.0）並連續 2 個交易日守住」才視為進場條件成立，在 NT$ 26.7~27.4 區間分批進場。",
+     "stop": 24.7,
+     "stopPct": -8.7,
+     "target1": 30.9,
+     "target1Pct": 14.3,
+     "target1Basis": "進場中值加 2.5 倍 ATR；但請注意 MA60 季線 NT$ 28.5 距進場不到 1 個 ATR，上方壓力很近，突破前獲利空間有限。",
+     "target2": 34.8,
+     "target2Pct": 28.7,
+     "rr": 1.65,
+     "rrWarning": false,
+     "tightResistance": "MA60 季線 NT$ 28.5 距進場不到 1 個 ATR，上方壓力很近，突破前獲利空間有限。",
+     "atr": 1.55,
+     "atrPct": 5.73,
+     "volatile": true,
+     "holdDaysMin": 7,
+     "holdDaysMax": 15,
+     "reviewBy": "2026-12-18",
+     "needsConfirm": true,
+     "exitRules": [
+      "收盤跌破停損價 NT$ 24.7 → 當日或隔日開盤無條件出場，不等反彈。",
+      "觸及第一目標 NT$ 30.9 → 先減碼一半，剩餘改用 MA20 當移動停利（跌破就走）。",
+      "觸及第二目標 NT$ 34.8 → 全部了結，不留倉過高位階。",
+      "連續 2 個交易日收盤跌破 MA20（目前 NT$ 27.0）→ 趨勢條件已失效，減碼。",
+      "MACD 柱狀體由正翻負 → 動能轉空，減碼。",
+      "外資連 3 個交易日賣超 → 籌碼條件失效，減碼。",
+      "持有超過 15 個交易日（約至 2026-12-18）仍未觸及第一目標 → 資金效率不佳，換股處理。"
+     ]
+    }
+   },
+   "forecast": {
+    "sigmaDaily": 4.74,
+    "sigma20": 21.18,
+    "band68Low": 19.4,
+    "band68High": 29.8,
+    "band90Low": 16.0,
+    "band90High": 33.2,
+    "note": "以近 20 日實際日波動度年化推算的統計區間（68% / 90% 信賴區間），代表「若波動型態不變」的合理震盪範圍，不是方向預測，也不保證不會超出。"
+   },
+   "events": [],
+   "news": [
+    {
+     "title": "佳世達拓生醫製程商機，2027醫療事業穩增",
+     "link": "https://tw.stock.yahoo.com/news/%E4%BD%B3%E4%B8%96%E9%81%94%E6%8B%93%E7%94%9F%E9%86%AB%E8%A3%BD%E7%A8%8B%E5%95%86%E6%A9%9F-2027%E9%86%AB%E7%99%82%E4%BA%8B%E6%A5%AD%E7%A9%A9%E5%A2%9E-021700343.html",
+     "date": "2026-11-30 03:27:30",
+     "sources": [
+      "Yahoo股市"
+     ]
+    },
+    {
+     "title": "佳世達明基透析與陞醫生技合作 搶攻外泌體純化市場",
+     "link": "https://udn.com/news/story/7241/9910212",
+     "date": "2026-11-30 02:48:34",
+     "sources": [
+      "UDN"
+     ]
+    },
+    {
+     "title": "佳世達拓生醫製程商機，2027醫療事業穩增- 新聞",
+     "link": "https://www.moneydj.com/kmdj/news/newsviewer.aspx?a=59fa3362-1782-48be-a616-8af0207a5288",
+     "date": "2026-11-30 02:17:00",
+     "sources": [
+      "MoneyDJ"
+     ]
+    },
+    {
+     "title": "佳世達集團明基透析攜陞醫整合膜過濾/外泌體純化技術- 新聞",
+     "link": "https://www.moneydj.com/kmdj/news/newsviewer.aspx?a=94b1da0e-7516-4472-aefa-9de83551e828",
+     "date": "2026-11-30 02:16:00",
+     "sources": [
+      "MoneyDJ"
+     ]
+    },
+    {
+     "title": "整合膜過濾技術與外泌體研發！佳世達明基透析與陞技合作生醫製程應用| 財經焦點",
+     "link": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE5JOWk4bzZvVVZ3TlhJUkk2THZIRzYwTmJHQ0ZSVUtJNndnenlfZzA0UTNwdllJN2tUODQ2U3hCaVJFbkJ6akgxdTB3WmxFa2ZSWWxidDZrTEpEZU5s?oc=5",
+     "date": "2026-11-30 01:44:59",
+     "sources": [
+      "太報 TaiSounds"
+     ]
+    }
+   ],
+   "rs20": -13.53
+  },
+  {
    "id": "4915",
    "name": "致伸",
    "fullName": "致伸科技股份有限公司",
@@ -4574,24 +4572,24 @@
     "bars": 60
    },
    "chips": {
-    "date": "2026-11-27",
-    "foreign1": 121,
-    "foreign5": 2918,
-    "foreign20": 6133,
-    "trust1": 2,
-    "trust5": -4075,
-    "trust20": -7950,
-    "dealer1": -1,
-    "dealer5": 3,
-    "dealer20": -508,
-    "total1": 122,
-    "total5": -1154,
-    "total20": -2325,
+    "date": "2026-11-30",
+    "foreign1": -160,
+    "foreign5": 1119,
+    "foreign20": 6243,
+    "trust1": 424,
+    "trust5": -2023,
+    "trust20": -7526,
+    "dealer1": -20,
+    "dealer5": -7,
+    "dealer20": -382,
+    "total1": 244,
+    "total5": -911,
+    "total20": -1665,
     "foreignRatio": 27.52,
     "foreignRatioChg20": 1.49,
-    "foreignStreak": 1,
-    "trustStreak": 2,
-    "foreignAbsAvg20": 770.5,
+    "foreignStreak": -1,
+    "trustStreak": 3,
+    "foreignAbsAvg20": 765.0,
     "shareholdingLast": {
      "date": "2026-11-27",
      "foreignRatio": 27.52
@@ -4664,19 +4662,19 @@
     },
     {
      "tone": "bull",
-     "text": "外資近 5 日買超 2,918 張",
+     "text": "外資近 5 日買超 1,119 張",
      "weight": 25,
      "facet": "籌碼"
     },
     {
      "tone": "bear",
-     "text": "投信近 5 日賣超 4,075 張",
+     "text": "投信近 5 日賣超 2,023 張",
      "weight": 20,
      "facet": "籌碼"
     },
     {
      "tone": "bear",
-     "text": "三大法人近 20 日合計賣超 2,325 張",
+     "text": "三大法人近 20 日合計賣超 1,665 張",
      "weight": 20,
      "facet": "籌碼"
     },
@@ -4688,7 +4686,7 @@
     },
     {
      "tone": "bull",
-     "text": "外資最新交易日買超 121 張",
+     "text": "投信連 3 日買超",
      "weight": 10,
      "facet": "籌碼"
     },
@@ -4881,6 +4879,358 @@
    "rs20": -8.36
   },
   {
+   "id": "2356",
+   "name": "英業達",
+   "fullName": "英業達股份有限公司",
+   "subGroup": "odm",
+   "subGroupName": "AI伺服器整機與系統代工",
+   "isLeader": false,
+   "leaderRole": "伺服器主機板 (L6) 出貨全球霸主",
+   "description": "台灣老牌電子代工五哥之一，在伺服器主機板(L6)出貨量長期稱冠全球。同時兼具商用筆記型電腦組裝，並積極跨入自研AI加速晶片(VectorMesh)與邊緣AI解決方案。",
+   "date": "2026-11-27",
+   "close": 41.9,
+   "pct": 0.0,
+   "volume": 24085266,
+   "financials": {
+    "trailingEPS": 2.15,
+    "q3Revenue": "1,638 億元",
+    "grossMargin": "5.3%",
+    "operatingMargin": "1.7%",
+    "roe": "11.2%",
+    "dividendYield": "4.0%"
+   },
+   "ind": {
+    "date": "2026-11-27",
+    "close": 41.9,
+    "prevClose": 41.9,
+    "pct": 0.0,
+    "volume": 24085266.0,
+    "ma5": 40.81,
+    "ma10": 41.19,
+    "ma20": 47.35,
+    "ma60": 56.64,
+    "ma20Slope": -5.21,
+    "rsi14": 23.45,
+    "macd": -4.79,
+    "macdSignal": -4.6,
+    "macdHist": -0.2,
+    "macdHistPrev": -0.48,
+    "kdK": 41.16,
+    "kdD": 26.29,
+    "atr14": 2.99,
+    "atrPct": 7.13,
+    "bias20": -11.51,
+    "volRatio": 1.03,
+    "avgVol20": 23474138,
+    "high60": 67.5,
+    "low60": 38.75,
+    "low10": 38.75,
+    "pricePos60": 0.11,
+    "ret5": 6.75,
+    "ret20": -29.58,
+    "ret60": -37.18,
+    "bars": 60
+   },
+   "chips": {
+    "date": "2026-11-30",
+    "foreign1": 6393,
+    "foreign5": 3969,
+    "foreign20": -18112,
+    "trust1": -6874,
+    "trust5": -19306,
+    "trust20": -49763,
+    "dealer1": 32,
+    "dealer5": 1282,
+    "dealer20": 5383,
+    "total1": -449,
+    "total5": -14055,
+    "total20": -62492,
+    "foreignRatio": 18.33,
+    "foreignRatioChg20": -1.02,
+    "foreignStreak": 1,
+    "trustStreak": -1,
+    "foreignAbsAvg20": 4388.2,
+    "shareholdingLast": {
+     "date": "2026-11-27",
+     "foreignRatio": 18.33
+    }
+   },
+   "score": {
+    "total": 25.2,
+    "trend": 0,
+    "momentum": 60,
+    "chips": 35,
+    "strength": 10,
+    "key": "bad",
+    "label": "弱勢",
+    "action": "建議回避"
+   },
+   "reasons": [
+    {
+     "tone": "bear",
+     "text": "收盤跌破 MA20 月線",
+     "weight": 25,
+     "facet": "趨勢"
+    },
+    {
+     "tone": "bear",
+     "text": "MA5 跌破 MA20（短空排列）",
+     "weight": 20,
+     "facet": "趨勢"
+    },
+    {
+     "tone": "bear",
+     "text": "MA20 近 5 日向下（月線下彎）",
+     "weight": 20,
+     "facet": "趨勢"
+    },
+    {
+     "tone": "bear",
+     "text": "收盤跌破 MA60 季線",
+     "weight": 20,
+     "facet": "趨勢"
+    },
+    {
+     "tone": "bear",
+     "text": "MACD 柱狀體為負（空方動能）",
+     "weight": 25,
+     "facet": "動能"
+    },
+    {
+     "tone": "bull",
+     "text": "MACD 柱狀體放大（動能增強）",
+     "weight": 15,
+     "facet": "動能"
+    },
+    {
+     "tone": "watch",
+     "text": "RSI 23 超賣，屬反彈候選而非趨勢做多",
+     "weight": 25,
+     "facet": "動能"
+    },
+    {
+     "tone": "bull",
+     "text": "KD 多方交叉（K 41 / D 26）",
+     "weight": 20,
+     "facet": "動能"
+    },
+    {
+     "tone": "bull",
+     "text": "近 5 日報酬 +6.8%",
+     "weight": 15,
+     "facet": "動能"
+    },
+    {
+     "tone": "bull",
+     "text": "外資近 5 日買超 3,969 張",
+     "weight": 25,
+     "facet": "籌碼"
+    },
+    {
+     "tone": "bear",
+     "text": "投信近 5 日賣超 19,306 張",
+     "weight": 20,
+     "facet": "籌碼"
+    },
+    {
+     "tone": "bear",
+     "text": "三大法人近 20 日合計賣超 62,492 張",
+     "weight": 20,
+     "facet": "籌碼"
+    },
+    {
+     "tone": "bear",
+     "text": "外資持股比 20 日減少 -1.02 個百分點",
+     "weight": 15,
+     "facet": "籌碼"
+    },
+    {
+     "tone": "bull",
+     "text": "外資最新交易日買超 6,393 張",
+     "weight": 10,
+     "facet": "籌碼"
+    },
+    {
+     "tone": "bear",
+     "text": "近 20 日輸類股指數 -15.9 個百分點",
+     "weight": 40,
+     "facet": "相對強度"
+    },
+    {
+     "tone": "bear",
+     "text": "股價位於 60 日區間 11% 低檔",
+     "weight": 30,
+     "facet": "相對強度"
+    },
+    {
+     "tone": "bear",
+     "text": "近 20 日報酬 -29.6%",
+     "weight": 20,
+     "facet": "相對強度"
+    },
+    {
+     "tone": "bull",
+     "text": "成交量為 20 日均量 1.03 倍（量能有承接）",
+     "weight": 10,
+     "facet": "相對強度"
+    }
+   ],
+   "plans": {
+    "steady": {
+     "profile": "steady",
+     "entryLow": 46.9,
+     "entryHigh": 48.1,
+     "entryMid": 47.5,
+     "trigger": "目前收盤在 MA20 之下，屬於等待訊號轉強的狀態。須等到「收盤站回 MA20（NT$ 47.4）並連續 2 個交易日守住」才視為進場條件成立，在 NT$ 46.9~48.1 區間分批進場。",
+     "stop": 41.8,
+     "stopPct": -12.0,
+     "target1": 53.4,
+     "target1Pct": 12.6,
+     "target1Basis": "進場中值加 2.0 倍 ATR（上方 60 日內無明顯壓力可參考）",
+     "target2": 69.5,
+     "target2Pct": 46.5,
+     "rr": 1.05,
+     "rrWarning": true,
+     "tightResistance": null,
+     "atr": 2.99,
+     "atrPct": 6.3,
+     "volatile": true,
+     "holdDaysMin": 6,
+     "holdDaysMax": 13,
+     "reviewBy": "2026-12-15",
+     "needsConfirm": true,
+     "exitRules": [
+      "收盤跌破停損價 NT$ 41.8 → 當日或隔日開盤無條件出場，不等反彈。",
+      "觸及第一目標 NT$ 53.4 → 先減碼一半，剩餘改用 MA20 當移動停利（跌破就走）。",
+      "觸及第二目標 NT$ 69.5 → 全部了結，不留倉過高位階。",
+      "連續 2 個交易日收盤跌破 MA20（目前 NT$ 47.4）→ 趨勢條件已失效，減碼。",
+      "MACD 柱狀體由正翻負 → 動能轉空，減碼。",
+      "外資連 3 個交易日賣超 → 籌碼條件失效，減碼。",
+      "持有超過 13 個交易日（約至 2026-12-15）仍未觸及第一目標 → 資金效率不佳，換股處理。"
+     ]
+    },
+    "balanced": {
+     "profile": "balanced",
+     "entryLow": 46.9,
+     "entryHigh": 48.1,
+     "entryMid": 47.5,
+     "trigger": "目前收盤在 MA20 之下，屬於等待訊號轉強的狀態。須等到「收盤站回 MA20（NT$ 47.4）並連續 2 個交易日守住」才視為進場條件成立，在 NT$ 46.9~48.1 區間分批進場。",
+     "stop": 42.1,
+     "stopPct": -11.3,
+     "target1": 54.0,
+     "target1Pct": 13.9,
+     "target1Basis": "進場中值加 2.2 倍 ATR（上方 60 日內無明顯壓力可參考）",
+     "target2": 69.5,
+     "target2Pct": 46.5,
+     "rr": 1.22,
+     "rrWarning": true,
+     "tightResistance": null,
+     "atr": 2.99,
+     "atrPct": 6.3,
+     "volatile": true,
+     "holdDaysMin": 6,
+     "holdDaysMax": 13,
+     "reviewBy": "2026-12-15",
+     "needsConfirm": true,
+     "exitRules": [
+      "收盤跌破停損價 NT$ 42.1 → 當日或隔日開盤無條件出場，不等反彈。",
+      "觸及第一目標 NT$ 54.0 → 先減碼一半，剩餘改用 MA20 當移動停利（跌破就走）。",
+      "觸及第二目標 NT$ 69.5 → 全部了結，不留倉過高位階。",
+      "連續 2 個交易日收盤跌破 MA20（目前 NT$ 47.4）→ 趨勢條件已失效，減碼。",
+      "MACD 柱狀體由正翻負 → 動能轉空，減碼。",
+      "外資連 3 個交易日賣超 → 籌碼條件失效，減碼。",
+      "持有超過 13 個交易日（約至 2026-12-15）仍未觸及第一目標 → 資金效率不佳，換股處理。"
+     ]
+    },
+    "aggressive": {
+     "profile": "aggressive",
+     "entryLow": 46.9,
+     "entryHigh": 48.1,
+     "entryMid": 47.5,
+     "trigger": "目前收盤在 MA20 之下，屬於等待訊號轉強的狀態。須等到「收盤站回 MA20（NT$ 47.4）並連續 2 個交易日守住」才視為進場條件成立，在 NT$ 46.9~48.1 區間分批進場。",
+     "stop": 43.0,
+     "stopPct": -9.4,
+     "target1": 54.9,
+     "target1Pct": 15.7,
+     "target1Basis": "進場中值加 2.5 倍 ATR（上方 60 日內無明顯壓力可參考）",
+     "target2": 69.5,
+     "target2Pct": 46.5,
+     "rr": 1.67,
+     "rrWarning": false,
+     "tightResistance": null,
+     "atr": 2.99,
+     "atrPct": 6.3,
+     "volatile": true,
+     "holdDaysMin": 7,
+     "holdDaysMax": 15,
+     "reviewBy": "2026-12-18",
+     "needsConfirm": true,
+     "exitRules": [
+      "收盤跌破停損價 NT$ 43.0 → 當日或隔日開盤無條件出場，不等反彈。",
+      "觸及第一目標 NT$ 54.9 → 先減碼一半，剩餘改用 MA20 當移動停利（跌破就走）。",
+      "觸及第二目標 NT$ 69.5 → 全部了結，不留倉過高位階。",
+      "連續 2 個交易日收盤跌破 MA20（目前 NT$ 47.4）→ 趨勢條件已失效，減碼。",
+      "MACD 柱狀體由正翻負 → 動能轉空，減碼。",
+      "外資連 3 個交易日賣超 → 籌碼條件失效，減碼。",
+      "持有超過 15 個交易日（約至 2026-12-18）仍未觸及第一目標 → 資金效率不佳，換股處理。"
+     ]
+    }
+   },
+   "forecast": {
+    "sigmaDaily": 4.56,
+    "sigma20": 20.41,
+    "band68Low": 33.3,
+    "band68High": 50.5,
+    "band90Low": 27.8,
+    "band90High": 56.0,
+    "note": "以近 20 日實際日波動度年化推算的統計區間（68% / 90% 信賴區間），代表「若波動型態不變」的合理震盪範圍，不是方向預測，也不保證不會超出。"
+   },
+   "events": [],
+   "news": [
+    {
+     "title": "英業達（2356）借券未回補法人同賣－熱門話題｜股市爆料同學會",
+     "link": "https://mobile.cmoney.tw/forum/stock/2356?s=cash-flow&trending=2",
+     "date": "2026-11-25 14:20:55",
+     "sources": [
+      "CMoney"
+     ]
+    },
+    {
+     "title": "英業達（2356）近9%反彈隔日轉弱－熱門話題｜股市爆料同學會",
+     "link": "https://mobile.cmoney.tw/forum/stock/2356?s=cash-flow&trending=1",
+     "date": "2026-11-25 09:16:34",
+     "sources": [
+      "CMoney"
+     ]
+    },
+    {
+     "title": "盤中速報 - 英業達(2356)股價殺至跌停，跌停價38.0元，成交11,938張",
+     "link": "https://es.tradingview.com/news/cnyes:03c7b3f17acdf:0/",
+     "date": "2026-11-25 01:59:00",
+     "sources": [
+      "TradingView"
+     ]
+    },
+    {
+     "title": "《台北股市》投信24日賣超股：國泰金、華南金、英業達",
+     "link": "https://ww2.money-link.com.tw/realtimenews/NewsContent.aspx?SN=6370708001&PU=1002",
+     "date": "2026-11-24 23:31:00",
+     "sources": [
+      "富聯網"
+     ]
+    },
+    {
+     "title": "英業達（2356）破40反彈仍鎖不住－熱門話題｜股市爆料同學會",
+     "link": "https://mobile.cmoney.tw/forum/stock/2356?s=profile&trending=1",
+     "date": "2026-11-24 19:00:48",
+     "sources": [
+      "CMoney"
+     ]
+    }
+   ],
+   "rs20": -15.89
+  },
+  {
    "id": "3706",
    "name": "神達",
    "fullName": "神達控股股份有限公司",
@@ -4936,24 +5286,24 @@
     "bars": 60
    },
    "chips": {
-    "date": "2026-11-27",
-    "foreign1": -267,
-    "foreign5": -426,
-    "foreign20": 20222,
-    "trust1": 58,
-    "trust5": -3034,
-    "trust20": -10224,
-    "dealer1": -376,
-    "dealer5": 207,
-    "dealer20": 1790,
-    "total1": -585,
-    "total5": -3253,
-    "total20": 11788,
+    "date": "2026-11-30",
+    "foreign1": -306,
+    "foreign5": -4244,
+    "foreign20": 19702,
+    "trust1": -18,
+    "trust5": -87,
+    "trust20": -10252,
+    "dealer1": -11,
+    "dealer5": -577,
+    "dealer20": 1717,
+    "total1": -335,
+    "total5": -4908,
+    "total20": 11167,
     "foreignRatio": 10.57,
     "foreignRatioChg20": 0.73,
-    "foreignStreak": -1,
-    "trustStreak": 1,
-    "foreignAbsAvg20": 2364.9,
+    "foreignStreak": -2,
+    "trustStreak": -1,
+    "foreignAbsAvg20": 2369.5,
     "shareholdingLast": {
      "date": "2026-11-27",
      "foreignRatio": 10.57
@@ -5026,19 +5376,19 @@
     },
     {
      "tone": "bear",
-     "text": "外資近 5 日賣超 426 張",
+     "text": "外資近 5 日賣超 4,244 張",
      "weight": 25,
      "facet": "籌碼"
     },
     {
      "tone": "bear",
-     "text": "投信近 5 日賣超 3,034 張",
+     "text": "投信近 5 日賣超 87 張",
      "weight": 20,
      "facet": "籌碼"
     },
     {
      "tone": "bull",
-     "text": "三大法人近 20 日合計買超 11,788 張",
+     "text": "三大法人近 20 日合計買超 11,167 張",
      "weight": 20,
      "facet": "籌碼"
     },
@@ -5242,437 +5592,89 @@
    "rs20": -9.49
   },
   {
-   "id": "2356",
-   "name": "英業達",
-   "fullName": "英業達股份有限公司",
-   "subGroup": "odm",
-   "subGroupName": "AI伺服器整機與系統代工",
+   "id": "6414",
+   "name": "樺漢",
+   "fullName": "樺漢科技股份有限公司",
+   "subGroup": "ipc_iot",
+   "subGroupName": "工業電腦與邊緣物聯網",
    "isLeader": false,
-   "leaderRole": "伺服器主機板 (L6) 出貨全球霸主",
-   "description": "台灣老牌電子代工五哥之一，在伺服器主機板(L6)出貨量長期稱冠全球。同時兼具商用筆記型電腦組裝，並積極跨入自研AI加速晶片(VectorMesh)與邊緣AI解決方案。",
+   "leaderRole": "鴻海集團工業物聯網旗艦 · 軟硬整合",
+   "description": "鴻海集團旗下工業電腦大廠，透過併購歐洲S&T/Kontron具備軟體、韌體與雲端SaaS能力。深度切入智慧零售、智慧工廠、半導體ESG節能監控及邊緣AI機器人領域。",
    "date": "2026-11-27",
-   "close": 41.9,
-   "pct": 0.0,
-   "volume": 24085266,
+   "close": 312.5,
+   "pct": -0.95,
+   "volume": 307781,
    "financials": {
-    "trailingEPS": 3.05,
-    "q3Revenue": "2,721 億元",
-    "grossMargin": "4.17%",
-    "operatingMargin": "1.61%",
-    "netMargin": "0.94%",
-    "roe": "13.6%",
-    "dividendYield": "4.8%",
+    "trailingEPS": 26.33,
+    "q3Revenue": "486 億元",
+    "grossMargin": "19.53%",
+    "operatingMargin": "6.11%",
+    "netMargin": "5.1%",
+    "roe": "35.1%",
+    "dividendYield": "4.4%",
     "reportQuarter": "26Q3"
    },
    "ind": {
     "date": "2026-11-27",
-    "close": 41.9,
-    "prevClose": 41.9,
-    "pct": 0.0,
-    "volume": 24085266.0,
-    "ma5": 40.81,
-    "ma10": 41.19,
-    "ma20": 47.35,
-    "ma60": 56.64,
-    "ma20Slope": -5.21,
-    "rsi14": 23.45,
-    "macd": -4.79,
-    "macdSignal": -4.6,
-    "macdHist": -0.2,
-    "macdHistPrev": -0.48,
-    "kdK": 41.16,
-    "kdD": 26.29,
-    "atr14": 2.99,
-    "atrPct": 7.13,
-    "bias20": -11.51,
-    "volRatio": 1.03,
-    "avgVol20": 23474138,
-    "high60": 67.5,
-    "low60": 38.75,
-    "low10": 38.75,
-    "pricePos60": 0.11,
-    "ret5": 6.75,
-    "ret20": -29.58,
-    "ret60": -37.18,
-    "bars": 60
-   },
-   "chips": {
-    "date": "2026-11-27",
-    "foreign1": -771,
-    "foreign5": 3433,
-    "foreign20": -24930,
-    "trust1": 826,
-    "trust5": -20080,
-    "trust20": -42638,
-    "dealer1": 191,
-    "dealer5": 1561,
-    "dealer20": 5598,
-    "total1": 246,
-    "total5": -15086,
-    "total20": -61970,
-    "foreignRatio": 18.33,
-    "foreignRatioChg20": -1.02,
-    "foreignStreak": -1,
-    "trustStreak": 1,
-    "foreignAbsAvg20": 4089.8,
-    "shareholdingLast": {
-     "date": "2026-11-27",
-     "foreignRatio": 18.33
-    }
-   },
-   "score": {
-    "total": 22.8,
-    "trend": 0,
-    "momentum": 60,
-    "chips": 25,
-    "strength": 10,
-    "key": "bad",
-    "label": "弱勢",
-    "action": "建議回避"
-   },
-   "reasons": [
-    {
-     "tone": "bear",
-     "text": "收盤跌破 MA20 月線",
-     "weight": 25,
-     "facet": "趨勢"
-    },
-    {
-     "tone": "bear",
-     "text": "MA5 跌破 MA20（短空排列）",
-     "weight": 20,
-     "facet": "趨勢"
-    },
-    {
-     "tone": "bear",
-     "text": "MA20 近 5 日向下（月線下彎）",
-     "weight": 20,
-     "facet": "趨勢"
-    },
-    {
-     "tone": "bear",
-     "text": "收盤跌破 MA60 季線",
-     "weight": 20,
-     "facet": "趨勢"
-    },
-    {
-     "tone": "bear",
-     "text": "MACD 柱狀體為負（空方動能）",
-     "weight": 25,
-     "facet": "動能"
-    },
-    {
-     "tone": "bull",
-     "text": "MACD 柱狀體放大（動能增強）",
-     "weight": 15,
-     "facet": "動能"
-    },
-    {
-     "tone": "watch",
-     "text": "RSI 23 超賣，屬反彈候選而非趨勢做多",
-     "weight": 25,
-     "facet": "動能"
-    },
-    {
-     "tone": "bull",
-     "text": "KD 多方交叉（K 41 / D 26）",
-     "weight": 20,
-     "facet": "動能"
-    },
-    {
-     "tone": "bull",
-     "text": "近 5 日報酬 +6.8%",
-     "weight": 15,
-     "facet": "動能"
-    },
-    {
-     "tone": "bull",
-     "text": "外資近 5 日買超 3,433 張",
-     "weight": 25,
-     "facet": "籌碼"
-    },
-    {
-     "tone": "bear",
-     "text": "投信近 5 日賣超 20,080 張",
-     "weight": 20,
-     "facet": "籌碼"
-    },
-    {
-     "tone": "bear",
-     "text": "三大法人近 20 日合計賣超 61,970 張",
-     "weight": 20,
-     "facet": "籌碼"
-    },
-    {
-     "tone": "bear",
-     "text": "外資持股比 20 日減少 -1.02 個百分點",
-     "weight": 15,
-     "facet": "籌碼"
-    },
-    {
-     "tone": "bear",
-     "text": "近 20 日輸類股指數 -15.9 個百分點",
-     "weight": 40,
-     "facet": "相對強度"
-    },
-    {
-     "tone": "bear",
-     "text": "股價位於 60 日區間 11% 低檔",
-     "weight": 30,
-     "facet": "相對強度"
-    },
-    {
-     "tone": "bear",
-     "text": "近 20 日報酬 -29.6%",
-     "weight": 20,
-     "facet": "相對強度"
-    },
-    {
-     "tone": "bull",
-     "text": "成交量為 20 日均量 1.03 倍（量能有承接）",
-     "weight": 10,
-     "facet": "相對強度"
-    }
-   ],
-   "plans": {
-    "steady": {
-     "profile": "steady",
-     "entryLow": 46.9,
-     "entryHigh": 48.1,
-     "entryMid": 47.5,
-     "trigger": "目前收盤在 MA20 之下，屬於等待訊號轉強的狀態。須等到「收盤站回 MA20（NT$ 47.4）並連續 2 個交易日守住」才視為進場條件成立，在 NT$ 46.9~48.1 區間分批進場。",
-     "stop": 41.8,
-     "stopPct": -12.0,
-     "target1": 53.4,
-     "target1Pct": 12.6,
-     "target1Basis": "進場中值加 2.0 倍 ATR（上方 60 日內無明顯壓力可參考）",
-     "target2": 69.5,
-     "target2Pct": 46.5,
-     "rr": 1.05,
-     "rrWarning": true,
-     "tightResistance": null,
-     "atr": 2.99,
-     "atrPct": 6.3,
-     "volatile": true,
-     "holdDaysMin": 6,
-     "holdDaysMax": 13,
-     "reviewBy": "2026-12-15",
-     "needsConfirm": true,
-     "exitRules": [
-      "收盤跌破停損價 NT$ 41.8 → 當日或隔日開盤無條件出場，不等反彈。",
-      "觸及第一目標 NT$ 53.4 → 先減碼一半，剩餘改用 MA20 當移動停利（跌破就走）。",
-      "觸及第二目標 NT$ 69.5 → 全部了結，不留倉過高位階。",
-      "連續 2 個交易日收盤跌破 MA20（目前 NT$ 47.4）→ 趨勢條件已失效，減碼。",
-      "MACD 柱狀體由正翻負 → 動能轉空，減碼。",
-      "外資連 3 個交易日賣超 → 籌碼條件失效，減碼。",
-      "持有超過 13 個交易日（約至 2026-12-15）仍未觸及第一目標 → 資金效率不佳，換股處理。"
-     ]
-    },
-    "balanced": {
-     "profile": "balanced",
-     "entryLow": 46.9,
-     "entryHigh": 48.1,
-     "entryMid": 47.5,
-     "trigger": "目前收盤在 MA20 之下，屬於等待訊號轉強的狀態。須等到「收盤站回 MA20（NT$ 47.4）並連續 2 個交易日守住」才視為進場條件成立，在 NT$ 46.9~48.1 區間分批進場。",
-     "stop": 42.1,
-     "stopPct": -11.3,
-     "target1": 54.0,
-     "target1Pct": 13.9,
-     "target1Basis": "進場中值加 2.2 倍 ATR（上方 60 日內無明顯壓力可參考）",
-     "target2": 69.5,
-     "target2Pct": 46.5,
-     "rr": 1.22,
-     "rrWarning": true,
-     "tightResistance": null,
-     "atr": 2.99,
-     "atrPct": 6.3,
-     "volatile": true,
-     "holdDaysMin": 6,
-     "holdDaysMax": 13,
-     "reviewBy": "2026-12-15",
-     "needsConfirm": true,
-     "exitRules": [
-      "收盤跌破停損價 NT$ 42.1 → 當日或隔日開盤無條件出場，不等反彈。",
-      "觸及第一目標 NT$ 54.0 → 先減碼一半，剩餘改用 MA20 當移動停利（跌破就走）。",
-      "觸及第二目標 NT$ 69.5 → 全部了結，不留倉過高位階。",
-      "連續 2 個交易日收盤跌破 MA20（目前 NT$ 47.4）→ 趨勢條件已失效，減碼。",
-      "MACD 柱狀體由正翻負 → 動能轉空，減碼。",
-      "外資連 3 個交易日賣超 → 籌碼條件失效，減碼。",
-      "持有超過 13 個交易日（約至 2026-12-15）仍未觸及第一目標 → 資金效率不佳，換股處理。"
-     ]
-    },
-    "aggressive": {
-     "profile": "aggressive",
-     "entryLow": 46.9,
-     "entryHigh": 48.1,
-     "entryMid": 47.5,
-     "trigger": "目前收盤在 MA20 之下，屬於等待訊號轉強的狀態。須等到「收盤站回 MA20（NT$ 47.4）並連續 2 個交易日守住」才視為進場條件成立，在 NT$ 46.9~48.1 區間分批進場。",
-     "stop": 43.0,
-     "stopPct": -9.4,
-     "target1": 54.9,
-     "target1Pct": 15.7,
-     "target1Basis": "進場中值加 2.5 倍 ATR（上方 60 日內無明顯壓力可參考）",
-     "target2": 69.5,
-     "target2Pct": 46.5,
-     "rr": 1.67,
-     "rrWarning": false,
-     "tightResistance": null,
-     "atr": 2.99,
-     "atrPct": 6.3,
-     "volatile": true,
-     "holdDaysMin": 7,
-     "holdDaysMax": 15,
-     "reviewBy": "2026-12-18",
-     "needsConfirm": true,
-     "exitRules": [
-      "收盤跌破停損價 NT$ 43.0 → 當日或隔日開盤無條件出場，不等反彈。",
-      "觸及第一目標 NT$ 54.9 → 先減碼一半，剩餘改用 MA20 當移動停利（跌破就走）。",
-      "觸及第二目標 NT$ 69.5 → 全部了結，不留倉過高位階。",
-      "連續 2 個交易日收盤跌破 MA20（目前 NT$ 47.4）→ 趨勢條件已失效，減碼。",
-      "MACD 柱狀體由正翻負 → 動能轉空，減碼。",
-      "外資連 3 個交易日賣超 → 籌碼條件失效，減碼。",
-      "持有超過 15 個交易日（約至 2026-12-18）仍未觸及第一目標 → 資金效率不佳，換股處理。"
-     ]
-    }
-   },
-   "forecast": {
-    "sigmaDaily": 4.56,
-    "sigma20": 20.41,
-    "band68Low": 33.3,
-    "band68High": 50.5,
-    "band90Low": 27.8,
-    "band90High": 56.0,
-    "note": "以近 20 日實際日波動度年化推算的統計區間（68% / 90% 信賴區間），代表「若波動型態不變」的合理震盪範圍，不是方向預測，也不保證不會超出。"
-   },
-   "events": [],
-   "news": [
-    {
-     "title": "英業達（2356）借券未回補法人同賣－熱門話題｜股市爆料同學會",
-     "link": "https://mobile.cmoney.tw/forum/stock/2356?s=cash-flow&trending=2",
-     "date": "2026-11-25 14:20:55",
-     "sources": [
-      "CMoney"
-     ]
-    },
-    {
-     "title": "英業達（2356）近9%反彈隔日轉弱－熱門話題｜股市爆料同學會",
-     "link": "https://mobile.cmoney.tw/forum/stock/2356?s=cash-flow&trending=1",
-     "date": "2026-11-25 09:16:34",
-     "sources": [
-      "CMoney"
-     ]
-    },
-    {
-     "title": "盤中速報 - 英業達(2356)股價殺至跌停，跌停價38.0元，成交11,938張",
-     "link": "https://es.tradingview.com/news/cnyes:03c7b3f17acdf:0/",
-     "date": "2026-11-25 01:59:00",
-     "sources": [
-      "TradingView"
-     ]
-    },
-    {
-     "title": "《台北股市》投信24日賣超股：國泰金、華南金、英業達",
-     "link": "https://ww2.money-link.com.tw/realtimenews/NewsContent.aspx?SN=6370708001&PU=1002",
-     "date": "2026-11-24 23:31:00",
-     "sources": [
-      "富聯網"
-     ]
-    },
-    {
-     "title": "英業達（2356）破40反彈仍鎖不住－熱門話題｜股市爆料同學會",
-     "link": "https://mobile.cmoney.tw/forum/stock/2356?s=profile&trending=1",
-     "date": "2026-11-24 19:00:48",
-     "sources": [
-      "CMoney"
-     ]
-    }
-   ],
-   "rs20": -15.89
-  },
-  {
-   "id": "2352",
-   "name": "佳世達",
-   "fullName": "佳世達科技股份有限公司",
-   "subGroup": "peripherals",
-   "subGroupName": "週邊設備與智慧顯示",
-   "isLeader": false,
-   "leaderRole": "顯示技術先驅 · 大艦隊智慧醫療佈局",
-   "description": "明基佳世達集團核心旗艦，為全球液晶顯示器與投影機領導製造商。近年推動「價值轉型大艦隊」，高附加價值事業涵蓋智慧醫療(明基醫院)、智慧解決方案及網通事業。",
-   "date": "2026-11-27",
-   "close": 24.6,
-   "pct": 0.0,
-   "volume": 3179332,
-   "financials": {
-    "trailingEPS": 0.98,
-    "q3Revenue": "568 億元",
-    "grossMargin": "17.29%",
-    "operatingMargin": "1.65%",
-    "netMargin": "2.23%",
-    "roe": "6.3%",
-    "dividendYield": "4.1%",
-    "reportQuarter": "26Q3"
-   },
-   "ind": {
-    "date": "2026-11-27",
-    "close": 24.6,
-    "prevClose": 24.6,
-    "pct": 0.0,
-    "volume": 3179332.0,
-    "ma5": 24.63,
-    "ma10": 25.13,
-    "ma20": 26.99,
-    "ma60": 28.49,
-    "ma20Slope": -1.61,
-    "rsi14": 38.13,
-    "macd": -1.31,
-    "macdSignal": -1.04,
-    "macdHist": -0.27,
+    "close": 312.5,
+    "prevClose": 315.5,
+    "pct": -0.95,
+    "volume": 307781.0,
+    "ma5": 307.4,
+    "ma10": 310.6,
+    "ma20": 325.2,
+    "ma60": 366.16,
+    "ma20Slope": -18.4,
+    "rsi14": 41.99,
+    "macd": -17.41,
+    "macdSignal": -17.95,
+    "macdHist": 0.54,
     "macdHistPrev": -0.33,
-    "kdK": 31.26,
-    "kdD": 26.49,
-    "atr14": 1.55,
-    "atrPct": 6.3,
-    "bias20": -8.84,
-    "volRatio": 0.26,
-    "avgVol20": 12376866,
-    "high60": 33.8,
-    "low60": 23.6,
-    "low10": 23.6,
-    "pricePos60": 0.1,
-    "ret5": 4.24,
-    "ret20": -27.22,
-    "ret60": -13.23,
+    "kdK": 46.12,
+    "kdD": 37.53,
+    "atr14": 18.61,
+    "atrPct": 5.95,
+    "bias20": -3.91,
+    "volRatio": 0.37,
+    "avgVol20": 831107,
+    "high60": 407.5,
+    "low60": 287.5,
+    "low10": 287.5,
+    "pricePos60": 0.21,
+    "ret5": 8.7,
+    "ret20": -16.22,
+    "ret60": -19.77,
     "bars": 60
    },
    "chips": {
-    "date": "2026-11-27",
-    "foreign1": 1010,
-    "foreign5": 1293,
-    "foreign20": -6124,
-    "trust1": 1,
-    "trust5": -16,
-    "trust20": 1540,
-    "dealer1": 43,
-    "dealer5": 55,
-    "dealer20": -868,
-    "total1": 1054,
-    "total5": 1332,
-    "total20": -5452,
-    "foreignRatio": 6.92,
-    "foreignRatioChg20": -0.25,
-    "foreignStreak": 1,
-    "trustStreak": 2,
-    "foreignAbsAvg20": 1541.9,
+    "date": "2026-11-30",
+    "foreign1": -53,
+    "foreign5": -335,
+    "foreign20": -241,
+    "trust1": -173,
+    "trust5": -141,
+    "trust20": -130,
+    "dealer1": 5,
+    "dealer5": -1,
+    "dealer20": -12,
+    "total1": -221,
+    "total5": -477,
+    "total20": -383,
+    "foreignRatio": 44.58,
+    "foreignRatioChg20": -0.14,
+    "foreignStreak": -2,
+    "trustStreak": -4,
+    "foreignAbsAvg20": 106.0,
     "shareholdingLast": {
      "date": "2026-11-27",
-     "foreignRatio": 6.92
+     "foreignRatio": 44.58
     }
    },
    "score": {
-    "total": 22.8,
+    "total": 21.8,
     "trend": 0,
-    "momentum": 56,
-    "chips": 35,
+    "momentum": 87,
+    "chips": 0,
     "strength": 0,
     "key": "bad",
     "label": "弱勢",
@@ -5704,8 +5706,8 @@
      "facet": "趨勢"
     },
     {
-     "tone": "bear",
-     "text": "MACD 柱狀體為負（空方動能）",
+     "tone": "bull",
+     "text": "MACD 柱狀體為正（多方動能）",
      "weight": 25,
      "facet": "動能"
     },
@@ -5716,74 +5718,74 @@
      "facet": "動能"
     },
     {
-     "tone": "bear",
-     "text": "RSI 38 偏弱",
+     "tone": "watch",
+     "text": "RSI 42 位於多空分界，方向未明",
      "weight": 25,
      "facet": "動能"
     },
     {
      "tone": "bull",
-     "text": "KD 多方交叉（K 31 / D 26）",
+     "text": "KD 多方交叉（K 46 / D 38）",
      "weight": 20,
      "facet": "動能"
     },
     {
      "tone": "bull",
-     "text": "近 5 日報酬 +4.2%",
+     "text": "近 5 日報酬 +8.7%",
      "weight": 15,
      "facet": "動能"
     },
     {
-     "tone": "bull",
-     "text": "外資近 5 日買超 1,293 張",
+     "tone": "bear",
+     "text": "外資近 5 日賣超 335 張",
      "weight": 25,
      "facet": "籌碼"
     },
     {
      "tone": "bear",
-     "text": "投信近 5 日賣超 16 張",
+     "text": "投信近 5 日賣超 141 張",
      "weight": 20,
      "facet": "籌碼"
     },
     {
      "tone": "bear",
-     "text": "三大法人近 20 日合計賣超 5,452 張",
+     "text": "三大法人近 20 日合計賣超 383 張",
      "weight": 20,
      "facet": "籌碼"
     },
     {
      "tone": "bear",
-     "text": "外資持股比 20 日減少 -0.25 個百分點",
+     "text": "外資持股比 20 日減少 -0.14 個百分點",
      "weight": 15,
      "facet": "籌碼"
     },
     {
-     "tone": "bull",
-     "text": "外資最新交易日買超 1,010 張",
+     "tone": "bear",
+     "text": "投信連 4 日賣超",
      "weight": 10,
      "facet": "籌碼"
     },
     {
      "tone": "bear",
-     "text": "近 20 日輸類股指數 -13.5 個百分點",
+     "text": "近 20 日輸類股指數 -2.5 個百分點",
      "weight": 40,
      "facet": "相對強度"
     },
     {
      "tone": "bear",
-     "text": "股價位於 60 日區間 10% 低檔",
+     "text": "股價位於 60 日區間 21% 低檔",
      "weight": 30,
      "facet": "相對強度"
     },
     {
      "tone": "bear",
-     "text": "近 20 日報酬 -27.2%",
+     "text": "近 20 日報酬 -16.2%",
      "weight": 20,
      "facet": "相對強度"
     },
     {
      "tone": "watch",
-     "text": "成交量僅 20 日均量 0.26 倍（量能偏縮）",
+     "text": "成交量僅 20 日均量 0.37 倍（量能偏縮）",
      "weight": 10,
      "facet": "相對強度"
     }
@@ -5791,65 +5793,65 @@
    "plans": {
     "steady": {
      "profile": "steady",
-     "entryLow": 26.7,
-     "entryHigh": 27.4,
-     "entryMid": 27.1,
-     "trigger": "目前收盤在 MA20 之下，屬於等待訊號轉強的狀態。須等到「收盤站回 MA20（NT$ 27.0）並連續 2 個交易日守住」才視為進場條件成立，在 NT$ 26.7~27.4 區間分批進場。",
-     "stop": 23.8,
+     "entryLow": 321.9,
+     "entryHigh": 330.1,
+     "entryMid": 326.0,
+     "trigger": "目前收盤在 MA20 之下，屬於等待訊號轉強的狀態。須等到「收盤站回 MA20（NT$ 325.2）並連續 2 個交易日守住」才視為進場條件成立，在 NT$ 321.9~330.1 區間分批進場。",
+     "stop": 286.9,
      "stopPct": -12.0,
-     "target1": 30.2,
-     "target1Pct": 11.5,
-     "target1Basis": "進場中值加 2.0 倍 ATR；但請注意 MA60 季線 NT$ 28.5 距進場不到 1 個 ATR，上方壓力很近，突破前獲利空間有限。",
-     "target2": 34.8,
+     "target1": 363.2,
+     "target1Pct": 11.4,
+     "target1Basis": "進場中值加 2.0 倍 ATR（上方 60 日內無明顯壓力可參考）",
+     "target2": 419.7,
      "target2Pct": 28.7,
      "rr": 0.95,
      "rrWarning": true,
-     "tightResistance": "MA60 季線 NT$ 28.5 距進場不到 1 個 ATR，上方壓力很近，突破前獲利空間有限。",
-     "atr": 1.55,
-     "atrPct": 5.73,
+     "tightResistance": null,
+     "atr": 18.61,
+     "atrPct": 5.71,
      "volatile": true,
-     "holdDaysMin": 6,
-     "holdDaysMax": 13,
-     "reviewBy": "2026-12-15",
+     "holdDaysMin": 5,
+     "holdDaysMax": 11,
+     "reviewBy": "2026-12-12",
      "needsConfirm": true,
      "exitRules": [
-      "收盤跌破停損價 NT$ 23.8 → 當日或隔日開盤無條件出場，不等反彈。",
-      "觸及第一目標 NT$ 30.2 → 先減碼一半，剩餘改用 MA20 當移動停利（跌破就走）。",
-      "觸及第二目標 NT$ 34.8 → 全部了結，不留倉過高位階。",
-      "連續 2 個交易日收盤跌破 MA20（目前 NT$ 27.0）→ 趨勢條件已失效，減碼。",
+      "收盤跌破停損價 NT$ 286.9 → 當日或隔日開盤無條件出場，不等反彈。",
+      "觸及第一目標 NT$ 363.2 → 先減碼一半，剩餘改用 MA20 當移動停利（跌破就走）。",
+      "觸及第二目標 NT$ 419.7 → 全部了結，不留倉過高位階。",
+      "連續 2 個交易日收盤跌破 MA20（目前 NT$ 325.2）→ 趨勢條件已失效，減碼。",
       "MACD 柱狀體由正翻負 → 動能轉空，減碼。",
       "外資連 3 個交易日賣超 → 籌碼條件失效，減碼。",
-      "持有超過 13 個交易日（約至 2026-12-15）仍未觸及第一目標 → 資金效率不佳，換股處理。"
+      "持有超過 11 個交易日（約至 2026-12-12）仍未觸及第一目標 → 資金效率不佳，換股處理。"
      ]
     },
     "balanced": {
      "profile": "balanced",
-     "entryLow": 26.7,
-     "entryHigh": 27.4,
-     "entryMid": 27.1,
-     "trigger": "目前收盤在 MA20 之下，屬於等待訊號轉強的狀態。須等到「收盤站回 MA20（NT$ 27.0）並連續 2 個交易日守住」才視為進場條件成立，在 NT$ 26.7~27.4 區間分批進場。",
-     "stop": 24.2,
+     "entryLow": 321.9,
+     "entryHigh": 330.1,
+     "entryMid": 326.0,
+     "trigger": "目前收盤在 MA20 之下，屬於等待訊號轉強的狀態。須等到「收盤站回 MA20（NT$ 325.2）並連續 2 個交易日守住」才視為進場條件成立，在 NT$ 321.9~330.1 區間分批進場。",
+     "stop": 292.2,
      "stopPct": -10.4,
-     "target1": 30.5,
-     "target1Pct": 12.6,
-     "target1Basis": "進場中值加 2.2 倍 ATR；但請注意 MA60 季線 NT$ 28.5 距進場不到 1 個 ATR，上方壓力很近，突破前獲利空間有限。",
-     "target2": 34.8,
+     "target1": 366.2,
+     "target1Pct": 12.3,
+     "target1Basis": "MA60 季線 NT$ 366.2 —— 這是上方第一道壓力，先在此停利一半",
+     "target2": 419.7,
      "target2Pct": 28.7,
-     "rr": 1.21,
+     "rr": 1.19,
      "rrWarning": true,
-     "tightResistance": "MA60 季線 NT$ 28.5 距進場不到 1 個 ATR，上方壓力很近，突破前獲利空間有限。",
-     "atr": 1.55,
-     "atrPct": 5.73,
+     "tightResistance": null,
+     "atr": 18.61,
+     "atrPct": 5.71,
      "volatile": true,
      "holdDaysMin": 6,
      "holdDaysMax": 13,
      "reviewBy": "2026-12-15",
      "needsConfirm": true,
      "exitRules": [
-      "收盤跌破停損價 NT$ 24.2 → 當日或隔日開盤無條件出場，不等反彈。",
-      "觸及第一目標 NT$ 30.5 → 先減碼一半，剩餘改用 MA20 當移動停利（跌破就走）。",
-      "觸及第二目標 NT$ 34.8 → 全部了結，不留倉過高位階。",
-      "連續 2 個交易日收盤跌破 MA20（目前 NT$ 27.0）→ 趨勢條件已失效，減碼。",
+      "收盤跌破停損價 NT$ 292.2 → 當日或隔日開盤無條件出場，不等反彈。",
+      "觸及第一目標 NT$ 366.2 → 先減碼一半，剩餘改用 MA20 當移動停利（跌破就走）。",
+      "觸及第二目標 NT$ 419.7 → 全部了結，不留倉過高位階。",
+      "連續 2 個交易日收盤跌破 MA20（目前 NT$ 325.2）→ 趨勢條件已失效，減碼。",
       "MACD 柱狀體由正翻負 → 動能轉空，減碼。",
       "外資連 3 個交易日賣超 → 籌碼條件失效，減碼。",
       "持有超過 13 個交易日（約至 2026-12-15）仍未觸及第一目標 → 資金效率不佳，換股處理。"
@@ -5857,104 +5859,112 @@
     },
     "aggressive": {
      "profile": "aggressive",
-     "entryLow": 26.7,
-     "entryHigh": 27.4,
-     "entryMid": 27.1,
-     "trigger": "目前收盤在 MA20 之下，屬於等待訊號轉強的狀態。須等到「收盤站回 MA20（NT$ 27.0）並連續 2 個交易日守住」才視為進場條件成立，在 NT$ 26.7~27.4 區間分批進場。",
-     "stop": 24.7,
+     "entryLow": 321.9,
+     "entryHigh": 330.1,
+     "entryMid": 326.0,
+     "trigger": "目前收盤在 MA20 之下，屬於等待訊號轉強的狀態。須等到「收盤站回 MA20（NT$ 325.2）並連續 2 個交易日守住」才視為進場條件成立，在 NT$ 321.9~330.1 區間分批進場。",
+     "stop": 297.8,
      "stopPct": -8.7,
-     "target1": 30.9,
-     "target1Pct": 14.3,
-     "target1Basis": "進場中值加 2.5 倍 ATR；但請注意 MA60 季線 NT$ 28.5 距進場不到 1 個 ATR，上方壓力很近，突破前獲利空間有限。",
-     "target2": 34.8,
+     "target1": 366.2,
+     "target1Pct": 12.3,
+     "target1Basis": "MA60 季線 NT$ 366.2 —— 這是上方第一道壓力，先在此停利一半",
+     "target2": 419.7,
      "target2Pct": 28.7,
-     "rr": 1.65,
-     "rrWarning": false,
-     "tightResistance": "MA60 季線 NT$ 28.5 距進場不到 1 個 ATR，上方壓力很近，突破前獲利空間有限。",
-     "atr": 1.55,
-     "atrPct": 5.73,
+     "rr": 1.42,
+     "rrWarning": true,
+     "tightResistance": null,
+     "atr": 18.61,
+     "atrPct": 5.71,
      "volatile": true,
-     "holdDaysMin": 7,
-     "holdDaysMax": 15,
-     "reviewBy": "2026-12-18",
+     "holdDaysMin": 6,
+     "holdDaysMax": 13,
+     "reviewBy": "2026-12-15",
      "needsConfirm": true,
      "exitRules": [
-      "收盤跌破停損價 NT$ 24.7 → 當日或隔日開盤無條件出場，不等反彈。",
-      "觸及第一目標 NT$ 30.9 → 先減碼一半，剩餘改用 MA20 當移動停利（跌破就走）。",
-      "觸及第二目標 NT$ 34.8 → 全部了結，不留倉過高位階。",
-      "連續 2 個交易日收盤跌破 MA20（目前 NT$ 27.0）→ 趨勢條件已失效，減碼。",
+      "收盤跌破停損價 NT$ 297.8 → 當日或隔日開盤無條件出場，不等反彈。",
+      "觸及第一目標 NT$ 366.2 → 先減碼一半，剩餘改用 MA20 當移動停利（跌破就走）。",
+      "觸及第二目標 NT$ 419.7 → 全部了結，不留倉過高位階。",
+      "連續 2 個交易日收盤跌破 MA20（目前 NT$ 325.2）→ 趨勢條件已失效，減碼。",
       "MACD 柱狀體由正翻負 → 動能轉空，減碼。",
       "外資連 3 個交易日賣超 → 籌碼條件失效，減碼。",
-      "持有超過 15 個交易日（約至 2026-12-18）仍未觸及第一目標 → 資金效率不佳，換股處理。"
+      "持有超過 13 個交易日（約至 2026-12-15）仍未觸及第一目標 → 資金效率不佳，換股處理。"
      ]
     }
    },
    "forecast": {
-    "sigmaDaily": 4.74,
-    "sigma20": 21.18,
-    "band68Low": 19.4,
-    "band68High": 29.8,
-    "band90Low": 16.0,
-    "band90High": 33.2,
+    "sigmaDaily": 3.94,
+    "sigma20": 17.62,
+    "band68Low": 257.4,
+    "band68High": 367.6,
+    "band90Low": 221.9,
+    "band90High": 403.1,
     "note": "以近 20 日實際日波動度年化推算的統計區間（68% / 90% 信賴區間），代表「若波動型態不變」的合理震盪範圍，不是方向預測，也不保證不會超出。"
    },
-   "events": [],
+   "events": [
+    {
+     "severity": "medium",
+     "direction": "bullish",
+     "title": "MACD 翻多（柱狀體由負轉正）",
+     "detail": "中期動能由空轉多，常是波段起漲的早期訊號，但需搭配均線與籌碼確認。"
+    }
+   ],
    "news": [
     {
-     "title": "佳世達(2352) 個股概覽 | 個股 - 股市",
-     "link": "https://www.cmoney.tw/finance/2352/f00025",
-     "date": "2026-11-29 09:46:56",
+     "title": "6414 樺漢- Kontron發表無風扇工業電腦搶攻機器人視覺AI市場 - 股市爆料同學會",
+     "link": "https://www.cmoney.tw/forum/article/190191364",
+     "date": "2026-11-29 09:20:23",
      "sources": [
       "CMoney"
      ]
     },
     {
-     "title": "2352 佳世達- 明泰科技FY2026 Q3 法說會- 股市爆料同學會",
-     "link": "https://www.cmoney.tw/forum/article/190059299",
-     "date": "2026-11-26 23:14:15",
+     "title": "超恩為重要股東，博來冀與樺漢集團共拓產品線",
+     "link": "https://tw.stock.yahoo.com/news/%E8%B6%85%E6%81%A9%E7%82%BA%E9%87%8D%E8%A6%81%E8%82%A1%E6%9D%B1-%E5%8D%9A%E4%BE%86%E5%86%80%E8%88%87%E6%A8%BA%E6%BC%A2%E9%9B%86%E5%9C%98%E5%85%B1%E6%8B%93%E7%94%A2%E5%93%81%E7%B7%9A-032200635.html",
+     "date": "2026-11-27 04:29:09",
      "sources": [
-      "CMoney"
+      "Yahoo股市",
+      "台視全球資訊網"
      ]
     },
     {
-     "title": "個股：佳世達(2352)旗下凱圖發表IQMR平台，導入棒球AI分析攻精準復能商機",
-     "link": "https://ww2.money-link.com.tw/realtimenews/NewsContent.aspx?SN=2450199002&PU=1002",
-     "date": "2026-11-26 04:01:00",
+     "title": "△興櫃：博來科技1月中旬轉上櫃，躋身樺漢集團前景俏，明年拚雙位數成長",
+     "link": "https://ww2.money-link.com.tw/realtimenews/NewsContent.aspx?SN=2449350002&PU=0010",
+     "date": "2026-11-24 08:58:00",
      "sources": [
       "富聯網"
      ]
     },
     {
-     "title": "2352 佳世達- 要賺錢就空喇叭大賤隊- 股市爆料同學會",
-     "link": "https://www.cmoney.tw/forum/article/189924291",
-     "date": "2026-11-25 23:24:24",
+     "title": "樺漢Kontron明年見綜效，AI業務占比續升",
+     "link": "https://www.ttv.com.tw/finance/view/112026241000D9964D5FC42C484CB556A363881ACD27EEB5/587",
+     "date": "2026-11-24 03:46:55",
      "sources": [
-      "CMoney"
+      "台視全球資訊網"
      ]
     },
     {
-     "title": "智慧醫療布局延伸至運動科學佳世達凱圖AI 平台導入棒球投球分析- 生活新聞",
-     "link": "https://news.pchome.com.tw/living/leho/20261126/index-79562646939736356009.html",
-     "date": "2026-11-25 11:43:20",
+     "title": "討論牆 | 盤中速報 - 樺漢(6414)急拉3.17%報413.0元，成交830張",
+     "link": "https://today.line.me/tw/v3/posts/list/article/1DlB3km",
+     "date": "2026-11-23 15:41:23",
      "sources": [
-      "PChome Online 新聞"
+      "LINE TODAY"
      ]
     }
    ],
-   "rs20": -13.53
+   "rs20": -2.53
   }
  ],
  "picks": {
   "steady": [],
   "balanced": [
    "6669",
-   "3017",
-   "2395"
+   "2395",
+   "3017"
   ],
   "aggressive": [
    "6669",
-   "3017",
-   "2395"
+   "2395",
+   "3017"
   ]
  },
  "alerts": [
@@ -5981,14 +5991,6 @@
    "detail": "【即時新聞】川湖(2059)近日強攻漲停列注意股，營收暴增191%還能追？",
    "stockId": "2059",
    "stockName": "川湖"
-  },
-  {
-   "severity": "medium",
-   "direction": "bullish",
-   "title": "外資異常大買超 1,927 張",
-   "detail": "為近 20 日平均進出量的 4.0 倍，屬於明顯的籌碼異動，通常對應特定消息或法人調整部位。",
-   "stockId": "2357",
-   "stockName": "華碩"
   },
   {
    "severity": "medium",
@@ -6097,7 +6099,7 @@
   {
    "severity": "low",
    "direction": "bullish",
-   "title": "投信連 6 日買超",
+   "title": "投信連 7 日買超",
    "detail": "投信具有作帳與追蹤績效的動機，連續買超常見於中期看好的標的，但月底季底也可能出現調節。",
    "stockId": "6669",
    "stockName": "緯穎"
@@ -6105,7 +6107,7 @@
  ],
  "alertCounts": {
   "high": 2,
-  "medium": 14,
+  "medium": 13,
   "low": 2
  },
  "glossary": {
