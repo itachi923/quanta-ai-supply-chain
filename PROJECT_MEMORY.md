@@ -61,6 +61,10 @@ powershell -ExecutionPolicy Bypass -File scripts\daily_update.ps1
 ### 排程裡的順序相依（改順序會壞掉）
 
 1. `update_stock.py` 要在 `build_index_compare.py` **之前** —— 後者拿前者的日線當交易日曆。
+   ⚠️ **而且 `update_stock.py` 失敗時，指數那一步會「安靜地」跳過**：
+   交易日曆沒有今天，`build_index_compare.py` 就印「需抓取 0 天」正常結束，
+   不會報錯。主排程只會標一個步驟失敗，但實際上壞了兩個。
+   2026-11-30 就這樣踩過（見 3-6）。**排程跑完要看資料檔的日期，不要只看失敗步驟數。**
 2. `build_financials_history.py` 要緊接在 `build_sector_data.py` **之後** ——
    後者每次都用 `STOCKS_CONFIG` 的硬寫值覆寫 `financials`，前者再換成真實財報。
    順序顛倒就會變回錯的估計值。
@@ -289,6 +293,7 @@ c:\Users\User\Desktop\0923\quanta-ai-supply-chain\
     ├── enrich_tree_chains.py       # 為 16 檔個股注入精緻專屬產業鏈拓撲資料
     ├── update_sector_subgroups.py  # 更新 5 大子族群分組與龍頭標記
     ├── update_stock.py             # 更新廣達最新日線資料（同時提供交易日曆給指數腳本）
+    ├── probe_source_timing.py      # 診斷工具：量各資料源當天幾點才出現（不在每日排程）
     ├── daily_update.ps1            # 本機排程主腳本：依序跑完全部更新並提交推送（每日 17:15）
     ├── refresh_quotes.ps1          # 收盤排程：只跑報價腳本更新收盤價並提交（每日 13:35）
     └── refresh_index.ps1           # 清晨排程：只跑指數腳本補美股收盤並提交（每日 07:00）
@@ -569,14 +574,25 @@ c:\Users\User\Desktop\0923\quanta-ai-supply-chain\
 > 2. **子程序輸出編碼**。要在腳本開頭設 `[Console]::OutputEncoding = [Text.Encoding]::UTF8`，
 >    否則 Python 以 UTF-8 輸出的中文在日誌裡全是亂碼。
 >
-> 3. **抓取失敗卻照樣寫檔，用空資料蓋掉好資料**（2026-11-30 實際踩到）。
+> 3. **一次 DNS 失敗造成的連鎖災情**（2026-11-30，一個事件兩個災情，都很有代表性）。
+>    那天 17:15 的排程碰到 `getaddrinfo failed`：
+>    - `update_stock.py` 掛掉 → 交易日曆沒有 11/30 →
+>      `build_index_compare.py` 判定「需抓取 0 天」**正常結束**，指數也沒更新。
+>      主排程只標了「1 個步驟失敗」，實際上是兩份資料沒進來。
+>    - 同一時間 `fetch_realtime_quotes.py` 也抓不到，卻照樣寫出空快照（見下一條）。
+>    結果：報價與籌碼是 11/30，日線、K 線、指數、財報停在 11/27，訊號則是混的。
+>    **網站上同時存在兩個交易日的資料，而且沒有任何錯誤訊息。**
+>    當晚手動補跑 `daily_update.ps1` 修好（指數因 TWSE 夜間維護補不到，
+>    由隔天 07:00 的指數排程自動回補 —— 增量設計在這裡救了一命）。
+>    **教訓：排程「完成」不等於資料正確。驗收要看每個資料檔的日期，不是看結束碼。**
+> 4. **抓取失敗卻照樣寫檔，用空資料蓋掉好資料**（2026-11-30 實際踩到）。
 >    那天 17:15 的排程遇到 DNS 失敗（`getaddrinfo failed`），MIS 16 檔全部沒抓到，
 >    但 `fetch_realtime_quotes.py` 照樣把 `quotes={}`、`marketTime=None` 寫進
 >    `realtime.json` 並提交推送 —— 不報錯，網站就突然沒有報價可用，
 >    前端只能退回 FinMind 日線。這正是第 0 章說的「最危險的錯誤都是無聲的」。
 >    已加兩道防護：**一檔都沒抓到就不寫檔**、**只取得部分會印警告**。
 >    **日後任何「抓取後覆寫整份 JSON」的腳本，都要先問「抓到 0 筆時會發生什麼事」。**
-> 4. **排程每天都提交只有時間戳不同的檔案**，是這次清晨排程才暴露出來的。
+> 5. **排程每天都提交只有時間戳不同的檔案**，是這次清晨排程才暴露出來的。
 >    `build_index_compare.py` 原本無條件覆寫，`updated_at` 每次都變，
 >    於是美股休市日也會天天產生一個沒有內容差異的提交。
 >    已改成**先比對「排除 updated_at 之後的內容」，相同就不寫檔**，
