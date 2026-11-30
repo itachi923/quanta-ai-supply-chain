@@ -184,6 +184,26 @@
     .opt .od { font-size: 0.72rem; opacity: 0.8; line-height: 1.5; }
     .opt input { display: none; }
     /* ---------------- 投資型態說明（新手指引） ---------------- */
+    /* ---------------- 波動度目標的即時試算 ---------------- */
+    .vt-steps {
+      background: var(--blue-soft); border: 1px solid var(--card-border);
+      border-radius: 8px; padding: 10px 12px; margin: 9px 0 10px;
+      font-size: 0.8rem; line-height: 1.95;
+    }
+    .vt-steps .vs-h { font-weight: 800; color: var(--blue-navy); margin-bottom: 3px; }
+    .vt-steps .vs-note {
+      display: block; margin-top: 4px;
+      color: var(--text-muted); font-size: 0.76rem; line-height: 1.75;
+    }
+    .vt-rows { display: grid; gap: 5px; margin: 8px 0 0; }
+    .vt-rows .vr {
+      display: flex; flex-wrap: wrap; gap: 2px 9px; align-items: baseline;
+      background: #fff; border: 1px solid var(--card-border);
+      border-radius: 7px; padding: 6px 10px; min-width: 0;
+    }
+    .vt-rows .vr .vk { font-weight: 800; color: var(--blue-primary); }
+    .vt-rows .vr .vc { color: var(--text-muted); font-size: 0.78rem; }
+
     .pg-wrap { margin-top: 12px; min-width: 0; }
     .pg-q {
       display: grid; grid-template-columns: repeat(auto-fit, minmax(min(230px, 100%), 1fr));
@@ -668,15 +688,19 @@
         <div class="field">
           <label>波動度目標（可選的曝險調整）</label>
           <span class="hint">
-            這裡的百分比是<strong>年化波動度</strong>的目標，<strong>不是報酬目標</strong>，
-            也不是「最多賠多少」。波動度衡量的是價格上下擺動的劇烈程度：
-            年化波動 20% 大約代表一年內的報酬有三分之二的機會落在 <strong>+20% ~ −20%</strong> 之間，
-            波動越大，兩個方向的擺幅都越大。<br>
-            做法（Moreira &amp; Muir 2017）：先算這個組合最近 20 個交易日的實際波動，
-            再按 <strong>曝險 = 目標波動 ÷ 實際波動</strong> 決定要投入多少、留多少現金。
-            實際波動比目標高就少投入；比目標低時本站<strong>維持 100%、不放大槓桿</strong>
-            （論文允許曝險大於 1，本站刻意不做）。<br>
-            數字選越小代表你越想要平穩，投入的比例就越低。
+            <strong>一句話：這裡選的數字，決定「這筆錢要投入多少、留多少現金」，和報酬無關。</strong><br>
+            15%、20%、30% 指的是<strong>年化波動度</strong>的目標 ——
+            波動度講的是「價格平常晃多大」，不是「會賺多少」，也不是「最多賠多少」。
+            年化波動 20% 大致是說：一年下來的報酬<strong>大約有三分之二的機會</strong>
+            落在 <strong>+20% ~ −20%</strong> 之間。它只描述擺動的幅度，
+            <strong>完全不告訴你方向是賺還是賠</strong>。<br>
+            選定目標之後，程式會先量<strong>這個組合現在實際晃多大</strong>，再算：<br>
+            <strong>投入比例 = 目標波動 ÷ 實際波動</strong><br>
+            實際晃得比目標兇，就只投入一部分、其餘留現金，讓整體晃動縮回目標附近；
+            比目標平穩時本站<strong>最多投入 100%，絕不借錢放大</strong>
+            （Moreira &amp; Muir 2017 允許曝險大於 1，本站刻意不做）。<br>
+            所以：<strong>目標數字選越小 → 投入的錢越少 → 留的現金越多</strong>。
+            下面會用你填的金額直接算給你看。
           </span>
           <div class="opt-row" id="aca-vt">
             <label class="opt sel" data-k="off"><input type="radio" name="acaVt" value="off" checked><div class="ot">不調整</div><div class="od">全額投入</div></label>
@@ -1045,6 +1069,12 @@
       if (i) i.checked = true;
     });
 
+    // 試算現在會把投入比例換算成新台幣金額，所以金額一改就要重算一次
+    var acaCap = document.getElementById('acaCapital');
+    if (acaCap) acaCap.addEventListener('input', syncVtPreview);
+    var topCap = document.getElementById('capital');
+    if (topCap) topCap.addEventListener('input', syncVtPreview);
+
     var tn = document.getElementById('acaTopN');
     tn.addEventListener('input', function () {
       document.getElementById('acaTopNVal').textContent = tn.value + ' 檔';
@@ -1207,8 +1237,10 @@
     return { picked: picked, w: w };
   }
 
-  /* ---- 組合近 20 日的年化已實現波動（給波動度目標用）---- */
-  function acaPortfolioVol(picked, w) {
+  /* ---- 組合近 20 日的已實現波動（給波動度目標用）----
+     回傳明細而不只回傳一個數字，是為了讓畫面上能把「這個 70% 怎麼算出來的」
+     逐步攤開：每日波動、用了幾天、年化的倍數，全部都要看得到。 */
+  function acaVolDetail(picked, w) {
     if (!picked.length) return null;
     var n = Math.min.apply(null, picked.map(function (x) { return x.rets.length; }));
     var win = Math.min(20, n);
@@ -1221,7 +1253,18 @@
     }
     var mean = port.reduce(function (a, b) { return a + b; }, 0) / port.length;
     var varr = port.reduce(function (a, b) { return a + (b - mean) * (b - mean); }, 0) / port.length;
-    return Math.sqrt(varr * TRADING_DAYS);
+    return {
+      win: win,                                   // 實際用了幾個交易日
+      daily: Math.sqrt(varr),                     // 每日波動（標準差）
+      root: Math.sqrt(TRADING_DAYS),              // 年化的倍數
+      annual: Math.sqrt(varr * TRADING_DAYS)      // 年化波動
+    };
+  }
+
+  /* 只要數字的呼叫端沿用這個包裝，不必跟著改。 */
+  function acaPortfolioVol(picked, w) {
+    var d = acaVolDetail(picked, w);
+    return d ? d.annual : null;
   }
 
   function acaPaperHtml(p) {
@@ -1260,20 +1303,65 @@
     var stats = acaStats();
     var topN = Number((document.getElementById('acaTopN') || {}).value || 5);
     var rr = acaWeights(stats, ACA_METHOD, topN);
-    var pv = acaPortfolioVol(rr.picked, rr.w);
-    if (!pv) { el.innerHTML = '資料不足，無法估算組合波動。'; return; }
+    var vd = acaVolDetail(rr.picked, rr.w);
+    if (!vd) { el.innerHTML = '資料不足，無法估算組合波動。'; return; }
+    var pv = vd.annual;
+    var cap = Number((document.getElementById('acaCapital') || {}).value) || 0;
+    var cnt = rr.picked.length;
 
-    var h = '📐 <strong>用目前的資料試算：</strong>「' + esc(ACA_METHODS[ACA_METHOD].name) +
-            '」組合最近 20 個交易日的年化波動是 <strong>' + numf(pv * 100, 1) + '%</strong>。' +
-            '照這個波動，三個目標分別會投入：<br>';
+    // 先講結論，再把算式攤開。順序不能反 ——
+    // 先看到算式的人會直接跳過，先看到結論的人才會往下看它怎麼來的。
+    var h = '📐 <strong>用目前的資料試算</strong><br>' +
+            '「' + esc(ACA_METHODS[ACA_METHOD].name) + '」現在會選到 <strong>' + cnt +
+            ' 檔</strong>，這個組合最近 ' + vd.win + ' 個交易日的年化波動是 <strong>' +
+            numf(pv * 100, 1) + '%</strong>。';
+
+    h += '<div class="vt-steps">' +
+         '<div class="vs-h">這個 ' + numf(pv * 100, 1) + '% 是這樣算出來的</div>' +
+         '① 把這 ' + cnt + ' 檔最近 ' + vd.win + ' 個交易日<strong>每一天的漲跌幅</strong>，' +
+         '照各自的權重加起來，變成「這個組合每天漲跌多少」的 ' + vd.win + ' 筆數字。<br>' +
+         '② 看這 ' + vd.win + ' 筆數字平常離自己的平均值多遠（也就是標準差），' +
+         '得到<strong>每天</strong>平均晃 <strong>' + numf(vd.daily * 100, 3) + '%</strong>。<br>' +
+         '③ 一年大約有 ' + TRADING_DAYS + ' 個交易日，把每天的晃動換算成一年的尺度，' +
+         '要乘上 √' + TRADING_DAYS + ' ≈ ' + numf(vd.root, 2) + ' 倍：<br>' +
+         '　　' + numf(vd.daily * 100, 3) + '% × ' + numf(vd.root, 2) + ' ≈ <strong>' +
+         numf(pv * 100, 1) + '%</strong>' +
+         '<span class="vs-note">※ 乘 √' + TRADING_DAYS + ' 而不是乘 ' + TRADING_DAYS +
+         ' 倍，是因為每天漲跌的方向不一定相同，一路累積下來會互相抵銷掉一部分。' +
+         '這是金融業換算波動的標準做法。<br>' +
+         '※ 只取最近 ' + vd.win + ' 天，所以它反映的是<strong>最近</strong>的激烈程度，' +
+         '不是長期平均；市場一安靜下來，這個數字就會跟著變小。</span>' +
+         '</div>';
+
+    h += '照這個波動，' + (cap > 0 ? '你填的 ' + nt(cap) + ' ' : '這筆錢 ') +
+         '在三個目標下分別會這樣分配：';
+    h += '<div class="vt-rows">';
     h += [15, 20, 30].map(function (t) {
       var ex = Math.min(1, (t / 100) / pv);
-      return '目標 ' + t + '% → <strong>' + numf(ex * 100, 0) + '%</strong>';
-    }).join('　·　');
-    h += '　（不調整 → <strong>100%</strong>）';
+      var pct = numf(ex * 100, 0);
+      var rest = numf(100 - ex * 100, 0);
+      var s = '<div class="vr"><span class="vk">目標 ' + t + '%</span>' +
+              '<span>投入 <strong>' + pct + '%</strong>，留 <strong>' + rest + '%</strong> 現金</span>';
+      if (cap > 0) {
+        s += '<span class="vc">≈ 投入 ' + nt(Math.round(cap * ex)) +
+             '，現金 ' + nt(Math.round(cap * (1 - ex))) + '</span>';
+      }
+      return s + '</div>';
+    }).join('');
+    h += '<div class="vr"><span class="vk">不調整</span>' +
+         '<span>投入 <strong>100%</strong>，不留現金</span>' +
+         (cap > 0 ? '<span class="vc">≈ 投入 ' + nt(cap) + '</span>' : '') + '</div>';
+    h += '</div>';
+
+    // 這一行是整段的重點：使用者實際就是把右邊那個百分比讀成報酬才來問的。
+    h += '<div style="margin-top:9px; color:var(--warn-text); font-weight:700;">' +
+         '⚠️ 上面每一個百分比都是「這筆錢要投入多少」，<strong>不是報酬</strong>。' +
+         '波動度只描述會晃多大，不預測你會賺多少 —— 留在現金的那一部分也不會幫你賺錢。</div>';
+
     if (pv * 100 > 30) {
-      h += '<br><span style="color:var(--warn-text);">⚠️ 這個組合目前的波動遠高於三個目標，' +
-           '所以不管選哪一個都會大幅減碼、留下很多現金。這是這個方法在高波動時本來就會有的行為。</span>';
+      h += '<div style="margin-top:6px; color:var(--warn-text);">⚠️ 這個組合目前的波動（' +
+           numf(pv * 100, 1) + '%）遠高於三個目標，所以不管選哪一個都會大幅減碼、' +
+           '留下很多現金。這是這個方法在高波動時本來就會有的行為，不是算錯。</div>';
     }
     el.innerHTML = h;
   }
