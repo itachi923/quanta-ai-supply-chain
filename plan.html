@@ -160,8 +160,9 @@
     .eg strong { color: var(--blue-navy); }
 
     /* ---------------- 問卷 ---------------- */
-    .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
-    .field { display: flex; flex-direction: column; gap: 7px; }
+    /* minmax(0,1fr)：1fr 不會縮到小於內容的 min-content，放寬表格會撐破版面 */
+    .form-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 18px; }
+    .field { display: flex; flex-direction: column; gap: 7px; min-width: 0; }
     .field.full { grid-column: 1 / -1; }
     .field label { font-size: 0.89rem; font-weight: 800; color: var(--text-title); }
     .field .hint { font-size: 0.78rem; color: var(--text-muted); line-height: 1.6; font-weight: 400; }
@@ -182,6 +183,25 @@
     .opt .ot { font-size: 0.9rem; font-weight: 800; }
     .opt .od { font-size: 0.72rem; opacity: 0.8; line-height: 1.5; }
     .opt input { display: none; }
+    /* ---------------- 投資型態說明（新手指引） ---------------- */
+    .pg-wrap { margin-top: 12px; min-width: 0; }
+    .pg-q {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(min(230px, 100%), 1fr));
+      gap: 10px; margin: 12px 0;
+    }
+    .pg-card {
+      background: #fff; border: 1px solid var(--card-border);
+      border-radius: 10px; padding: 12px 14px; min-width: 0;
+    }
+    .pg-card .pq {
+      font-size: 0.86rem; font-weight: 800; color: var(--blue-navy);
+      line-height: 1.65; margin-bottom: 7px;
+    }
+    .pg-card .pa { font-size: 0.82rem; line-height: 1.8; }
+    .pg-card .pa b { color: var(--blue-primary); }
+    .pg-hl { background: #fffbeb; }
+    table.plain th.pg-head-on { background: var(--blue-primary); }
+
     .gate-row {
       display: flex; gap: 10px; align-items: flex-start;
       background: #fffdf5; border: 1px solid #fde9b8; border-radius: 10px; padding: 12px 14px;
@@ -480,8 +500,12 @@
 
           <div class="field">
             <label>你的投資型態</label>
-            <span class="hint">決定選股門檻與停損停利的寬度。三種型態的評分規則完全相同，差別只在門檻。</span>
+            <span class="hint">
+              三種型態的<strong>評分規則完全相同</strong>，差別只在門檻訂多嚴、要不要追高、停損停利設多寬。
+              <strong>不確定自己是哪一種？下面有對照表與三個判斷問題。</strong>
+            </span>
             <div class="opt-row" id="opt-profile"></div>
+            <div id="profile-guide"></div>
           </div>
 
           <div class="field">
@@ -681,6 +705,121 @@
     tb.innerHTML = h;
   }
 
+
+  /* ---------------------------------------------------- 投資型態說明
+     三種型態的差別全部來自 signals.json 的 profiles，這裡即時讀出來排版，
+     不寫死任何數字 —— 日後在 build_signals.py 調參數，這一段會自動跟著變。 */
+  function profileGuideHtml() {
+    var order = SIG.profileOrder || [];
+    var P = SIG.profiles || {};
+    if (!order.length) return '';
+
+    function col(fn) { return order.map(function (k) { return fn(P[k], k); }); }
+    var names = col(function (p) { return esc(p.name); });
+
+    // 先破除最常見的誤解
+    var h = '<div class="pg-wrap">';
+    h += '<div class="note-box"><strong>先說一件最容易搞錯的事：這三種不是「風險由低到高」。</strong><br>' +
+         '真正決定你<strong>會賠多少錢</strong>的，是下面那個「單筆最多能賠多少」的滑桿，不是這裡。' +
+         '型態決定的是<strong>選什麼股、什麼時候出場</strong> —— ' +
+         '門檻訂多高才願意買、已經漲一段了還追不追、停損設多寬、目標設多遠。</div>';
+
+    // 三個能對應到實際參數的自我判斷問題
+    h += '<div class="pg-q">';
+    h += '<div class="pg-card"><div class="pq">① 沒有標的可買的時候，你受得了嗎？</div><div class="pa">' +
+         '門檻越高，符合條件的股票越少，常常是<b>一檔都沒有</b>。' +
+         '受得了空手就選' + names[0] + '；希望每次都有幾檔可以挑就往後面選。</div></div>';
+    h += '<div class="pg-card"><div class="pq">② 已經漲了一段的股票，你追不追？</div><div class="pa">' +
+         '這一頁用「離月線多遠」當追高的尺。' +
+         '不追就選' + names[0] + '，追就選' + names[names.length - 1] + '。</div></div>';
+    h += '<div class="pg-card"><div class="pq">③ 買進後先被洗一下，你會不會提早跑？</div><div class="pa">' +
+         '停損設得寬比較不會被震出場，但同樣的風險金額下<b>只能買比較少</b>；' +
+         '停損緊則相反。這一題沒有標準答案，誠實回答就好。</div></div>';
+    h += '</div>';
+
+    // 參數對照表：一欄一種型態
+    var rows = [
+      ['規則總分至少要',    col(function (p) { return numf(p.minScore, 0) + ' 分'; }),
+       '滿分 100。分數怎麼算見「投資策略與訊號」頁'],
+      ['最多選幾檔',        col(function (p) { return p.maxPicks + ' 檔'; }),
+       '入選上限，不是保證有這麼多檔'],
+      ['離月線最多漲多少還願意買', col(function (p) { return numf(p.maxBias, 0) + '%'; }),
+       '數字越大＝越能接受追高'],
+      ['停損距離',          col(function (p) { return numf(p.stopAtr, 1) + ' 倍波動'; }),
+       '越大＝停損越寬＝越不容易被洗出場'],
+      ['第一／第二目標',    col(function (p) { return numf(p.t1Atr, 1) + ' / ' + numf(p.t2Atr, 1) + ' 倍'; }),
+       '越大＝目標越遠＝要等更大的行情'],
+      ['目前符合的檔數',    col(function (p, k) { return ((SIG.picks || {})[k] || []).length + ' 檔'; }),
+       '依今天的資料即時計算']
+    ];
+
+    h += '<div class="table-wrap" style="margin-top:12px;"><table class="plain"><thead><tr><th>比較項目</th>';
+    order.forEach(function (k) {
+      h += '<th data-pk="' + k + '">' + esc(P[k].name) + '</th>';
+    });
+    h += '</tr></thead><tbody>';
+    rows.forEach(function (r) {
+      h += '<tr><td>' + r[0] + '<div style="font-size:0.74rem; color:var(--text-muted); font-weight:400;">' +
+           r[2] + '</div></td>';
+      r[1].forEach(function (v, i) {
+        h += '<td data-pk="' + order[i] + '">' + v + '</td>';
+      });
+      h += '</tr>';
+    });
+    h += '</tbody></table></div>';
+
+    // 回測對照：三種型態的實際表現，照實列（穩健型反而最好）
+    var st = ((BT || {}).results || {}).staged;
+    if (st && order.every(function (k) { return st[k]; })) {
+      h += '<details class="more"><summary>那哪一種比較會賺？（回測數字在這裡）</summary><div>';
+      h += '<div class="table-wrap"><table class="plain"><thead><tr><th>回測結果</th>';
+      order.forEach(function (k) { h += '<th>' + esc(P[k].name) + '</th>'; });
+      h += '</tr></thead><tbody>';
+      var btRows = [
+        ['交易筆數',   function (r) { return numf(r.trades, 0) + ' 筆'; }],
+        ['勝率',       function (r) { return numf(r.winRate, 1) + '%'; }],
+        ['每筆平均報酬', function (r) { return pctf(r.avgReturn); }],
+        ['平均獲利／平均虧損', function (r) { return pctf(r.avgWin) + ' / ' + pctf(r.avgLoss); }],
+        ['獲利因子',   function (r) { return numf(r.profitFactor, 2); }]
+      ];
+      btRows.forEach(function (br) {
+        h += '<tr><td>' + br[0] + '</td>';
+        order.forEach(function (k) { h += '<td>' + br[1](st[k]) + '</td>'; });
+        h += '</tr>';
+      });
+      h += '</tbody></table></div>';
+
+      // 自動指出誰最好，不寫死 —— 日後回測數字變了，這句話會跟著變
+      var best = order.slice().sort(function (a, b) { return st[b].avgReturn - st[a].avgReturn; })[0];
+      var worst = order.slice().sort(function (a, b) { return st[a].avgReturn - st[b].avgReturn; })[0];
+      h += '<div class="note-box warn" style="margin-top:10px;">' +
+           '⚠️ <strong>反直覺但要講：「積極」不等於「賺比較多」。</strong>' +
+           '在 ' + esc((BT.period || {}).start || '') + ' ~ ' + esc((BT.period || {}).end || '') +
+           ' 的回測裡，每筆平均報酬最高的是 <strong>' + esc(P[best].name) + '</strong>（' +
+           pctf(st[best].avgReturn) + '），最低的是 <strong>' + esc(P[worst].name) + '</strong>（' +
+           pctf(st[worst].avgReturn) + '）。' +
+           '門檻放寬會讓你有更多標的可選，但選進來的平均品質也跟著下降。<br><br>' +
+           '不過<strong>三種的獲利因子都很接近 1</strong>，差距很薄而且高度依賴類股環境，' +
+           '不要把這張表當成「選這個就會賺」的保證。完整的回測限制見「投資策略與訊號」頁。</div>';
+      h += '</div></details>';
+    }
+
+    h += '</div>';
+    return h;
+  }
+
+  /* 切換型態時只改高亮，不重畫整塊 ——
+     重畫會把使用者已經展開的「哪一種比較會賺」收回去。 */
+  function syncGuideHighlight() {
+    var pg = document.getElementById('profile-guide');
+    if (!pg) return;
+    pg.querySelectorAll('[data-pk]').forEach(function (el) {
+      var on = el.getAttribute('data-pk') === PROFILE;
+      el.classList.toggle('pg-hl', on && el.tagName === 'TD');
+      el.classList.toggle('pg-head-on', on && el.tagName === 'TH');
+    });
+  }
+
   /* ---------------------------------------------------- 表單 */
   function initForm() {
     var po = document.getElementById('opt-profile');
@@ -691,9 +830,14 @@
       h += '<label class="opt ' + (k === PROFILE ? 'sel' : '') + '" data-k="' + k + '">' +
            '<input type="radio" name="profile" value="' + k + '"' + (k === PROFILE ? ' checked' : '') + '>' +
            '<div class="ot">' + esc(p.name) + '</div>' +
-           '<div class="od">目前 ' + n + ' 檔符合</div></label>';
+           '<div class="od">門檻 ' + numf(p.minScore, 0) + ' 分 · 最多 ' + p.maxPicks + ' 檔<br>' +
+           '目前 ' + n + ' 檔符合</div></label>';
     });
     po.innerHTML = h;
+
+    var pg = document.getElementById('profile-guide');
+    if (pg) pg.innerHTML = profileGuideHtml();
+    syncGuideHighlight();
 
     document.querySelectorAll('.opt-row').forEach(function (row) {
       row.addEventListener('click', function (e) {
@@ -703,7 +847,7 @@
         opt.classList.add('sel');
         var inp = opt.querySelector('input');
         if (inp) inp.checked = true;
-        if (inp && inp.name === 'profile') PROFILE = inp.value;
+        if (inp && inp.name === 'profile') { PROFILE = inp.value; syncGuideHighlight(); }
         syncHints();
       });
     });
