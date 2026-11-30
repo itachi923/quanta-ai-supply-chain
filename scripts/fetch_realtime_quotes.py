@@ -179,6 +179,52 @@ def build():
     out_dir = os.path.join(base, "data")
     os.makedirs(out_dir, exist_ok=True)
     out_path = os.path.join(out_dir, "realtime.json")
+
+    # ------------------------------------------------------------------
+    # 抓取失敗時絕對不要覆寫既有快照（2026-11-30 實際踩到）
+    # ------------------------------------------------------------------
+    # 那天 17:15 的排程遇到 DNS 失敗（getaddrinfo failed），16 檔全部沒抓到，
+    # 但腳本照樣把 quotes={} 、marketTime=None 寫進檔案，
+    # 等於用空快照蓋掉前一份好的 —— 不報錯，只是網站突然沒有報價可用。
+    # 這正是本專案最危險的那種「無聲失敗」。
+    if not quotes:
+        print("一檔都沒抓到（網路或 MIS 異常），保留既有快照不覆寫。")
+        return 0
+    if len(quotes) < len(STOCKS):
+        print("[warn] 只取得 %d / %d 檔，仍寫入；缺的那幾檔前端會沿用日線收盤。"
+              % (len(quotes), len(STOCKS)))
+
+    # ------------------------------------------------------------------
+    # 盤中防呆（13:35 收盤報價排程加入後才需要）
+    # ------------------------------------------------------------------
+    # 這支腳本原本只在 17:15 的主排程裡跑，那時一定已經收盤。
+    # 現在多了一支 13:35 的排程，萬一被提早觸發（手動執行、或排程時間被改），
+    # MIS 會回盤中的最後成交價，而頁面會把它標成「收盤價 HH:MM:SS」——
+    # 數字是真的，但「收盤價」這個說法是錯的。
+    # 所以：當天的快照若時間早於 13:30，一律不寫檔。
+    today = now.strftime("%Y-%m-%d")
+    if market_date == today and (market_time or "") < "13:30:00":
+        print("快照時間 %s 早於 13:30，這是盤中價不是收盤價，不寫檔。" % market_time)
+        return 0
+
+    # ------------------------------------------------------------------
+    # 內容沒變就不重寫（與 build_index_compare.py 同一個理由）
+    # ------------------------------------------------------------------
+    # updated_at 每次都會變，若照寫，13:35 那支排程在週末與休市日
+    # 會天天產生一個「只有時間戳不同」的提交。
+    def payload_without_timestamp(obj):
+        return {k: v for k, v in obj.items() if k != "updated_at"}
+
+    if os.path.exists(out_path):
+        try:
+            with io.open(out_path, encoding="utf-8") as f:
+                old = json.load(f)
+            if payload_without_timestamp(old) == payload_without_timestamp(result):
+                print("快照與既有檔案相同（%s %s），不重寫檔案。" % (market_date, market_time))
+                return len(quotes)
+        except Exception as exc:
+            print("[warn] 既有檔案比對失敗，直接覆寫：%s" % exc)
+
     with io.open(out_path, "w", encoding="utf-8", newline="") as f:
         json.dump(result, f, ensure_ascii=False, separators=(",", ":"))
 

@@ -290,6 +290,7 @@ c:\Users\User\Desktop\0923\quanta-ai-supply-chain\
     ├── update_sector_subgroups.py  # 更新 5 大子族群分組與龍頭標記
     ├── update_stock.py             # 更新廣達最新日線資料（同時提供交易日曆給指數腳本）
     ├── daily_update.ps1            # 本機排程主腳本：依序跑完全部更新並提交推送（每日 17:15）
+    ├── refresh_quotes.ps1          # 收盤排程：只跑報價腳本更新收盤價並提交（每日 13:35）
     └── refresh_index.ps1           # 清晨排程：只跑指數腳本補美股收盤並提交（每日 07:00）
 ```
 
@@ -544,7 +545,18 @@ c:\Users\User\Desktop\0923\quanta-ai-supply-chain\
   - 以 **Interactive** 身分執行：git 憑證管理員需要使用者工作階段才能推送
   - GitHub Actions 的 `daily-data-update.yml` 保留為備援（手動觸發確定可用）
 
-- **第二支排程：`QuantaSectorSite-MorningIndex`（每日 07:00，2026-11-30 新增）**
+- **第二支排程：`QuantaSectorSite-CloseQuotes`（每日 13:35，2026-11-30 新增）**
+  - 只跑 `scripts/refresh_quotes.ps1` → `fetch_realtime_quotes.py`，只提交 `data/realtime.json`。
+  - 存在理由：**網站上顯示的價格不是讀日線，而是讀 `realtime.json`** ——
+    `index.html` / `quanta.html` / `news.html` 載入時都會跑 `syncAllLivePrices()`，
+    用證交所 MIS 的快照覆蓋畫面上的價格（取不到才退回 FinMind 日線）。
+    而 MIS 在 13:30 收盤後馬上就有收盤價，不必等 FinMind 的盤後日線。
+  - **它只更新報價**。K 線最後一根、60 日線、財報、類股與美股指數、籌碼、訊號
+    都要等證交所出盤後檔，13:35 還拿不到。
+    所以 13:35~17:15 之間頁面是混合的：報價是當天、K 線最後一根是前一日。
+    **這是刻意接受的取捨，頁面上也寫明了**，不要當成 bug 去「修」。
+
+- **第三支排程：`QuantaSectorSite-MorningIndex`（每日 07:00，2026-11-30 新增）**
   - 只跑 `scripts/refresh_index.ps1` → `build_index_compare.py`，只提交 `data/index_compare.json`。
   - 存在理由：主排程 17:15 跑時美股當天還沒收盤，最新一列的美股值會落後一天（見 3-3）。
   - 兩支排程時間錯開九小時以上，而且只有這支會碰 `index_compare.json`，不會互相覆蓋。
@@ -557,13 +569,22 @@ c:\Users\User\Desktop\0923\quanta-ai-supply-chain\
 > 2. **子程序輸出編碼**。要在腳本開頭設 `[Console]::OutputEncoding = [Text.Encoding]::UTF8`，
 >    否則 Python 以 UTF-8 輸出的中文在日誌裡全是亂碼。
 >
-> 3. **排程每天都提交只有時間戳不同的檔案**，是這次清晨排程才暴露出來的。
+> 3. **抓取失敗卻照樣寫檔，用空資料蓋掉好資料**（2026-11-30 實際踩到）。
+>    那天 17:15 的排程遇到 DNS 失敗（`getaddrinfo failed`），MIS 16 檔全部沒抓到，
+>    但 `fetch_realtime_quotes.py` 照樣把 `quotes={}`、`marketTime=None` 寫進
+>    `realtime.json` 並提交推送 —— 不報錯，網站就突然沒有報價可用，
+>    前端只能退回 FinMind 日線。這正是第 0 章說的「最危險的錯誤都是無聲的」。
+>    已加兩道防護：**一檔都沒抓到就不寫檔**、**只取得部分會印警告**。
+>    **日後任何「抓取後覆寫整份 JSON」的腳本，都要先問「抓到 0 筆時會發生什麼事」。**
+> 4. **排程每天都提交只有時間戳不同的檔案**，是這次清晨排程才暴露出來的。
 >    `build_index_compare.py` 原本無條件覆寫，`updated_at` 每次都變，
 >    於是美股休市日也會天天產生一個沒有內容差異的提交。
->    已改成**先比對「排除 updated_at 之後的內容」，相同就不寫檔**。
+>    已改成**先比對「排除 updated_at 之後的內容」，相同就不寫檔**，
+>    `fetch_realtime_quotes.py` 也套用了同一招（13:35 那支在週末與休市日才不會空轉）。
 >    日後新增「跑很頻繁、但資料常常沒變」的排程時，記得先檢查該腳本會不會空轉提交。
 
-> 執行紀錄寫在 `logs/daily_update_YYYY-MM.log` 與 `logs/refresh_index_YYYY-MM.log`（已 gitignore）。
+> 執行紀錄寫在 `logs/` 下的 `daily_update_`、`refresh_quotes_`、`refresh_index_`
+> 三組月檔（已 gitignore）。
 > 手動執行：
 > `powershell -ExecutionPolicy Bypass -File scripts\daily_update.ps1`
 > `powershell -ExecutionPolicy Bypass -File scripts\refresh_index.ps1`
