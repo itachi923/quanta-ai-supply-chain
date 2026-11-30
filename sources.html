@@ -189,6 +189,34 @@
     }
     .ref-loading { color: var(--text-muted); font-size: 0.9rem; padding: 14px 0; }
 
+    /* ---------------- 學術文獻 ---------------- */
+    .aca-group {
+      font-size: 1rem; font-weight: 900; color: var(--blue-navy);
+      margin: 20px 0 10px; display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap;
+      padding-bottom: 6px; border-bottom: 2px solid #e2effb;
+    }
+    .aca-map {
+      font-size: 0.76rem; font-weight: 700; color: var(--text-muted);
+      background: #eef4fa; border-radius: 999px; padding: 1px 10px;
+    }
+    .aca-list { display: flex; flex-direction: column; gap: 10px; }
+    .aca-item {
+      background: #fbfdff; border: 1px solid #e2effb; border-left: 3px solid var(--blue-quanta);
+      border-radius: var(--radius-sm); padding: 12px 14px; min-width: 0;
+    }
+    .aca-cite { font-size: 0.88rem; line-height: 1.8; color: var(--text-title); font-weight: 600; }
+    .aca-cite em { color: var(--blue-navy); font-weight: 800; font-style: italic; }
+    .aca-link {
+      display: inline-block; margin-top: 5px; font-size: 0.78rem; font-weight: 700;
+      color: var(--blue-primary); text-decoration: none; word-break: break-all;
+    }
+    .aca-link:hover { text-decoration: underline; }
+    .aca-note {
+      font-size: 0.84rem; line-height: 1.8; color: var(--text-body); margin-top: 7px;
+      padding-top: 7px; border-top: 1px dashed #e2effb;
+    }
+    .tag.counter { background: #fef2f2; color: #b91c1c; border: 1px solid #fecaca; margin-right: 6px; }
+
     .lib-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(255px, 1fr)); gap: 12px; }
     .lib-card {
       background: #f8fbff; border: 1px solid #e2effb; border-radius: var(--radius-sm); padding: 13px 15px;
@@ -284,7 +312,7 @@
           <div class="dt"><span class="tag calc">本站計算</span> 由上述原始資料換算</div>
           <div class="dd">
             獲利三率、ROE、本益比、指數化走勢、相對強度、規則評分、進出場參考價位、部位試算、回測統計。
-            這些是<strong>本站自訂的計算口徑</strong>，不是任何機構的官方指標。算法定義見章節 5。
+            這些是<strong>本站自訂的計算口徑</strong>，不是任何機構的官方指標。算法定義見章節 5，相關的學術背景與<strong>反證文獻</strong>見章節 6。
           </div>
         </div>
         <div class="def-item">
@@ -550,9 +578,221 @@
       </div>
     </section>
 
-    <!-- ========== 章節 6：前端函式庫 ========== -->
+    <!-- ========== 章節 6：學術文獻 ========== -->
+    <section class="section-card" style="border: 2px solid #fcd34d;">
+      <div class="section-title"><span class="chapter-tag">章節 6</span>🎓 方法的學術背景與反證文獻</div>
+
+      <div class="warn-box" style="margin-top:0; margin-bottom:16px;">
+        ⚠️ <strong>先把話講清楚，否則這一節會變成倒果為因：</strong><br>
+        本站的方法<strong>不是從這些論文實作出來的</strong>。規則是自訂且簡化的，沒有複製任何一篇論文的設定、
+        參數或檢定程序。列出文獻只有兩個目的：<br>
+        ① 讓讀者知道本站在做的事，在學術上被討論到什麼程度；<br>
+        ② <strong>把反證一起列出來</strong> —— 下面有好幾篇的結論，
+        比本站頁面上的說法<strong>保守得多</strong>，甚至直接質疑這類規則的有效性。
+        列出它們不代表這些研究背書本站的做法。
+      </div>
+
+      <div class="section-note">
+        期刊層級說明：<strong>Journal of Finance (JF)</strong>、<strong>Journal of Financial Economics (JFE)</strong>、
+        <strong>Review of Financial Studies (RFS)</strong> 是財務領域公認的三大頂級期刊；
+        <strong>Review of Accounting Studies</strong> 是會計領域的主要期刊；
+        <strong>Journal of Portfolio Management (JPM)</strong> 偏實務導向；
+        <strong>Notices of the AMS</strong> 是美國數學會的刊物。
+        以下每一筆的卷期與頁碼都經過查證，有可公開連結的才附連結。
+      </div>
+
+      <!-- A. 動能與相對強度 -->
+      <h3 class="aca-group">A · 動能與相對強度<span class="aca-map">對應：投資策略頁的動能面、相對強度；首頁的指數化對照</span></h3>
+      <div class="aca-list">
+        <div class="aca-item">
+          <div class="aca-cite">Jegadeesh, N., &amp; Titman, S. (1993). Returns to Buying Winners and Selling Losers:
+            Implications for Stock Market Efficiency. <em>Journal of Finance</em>, 48(1), 65–91.</div>
+          <a class="aca-link" href="https://doi.org/10.1111/j.1540-6261.1993.tb04702.x" target="_blank" rel="noopener">doi:10.1111/j.1540-6261.1993.tb04702.x ↗</a>
+          <div class="aca-note">橫斷面動能的起點：過去表現相對強勢的股票，在接下來一段期間傾向延續。
+            本站的「相對強度 RS」在直覺上與此同源，但<strong>本站沒有建構多空組合、沒有控制風險因子，也沒有做統計檢定</strong>。</div>
+        </div>
+        <div class="aca-item">
+          <div class="aca-cite">Moskowitz, T. J., Ooi, Y. H., &amp; Pedersen, L. H. (2012). Time series momentum.
+            <em>Journal of Financial Economics</em>, 104(2), 228–250.</div>
+          <a class="aca-link" href="https://doi.org/10.1016/j.jfineco.2011.11.003" target="_blank" rel="noopener">doi:10.1016/j.jfineco.2011.11.003 ↗</a>
+          <div class="aca-note">時間序列動能：看的是資產與自己的過去比，而不是與其他資產比。
+            本站的「價格與均線位置」屬於這一類的粗略版本。</div>
+        </div>
+      </div>
+
+      <!-- B. 技術規則與它的反證 -->
+      <h3 class="aca-group">B · 移動平均等技術規則，以及它的反證<span class="aca-map">對應：趨勢面的 MA20／MA60 判定</span></h3>
+      <div class="aca-list">
+        <div class="aca-item">
+          <div class="aca-cite">Brock, W., Lakonishok, J., &amp; LeBaron, B. (1992). Simple Technical Trading Rules and the
+            Stochastic Properties of Stock Returns. <em>Journal of Finance</em>, 47(5), 1731–1764.</div>
+          <a class="aca-link" href="https://doi.org/10.1111/j.1540-6261.1992.tb04681.x" target="_blank" rel="noopener">doi:10.1111/j.1540-6261.1992.tb04681.x ↗</a>
+          <div class="aca-note">以道瓊指數 1897–1986 年資料檢定移動平均與通道突破，發現這些簡單規則具有預測力。
+            這是技術分析最常被引用的正面證據。</div>
+        </div>
+        <div class="aca-item">
+          <div class="aca-cite"><span class="tag counter">反證</span>
+            Sullivan, R., Timmermann, A., &amp; White, H. (1999). Data-Snooping, Technical Trading Rule Performance,
+            and the Bootstrap. <em>Journal of Finance</em>, 54(5), 1647–1691.</div>
+          <a class="aca-link" href="https://doi.org/10.1111/0022-1082.00163" target="_blank" rel="noopener">doi:10.1111/0022-1082.00163 ↗</a>
+          <div class="aca-note">
+            <strong>這篇正是上一篇的反證，也是本節最該讀的一篇。</strong>
+            它用 White 的 Reality Check 自助法，把「試了多少組規則」造成的資料窺探偏誤量化出來，
+            並把 Brock 等人的 26 條規則擴充到更大的宇宙、100 年的日資料。
+            <strong>本站的規則同樣是從既有技術指標裡挑組合挑出來的，天生有一模一樣的風險</strong> ——
+            這也是策略頁一再說「優勢很薄」的原因。</div>
+        </div>
+      </div>
+
+      <!-- C. 回測過度配適 -->
+      <h3 class="aca-group">C · 回測過度配適與多重檢定<span class="aca-map">對應：策略頁的回測章節與其限制說明</span></h3>
+      <div class="aca-list">
+        <div class="aca-item">
+          <div class="aca-cite"><span class="tag counter">反證</span>
+            Bailey, D. H., Borwein, J. M., López de Prado, M., &amp; Zhu, Q. J. (2014). Pseudo-Mathematics and
+            Financial Charlatanism: The Effects of Backtest Overfitting on Out-of-Sample Performance.
+            <em>Notices of the American Mathematical Society</em>, 61(5), 458–471.</div>
+          <a class="aca-link" href="https://doi.org/10.1090/noti1105" target="_blank" rel="noopener">doi:10.1090/noti1105 ↗</a>
+          <div class="aca-note">只要試夠多組參數，做出一條漂亮的回測曲線幾乎是必然的；
+            而回測報告通常不揭露「總共試了幾組」。
+            本站的回測<strong>沒有做參數最佳化搜尋</strong>（規則是先定好才回測），
+            但這不代表免疫 —— 規則本身的選擇就已經帶著事後之明。</div>
+        </div>
+        <div class="aca-item">
+          <div class="aca-cite"><span class="tag counter">反證</span>
+            Harvey, C. R., Liu, Y., &amp; Zhu, H. (2016). … and the Cross-Section of Expected Returns.
+            <em>Review of Financial Studies</em>, 29(1), 5–68.</div>
+          <a class="aca-link" href="https://www.nber.org/papers/w20592" target="_blank" rel="noopener">NBER Working Paper 20592（可公開下載）↗</a>
+          <div class="aca-note">在多重檢定的框架下，學界宣稱的多數「因子」門檻應該要大幅提高。
+            換句話說：<strong>看起來顯著，往往只是試太多次</strong>。</div>
+        </div>
+        <div class="aca-item">
+          <div class="aca-cite"><span class="tag counter">反證</span>
+            McLean, R. D., &amp; Pontiff, J. (2016). Does Academic Research Destroy Stock Return Predictability?
+            <em>Journal of Finance</em>, 71(1), 5–32.</div>
+          <a class="aca-link" href="https://doi.org/10.1111/jofi.12365" target="_blank" rel="noopener">doi:10.1111/jofi.12365 ↗</a>
+          <div class="aca-note">可預測性在論文發表之後顯著衰減。
+            對本站的意義很直接：<strong>任何被廣為人知的規則，效果都會隨著使用者變多而變薄</strong>，
+            包含本站用的這些。</div>
+        </div>
+      </div>
+
+      <!-- D. 部位規模與分散 -->
+      <h3 class="aca-group">D · 部位規模與分散<span class="aca-map">對應：投資方案規劃頁的風險預算法與集中度上限</span></h3>
+      <div class="highlight-box" style="margin-top:0; margin-bottom:12px;">
+        🧮 <strong>關於「投資方案規劃頁是根據哪些文獻」這個問題，誠實的答案是：都不是。</strong>
+        該頁用的「每一筆最多賠總資金的 X%，再回推部位大小」是<strong>實務界常見的固定比例風險法</strong>，
+        屬於交易實務的通則，<strong>不是哪一篇論文的實作</strong>。
+        它在學理上最接近的親戚是下面的 Kelly 準則（以成長率決定下注比例）
+        與風險平價（讓每個部位的風險貢獻一致）——
+        但本站<strong>沒有估計勝率與賠率，也沒有計算共變異數矩陣</strong>，
+        只是用「停損距離」當作風險的代理。這是刻意的簡化，不是省略。
+      </div>
+      <div class="aca-list">
+        <div class="aca-item">
+          <div class="aca-cite">Markowitz, H. (1952). Portfolio Selection. <em>Journal of Finance</em>, 7(1), 77–91.</div>
+          <div class="aca-note">現代投組理論的起點：報酬要和風險一起看，分散的價值來自相關性。
+            本站沒有做均異最適化，但「不要把資金集中在一檔」的觀念源自這條線。</div>
+        </div>
+        <div class="aca-item">
+          <div class="aca-cite">Kelly, J. L. (1956). A New Interpretation of Information Rate.
+            <em>Bell System Technical Journal</em>, 35（1956 年 7 月號）.</div>
+          <a class="aca-link" href="https://www.nokia.com/bell-labs/publications-and-media/publications/a-new-interpretation-of-information-rate" target="_blank" rel="noopener">Nokia Bell Labs 原文頁 ↗</a>
+          <div class="aca-note">以長期成長率最大化推導出的最適下注比例。
+            實務上的「每筆只冒 1~2% 風險」可以視為它的保守簡化版 ——
+            <strong>Kelly 本人的公式需要已知勝率與賠率，而這在股票上幾乎無法可靠估計</strong>，
+            這也是本站不直接用它的原因。</div>
+        </div>
+        <div class="aca-item">
+          <div class="aca-cite">Maillard, S., Roncalli, T., &amp; Teiletche, J. (2010). The Properties of Equally Weighted
+            Risk Contribution Portfolios. <em>Journal of Portfolio Management</em>, 36(4), 60–70.</div>
+          <div class="aca-note">風險平價：讓每個部位對投組風險的貢獻相等，而不是讓每個部位的金額相等。
+            本站「波動大的股票自動買得少」背後是同一個直覺，但實作方式完全不同。</div>
+        </div>
+        <div class="aca-item">
+          <div class="aca-cite">DeMiguel, V., Garlappi, L., &amp; Uppal, R. (2009). Optimal Versus Naive Diversification:
+            How Inefficient Is the 1/N Portfolio Strategy? <em>Review of Financial Studies</em>, 22(5), 1915–1953.</div>
+          <a class="aca-link" href="https://doi.org/10.1093/rfs/hhm075" target="_blank" rel="noopener">doi:10.1093/rfs/hhm075 ↗</a>
+          <div class="aca-note">在樣本外，複雜的最適化模型普遍打不贏單純的 1/N 等權配置，因為估計誤差吃掉了理論上的好處。
+            <strong>這篇反而支持本站的做法</strong>：集中度上限直接用「可動用資金 ÷ 檔數」，
+            刻意不去做最適化。</div>
+        </div>
+        <div class="aca-item">
+          <div class="aca-cite">Moreira, A., &amp; Muir, T. (2017). Volatility-Managed Portfolios.
+            <em>Journal of Finance</em>, 72(4), 1611–1644.</div>
+          <a class="aca-link" href="https://doi.org/10.1111/jofi.12513" target="_blank" rel="noopener">doi:10.1111/jofi.12513 ↗</a>
+          <div class="aca-note">依前期波動度調整曝險的做法。
+            本站「依類股階段調整可動用資金比例」是精神相近但遠為粗糙的版本 ——
+            本站用的是回測分段的平均報酬，不是波動度。
+            另須注意：<strong>後續有研究對這篇的樣本外結果提出質疑</strong>，不宜當成定論。</div>
+        </div>
+      </div>
+
+      <!-- E. 停損與行為偏誤 -->
+      <h3 class="aca-group">E · 為什麼要事先寫死停損<span class="aca-map">對應：策略頁的停損價、規劃頁的三道閘門</span></h3>
+      <div class="aca-list">
+        <div class="aca-item">
+          <div class="aca-cite">Shefrin, H., &amp; Statman, M. (1985). The Disposition to Sell Winners Too Early and Ride
+            Losers Too Long: Theory and Evidence. <em>Journal of Finance</em>, 40(3), 777–790.</div>
+          <a class="aca-link" href="https://doi.org/10.1111/j.1540-6261.1985.tb05002.x" target="_blank" rel="noopener">doi:10.1111/j.1540-6261.1985.tb05002.x ↗</a>
+          <div class="aca-note">「處置效應」一詞的出處：投資人傾向太早賣掉賺錢的、太久抱著賠錢的。</div>
+        </div>
+        <div class="aca-item">
+          <div class="aca-cite">Odean, T. (1998). Are Investors Reluctant to Realize Their Losses?
+            <em>Journal of Finance</em>, 53(5), 1775–1798.</div>
+          <a class="aca-link" href="https://faculty.haas.berkeley.edu/odean/papers/disposition/disposition.html" target="_blank" rel="noopener">作者公開頁面 ↗</a>
+          <div class="aca-note">用券商帳戶實際交易紀錄驗證處置效應。
+            這是本站<strong>把停損價事先算出來寫在表格裡</strong>的理由 ——
+            事後才決定要不要停損，人幾乎一定會往後拖。</div>
+        </div>
+      </div>
+
+      <!-- F. 台股實證 -->
+      <h3 class="aca-group">F · 台股特有的實證<span class="aca-map">對應：籌碼面為什麼看三大法人；為什麼一再強調交易成本</span></h3>
+      <div class="aca-list">
+        <div class="aca-item">
+          <div class="aca-cite">Barber, B. M., Lee, Y.-T., Liu, Y.-J., &amp; Odean, T. (2009). Just How Much Do Individual
+            Investors Lose by Trading? <em>Review of Financial Studies</em>, 22(2), 609–632.</div>
+          <a class="aca-link" href="https://faculty.haas.berkeley.edu/odean/papers%20current%20versions/justhowmuchdoindividualinvestorslose_rfs_2009.pdf" target="_blank" rel="noopener">作者公開 PDF ↗</a>
+          <div class="aca-note">
+            <strong>這篇用的就是台灣證券交易所的全體交易資料（1995–1999）</strong>，
+            對本站的讀者最直接相關。主要發現：個別投資人整體的年化績效減損約 3.8 個百分點，
+            損失規模相當於台灣 GDP 的 2.2%；而且這些損失幾乎全部來自主動（積極）單，
+            其中手續費約佔 32%、證交稅約佔 34%。
+            <strong>換句話說：超過六成的損失是交易成本，不是看錯方向。</strong>
+            這是本站不鼓勵頻繁進出、也不提供盤中訊號的實證理由。</div>
+        </div>
+      </div>
+
+      <!-- G. 財報分析 -->
+      <h3 class="aca-group">G · 財報比率分析<span class="aca-map">對應：獲利三率、ROE 拆解、每 100 元營收的流向</span></h3>
+      <div class="aca-list">
+        <div class="aca-item">
+          <div class="aca-cite">Nissim, D., &amp; Penman, S. H. (2001). Ratio Analysis and Equity Valuation:
+            From Research to Practice. <em>Review of Accounting Studies</em>, 6(1), 109–154.</div>
+          <a class="aca-link" href="https://doi.org/10.1023/A:1011338221623" target="_blank" rel="noopener">doi:10.1023/A:1011338221623 ↗</a>
+          <div class="aca-note">把財報比率分析系統化地接到權益評價上。
+            本站只做了最基本的拆解（三率、ROE、每 100 元營收流向），
+            <strong>沒有做論文裡「營業活動與財務活動分離」那一層</strong>，
+            因此本站的 ROE 並未區分本業報酬與財務槓桿的貢獻。</div>
+        </div>
+      </div>
+
+      <div class="disclaimer" style="margin-top:18px;">
+        📌 <strong>這一節的正確讀法：</strong>
+        上面有 <strong id="acaTotal">—</strong> 筆文獻，其中 <strong id="acaCounter">—</strong>
+        筆被標為<strong>「反證」</strong>，它們的結論是
+        「簡單技術規則的績效在扣掉資料窺探偏誤後大幅縮水」「回測很容易被過度配適」
+        「可預測性在公開後會衰減」。
+        把它們放在這裡，是因為<strong>只列支持自己的文獻是一種誤導</strong>。
+        本站的規則與回測結果應該在這個脈絡下被理解：
+        它是一套透明、可檢驗、但優勢很薄的機械式規則，不是學術背書過的策略。
+      </div>
+    </section>
+
+    <!-- ========== 章節 7：前端函式庫 ========== -->
     <section class="section-card">
-      <div class="section-title"><span class="chapter-tag">章節 6</span>🧰 前端函式庫與字型</div>
+      <div class="section-title"><span class="chapter-tag">章節 7</span>🧰 前端函式庫與字型</div>
       <div class="section-note">
         本站為純前端靜態網站（HTML + 原生 JavaScript），沒有前端框架，也沒有後端與資料庫。
         外部相依只有以下幾項，全部由公開 CDN 載入。
@@ -588,7 +828,7 @@
 
     <!-- ========== 章節 7：免責 ========== -->
     <section class="section-card">
-      <div class="section-title"><span class="chapter-tag">章節 7</span>⚠️ 資料限制與免責聲明</div>
+      <div class="section-title"><span class="chapter-tag">章節 8</span>⚠️ 資料限制與免責聲明</div>
       <div class="disclaimer">
         <strong>本站所有內容僅供研究與教學參考，不構成任何投資建議、要約或招攬。</strong><br><br>
         • 資料可能有延遲、缺漏或錯誤。本站對第三方來源的資料只做格式轉換，<strong>無法保證其正確性與完整性</strong>；
@@ -703,12 +943,20 @@
         { l: '引用文獻（唯一網址）', v: total + ' 筆' },
         { l: '涵蓋公司', v: coWithRefs + ' 家' },
         { l: '來源網域', v: Object.keys(domains).length + ' 個' },
-        { l: '自動抓取的資料檔', v: '10 份' }
+        { l: '自動抓取的資料檔', v: '10 份' },
+        // 篇數直接數 DOM，不寫死 —— 第一版寫 14 但實際有 16 篇，當場對不上
+        { l: '學術文獻', v: document.querySelectorAll('.aca-item').length + ' 篇' }
       ];
       document.getElementById('headStats').innerHTML = stats.map(function (s) {
         return '<div class="head-stat"><div class="hs-l">' + s.l + '</div>' +
                '<div class="hs-v">' + s.v + '</div></div>';
       }).join('');
+
+      // 學術文獻的篇數同樣由 DOM 即時算
+      var acaTotal = document.getElementById('acaTotal');
+      var acaCounter = document.getElementById('acaCounter');
+      if (acaTotal) acaTotal.textContent = document.querySelectorAll('.aca-item').length;
+      if (acaCounter) acaCounter.textContent = document.querySelectorAll('.tag.counter').length;
 
       if (profiles.updated_at) {
         document.getElementById('footNote').textContent =
