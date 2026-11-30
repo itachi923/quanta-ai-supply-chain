@@ -881,6 +881,60 @@
       gap: 10px;
       margin-top: 10px;
     }
+    /* ---------------- 多指數挑選列 ---------------- */
+    .idx-pick-row {
+      display: flex; align-items: center; gap: 7px; flex-wrap: wrap;
+      margin: 10px 0 14px; padding: 11px 13px;
+      background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 10px;
+    }
+    .idx-pick-label {
+      font-size: 0.76rem; font-weight: 800; color: var(--text-muted);
+      white-space: nowrap; margin-right: 2px;
+    }
+    .idx-pick-label + .idx-pick-label { margin-left: 8px; }
+    .idx-pick {
+      display: inline-flex; align-items: center; gap: 6px;
+      background: #fff; border: 1px solid #cbd5e1; color: var(--text-body);
+      padding: 4px 11px; border-radius: 999px;
+      font-size: 0.79rem; font-weight: 700; cursor: pointer;
+      transition: all 0.16s; white-space: nowrap;
+    }
+    .idx-pick:hover { border-color: #94a3b8; }
+    .idx-pick .dot {
+      width: 9px; height: 9px; border-radius: 50%; flex-shrink: 0;
+      border: 1px solid rgba(15, 44, 77, 0.18);
+    }
+    /* 勾選狀態不只用顏色：外框加粗、底色變深、前面補一個 ✓ */
+    .idx-pick.on { border-color: var(--blue-navy); border-width: 2px; padding: 3px 10px; background: #eef5ff; }
+    .idx-pick.on .dot { border-color: rgba(15, 44, 77, 0.45); }
+    .idx-pick.us .dot { border-radius: 2px; }
+
+    /* ---------------- 區間漲跌排行 ---------------- */
+    .idx-rank-grid {
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(245px, 1fr));
+      gap: 8px; margin-top: 12px;
+    }
+    .idx-rank-item {
+      display: flex; align-items: baseline; gap: 8px;
+      background: #fff; border: 1px solid #e2e8f0; border-radius: 8px;
+      padding: 7px 11px; font-size: 0.82rem; min-width: 0;
+    }
+    .idx-rank-item.me { background: #fffbeb; border-color: #fcd34d; }
+    .idx-rank-item .nm {
+      font-weight: 700; color: var(--blue-navy);
+      /* 原本用 ellipsis 截斷，但「電腦及週邊設備類指數（本類股）」會被切掉 ——
+         截斷等於資訊遺失，改成讓它換行 */
+      white-space: normal; line-height: 1.45; flex: 1 1 auto; min-width: 0;
+    }
+    .idx-rank-item .pc {
+      font-family: var(--font-mono); font-weight: 800;
+      white-space: nowrap; flex-shrink: 0;
+    }
+    .idx-rank-item .rk {
+      font-size: 0.72rem; color: var(--text-muted); font-weight: 800;
+      flex-shrink: 0; width: 20px;
+    }
+
     /* ---------------- 投資價值總評與催化劑（彈窗） ---------------- */
     .vd-tile-grid {
       display: grid; grid-template-columns: repeat(6, minmax(0, 1fr));
@@ -1373,6 +1427,9 @@
       .chips-tile-grid, .chips-tile-grid.cols-4 { grid-template-columns: repeat(2, 1fr); }
       /* nowrap 的長說明在窄螢幕會撐出水平捲軸，這裡放行換行 */
       .chips-data-note { white-space: normal; }
+      /* 同一個毛病：多指數的徽章在 375px 下溢出 99px。
+         數字本身已用 &nbsp; 和名稱綁在一起，整句沒有不能換行的理由 */
+      .chips-chart-badge { white-space: normal !important; }
       .chips-table-wrap { max-height: 240px; }
       .chart-pane-price { height: 220px; }
       .chart-pane-vol { height: 92px; }
@@ -1564,11 +1621,14 @@
       <div style="display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:12px; margin-bottom:6px;">
         <div>
           <h2 style="font-size:1.25rem; font-weight:900; color:var(--blue-navy); display:flex; align-items:center; gap:8px;">
-            <span>⚖️ 電腦及週邊設備類指數 vs 大盤加權指數 · 資金輪動強弱對照</span>
+            <span>⚖️ 多指數強弱對照 · 本類股 vs 台股與美股主要指數</span>
           </h2>
           <p style="font-size:0.88rem; color:var(--text-muted); margin-top:4px; line-height:1.6;">
-            兩者點數尺度相差百倍，直接疊圖毫無意義。這裡一律 <strong>指數化到區間起點 = 100</strong> 再比較，
-            斜率高者即為資金流入方向。資料來源：證交所每日收盤類股指數。
+            各指數的點數尺度相差百倍，直接疊圖毫無意義。這裡一律 <strong>指數化到區間起點 = 100</strong> 再比較，
+            斜率高者即為資金流入方向。台股來源：證交所每日收盤類股指數；美股來源：Yahoo Finance。
+            <br>
+            <strong>時間軸以台股交易日為準</strong>：美股休市日沿用前一個美股交易日收盤；
+            且因時差，美股同日收盤發生在台股收盤<strong>之後</strong>，同列並排只是方便比較走勢。
           </p>
         </div>
       </div>
@@ -1586,12 +1646,21 @@
 
       <div class="chips-tile-grid cols-4" id="idxTileGrid"></div>
 
+      <!-- 多指數挑選：台股與美股分組，點一下即加入／移出上方疊圖 -->
+      <div class="idx-pick-row" id="idxPickRow"></div>
+
+      <!-- 區間漲跌排行：一眼看出這段期間誰領漲、誰落後 -->
+      <div style="font-size:0.86rem; font-weight:900; color:var(--blue-navy); margin-top:4px;">
+        🏁 區間漲跌排行（含未勾選的指數）
+      </div>
+      <div class="idx-rank-grid" id="idxRankGrid"></div>
+
       <div class="chips-narrative" id="idxNarrative" style="margin-top:14px;"></div>
 
       <!-- 圖一：兩指數指數化對照（單一數值軸） -->
       <div class="chart-container-modal">
         <div class="chips-chart-head">
-          <span class="chips-chart-title">指數化走勢對照（區間起點 = 100）</span>
+          <span class="chips-chart-title">指數化走勢對照（區間起點 = 100；美股為虛線）</span>
           <span class="chips-chart-badge" id="idxCompareBadge"></span>
         </div>
         <div class="chart-pane chart-pane-price"><canvas id="indexCompareChart"></canvas></div>
@@ -3134,6 +3203,65 @@
     const IDX_SECTOR_COLOR = '#2a78d6';
     const IDX_MARKET_COLOR = '#eb6834';
 
+    // 多指數的固定配色。顏色只承載「身分」，不承載好壞；
+    // 美股一律虛線 + 方形圖例點，所以不靠顏色也分得出台股／美股。
+    const IDX_COLORS = {
+      sector: '#2a78d6', market: '#eb6834', semi: '#16a34a', elec: '#7c3aed',
+      compo: '#0891b2', tw50: '#b45309', exelec: '#64748b',
+      spx: '#dc2626', ixic: '#db2777', dji: '#4d7c0f', sox: '#f59e0b'
+    };
+    // 預設勾選：本類股、大盤，再加兩個最相關的美股指數
+    const IDX_DEFAULT_ON = ['sector', 'market', 'sox', 'spx'];
+    let idxEnabled = IDX_DEFAULT_ON.slice();
+
+    function idxList() {
+      // 舊版 JSON 沒有 indices 欄位時，退回只有類股與大盤的兩條序列
+      if (indexCompareData && indexCompareData.indices && indexCompareData.indices.length) {
+        return indexCompareData.indices;
+      }
+      return [
+        { key: 'sector', label: '電腦及週邊設備類指數', market: 'tw' },
+        { key: 'market', label: '大盤加權指數', market: 'tw' }
+      ];
+    }
+    function idxMeta(key) {
+      return idxList().find(x => x.key === key) || { key: key, label: key, market: 'tw' };
+    }
+    function idxColor(key) { return IDX_COLORS[key] || '#475569'; }
+
+    function renderIdxPicker() {
+      const row = document.getElementById('idxPickRow');
+      if (!row) return;
+      const list = idxList();
+      let h = '';
+      ['tw', 'us'].forEach(mkt => {
+        const group = list.filter(x => x.market === mkt);
+        if (!group.length) return;
+        h += `<span class="idx-pick-label">${mkt === 'tw' ? '🇹🇼 台股' : '🇺🇸 美股'}</span>`;
+        group.forEach(item => {
+          const on = idxEnabled.indexOf(item.key) >= 0;
+          h += `<button class="idx-pick${on ? ' on' : ''}${mkt === 'us' ? ' us' : ''}" ` +
+               `data-idx-key="${item.key}" onclick="toggleIdxSeries('${item.key}')">` +
+               `<span class="dot" style="background:${on ? idxColor(item.key) : '#fff'};"></span>` +
+               `${on ? '✓ ' : ''}${item.label}</button>`;
+        });
+      });
+      row.innerHTML = h;
+    }
+
+    function toggleIdxSeries(key) {
+      const i = idxEnabled.indexOf(key);
+      if (i >= 0) {
+        // 至少留一條線，否則圖會空掉
+        if (idxEnabled.length <= 1) return;
+        idxEnabled.splice(i, 1);
+      } else {
+        idxEnabled.push(key);
+      }
+      renderIdxPicker();
+      renderIndexCompareAll();
+    }
+
     async function loadIndexCompare() {
       try {
         const resp = await fetch('data/index_compare.json?t=' + Date.now());
@@ -3142,6 +3270,11 @@
         if (json && json.series && json.series.length > 1) {
           indexCompareData = json;
           document.getElementById('indexCompareSection').style.display = 'block';
+          // 只留下這份資料真的有的序列，避免勾了卻畫不出來
+          const have = idxList().map(x => x.key);
+          idxEnabled = idxEnabled.filter(k => have.indexOf(k) >= 0);
+          if (!idxEnabled.length) idxEnabled = have.slice(0, 2);
+          renderIdxPicker();
           renderIndexCompareAll();
         }
       } catch (err) {
@@ -3195,12 +3328,34 @@
 
       renderIdxTiles(rows, sectorPct, marketPct, excess);
       renderIdxNarrative(rows, sectorPct, marketPct, excess);
+      renderIdxRanking(rows, base, last);
       renderIdxChart(rows, base, sectorPct, marketPct);
       renderIdxRsChart(rows, base);
       if (idxTableOpen) renderIdxTable();
 
       document.getElementById('idxDataNote').textContent =
-        `${rows[0].date} ~ ${last.date}（${rows.length} 個交易日）· 來源 證交所`;
+        `${rows[0].date} ~ ${last.date}（${rows.length} 個台股交易日）· 台股：證交所 · 美股：Yahoo Finance`;
+    }
+
+    // 區間漲跌排行：所有指數都算，不只勾選中的那幾條
+    function renderIdxRanking(rows, base, last) {
+      const grid = document.getElementById('idxRankGrid');
+      if (!grid) return;
+      const items = idxList()
+        .filter(m => base[m.key] && last[m.key])
+        .map(m => ({ key: m.key, label: m.label, market: m.market,
+                     pct: (last[m.key] / base[m.key] - 1) * 100 }))
+        .sort((a, b) => b.pct - a.pct);
+
+      grid.innerHTML = items.map((it, i) => `
+        <div class="idx-rank-item${it.key === 'sector' ? ' me' : ''}"
+             title="${it.label} ${fmtPct(it.pct)}">
+          <span class="rk">${i + 1}.</span>
+          <span class="dot" style="display:inline-block; width:9px; height:9px; flex-shrink:0;
+                background:${idxColor(it.key)}; border-radius:${it.market === 'us' ? '2px' : '50%'};"></span>
+          <span class="nm">${it.label}${it.key === 'sector' ? '（本類股）' : ''}</span>
+          <span class="pc" style="color:${pctColor(it.pct)};">${fmtPct(it.pct)}</span>
+        </div>`).join('');
     }
 
     function renderIdxTiles(rows, sectorPct, marketPct, excess) {
@@ -3246,12 +3401,27 @@
         verdict = '本類股<strong>明顯弱於大盤</strong>，資金正從本族群流出，宜留意輪動風險。';
       }
 
+      // 同期所有指數的領先與落後，讓本類股的位置有外部參照
+      const base = rows[0], last = rows[rows.length - 1];
+      const all = idxList()
+        .filter(m => base[m.key] && last[m.key])
+        .map(m => ({ label: m.label, pct: (last[m.key] / base[m.key] - 1) * 100 }))
+        .sort((a, b) => b.pct - a.pct);
+      let ctx = '';
+      if (all.length > 2) {
+        const top = all[0], bottom = all[all.length - 1];
+        ctx = ` 同期所有追蹤指數中，<strong>${top.label}</strong> 最強（` +
+              `<strong style="color:${pctColor(top.pct)};">${fmtPct(top.pct)}</strong>），` +
+              `<strong>${bottom.label}</strong> 最弱（` +
+              `<strong style="color:${pctColor(bottom.pct)};">${fmtPct(bottom.pct)}</strong>）。`;
+      }
+
       el.innerHTML = `
         📌 <strong>近 ${n} 個交易日：</strong>
         電腦及週邊設備類指數 <strong style="color:${pctColor(sectorPct)};">${fmtPct(sectorPct)}</strong>、
         大盤加權指數 <strong style="color:${pctColor(marketPct)};">${fmtPct(marketPct)}</strong>，
         超額報酬 <strong style="color:${pctColor(excess)};">${excess > 0 ? '+' : ''}${excess.toFixed(2)} 個百分點</strong>。
-        ${verdict}
+        ${verdict}${ctx}
       `;
     }
 
@@ -3260,33 +3430,43 @@
       if (!canvas) return;
       if (idxChartInstance) idxChartInstance.destroy();
 
+      // 只畫勾選中的、而且區間起點有值的序列
+      const keys = idxEnabled.filter(k => base[k]);
       const badge = document.getElementById('idxCompareBadge');
-      // 選擇性直接標註：只標區間終點，不在每個點放數字
-      badge.innerHTML = `終點&nbsp;類股&nbsp;${(100 + sectorPct).toFixed(1)}&nbsp;/&nbsp;大盤&nbsp;${(100 + marketPct).toFixed(1)}`;
+      const lastRow = rows[rows.length - 1];
+      const shortName = (k) => idxMeta(k).label.replace(/（.*?）|\s\(.*?\)/g, '');
+      const endVal = (k) => lastRow[k] / base[k] * 100;
+      if (keys.length <= 3) {
+        badge.innerHTML = keys.map(k => `${shortName(k)}&nbsp;${endVal(k).toFixed(1)}`).join('&nbsp;/&nbsp;');
+      } else {
+        // 徽章是 nowrap 的，序列一多就會把版面撐爆（實測 11 條時溢出 177px），
+        // 所以超過 3 條只標領先與落後，長度才固定。
+        const sorted = keys.slice().sort((a, b) => endVal(b) - endVal(a));
+        const top = sorted[0], bottom = sorted[sorted.length - 1];
+        badge.innerHTML = `${keys.length}&nbsp;條序列 · 領先&nbsp;${shortName(top)}&nbsp;${endVal(top).toFixed(1)}` +
+                          ` · 落後&nbsp;${shortName(bottom)}&nbsp;${endVal(bottom).toFixed(1)}`;
+      }
+
+      const datasets = keys.map(k => {
+        const isUS = idxMeta(k).market === 'us';
+        return {
+          label: idxMeta(k).label,
+          data: rows.map(r => (r[k] ? Number((r[k] / base[k] * 100).toFixed(2)) : null)),
+          borderColor: idxColor(k),
+          backgroundColor: k === 'sector' ? 'rgba(42, 120, 214, 0.08)' : 'transparent',
+          fill: k === 'sector',
+          borderWidth: k === 'sector' ? 2.4 : 1.8,
+          // 美股用虛線，不靠顏色也能分辨市場別
+          borderDash: isUS ? [5, 3] : [],
+          tension: 0.15, spanGaps: true,
+          pointRadius: 0, pointHoverRadius: 5, pointHitRadius: 12,
+          idxKey: k
+        };
+      });
 
       idxChartInstance = new Chart(canvas.getContext('2d'), {
         type: 'line',
-        data: {
-          labels: rows.map(r => r.date.slice(5)),
-          datasets: [
-            {
-              label: '電腦及週邊設備類指數',
-              data: rows.map(r => Number((r.sector / base.sector * 100).toFixed(2))),
-              borderColor: IDX_SECTOR_COLOR,
-              backgroundColor: 'rgba(42, 120, 214, 0.08)',
-              fill: true, borderWidth: 2, tension: 0.15,
-              pointRadius: 0, pointHoverRadius: 5, pointHitRadius: 12
-            },
-            {
-              label: '大盤加權指數',
-              data: rows.map(r => Number((r.market / base.market * 100).toFixed(2))),
-              borderColor: IDX_MARKET_COLOR,
-              backgroundColor: 'transparent',
-              fill: false, borderWidth: 2, tension: 0.15,
-              pointRadius: 0, pointHoverRadius: 5, pointHitRadius: 12
-            }
-          ]
-        },
+        data: { labels: rows.map(r => r.date.slice(5)), datasets: datasets },
         options: {
           responsive: true,
           maintainAspectRatio: false,
@@ -3302,8 +3482,9 @@
                 title: (items) => items.length ? rows[items[0].dataIndex].date : '',
                 label: (ctx) => {
                   const r = rows[ctx.dataIndex];
-                  const raw = ctx.datasetIndex === 0 ? r.sector : r.market;
-                  return `${ctx.dataset.label} ${ctx.parsed.y.toFixed(2)}（實際 ${raw.toLocaleString()}）`;
+                  const raw = r[ctx.dataset.idxKey];
+                  return `${ctx.dataset.label} ${ctx.parsed.y.toFixed(2)}` +
+                         (raw ? `（實際 ${raw.toLocaleString()}）` : '');
                 }
               }
             }
@@ -3387,32 +3568,33 @@
       const rows = idxSlice();
       const base = rows[0];
       const rsBase = base.sector / base.market;
+      const keys = idxEnabled.filter(k => base[k]);
 
       const head = `
         <thead>
           <tr>
             <th>日期</th>
-            <th><span class="chips-legend-swatch" style="background:${IDX_SECTOR_COLOR};"></span>類股指數</th>
-            <th>類股指數化</th>
-            <th><span class="chips-legend-swatch" style="background:${IDX_MARKET_COLOR};"></span>大盤指數</th>
-            <th>大盤指數化</th>
-            <th>相對強度 RS</th>
+            ${keys.map(k => {
+              const m = idxMeta(k);
+              return `<th><span class="chips-legend-swatch" style="background:${idxColor(k)};` +
+                     `${m.market === 'us' ? '' : ' border-radius:50%;'}"></span>${m.label}</th>` +
+                     `<th>指數化</th>`;
+            }).join('')}
+            <th>RS（類股÷大盤）</th>
           </tr>
         </thead>`;
 
       const body = rows.slice().reverse().map(r => {
-        const si = r.sector / base.sector * 100;
-        const mi = r.market / base.market * 100;
+        const cells = keys.map(k => {
+          const v = r[k];
+          if (!v) return '<td>—</td><td>—</td>';
+          const ix = v / base[k] * 100;
+          return `<td>${v.toLocaleString()}</td>` +
+                 `<td style="color:${pctColor(ix - 100)}; font-weight:700;">${ix.toFixed(2)}</td>`;
+        }).join('');
         const rs = (r.sector / r.market) / rsBase * 100;
-        return `
-          <tr>
-            <td>${r.date}</td>
-            <td>${r.sector.toFixed(2)}</td>
-            <td style="color:${pctColor(si - 100)}; font-weight:700;">${si.toFixed(2)}</td>
-            <td>${r.market.toLocaleString()}</td>
-            <td style="color:${pctColor(mi - 100)}; font-weight:700;">${mi.toFixed(2)}</td>
-            <td style="color:${pctColor(rs - 100)}; font-weight:800;">${rs.toFixed(2)}</td>
-          </tr>`;
+        return `<tr><td>${r.date}</td>${cells}` +
+               `<td style="color:${pctColor(rs - 100)}; font-weight:800;">${rs.toFixed(2)}</td></tr>`;
       }).join('');
 
       document.getElementById('idxTableWrap').innerHTML =
