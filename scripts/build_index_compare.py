@@ -178,6 +178,27 @@ def fetch_us(symbol, period="2y"):
         return {}
 
 
+def us_date_for(all_us_dates, dates):
+    """
+    每個台股交易日實際採用的「美股日期」。
+    本機排程是台北 17:15 跑，那時美股當天還沒收盤（美東 04:15），
+    所以當天那一列拿到的會是前一個美股交易日的收盤 ——
+    隔天再跑時美股資料補齊，同一列就會被更正。
+    把這個日期存進 JSON，前端才能誠實標出「美股截至哪一天」。
+    """
+    out = {}
+    us_sorted = sorted(all_us_dates)
+    i = 0
+    last = None
+    for d in dates:
+        while i < len(us_sorted) and us_sorted[i] <= d:
+            last = us_sorted[i]
+            i += 1
+        if last is not None:
+            out[d] = last
+    return out
+
+
 def align_us(us_map, dates):
     """
     把美股的日期→收盤，對齊到台股交易日。
@@ -263,8 +284,10 @@ def build():
     # ---- 美股：一次抓整段，不做增量，直接覆蓋 ----
     print("抓取美股指數…")
     us_ok = []
+    all_us_dates = set()
     for key, symbol, label in US_INDICES:
         raw_map = fetch_us(symbol)
+        all_us_dates.update(raw_map.keys())
         aligned = align_us(raw_map, dates)
         if aligned:
             us_ok.append(key)
@@ -278,7 +301,15 @@ def build():
                 us_ok.append(key)
         time.sleep(0.4)
 
+    # 每一列標上它採用的美股日期（可能與台股日期不同，見 us_date_for 的說明）
+    if all_us_dates:
+        usd = us_date_for(all_us_dates, dates)
+        for d in dates:
+            if d in usd:
+                existing[d]["usDate"] = usd[d]
+
     series = [existing[d] for d in dates]
+    us_latest = max(all_us_dates) if all_us_dates else None
 
     # ---- 指數清單（給前端生成切換鈕用，前端不要再寫死名稱）----
     indices = []
@@ -295,7 +326,9 @@ def build():
         "sectorName": "電腦及週邊設備類指數",
         "marketName": "發行量加權股價指數",
         "note": "以台股交易日為主軸；美股休市日沿用前一個美股交易日收盤。"
-                "因時差，美股同日收盤發生在台股收盤之後。",
+                "因時差，美股同日收盤發生在台股收盤之後；"
+                "每一列的 usDate 是該列實際採用的美股日期。",
+        "usLatestDate": us_latest,
         "indices": indices,
         "count": len(series),
         "series": series,
@@ -308,6 +341,9 @@ def build():
     first, last = series[0], series[-1]
     print("\n完成：%s（%.1f KB，共 %d 筆）" % (out_path, size_kb, len(series)))
     print("  區間 %s ~ %s" % (first["date"], last["date"]))
+    if us_latest:
+        print("  美股資料截至 %s（最後一列台股 %s 採用 %s）"
+              % (us_latest, last["date"], last.get("usDate")))
     for item in indices:
         k = item["key"]
         a = first.get(k)

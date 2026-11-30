@@ -3333,8 +3333,14 @@
       renderIdxRsChart(rows, base);
       if (idxTableOpen) renderIdxTable();
 
+      // 美股截止日單獨標出來：排程在台北 17:15 跑，美股當天還沒收盤，
+      // 所以最後一列的美股常常是前一個交易日，隔天跑完才會補正。
+      const usAsOf = indexCompareData.usLatestDate || last.usDate;
+      const usNote = usAsOf
+        ? ` · 美股：Yahoo Finance（截至 ${usAsOf} 收盤${usAsOf < last.date ? '，晚於台股資料日' : ''}）`
+        : ' · 美股：Yahoo Finance';
       document.getElementById('idxDataNote').textContent =
-        `${rows[0].date} ~ ${last.date}（${rows.length} 個台股交易日）· 台股：證交所 · 美股：Yahoo Finance`;
+        `${rows[0].date} ~ ${last.date}（${rows.length} 個台股交易日）· 台股：證交所${usNote}`;
     }
 
     // 區間漲跌排行：所有指數都算，不只勾選中的那幾條
@@ -3483,8 +3489,11 @@
                 label: (ctx) => {
                   const r = rows[ctx.dataIndex];
                   const raw = r[ctx.dataset.idxKey];
+                  // 美股那一天若不是同日（美股休市或當天還沒收盤），把實際日期講出來
+                  const isUS = idxMeta(ctx.dataset.idxKey).market === 'us';
+                  const asOf = (isUS && r.usDate && r.usDate !== r.date) ? ` · ${r.usDate} 收盤` : '';
                   return `${ctx.dataset.label} ${ctx.parsed.y.toFixed(2)}` +
-                         (raw ? `（實際 ${raw.toLocaleString()}）` : '');
+                         (raw ? `（實際 ${raw.toLocaleString()}${asOf}）` : '');
                 }
               }
             }
