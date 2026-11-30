@@ -334,6 +334,24 @@ def build():
         "series": series,
     }
 
+    # 內容沒變就不要重寫檔案。
+    # updated_at 每次都會變，若照寫，排程每天都會產生一個「只有時間戳不同」的提交 ——
+    # 清晨那支補正排程（refresh_index.ps1）在美股休市日會天天製造這種雜訊。
+    def payload_without_timestamp(obj):
+        return {k: v for k, v in obj.items() if k != "updated_at"}
+
+    if os.path.exists(out_path):
+        try:
+            with io.open(out_path, encoding="utf-8") as f:
+                old = json.load(f)
+            if payload_without_timestamp(old) == payload_without_timestamp(result):
+                print("")
+                print("內容與既有檔案相同（只有時間戳會變），不重寫檔案。")
+                print("  區間 %s ~ %s，共 %d 筆" % (series[0]["date"], series[-1]["date"], len(series)))
+                return len(series)
+        except Exception as exc:
+            print("[warn] 既有檔案比對失敗，直接覆寫：%s" % exc)
+
     with io.open(out_path, "w", encoding="utf-8", newline="") as f:
         json.dump(result, f, ensure_ascii=False, separators=(",", ":"))
 

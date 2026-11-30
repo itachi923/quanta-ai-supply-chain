@@ -283,7 +283,8 @@ c:\Users\User\Desktop\0923\quanta-ai-supply-chain\
     ├── enrich_tree_chains.py       # 為 16 檔個股注入精緻專屬產業鏈拓撲資料
     ├── update_sector_subgroups.py  # 更新 5 大子族群分組與龍頭標記
     ├── update_stock.py             # 更新廣達最新日線資料（同時提供交易日曆給指數腳本）
-    └── daily_update.ps1            # 本機排程主腳本：依序跑完全部更新並提交推送
+    ├── daily_update.ps1            # 本機排程主腳本：依序跑完全部更新並提交推送（每日 17:15）
+    └── refresh_index.ps1           # 清晨排程：只跑指數腳本補美股收盤並提交（每日 07:00）
 ```
 
 ---
@@ -428,11 +429,14 @@ c:\Users\User\Desktop\0923\quanta-ai-supply-chain\
      圖上會看到一小段水平線，那是正確的，不是資料壞掉。
   2. **時差**：美股某日的收盤發生在台股同日收盤**之後**。同列並排只是方便比較走勢，
      不代表台股收盤時就知道那個數字。**頁面上已寫明這件事，不要拿掉。**
-  3. **排程時間造成的一日落差（重要，而且會自己修正）**：
-     本機排程是台北 **17:15** 跑，那時美股當天還沒收盤（美東 04:15，當天收盤在台北隔天 04:00~05:00）。
-     所以每天跑完時，**最新那一列的美股值是前一個美股交易日的收盤**；
-     隔天再跑時美股不做增量、整段重抓重對齊，同一列就會被更正。
-     也就是「最後一列的美股永遠落後一天，但只落後到隔天為止」。
+  3. **排程時間造成的一日落差（已由清晨排程補掉）**：
+     主排程是台北 **17:15** 跑，那時美股當天還沒收盤（美東 04:15，當天收盤在台北隔天 04:00~05:00），
+     所以 17:15 跑完時，**最新那一列的美股值是前一個美股交易日的收盤**。
+     因此另外加了 `scripts/refresh_index.ps1`（工作排程器 `QuantaSectorSite-MorningIndex`，
+     每日台北 **07:00**），在美股收完盤後只跑這支指數腳本並提交。
+     美股不做增量、整段重抓重對齊，所以清晨那次就會把前一個台股交易日那一列補成同日收盤。
+     **「今天」那一列仍然會落後**（美股當天本來就還沒收盤），這是物理限制，不是 bug。
+     選 07:00 的理由：美東夏令收盤 = 台北 04:00、冬令 = 台北 05:00，兩種都已收完，不必隨日光節約調整。
   4. 因為上面這件事，JSON 的每一列都存了 `usDate`（該列實際採用的美股日期），
      meta 另有 `usLatestDate`。前端的資料說明與 tooltip 都會把它標出來 ——
      **不要拿掉**，否則畫面會讓人以為那是台股同日的美股收盤。
@@ -534,6 +538,12 @@ c:\Users\User\Desktop\0923\quanta-ai-supply-chain\
   - 以 **Interactive** 身分執行：git 憑證管理員需要使用者工作階段才能推送
   - GitHub Actions 的 `daily-data-update.yml` 保留為備援（手動觸發確定可用）
 
+- **第二支排程：`QuantaSectorSite-MorningIndex`（每日 07:00，2026-11-30 新增）**
+  - 只跑 `scripts/refresh_index.ps1` → `build_index_compare.py`，只提交 `data/index_compare.json`。
+  - 存在理由：主排程 17:15 跑時美股當天還沒收盤，最新一列的美股值會落後一天（見 3-3）。
+  - 兩支排程時間錯開九小時以上，而且只有這支會碰 `index_compare.json`，不會互相覆蓋。
+  - 推送失敗時一樣把提交留在本地，當天 17:15 那支會一併推上去。
+
 > ⚠️ **兩個 Windows 特有的坑，都實際踩過**
 > 1. **PowerShell 5.1 需要 UTF-8 BOM**。沒有 BOM 時它以 ANSI(cp950) 讀取 .ps1，
 >    中文註解會錯亂到連字串結尾都被打斷，腳本直接語法錯誤、連日誌都產生不出來。
@@ -541,8 +551,16 @@ c:\Users\User\Desktop\0923\quanta-ai-supply-chain\
 > 2. **子程序輸出編碼**。要在腳本開頭設 `[Console]::OutputEncoding = [Text.Encoding]::UTF8`，
 >    否則 Python 以 UTF-8 輸出的中文在日誌裡全是亂碼。
 >
-> 執行紀錄寫在 `logs/daily_update_YYYY-MM.log`（已 gitignore）。
-> 手動執行：`powershell -ExecutionPolicy Bypass -File scripts\daily_update.ps1`
+> 3. **排程每天都提交只有時間戳不同的檔案**，是這次清晨排程才暴露出來的。
+>    `build_index_compare.py` 原本無條件覆寫，`updated_at` 每次都變，
+>    於是美股休市日也會天天產生一個沒有內容差異的提交。
+>    已改成**先比對「排除 updated_at 之後的內容」，相同就不寫檔**。
+>    日後新增「跑很頻繁、但資料常常沒變」的排程時，記得先檢查該腳本會不會空轉提交。
+
+> 執行紀錄寫在 `logs/daily_update_YYYY-MM.log` 與 `logs/refresh_index_YYYY-MM.log`（已 gitignore）。
+> 手動執行：
+> `powershell -ExecutionPolicy Bypass -File scripts\daily_update.ps1`
+> `powershell -ExecutionPolicy Bypass -File scripts\refresh_index.ps1`
 
 ### 4) 籌碼面資料管線與圖表設計準則
 
