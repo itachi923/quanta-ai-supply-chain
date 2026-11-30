@@ -216,6 +216,7 @@
       padding-top: 7px; border-top: 1px dashed #e2effb;
     }
     .tag.counter { background: #fef2f2; color: #b91c1c; border: 1px solid #fecaca; margin-right: 6px; }
+    .tag.impl { background: #f5f3ff; color: #5b21b6; border: 1px solid #ddd6fe; margin-right: 6px; }
 
     .lib-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(255px, 1fr)); gap: 12px; }
     .lib-card {
@@ -576,6 +577,17 @@
           </div>
         </div>
         <div class="def-item">
+          <div class="dt">學術文獻方法的配置（投資方案規劃頁第二區）</div>
+          <div class="dd">
+            與上面那些自訂規則<strong>分開看</strong>：該區不使用本站的訊號與評分，
+            而是直接實作四篇論文提出的配置方法（1/N 等權、反波動度加權、橫斷面動能、波動度目標）。
+            每個方法都標明論文做法、本站做法與差異。
+            共同限制是<strong>只有 60 根日線、投資範圍僅本類股 16 檔、而且沒有實作再平衡</strong>，
+            與論文的設定相差很遠，<strong>不是複製論文的結果</strong>。
+            文獻見章節 6 標為「已實作」的四篇。
+          </div>
+        </div>
+        <div class="def-item">
           <div class="dt">代表產品 3D 模型</div>
           <div class="dd">
             以 Three.js 在瀏覽器端程式生成的<strong>示意模型</strong>，
@@ -587,13 +599,18 @@
     </section>
 
     <!-- ========== 章節 6：學術文獻 ========== -->
-    <section class="section-card" style="border: 2px solid #fcd34d;">
+    <section class="section-card" id="aca" style="border: 2px solid #fcd34d;">
       <div class="section-title"><span class="chapter-tag">章節 6</span>🎓 方法的學術背景與反證文獻</div>
 
       <div class="warn-box" style="margin-top:0; margin-bottom:16px;">
         ⚠️ <strong>先把話講清楚，否則這一節會變成倒果為因：</strong><br>
         本站的方法<strong>不是從這些論文實作出來的</strong>。規則是自訂且簡化的，沒有複製任何一篇論文的設定、
-        參數或檢定程序。列出文獻只有兩個目的：<br>
+        參數或檢定程序。
+        <strong>唯一的例外是下面標了<span class="tag impl">已實作</span>的四篇</strong> ——
+        它們提出的配置方法確實被實作在
+        <a href="plan.html" style="color:#92400e; font-weight:800;">投資方案規劃頁</a>
+        的「學術文獻方法」區；該區會逐條寫出論文怎麼做、本站怎麼做、差在哪。<br>
+        列出文獻的目的：<br>
         ① 讓讀者知道本站在做的事，在學術上被討論到什麼程度；<br>
         ② <strong>把反證一起列出來</strong> —— 下面有好幾篇的結論，
         比本站頁面上的說法<strong>保守得多</strong>，甚至直接質疑這類規則的有效性。
@@ -613,7 +630,7 @@
       <h3 class="aca-group">A · 動能與相對強度<span class="aca-map">對應：投資策略頁的動能面、相對強度；首頁的指數化對照</span></h3>
       <div class="aca-list">
         <div class="aca-item">
-          <div class="aca-cite">Jegadeesh, N., &amp; Titman, S. (1993). Returns to Buying Winners and Selling Losers:
+          <div class="aca-cite"><span class="tag impl">已實作</span>Jegadeesh, N., &amp; Titman, S. (1993). Returns to Buying Winners and Selling Losers:
             Implications for Stock Market Efficiency. <em>Journal of Finance</em>, 48(1), 65–91.</div>
           <a class="aca-link" href="https://doi.org/10.1111/j.1540-6261.1993.tb04702.x" target="_blank" rel="noopener">doi:10.1111/j.1540-6261.1993.tb04702.x ↗</a>
           <div class="aca-note">橫斷面動能的起點：過去表現相對強勢的股票，在接下來一段期間傾向延續。
@@ -712,13 +729,13 @@
             這也是本站不直接用它的原因。</div>
         </div>
         <div class="aca-item">
-          <div class="aca-cite">Maillard, S., Roncalli, T., &amp; Teiletche, J. (2010). The Properties of Equally Weighted
+          <div class="aca-cite"><span class="tag impl">已實作</span>Maillard, S., Roncalli, T., &amp; Teiletche, J. (2010). The Properties of Equally Weighted
             Risk Contribution Portfolios. <em>Journal of Portfolio Management</em>, 36(4), 60–70.</div>
           <div class="aca-note">風險平價：讓每個部位對投組風險的貢獻相等，而不是讓每個部位的金額相等。
             本站「波動大的股票自動買得少」背後是同一個直覺，但實作方式完全不同。</div>
         </div>
         <div class="aca-item">
-          <div class="aca-cite">DeMiguel, V., Garlappi, L., &amp; Uppal, R. (2009). Optimal Versus Naive Diversification:
+          <div class="aca-cite"><span class="tag impl">已實作</span>DeMiguel, V., Garlappi, L., &amp; Uppal, R. (2009). Optimal Versus Naive Diversification:
             How Inefficient Is the 1/N Portfolio Strategy? <em>Review of Financial Studies</em>, 22(5), 1915–1953.</div>
           <a class="aca-link" href="https://doi.org/10.1093/rfs/hhm075" target="_blank" rel="noopener">doi:10.1093/rfs/hhm075 ↗</a>
           <div class="aca-note">在樣本外，複雜的最適化模型普遍打不贏單純的 1/N 等權配置，因為估計誤差吃掉了理論上的好處。
@@ -726,7 +743,7 @@
             刻意不去做最適化。</div>
         </div>
         <div class="aca-item">
-          <div class="aca-cite">Moreira, A., &amp; Muir, T. (2017). Volatility-Managed Portfolios.
+          <div class="aca-cite"><span class="tag impl">已實作</span>Moreira, A., &amp; Muir, T. (2017). Volatility-Managed Portfolios.
             <em>Journal of Finance</em>, 72(4), 1611–1644.</div>
           <a class="aca-link" href="https://doi.org/10.1111/jofi.12513" target="_blank" rel="noopener">doi:10.1111/jofi.12513 ↗</a>
           <div class="aca-note">依前期波動度調整曝險的做法。

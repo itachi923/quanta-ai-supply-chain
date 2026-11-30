@@ -202,6 +202,40 @@
     .pg-hl { background: #fffbeb; }
     table.plain th.pg-head-on { background: var(--blue-primary); }
 
+    /* ---------------- 學術方法區塊 ---------------- */
+    .aca-head {
+      background: linear-gradient(135deg, #312e81 0%, #4338ca 55%, #6d28d9 100%);
+      color: #fff; border-radius: var(--radius-md); padding: 20px 22px; margin-bottom: 16px;
+    }
+    .aca-head h2 { font-size: 1.22rem; font-weight: 900; margin-bottom: 7px; }
+    .aca-head p { font-size: 0.88rem; line-height: 1.85; color: #ddd6fe; }
+    .aca-method-row {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(min(210px, 100%), 1fr));
+      gap: 10px;
+    }
+    .aca-m {
+      cursor: pointer; border: 1.5px solid var(--card-border); border-radius: 10px;
+      padding: 11px 13px; background: #fff; transition: all 0.16s; min-width: 0;
+    }
+    .aca-m:hover { border-color: #6d28d9; }
+    .aca-m.sel { border-color: #4338ca; border-width: 2px; background: #f5f3ff; padding: 10px 12px; }
+    .aca-m input { display: none; }
+    .aca-m .am-t { font-size: 0.9rem; font-weight: 900; color: var(--text-title); }
+    .aca-m .am-c { font-size: 0.74rem; color: #6d28d9; font-weight: 700; margin-top: 2px; }
+    .aca-m .am-d { font-size: 0.78rem; color: var(--text-muted); line-height: 1.6; margin-top: 5px; }
+    .paper-box {
+      background: #f5f3ff; border: 1px solid #ddd6fe; border-left: 4px solid #6d28d9;
+      border-radius: var(--radius-sm); padding: 13px 15px; font-size: 0.86rem; line-height: 1.8;
+    }
+    .paper-box .pb-cite { font-weight: 700; color: #4c1d95; }
+    .paper-box .pb-cite em { font-style: italic; }
+    .paper-box a { color: #6d28d9; font-weight: 700; word-break: break-all; }
+    .paper-box dl { margin-top: 9px; display: grid; grid-template-columns: auto 1fr; gap: 4px 10px; }
+    .paper-box dt {
+      font-weight: 800; color: #4c1d95; white-space: nowrap; font-size: 0.82rem;
+    }
+    .paper-box dd { font-size: 0.82rem; line-height: 1.75; min-width: 0; }
+
     .gate-row {
       display: flex; gap: 10px; align-items: flex-start;
       background: #fffdf5; border: 1px solid #fde9b8; border-radius: 10px; padding: 12px 14px;
@@ -591,6 +625,61 @@
     <!-- ============ 方案輸出 ============ -->
     <div id="plan-output"></div>
 
+    <!-- ============ 第二套：學術文獻方法 ============ -->
+    <div class="card" style="margin-top:22px;">
+      <div class="aca-head">
+        <h2>🎓 另一套做法：直接用學術文獻提出的配置方法</h2>
+        <p>
+          上面那一套是<strong style="color:#fff;">本站自訂</strong>的：用規則訊號選股，再用風險預算法決定部位。
+          這一區完全不看本站的訊號，而是<strong style="color:#fff;">直接實作頂級期刊論文提出的資金配置方法</strong>，
+          對本站追蹤的 16 檔分配資金。<br>
+          兩套都保留，是因為它們回答的是不同問題：前者問「現在該不該買、買哪幾檔」，
+          後者問「<strong style="color:#fff;">如果就是要持有這個類股，錢該怎麼分</strong>」。
+        </p>
+      </div>
+
+      <div class="field" style="margin-bottom:14px;">
+        <label>選一個配置方法</label>
+        <span class="hint">每個方法下面都會寫出<strong>論文怎麼做、本站怎麼做、差在哪</strong>。</span>
+        <div class="aca-method-row" id="aca-methods"></div>
+      </div>
+
+      <div id="aca-paper"></div>
+
+      <div class="form-grid" style="margin-top:14px;">
+        <div class="field" id="aca-topn-field">
+          <label for="acaTopN">取前幾名（只有動能法用得到）</label>
+          <span class="hint">論文做的是多空組合；這裡只做多，取動能排名前幾名等權持有。</span>
+          <div class="range-wrap">
+            <input type="range" id="acaTopN" min="3" max="10" step="1" value="5">
+            <span class="range-val" id="acaTopNVal">5 檔</span>
+          </div>
+        </div>
+
+        <div class="field">
+          <label>波動度目標（可選的曝險調整）</label>
+          <span class="hint">Moreira &amp; Muir (2017)：用前期已實現波動縮放曝險。本站<strong>只縮不放</strong>，不使用槓桿。</span>
+          <div class="opt-row" id="aca-vt">
+            <label class="opt sel" data-k="off"><input type="radio" name="acaVt" value="off" checked><div class="ot">不調整</div><div class="od">全額投入</div></label>
+            <label class="opt" data-k="15"><input type="radio" name="acaVt" value="15"><div class="ot">目標 15%</div><div class="od">較保守</div></label>
+            <label class="opt" data-k="20"><input type="radio" name="acaVt" value="20"><div class="ot">目標 20%</div><div class="od">中等</div></label>
+            <label class="opt" data-k="30"><input type="radio" name="acaVt" value="30"><div class="ot">目標 30%</div><div class="od">較寬鬆</div></label>
+          </div>
+        </div>
+
+        <div class="field full">
+          <button class="btn-primary" id="btn-aca" style="background:linear-gradient(135deg,#4338ca,#6d28d9);">
+            用這個方法算配置
+          </button>
+          <span class="hint" style="text-align:center; margin-top:8px;">
+            沿用上面填的<strong>投入金額</strong>與三道勾選。一樣全部在你的瀏覽器裡運算。
+          </span>
+        </div>
+      </div>
+
+      <div id="aca-output"></div>
+    </div>
+
   </div>
 
   <script>
@@ -673,12 +762,19 @@
       }),
       fetch('data/backtest.json?t=' + Date.now())
         .then(function (r) { return r.ok ? r.json() : null; })
+        .catch(function () { return null; }),
+      // 學術方法區塊要用真正的日線序列算波動與動能，signals.json 的
+      // atrPct/ret60 是現成指標但口徑和論文不同，所以另外讀主檔
+      fetch('data/sector_stocks.json?t=' + Date.now())
+        .then(function (r) { return r.ok ? r.json() : null; })
         .catch(function () { return null; })
     ]).then(function (res) {
       SIG = res[0];
       BT = res[1];
+      SECTOR = res[2];
       initForm();
       renderPhaseTable();
+      initAcaForm();
     }).catch(function (e) {
       document.getElementById('plan-output').innerHTML =
         '<div class="load-error"><strong>資料載入失敗：' + esc(e.message) + '</strong><br>' +
@@ -859,6 +955,36 @@
     syncHints();
   }
 
+  function initAcaForm() {
+    renderAcaMethods();
+
+    document.getElementById('aca-methods').addEventListener('click', function (e) {
+      var opt = e.target.closest('.aca-m');
+      if (!opt) return;
+      this.querySelectorAll('.aca-m').forEach(function (o) { o.classList.remove('sel'); });
+      opt.classList.add('sel');
+      var i = opt.querySelector('input');
+      if (i) { i.checked = true; ACA_METHOD = i.value; }
+      syncAcaPaper();
+    });
+
+    document.getElementById('aca-vt').addEventListener('click', function (e) {
+      var opt = e.target.closest('.opt');
+      if (!opt) return;
+      this.querySelectorAll('.opt').forEach(function (o) { o.classList.remove('sel'); });
+      opt.classList.add('sel');
+      var i = opt.querySelector('input');
+      if (i) i.checked = true;
+    });
+
+    var tn = document.getElementById('acaTopN');
+    tn.addEventListener('input', function () {
+      document.getElementById('acaTopNVal').textContent = tn.value + ' 檔';
+    });
+
+    document.getElementById('btn-aca').addEventListener('click', generateAca);
+  }
+
   function syncHints() {
     var cap = Number(document.getElementById('capital').value) || 0;
     var rp = Number(document.getElementById('riskPct').value);
@@ -887,6 +1013,310 @@
       gateIdle: document.getElementById('gateIdle').checked,
       gateOwn: document.getElementById('gateOwn').checked
     };
+  }
+
+
+  /* =====================================================================
+     第二套方案：學術文獻提出的配置方法
+     =====================================================================
+     只實作「用本站現有資料真的做得出來」的方法，不掛論文名字充場面。
+     每個方法都必須寫出論文做法、本站做法與兩者的差異 —— paper 欄位裡的
+     diff 不可以省略，那是這一區能不能算誠實的關鍵。
+
+     資料：data/sector_stocks.json 的 60 根日線（全部 16 檔都有）。
+     60 根是本站主檔保留的長度，也是這一區所有方法的共同限制。
+     ===================================================================== */
+  var SECTOR = null;          // sector_stocks.json
+  var ACA_METHOD = 'ew';
+  var TRADING_DAYS = 252;
+  var MOM_SKIP = 5;           // 動能排序時跳過最近 5 個交易日（避開短期反轉）
+
+  var ACA_METHODS = {
+    ew: {
+      name: '1/N 等權重',
+      cite: 'DeMiguel, Garlappi & Uppal (2009)',
+      short: '每一檔分到一樣的錢',
+      paper: {
+        full: 'DeMiguel, V., Garlappi, L., &amp; Uppal, R. (2009). Optimal Versus Naive Diversification: ' +
+              'How Inefficient Is the 1/N Portfolio Strategy? <em>Review of Financial Studies</em>, 22(5), 1915–1953.',
+        doi: 'https://doi.org/10.1093/rfs/hhm075',
+        says: '比較 14 種最適化模型與單純的 1/N 等權配置，發現在樣本外<strong>沒有一種能穩定勝過 1/N</strong>，' +
+              '因為最適化需要估計期望報酬與共變異數，估計誤差吃掉了理論上的好處。',
+        does: '把投入金額平均分配給本站追蹤的 16 檔，每檔權重 1/16。不做任何估計。',
+        diff: '論文是在多個資產類別的資料集上比較；這裡的投資範圍只有單一類股的 16 檔，' +
+              '<strong>分散程度遠低於論文的設定</strong>，1/N 在這裡無法提供跨產業的分散效果。'
+      }
+    },
+    ivol: {
+      name: '反波動度加權',
+      cite: 'Maillard, Roncalli & Teiletche (2010)',
+      short: '波動越大的買越少',
+      paper: {
+        full: 'Maillard, S., Roncalli, T., &amp; Teiletche, J. (2010). The Properties of Equally Weighted ' +
+              'Risk Contribution Portfolios. <em>Journal of Portfolio Management</em>, 36(4), 60–70.',
+        doi: null,
+        says: '提出「等風險貢獻（ERC）」：讓每個部位對投組總風險的貢獻相等，而不是讓金額相等。' +
+              '論文證明此組合的波動介於最小變異與等權之間，' +
+              '並推導出在<strong>相關係數都相同</strong>的假設下，權重的封閉解為 w<sub>i</sub> ∝ 1/σ<sub>i</sub>。',
+        does: '用近 60 個交易日的日報酬標準差（年化）當 σ，權重取 1/σ 後歸一化。',
+        diff: '這是論文<strong>等相關假設下的封閉解</strong>，不是完整的 ERC。' +
+              '完整 ERC 要估計共變異數矩陣並用數值解；以 60 筆觀測估 16×16 的矩陣誤差太大，' +
+              '本站刻意不做。'
+      }
+    },
+    mom: {
+      name: '橫斷面動能',
+      cite: 'Jegadeesh & Titman (1993)',
+      short: '買過去表現相對強的',
+      paper: {
+        full: 'Jegadeesh, N., &amp; Titman, S. (1993). Returns to Buying Winners and Selling Losers: ' +
+              'Implications for Stock Market Efficiency. <em>Journal of Finance</em>, 48(1), 65–91.',
+        doi: 'https://doi.org/10.1111/j.1540-6261.1993.tb04702.x',
+        says: '依過去 3~12 個月的報酬把股票排序，<strong>買進贏家、放空輸家</strong>，持有 3~12 個月，' +
+              '在美股樣本中可取得顯著的超額報酬。這是橫斷面動能的起點。',
+        does: '用「過去 55 個交易日報酬（跳過最近 ' + 5 + ' 日）」排序 16 檔，取前 N 名等權持有。',
+        diff: '三個地方和論文不同，而且都是重要的差異：' +
+              '① <strong>只做多</strong>，沒有放空輸家，所以拿不到論文的多空價差；' +
+              '② <strong>形成期只有約 2.6 個月</strong>（本站只保留 60 根日線），比論文的 3~12 個月短，' +
+              '越短越接近短期反轉的區間；' +
+              '③ 投資範圍只有同一類股的 16 檔，<strong>排序出來的是「類股內相對強弱」</strong>，' +
+              '不是論文那種跨市場的橫斷面。'
+      }
+    }
+  };
+  var ACA_ORDER = ['ew', 'ivol', 'mom'];
+
+  var VT_PAPER = {
+    full: 'Moreira, A., &amp; Muir, T. (2017). Volatility-Managed Portfolios. ' +
+          '<em>Journal of Finance</em>, 72(4), 1611–1644.',
+    doi: 'https://doi.org/10.1111/jofi.12513',
+    says: '以前一期的已實現變異數倒數縮放部位：波動高的時候減碼、低的時候加碼。',
+    does: '算所選組合近 20 個交易日的年化已實現波動，曝險比例 = 目標波動 ÷ 實際波動。',
+    diff: '論文允許曝險大於 1（等於用槓桿）；本站<strong>上限鎖在 100%，只減不加</strong>，' +
+          '因為這一頁的三道閘門之一就是不使用借來的錢。'
+  };
+
+  /* ---- 以 60 根日線算每檔的年化波動與動能 ---- */
+  function acaStats() {
+    if (!SECTOR) return null;
+    var out = [];
+    SECTOR.forEach(function (s) {
+      var h = s.history || [];
+      if (h.length < 20) return;
+      var c = h.map(function (r) { return r.close; });
+      var rets = [];
+      for (var i = 1; i < c.length; i++) rets.push(c[i] / c[i - 1] - 1);
+      var mean = rets.reduce(function (a, b) { return a + b; }, 0) / rets.length;
+      var varr = rets.reduce(function (a, b) { return a + (b - mean) * (b - mean); }, 0) / rets.length;
+      var vol = Math.sqrt(varr * TRADING_DAYS);
+      var endIdx = c.length - 1 - MOM_SKIP;
+      var mom = (endIdx > 0) ? (c[endIdx] / c[0] - 1) : null;
+      out.push({
+        id: s.id, name: s.name, price: s.price || c[c.length - 1],
+        vol: vol, mom: mom, rets: rets, bars: c.length
+      });
+    });
+    return out;
+  }
+
+  /* ---- 依方法算權重 ---- */
+  function acaWeights(stats, method, topN) {
+    var picked = stats.slice();
+    var w = {};
+    if (method === 'mom') {
+      picked = stats.filter(function (x) { return x.mom !== null; })
+                    .sort(function (a, b) { return b.mom - a.mom; })
+                    .slice(0, topN);
+      picked.forEach(function (x) { w[x.id] = 1 / picked.length; });
+    } else if (method === 'ivol') {
+      var inv = picked.map(function (x) { return x.vol > 0 ? 1 / x.vol : 0; });
+      var sum = inv.reduce(function (a, b) { return a + b; }, 0);
+      picked.forEach(function (x, i) { w[x.id] = sum > 0 ? inv[i] / sum : 0; });
+    } else {
+      picked.forEach(function (x) { w[x.id] = 1 / picked.length; });
+    }
+    return { picked: picked, w: w };
+  }
+
+  /* ---- 組合近 20 日的年化已實現波動（給波動度目標用）---- */
+  function acaPortfolioVol(picked, w) {
+    if (!picked.length) return null;
+    var n = Math.min.apply(null, picked.map(function (x) { return x.rets.length; }));
+    var win = Math.min(20, n);
+    if (win < 5) return null;
+    var port = [];
+    for (var t = n - win; t < n; t++) {
+      var r = 0;
+      picked.forEach(function (x) { r += (w[x.id] || 0) * x.rets[x.rets.length - n + t]; });
+      port.push(r);
+    }
+    var mean = port.reduce(function (a, b) { return a + b; }, 0) / port.length;
+    var varr = port.reduce(function (a, b) { return a + (b - mean) * (b - mean); }, 0) / port.length;
+    return Math.sqrt(varr * TRADING_DAYS);
+  }
+
+  function acaPaperHtml(p) {
+    var h = '<div class="paper-box"><div class="pb-cite">📄 ' + p.full + '</div>';
+    if (p.doi) h += '<a href="' + p.doi + '" target="_blank" rel="noopener">' + p.doi.replace('https://doi.org/', 'doi:') + ' ↗</a>';
+    h += '<dl>';
+    h += '<dt>論文怎麼做</dt><dd>' + p.says + '</dd>';
+    h += '<dt>本站怎麼做</dt><dd>' + p.does + '</dd>';
+    h += '<dt>差在哪</dt><dd>' + p.diff + '</dd>';
+    h += '</dl></div>';
+    return h;
+  }
+
+  function renderAcaMethods() {
+    var box = document.getElementById('aca-methods');
+    if (!box) return;
+    var h = '';
+    ACA_ORDER.forEach(function (k) {
+      var m = ACA_METHODS[k];
+      h += '<label class="aca-m' + (k === ACA_METHOD ? ' sel' : '') + '" data-k="' + k + '">' +
+           '<input type="radio" name="acaMethod" value="' + k + '"' + (k === ACA_METHOD ? ' checked' : '') + '>' +
+           '<div class="am-t">' + m.name + '</div>' +
+           '<div class="am-c">' + m.cite + '</div>' +
+           '<div class="am-d">' + m.short + '</div></label>';
+    });
+    box.innerHTML = h;
+    syncAcaPaper();
+  }
+
+  function syncAcaPaper() {
+    var el = document.getElementById('aca-paper');
+    if (el) el.innerHTML = acaPaperHtml(ACA_METHODS[ACA_METHOD].paper);
+    var tf = document.getElementById('aca-topn-field');
+    if (tf) tf.style.display = (ACA_METHOD === 'mom') ? '' : 'none';
+  }
+
+  /* ---- 產生學術方法的配置 ---- */
+  function generateAca() {
+    var out = document.getElementById('aca-output');
+    var inp = readInput();
+
+    // 三道閘門與上面那一套共用，不另開後門
+    var gate = checkGates(inp);
+    if (gate) {
+      out.innerHTML = '<div class="note-box stop" style="margin-top:16px;"><strong>🚫 ' +
+                      esc(gate.title) + '</strong>' + gate.body + '</div>';
+      out.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      return;
+    }
+    if (!SECTOR) {
+      out.innerHTML = '<div class="note-box warn" style="margin-top:16px;">' +
+                      '個股日線資料（data/sector_stocks.json）尚未載入，無法計算。</div>';
+      return;
+    }
+
+    var stats = acaStats();
+    var topN = Number(document.getElementById('acaTopN').value);
+    var r = acaWeights(stats, ACA_METHOD, topN);
+    var picked = r.picked, w = r.w;
+
+    // 波動度目標（Moreira & Muir）
+    var vtSel = (document.querySelector('input[name="acaVt"]:checked') || {}).value || 'off';
+    var exposure = 1, portVol = null, target = null;
+    if (vtSel !== 'off') {
+      portVol = acaPortfolioVol(picked, w);
+      target = Number(vtSel) / 100;
+      if (portVol && portVol > 0) exposure = Math.min(1, target / portVol);
+    }
+    var deployable = inp.capital * exposure;
+
+    // 配置：權重 → 金額 → 可買股數（整股優先，剩餘買零股）
+    var rows = [], invested = 0, fees = 0;
+    picked.forEach(function (x) {
+      var alloc = deployable * (w[x.id] || 0);
+      var shares = Math.floor(alloc / x.price);
+      var amount = shares * x.price;
+      var fee = shares > 0 ? Math.max(FEE_MIN, amount * FEE_RATE) : 0;
+      invested += amount; fees += fee;
+      rows.push({ x: x, weight: w[x.id] || 0, alloc: alloc, shares: shares, amount: amount, fee: fee });
+    });
+    rows.sort(function (a, b) { return b.weight - a.weight || b.amount - a.amount; });
+
+    var h = '<div class="card" style="margin-top:16px;">';
+    h += '<h3 style="font-size:1.08rem; font-weight:900; color:var(--text-title); margin-bottom:4px;">' +
+         '📋 ' + esc(ACA_METHODS[ACA_METHOD].name) + ' 的配置結果</h3>';
+    h += '<div class="hint" style="margin-bottom:12px;">' +
+         '依 ' + esc(ACA_METHODS[ACA_METHOD].cite) + ' 的方法計算，' +
+         '資料為本站最新一個交易日之前的 ' + (stats[0] ? stats[0].bars : 0) + ' 根日線。</div>';
+
+    // 曝險摘要
+    h += '<div class="note-box" style="margin-bottom:12px;">';
+    h += '投入金額 <strong>' + nt(inp.capital, 0) + '</strong>';
+    if (vtSel === 'off') {
+      h += '，未使用波動度調整，<strong>全額</strong>納入配置。';
+    } else if (portVol) {
+      h += '；組合近 20 日年化波動 <strong>' + numf(portVol * 100, 1) + '%</strong>、' +
+           '目標 <strong>' + numf(target * 100, 0) + '%</strong> → 曝險 <strong>' +
+           numf(exposure * 100, 1) + '%</strong>（' + nt(deployable, 0) + '）。' +
+           (exposure >= 1 ? '<br>實際波動已低於目標，依本站規則<strong>不放大槓桿</strong>，維持 100%。'
+                          : '<br>其餘 ' + nt(inp.capital - deployable, 0) + ' 依此方法應保留為現金。');
+    } else {
+      h += '；資料不足以計算組合波動，未套用調整。';
+    }
+    h += '</div>';
+
+    // 動能法在全盤皆墨時要講清楚
+    if (ACA_METHOD === 'mom') {
+      var allNeg = picked.length && picked.every(function (x) { return x.mom < 0; });
+      if (allNeg) {
+        h += '<div class="note-box warn" style="margin-bottom:12px;">' +
+             '⚠️ <strong>這 16 檔在形成期內全部是負報酬。</strong>' +
+             '橫斷面動能是<strong>相對</strong>排序，不是絕對強弱 —— ' +
+             '在全類股下跌時，它挑出來的是「跌得比較少」的，不是「在漲」的。' +
+             '論文原本的設計是同時放空輸家來中和市場方向，' +
+             '本站只做多，<strong>這個差異在這種盤勢下特別重要</strong>。</div>';
+      }
+    }
+
+    h += '<div class="table-wrap"><table class="plain"><thead><tr>' +
+         '<th>股票</th><th>權重</th>' +
+         (ACA_METHOD === 'ivol' ? '<th>年化波動</th>' : '') +
+         (ACA_METHOD === 'mom' ? '<th>形成期報酬</th>' : '') +
+         '<th>收盤價</th><th>可買股數</th><th>實際投入</th><th>手續費</th>' +
+         '</tr></thead><tbody>';
+    rows.forEach(function (d) {
+      h += '<tr><td>' + esc(d.x.name) + '&nbsp;(' + esc(d.x.id) + ')</td>' +
+           '<td>' + numf(d.weight * 100, 1) + '%</td>' +
+           (ACA_METHOD === 'ivol' ? '<td>' + numf(d.x.vol * 100, 1) + '%</td>' : '') +
+           (ACA_METHOD === 'mom' ? '<td class="' + (d.x.mom >= 0 ? 'up' : 'down') + '">' +
+                                   pctf(d.x.mom * 100, 1) + '</td>' : '') +
+           '<td>' + nt(d.x.price, 1) + '</td>' +
+           '<td>' + (d.shares > 0 ? shareText(d.shares) : '<span style="color:var(--text-muted);">買不起一股</span>') + '</td>' +
+           '<td>' + nt(d.amount, 0) + '</td>' +
+           '<td>' + (d.fee ? nt(d.fee, 0) : '—') + '</td></tr>';
+    });
+    h += '</tbody></table></div>';
+
+    var cash = inp.capital - invested - fees;
+    h += '<div class="note-box" style="margin-top:12px;">' +
+         '合計投入 <strong>' + nt(invested, 0) + '</strong>、手續費 <strong>' + nt(fees, 0) + '</strong>、' +
+         '剩餘現金 <strong>' + nt(cash, 0) + '</strong>（佔 ' + numf(cash / inp.capital * 100, 1) + '%）。' +
+         '<br>零頭來自台股最小交易單位：不足一股的部分買不下去。' +
+         '</div>';
+
+    // 兩套方法的分工，避免使用者以為要二選一
+    h += '<div class="note-box warn" style="margin-top:12px;">' +
+         '⚠️ <strong>這一區和上面那一套不是互相取代的關係，也不要把兩邊的結果相加。</strong><br>' +
+         '上面那一套會判斷<strong>現在該不該進場</strong>（分數不夠就叫你不要買），並且每一筆都有停損價。' +
+         '這一區<strong>不做任何進場時機判斷、也沒有停損設計</strong> —— ' +
+         '論文的方法假設你已經決定要長期持有這個投資範圍，要回答的只是「錢怎麼分」。<br>' +
+         '另外，這三個方法原本都設計成<strong>定期再平衡</strong>（論文多為每月或每季），' +
+         '本站只給你<strong>此刻的一次配置</strong>，沒有實作再平衡，' +
+         '這是很大的簡化。</div>';
+
+    h += '<div class="note-box stop" style="margin-top:12px;">' +
+         '⚠️ <strong>這不是論文的複製，也不構成投資建議。</strong>' +
+         '本站只有 60 根日線、16 檔同類股標的，' +
+         '與論文的資料長度、投資範圍、再平衡頻率、交易成本假設都不同。' +
+         '上方每個方法的「差在哪」就是在講這件事，請先讀過再使用。' +
+         '完整引用與其他相關文獻見 <a href="sources.html#aca" style="color:#7f1d1d; font-weight:700;">資料來源與引用文獻</a> 頁。</div>';
+
+    h += '</div>';
+    out.innerHTML = h;
+    out.scrollIntoView({ behavior: 'smooth', block: 'start' });
   }
 
   /* ---------------------------------------------------- 三道閘門 */
