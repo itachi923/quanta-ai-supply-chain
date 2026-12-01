@@ -24,6 +24,17 @@
 #
 # 手動執行：
 #   powershell -ExecutionPolicy Bypass -File scripts\refresh_quotes.ps1
+#
+# 結束碼（2026-12-01 新增）：
+#   0 = 全部完成
+#   1 = 致命錯誤（找不到 python），一步都沒跑
+#   2 = 有步驟失敗
+#   4 = 推送失敗
+#   6 = 兩者都有
+#
+# ⚠️ 結束碼 0 只代表「腳本跑完了」，不代表「資料是今天的」。
+#    來源回空值、或某一步判定沒有新交易日要抓，都會正常結束。
+#    驗收一律看資料檔最後一列的日期，不要看結束碼，也不要看 updated_at。
 # =====================================================================
 
 $ErrorActionPreference = 'Continue'
@@ -81,6 +92,7 @@ if ($StepCode -ne 0) {
 }
 
 # ---------------------------------------------------------------- 提交推送
+$PushFailed = $false
 # 只碰這一個檔案。主排程（17:15）負責其餘資料，兩者不互相覆蓋。
 $DataFile = 'data/realtime.json'
 
@@ -96,9 +108,22 @@ if ($LASTEXITCODE -eq 0) {
     if ($LASTEXITCODE -eq 0) {
         Write-Log "推送成功"
     } else {
+        $PushFailed = $true
         # 與其他排程一致：提交留在本地，下一次執行（含 17:15 那支）會一併推上去
         Write-Log "[警告] 推送失敗（結束碼 $LASTEXITCODE）。提交已保留在本地，下次執行會一併推送。"
     }
 }
 
-Write-Log "===== 結束 ====="
+# ----------------------------------------- 把失敗狀態交給工作排程器
+# 與 daily_update.ps1 同一套結束碼，理由見該檔開頭。
+# exit 放在提交推送之後：失敗也要先把能推的推上去，結束碼只負責留紀錄。
+$Code = 0
+if ($StepCode -ne 0) { $Code = $Code + 2 }
+if ($PushFailed)     { $Code = $Code + 4 }
+
+if ($Code -eq 0) {
+    Write-Log "===== 結束（結束碼 0）====="
+} else {
+    Write-Log "===== 結束（結束碼 $Code，工作排程器會標記為失敗）====="
+}
+exit $Code
