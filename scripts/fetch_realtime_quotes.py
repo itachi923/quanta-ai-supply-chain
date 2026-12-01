@@ -22,6 +22,7 @@ FinMind 的即時快照端點 `taiwan_stock_tick_snapshot` 需要付費等級。
 import io
 import json
 import os
+import sys
 import time
 import urllib.error
 import urllib.request
@@ -60,10 +61,17 @@ def _first_of_list(value):
 
 
 def fetch_batch(channels, retries=3):
-    """一次查詢多檔。channels 形如 ['tse_2382.tw', 'otc_3324.tw']。"""
+    """一次查詢多檔。channels 形如 ['tse_2382.tw', 'otc_3324.tw']。
+
+    回傳 (rows, reached)。reached 代表「至少有一次真的連上 MIS 並拿到
+    可解析的回應」—— 用來區分兩件完全不同的事：
+      * 連都連不上（DNS、逾時、連線被關）  → 這是故障，要讓排程器看見
+      * 連得上但沒有任何報價（例如非交易日）→ 這是正常，不該每個週末都報錯
+    """
     url = "%s?json=1&delay=0&ex_ch=%s&_=%d" % (
         MIS_URL, "|".join(channels), int(time.time() * 1000)
     )
+    reached = False
     for attempt in range(retries):
         try:
             req = urllib.request.Request(url, headers={
@@ -72,14 +80,15 @@ def fetch_batch(channels, retries=3):
             })
             with urllib.request.urlopen(req, timeout=30) as resp:
                 payload = json.loads(resp.read().decode("utf-8"))
+            reached = True
             if payload.get("rtcode") == "0000":
-                return payload.get("msgArray") or []
+                return payload.get("msgArray") or [], reached
             print("    [warn] MIS rtcode=%s" % payload.get("rtcode"))
         except (urllib.error.URLError, urllib.error.HTTPError,
                 TimeoutError, json.JSONDecodeError) as exc:
             print("    [warn] 第 %d 次查詢失敗：%s" % (attempt + 1, exc))
         time.sleep(2 + attempt * 3)
-    return []
+    return [], reached
 
 
 def parse_quote(row):
@@ -135,7 +144,7 @@ def build():
     print("抓取時間（台北）：%s" % now.strftime("%Y-%m-%d %H:%M:%S"))
 
     channels = ["%s_%s.tw" % (market, sid) for sid, _, market in STOCKS]
-    rows = fetch_batch(channels)
+    rows, reached = fetch_batch(channels)
 
     quotes = {}
     for row in rows:
@@ -148,7 +157,9 @@ def build():
     if missing:
         print("  首輪未取得：%s，改用相反市場別重試" % ", ".join(s for s, _, _ in missing))
         alt = ["%s_%s.tw" % ("otc" if m == "tse" else "tse", s) for s, _, m in missing]
-        for row in fetch_batch(alt):
+        alt_rows, alt_reached = fetch_batch(alt)
+        reached = reached or alt_reached
+        for row in alt_rows:
             sid, quote = parse_quote(row)
             if sid and quote:
                 quotes[sid] = quote
@@ -188,8 +199,16 @@ def build():
     # 等於用空快照蓋掉前一份好的 —— 不報錯，只是網站突然沒有報價可用。
     # 這正是本專案最危險的那種「無聲失敗」。
     if not quotes:
-        print("一檔都沒抓到（網路或 MIS 異常），保留既有快照不覆寫。")
-        return 0
+        # 2026-12-01 追加：這裡原本一律 return 0，工作排程器的 LastTaskResult
+        # 永遠是 0 —— 13:35 那支排程整支因 DNS 失敗（getaddrinfo failed）
+        # 什麼都沒做，在排程器裡卻顯示成功。不覆寫是對的，但不能連報都不報。
+        if reached:
+            print("一檔都沒抓到，但 MIS 有正常回應 —— "
+                  "可能是非交易日或 MIS 暫時沒有資料，保留既有快照不覆寫。")
+            return 0
+        print("一檔都沒抓到，而且一次都沒連上 MIS（網路或服務異常），"
+              "保留既有快照不覆寫。")
+        return 2
     if len(quotes) < len(STOCKS):
         print("[warn] 只取得 %d / %d 檔，仍寫入；缺的那幾檔前端會沿用日線收盤。"
               % (len(quotes), len(STOCKS)))
@@ -221,7 +240,7 @@ def build():
                 old = json.load(f)
             if payload_without_timestamp(old) == payload_without_timestamp(result):
                 print("快照與既有檔案相同（%s %s），不重寫檔案。" % (market_date, market_time))
-                return len(quotes)
+                return 0
         except Exception as exc:
             print("[warn] 既有檔案比對失敗，直接覆寫：%s" % exc)
 
@@ -239,8 +258,11 @@ def build():
             print("  %-5s %-5s  未取得" % (sid, name))
     print("已寫入 %s" % out_path)
 
-    return len(quotes)
+    return 0
 
 
 if __name__ == "__main__":
-    build()
+    # build() 回傳的是「結束碼」不是檔數：0 = 正常（含非交易日、盤中不寫檔），
+    # 2 = 連不上 MIS。包裝腳本（refresh_quotes.ps1 / daily_update.ps1）
+    # 會把它傳給工作排程器，LastTaskResult 才看得出這次其實什麼都沒做。
+    sys.exit(build())
