@@ -1761,10 +1761,8 @@
       <!-- 產業財務結構深解讀：毛利 vs 規模經濟 -->
       <div style="background:#f8fafc; border:1px solid #e2e8f0; border-radius:10px; padding:16px 20px; margin-top:20px; display:flex; align-items:flex-start; gap:14px;">
         <span style="font-size:1.8rem; line-height:1;">💡</span>
-        <div style="font-size:0.86rem; color:var(--text-body); line-height:1.7;">
-          <strong>【專業操盤洞察】解碼「高毛利零組件」vs「兆元規模整機代工」的互補共生：</strong><br>
-          • <strong>以川湖 (2059) 為代表的高毛利零組件：</strong>單季營收約 28.5 億元，但平均毛利率高達 <strong>68.2%</strong>、營業利益率 57.1%，專利技術形成絕對壟斷定價權，獲利含金量極高。<br>
-          • <strong>以廣達 (2382) 為代表的整機系統代工：</strong>毛利率約 <strong>8.7%</strong>（代工廠中歷史頂峰），但單季營收突破 <strong>1.11 兆元</strong>，以龐大現金流與跨領域硬體系統整合能力，推動千億營業利益。兩者在產業鏈一上一下、分工互補，共同打造台灣科技霸權！
+        <div id="marginInsight" style="font-size:0.86rem; color:var(--text-body); line-height:1.7;">
+          <!-- 全部由 renderMarginInsight() 從上表同一份資料算出來，不寫死任何數字 -->
         </div>
       </div>
     </section>
@@ -2136,7 +2134,76 @@
     }
 
     // 2. 渲染跨股財務指標綜合比較大表 (Interactive Comparative Matrix)
+    /* ---------------------------------------------------------------
+       財務結構解讀：「高毛利零組件」vs「兆元規模整機代工」
+       ---------------------------------------------------------------
+       這一段原本是寫死的文案（川湖 68.2%／57.1%、廣達 8.7%／1.11 兆）。
+       2026-11 把全站財務數字從人工估計值換成真實財報之後，它就和正上方的
+       比對矩陣對不起來了 —— 矩陣顯示川湖 88.2%、廣達 4.75%，
+       同一個畫面上下兩段數字打架。這種錯不會報錯，只會讓人相信錯的那個。
+       現在一律從 sectorStocksData 即時算，而且用的就是矩陣同一份資料，
+       不可能再對不上；日後財報更新，這段文字會自己跟著變。
+
+       高毛利那一方用「毛利率最高」動態選出（這是真的超級比較級）；
+       規模那一方固定取族群龍頭廣達 (2382)，因為全站敘事與它的旗艦專頁
+       都是繞著廣達講的，而且這裡要說的是「薄毛利 × 大規模」這個模式，
+       不是「誰營收最大」—— 實際上單季營收最大的是緯創。
+       所以這段文字不會宣稱廣達最大，只講它的規模。
+       該寫死的是「要講哪一家」，絕不能寫死的是「它的數字」。 */
+    function formatYi(yi) {
+      if (!isFinite(yi) || yi <= 0) return '—';
+      return yi >= 10000
+        ? (yi / 10000).toFixed(2) + '&nbsp;兆元'
+        : Math.round(yi).toLocaleString('zh-TW') + '&nbsp;億元';
+    }
+
+    function renderMarginInsight() {
+      const box = document.getElementById('marginInsight');
+      if (!box) return;
+      const all = (sectorStocksData || []).filter(s => s.financials && s.financials.grossMargin);
+      if (all.length < 2) { box.innerHTML = ''; return; }
+
+      const hi  = [...all].sort((a, b) =>
+        parsePercent(b.financials.grossMargin) - parsePercent(a.financials.grossMargin))[0];
+      const big = all.find(s => s.id === '2382') || [...all].sort((a, b) =>
+        parseRevenue(b.financials.q3Revenue) - parseRevenue(a.financials.q3Revenue))[0];
+      if (!hi || !big || hi.id === big.id) { box.innerHTML = ''; return; }
+
+      const hiRev  = parseRevenue(hi.financials.q3Revenue);
+      const bigRev = parseRevenue(big.financials.q3Revenue);
+      const hiOp   = hiRev  * parsePercent(hi.financials.operatingMargin)  / 100;
+      const bigOp  = bigRev * parsePercent(big.financials.operatingMargin) / 100;
+      const revX   = hiRev > 0 ? bigRev / hiRev : 0;
+      const gmX    = parsePercent(hi.financials.grossMargin) > 0
+        ? parsePercent(hi.financials.grossMargin) / Math.max(parsePercent(big.financials.grossMargin), 0.01)
+        : 0;
+      const q = hi.financials.reportQuarter || big.financials.reportQuarter || '';
+
+      let h = '<strong>【財務結構解讀】同一個類股裡的兩種賺錢方式' +
+              (q ? '（依 ' + q + ' 財報）' : '') + '：</strong><br>';
+      h += '• <strong>靠專利定價：' + hi.name + ' (' + hi.id + ')</strong> —— 單季營收 ' +
+           formatYi(hiRev) + '，毛利率 <strong>' + hi.financials.grossMargin +
+           '</strong>、營業利益率 ' + hi.financials.operatingMargin +
+           '。每一塊錢營收留下來的比例極高。<br>';
+      h += '• <strong>靠規模放大：' + big.name + ' (' + big.id + ')</strong> —— 毛利率只有 <strong>' +
+           big.financials.grossMargin + '</strong>（約為前者的 1/' + gmX.toFixed(0) +
+           '），但單季營收 ' + formatYi(bigRev) + '，是前者的 ' + revX.toFixed(0) + ' 倍。<br>';
+      h += '<span style="display:inline-block; margin-top:6px;">' +
+           '把兩欄相乘粗估單季營業利益：' + hi.name + ' 約 ' + formatYi(hiOp) + '、' +
+           big.name + ' 約 ' + formatYi(bigOp) + '。' +
+           '<strong>毛利率低的那家反而賺比較多</strong> —— ' +
+           '毛利率是比率不是金額，只看它會得到相反的結論。' +
+           '兩者在產業鏈一上一下、分工互補。</span>';
+      h += '<br><span style="font-size:0.78rem; color:var(--text-muted);">' +
+           '高毛利方取「目前毛利率最高者」，規模方固定取族群龍頭 ' + big.name +
+           '（單季營收最大的未必是它）；所有數字與上表同一份資料即時計算。' +
+           '營業利益為營收 × 營業利益率的粗估，非財報揭露值。</span>';
+
+      box.innerHTML = h;
+    }
+
     function renderComparisonTable() {
+      renderMarginInsight();
       const tbody = document.getElementById('comparisonTableBody');
       if (!tbody) return;
       tbody.innerHTML = '';

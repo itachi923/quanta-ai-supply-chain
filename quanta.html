@@ -1347,24 +1347,24 @@
       <!-- 四大核心體質指標卡 -->
       <div class="metric-cards-row">
         <div class="metric-card">
-          <div class="title">近四季累計 EPS (實際)</div>
-          <div class="value">25.76 元</div>
-          <div class="sub">▲ 連四季暴衝 (26Q3: 7.08元)</div>
+          <div class="title">近四季累計 EPS（實際）</div>
+          <div class="value" id="hmEps">—</div>
+          <div class="sub" id="hmEpsSub">取自最新四季財報</div>
         </div>
         <div class="metric-card">
-          <div class="title">2026 Q3 單季合併營收</div>
-          <div class="value">1.11 兆元</div>
+          <div class="title" id="hmQRevTitle">單季合併營收</div>
+          <div class="value" id="hmQRev">—</div>
           <div class="sub">▲ 單季正式突破兆元天花板</div>
         </div>
         <div class="metric-card">
-          <div class="title">最新單月營收 (2026/10)</div>
-          <div class="value">3,532.5 億元</div>
-          <div class="sub">🔥 歷史同期最強出貨量</div>
+          <div class="title" id="hmMRevTitle">最新單月營收</div>
+          <div class="value" id="hmMRev">—</div>
+          <div class="sub">每月 10 日前後公布</div>
         </div>
         <div class="metric-card">
-          <div class="title">動態本益比 (PE Ratio)</div>
-          <div class="value">約 10.9 倍</div>
-          <div class="sub">💰 估值相對歷史區間仍具吸引力</div>
+          <div class="title">本益比（收盤價 ÷ 近四季 EPS）</div>
+          <div class="value" id="hmPe">—</div>
+          <div class="sub" id="hmPeSub">隨每日收盤價變動</div>
         </div>
       </div>
 
@@ -1780,6 +1780,8 @@
     // 全域走勢資料快取與圖表實例
     let rawDailyPrices = [];
     let quantaPriceAdjustments = [];
+    let quantaMonthlyRevenue = [];   // 給頂部四張指標卡用
+    let quantaSelfFin = null;        // sector_stocks.json 裡 2382 那一筆
     let stockPriceChart = null;
 
     // ========================================================
@@ -1796,6 +1798,65 @@
     const QUOTE_SOURCE = 'data/realtime.json';
 
     let realtimeSnapshot = null;
+
+    /* ---------------------------------------------------------------
+       頂部四張指標卡
+       ---------------------------------------------------------------
+       這四個數字原本是寫死在 HTML 裡的快照（EPS 25.76、單季營收 1.11 兆、
+       單月營收 3,532.5 億、本益比約 10.9 倍）。問題是它們全都會變：
+       本益比每天收盤就變，營收每季／每月換一次，而寫死的值不會跟著動。
+       2026-12-01 實際對過：單季營收寫 1.11 兆、類股中樞的矩陣是 1.12 兆；
+       本益比寫 10.9 倍，用當天收盤價算其實是 10.7 倍。
+       同一份資料在兩個地方長得不一樣，是本專案最常見也最難發現的錯。
+       現在四張全部從資料檔算出來。 */
+    function renderHeadlineMetrics() {
+      function put(id, text) {
+        var el = document.getElementById(id);
+        if (el && text) el.textContent = text;
+      }
+      function yi(n) {   // 元 -> 億元／兆元
+        if (!isFinite(n) || n <= 0) return '';
+        var y = n / 1e8;
+        return y >= 10000
+          ? (y / 10000).toFixed(2) + ' 兆元'
+          : y.toFixed(1).replace(/\B(?=(\d{3})+(?!\d))/g, ',') + ' 億元';
+      }
+
+      var fin = quantaSelfFin && quantaSelfFin.financials ? quantaSelfFin.financials : null;
+      var eps = fin && typeof fin.trailingEPS === 'number' ? fin.trailingEPS : null;
+
+      if (eps !== null) {
+        put('hmEps', eps.toFixed(2) + ' 元');
+        if (fin.reportQuarter) put('hmEpsSub', '截至 ' + fin.reportQuarter + ' 的近四季合計');
+      }
+      if (fin && fin.q3Revenue) {
+        put('hmQRev', fin.q3Revenue);
+        if (fin.reportQuarter) put('hmQRevTitle', fin.reportQuarter + ' 單季合併營收');
+      }
+
+      if (quantaMonthlyRevenue && quantaMonthlyRevenue.length) {
+        var m = quantaMonthlyRevenue[quantaMonthlyRevenue.length - 1];
+        var txt = yi(Number(m.revenue));
+        if (txt) {
+          put('hmMRev', txt);
+          if (m.revenue_year && m.revenue_month) {
+            put('hmMRevTitle', '最新單月營收（' + m.revenue_year + '/' +
+                String(m.revenue_month).padStart(2, '0') + '）');
+          }
+        }
+      }
+
+      // 本益比：優先用收盤報價，沒有就退回個股資料檔的收盤價
+      var price = null;
+      if (realtimeSnapshot && realtimeSnapshot.quotes && realtimeSnapshot.quotes['2382']) {
+        price = Number(realtimeSnapshot.quotes['2382'].price);
+      }
+      if (!price && quantaSelfFin && quantaSelfFin.price) price = Number(quantaSelfFin.price);
+      if (price && eps) {
+        put('hmPe', (price / eps).toFixed(1) + ' 倍');
+        put('hmPeSub', '收盤價 ' + price + ' ÷ EPS ' + eps.toFixed(2));
+      }
+    }
 
     async function loadCloseQuotes() {
       try {
@@ -2240,6 +2301,8 @@
               rawDailyPrices = localData.daily_prices;
               // 記下還原因子，供稍後覆寫 API 原始資料時重新套用
               quantaPriceAdjustments = localData.priceAdjustments || [];
+              quantaMonthlyRevenue = localData.monthly_revenue || [];
+              renderHeadlineMetrics();
               const latest = rawDailyPrices[rawDailyPrices.length - 1];
               const prev = rawDailyPrices.length > 1 ? rawDailyPrices[rawDailyPrices.length - 2] : null;
               updateTickerUI(latest, prev);
@@ -2713,7 +2776,14 @@
       showInspector(nodeId);
     }
 
+    let lastInspectorNode = null;
+
     function showInspector(nodeId) {
+      // 記下目前顯示的是哪個節點：財報資料是非同步載入的，
+      // 載完覆寫 companyDetails 之後要能把這個面板重畫一次，
+      // 否則它會一直停在寫死的預設值（2026-12-01 實際踩到：
+      // 面板顯示毛利率 8.5%~8.7%，同一頁的財報區是 4.75%）。
+      lastInspectorNode = nodeId;
       const panel = document.getElementById("inspector");
       const content = document.getElementById("inspector-content");
       const details = companyDetails[nodeId] || {
@@ -3702,6 +3772,11 @@
           if (!f || !f.latest) return;
           d.margin = f.latest.grossMargin + '%（' + f.latest.label + ' 實際財報毛利率）';
         });
+        // 覆寫完要把已經畫出來的面板重畫一次，不然它停在覆寫前的值
+        if (typeof lastInspectorNode !== 'undefined' && lastInspectorNode &&
+            typeof showInspector === 'function') {
+          showInspector(lastInspectorNode);
+        }
       }
     }
 
@@ -3712,6 +3787,8 @@
       fetch('data/financials_history.json?t=' + Date.now())
         .then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; })
     ]).then(function (res) {
+      var self2382 = (res[0] || []).filter(function (x) { return x.id === '2382'; })[0];
+      if (self2382) { quantaSelfFin = self2382; renderHeadlineMetrics(); }
       renderSwitch(res[0]);
       renderSignal(res[0], res[1]);
       renderMarginParadox(res[0], res[2]);
