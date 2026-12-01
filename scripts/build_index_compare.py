@@ -35,6 +35,7 @@
 import io
 import json
 import os
+import sys
 import time
 import urllib.error
 import urllib.parse
@@ -262,6 +263,37 @@ def build():
             if d not in existing or not tw_complete(existing[d])]
     print("交易日曆 %d 天，需抓取（含回補）%d 天" % (len(calendar), len(todo)))
 
+    # ------------------------------------------------------------------
+    # 交易日曆可不可信（2026-11-30 實際踩到，2026-12-01 補上檢查）
+    # ------------------------------------------------------------------
+    # update_stock.py 失敗時 quanta_latest.json 不會被改寫，交易日曆就少了今天。
+    # 這支腳本於是印「需抓取 0 天」正常結束 —— 不報錯，指數卻從此停在昨天，
+    # 主排程只會標一個步驟失敗，實際上壞了兩個。
+    #
+    # realtime.json 的 marketDate 來自證交所 MIS，是一份獨立於 FinMind 的
+    # 「最後收盤日」，拿它跟日曆比對就分得出來：
+    #   日曆最後一天 == marketDate -> 沒有新交易日（週末、休市日、或本來就最新）
+    #   日曆最後一天 <  marketDate -> 日曆落後，上游沒跑成功
+    # 只在「日曆落後」時報錯，所以週末與休市日不會誤報。
+    problems = []
+    if calendar:
+        rt_path = os.path.join(base, "data", "realtime.json")
+        market_date = None
+        if os.path.exists(rt_path):
+            try:
+                with io.open(rt_path, encoding="utf-8") as f:
+                    market_date = (json.load(f) or {}).get("marketDate")
+            except Exception as exc:
+                print("[warn] realtime.json 讀取失敗，略過交易日曆檢查：%s" % exc)
+        cal_last = max(calendar)
+        if market_date and market_date > cal_last:
+            print("[錯誤] 交易日曆最後一天是 %s，但 realtime.json 的最後收盤日是 %s。"
+                  % (cal_last, market_date))
+            print("       日曆來自 quanta_latest.json ——")
+            print("       代表 update_stock.py 這次沒跑成功，指數會安靜地停在 %s。" % cal_last)
+            print("       先修好 update_stock.py 再重跑這一支，不要只看這支的結束碼。")
+            problems.append("交易日曆落後（%s < %s）" % (cal_last, market_date))
+
     fetched = failed = 0
     for i, date_str in enumerate(todo, 1):
         vals = fetch_tw_day(date_str.replace("-", ""))
@@ -276,10 +308,18 @@ def build():
             print("  台股進度 %d/%d（成功 %d、略過 %d）" % (i, len(todo), fetched, failed))
         time.sleep(REQUEST_DELAY)
 
+    # 有要抓卻一天都沒抓到 = 指數沒有前進，同樣不能以 0 結束。
+    # 證交所 MI_INDEX 實測會間歇性回 307 轉址或直接關閉連線
+    # （12-01 16:11~16:56 連續失敗 28 次），所以這不是假設性的情況。
+    if todo and fetched == 0:
+        print("[錯誤] 有 %d 天要抓，但一天都沒抓到（證交所 MI_INDEX 異常），指數沒有前進。"
+              % len(todo))
+        problems.append("%d 天全部抓取失敗" % len(todo))
+
     dates = sorted(existing.keys())
     if not dates:
         print("沒有取得任何資料，不寫檔。")
-        return 0
+        return 2
 
     # ---- 美股：一次抓整段，不做增量，直接覆蓋 ----
     print("抓取美股指數…")
@@ -348,7 +388,7 @@ def build():
                 print("")
                 print("內容與既有檔案相同（只有時間戳會變），不重寫檔案。")
                 print("  區間 %s ~ %s，共 %d 筆" % (series[0]["date"], series[-1]["date"], len(series)))
-                return len(series)
+                return finish(problems)
         except Exception as exc:
             print("[warn] 既有檔案比對失敗，直接覆寫：%s" % exc)
 
@@ -370,8 +410,19 @@ def build():
             print("  %-16s %10.2f -> %10.2f（%+.2f%%）" % (item["label"], a, b, (b / a - 1) * 100))
         else:
             print("  %-16s 區間端點缺值（a=%s, b=%s）" % (item["label"], a, b))
-    return len(series)
+    return finish(problems)
+
+
+def finish(problems):
+    """把檢查結果轉成結束碼。0 = 沒問題，2 = 有問題但已盡量把能寫的寫進去。"""
+    if problems:
+        print("")
+        print("[結束碼 2] 這次有問題沒解決：%s" % "、".join(problems))
+        return 2
+    return 0
 
 
 if __name__ == "__main__":
-    build()
+    # build() 回傳的是「結束碼」不是筆數 —— 原本回 len(series)，
+    # 若直接拿去當結束碼會變成 219。包裝腳本會把它傳給工作排程器。
+    sys.exit(build())
