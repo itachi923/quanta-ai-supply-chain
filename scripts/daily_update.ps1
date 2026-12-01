@@ -21,7 +21,8 @@
 #   1 = 致命錯誤（找不到 python），一步都沒跑
 #   2 = 有步驟失敗
 #   4 = 推送失敗
-#   6 = 兩者都有
+#   8 = 與遠端同步失敗（rebase 衝突，需人工處理）
+#   以上 2/4/8 可相加，例如 6 = 步驟失敗且推送失敗
 #
 # ⚠️ 結束碼 0 只代表「腳本跑完了」，不代表「資料是今天的」。
 #    來源回空值、或某一步判定沒有新交易日要抓，都會正常結束。
@@ -108,6 +109,7 @@ foreach ($step in $Steps) {
 
 # ---------------------------------------------------------------- 提交推送
 $PushFailed = $false
+$SyncFailed = $false
 $DataFiles = @(
     'data/realtime.json',
     'data/quanta_latest.json',
@@ -124,16 +126,66 @@ git diff --quiet -- $DataFiles
 if ($LASTEXITCODE -eq 0) {
     Write-Log "資料無變動（可能非交易日或尚未收盤），略過提交"
 } else {
-    Write-Log "--- 提交並推送 ---"
+    Write-Log "--- 提交 ---"
     git add $DataFiles
     $msg = "chore: 每日資料更新 ({0})" -f (Get-Date -Format 'yyyy-MM-dd')
     git commit -q -m $msg
-    git push origin main 2>&1 | ForEach-Object { Write-Log "    $_" }
-    if ($LASTEXITCODE -eq 0) {
-        Write-Log "推送成功"
+}
+
+# ---- 推送前先與遠端同步（2026-12-01 新增，見 PROJECT_MEMORY.md 3-8）----
+# GitHub Actions 的排程也在更新同一批 JSON 並推送。
+# 這幾支腳本原本只有 add/commit/push、從不 pull，
+# 所以遠端一旦領先，push 會被拒；而下次執行同樣不 pull、同樣被拒 ——
+# 永遠不會自己復原，網站就安靜地停在舊資料。
+#
+# 這一段「不論本次有沒有新提交都要跑」：
+# 卡住的狀態正是「本機有未推送的 commit、但資料沒再變動」，
+# 只在有新提交時才同步的話，就永遠救不回來。
+git fetch origin 2>&1 | ForEach-Object { Write-Log "    $_" }
+if ($LASTEXITCODE -ne 0) {
+    Write-Log "[警告] git fetch 失敗，略過同步，直接嘗試推送"
+} else {
+    $BehindOut = git rev-list --count HEAD..origin/main
+    $Behind = 0
+    if ($LASTEXITCODE -eq 0 -and $BehindOut) { $Behind = [int]$BehindOut }
+
+    if ($Behind -gt 0) {
+        Write-Log "--- 遠端領先 $Behind 筆，先同步再推 ---"
+        # -X theirs：rebase 期間 theirs 指「正在重放的本機 commit」（語意是反的）。
+        # 這些排程只提交機器產生的 data/*.json，而本機這份是幾分鐘前才算出來的，
+        # 所以衝突時取本機版才對。
+        # core.editor=true 是避免無人值守時跳出編輯器卡住。
+        git -c core.editor=true pull --rebase -X theirs origin main 2>&1 | ForEach-Object { Write-Log "    $_" }
+        if ($LASTEXITCODE -ne 0) {
+            # 無人值守的腳本絕不能留下 rebase 進行中的狀態，
+            # 否則下次執行會從一個壞掉的工作目錄開始。
+            Write-Log "[警告] 同步失敗，已中止 rebase 並保持原狀，需人工處理"
+            git rebase --abort 2>&1 | ForEach-Object { Write-Log "    $_" }
+            $SyncFailed = $true
+        } else {
+            Write-Log "同步完成"
+        }
+    }
+}
+
+if ($SyncFailed) {
+    Write-Log "因同步失敗，這次不推送"
+} else {
+    $AheadOut = git rev-list --count origin/main..HEAD
+    $Ahead = 0
+    if ($LASTEXITCODE -eq 0 -and $AheadOut) { $Ahead = [int]$AheadOut }
+
+    if ($Ahead -eq 0) {
+        Write-Log "沒有待推送的提交"
     } else {
-        $PushFailed = $true
-        Write-Log "[警告] 推送失敗（結束碼 $LASTEXITCODE）。提交已保留在本地，下次執行會一併推送。"
+        Write-Log "--- 推送 $Ahead 筆 ---"
+        git push origin main 2>&1 | ForEach-Object { Write-Log "    $_" }
+        if ($LASTEXITCODE -eq 0) {
+            Write-Log "推送成功"
+        } else {
+            $PushFailed = $true
+            Write-Log "[警告] 推送失敗（結束碼 $LASTEXITCODE）。提交保留在本地，下次執行會先同步再推。"
+        }
     }
 }
 
@@ -152,6 +204,7 @@ if ($Failed.Count -gt 0) {
     Write-Log "全部步驟完成"
 }
 if ($PushFailed) { $Code = $Code + 4 }
+if ($SyncFailed) { $Code = $Code + 8 }
 
 if ($Code -eq 0) {
     Write-Log "===== 結束（結束碼 0）====="
