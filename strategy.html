@@ -305,6 +305,36 @@
       background: #f8fbff; border: 1px dashed #cfe5f8;
       padding: 9px 13px; border-radius: var(--radius-sm); margin-bottom: 14px;
     }
+    /* 三種屬性各一句白話定位，給還不知道自己該選哪一種的人。
+       用 <button> 不用 <div>，鍵盤才按得到；grid 一律 minmax(0, 1fr)（專案通則）。 */
+    .profile-who {
+      display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px; margin-bottom: 10px;
+    }
+    .profile-who-item {
+      min-width: 0; width: 100%; text-align: left; cursor: pointer;
+      background: #fff; border: 1px solid var(--card-border);
+      border-left: 4px solid var(--card-border);
+      border-radius: var(--radius-sm); padding: 10px 13px;
+      font-family: var(--font-main);
+      transition: border-color 0.18s, background 0.18s;
+    }
+    .profile-who-item:hover { border-color: var(--blue-quanta); border-left-color: var(--blue-quanta); }
+    .profile-who-item.active {
+      border-color: var(--blue-navy); border-left-color: var(--blue-navy); background: #f8fbff;
+    }
+    .profile-who-item .pw-name {
+      font-size: 0.9rem; font-weight: 800; color: var(--blue-navy); margin-bottom: 4px;
+    }
+    .profile-who-item .pw-line {
+      font-size: 0.82rem; font-weight: 400; color: var(--text-body); line-height: 1.7;
+    }
+    .profile-who-foot {
+      font-size: 0.8rem; color: var(--text-muted); line-height: 1.7; margin-bottom: 12px;
+    }
+    /* 連結用 --blue-primary 而非 --blue-quanta：後者在 12.8px 只有 4.1 對比，不到 4.5。
+       全站內文連結本來就是 --blue-primary（見 .msg-bot a、新聞牆）。 */
+    .profile-who-foot a { color: var(--blue-primary); font-weight: 700; text-decoration: underline; }
 
     /* ---------------- 個股策略卡 ---------------- */
     .pick-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(420px, 1fr)); gap: 16px; }
@@ -556,6 +586,7 @@
       .brand span:first-of-type { font-size: 0.92rem; }
       .pick-grid { grid-template-columns: 1fr; }
       .alert-grid { grid-template-columns: 1fr; }
+      .profile-who { grid-template-columns: 1fr; }
       .plan-grid { grid-template-columns: 1fr; }
       .sector-metrics:not(.metrics-4) { grid-template-columns: 1fr; }
       .section-head h2 { font-size: 1.12rem; }
@@ -661,6 +692,18 @@
   var BT_MODEL = 'staged';    // 預設顯示頁面實際建議的那套出場紀律
   var PROFILE = 'balanced';   // 預設風險屬性
   var SHOW_ALL_ALERTS = false;
+
+  /* 三種風險屬性的「這是給哪一種人的」一句話。
+     使用者回饋：原本只有機制說明（門檻幾分、停損幾倍 ATR），看不出自己該選哪一種。
+     這裡刻意不寫任何數字 —— 數字一律由下方 .profile-desc 從 signals.json 即時讀出，
+     否則日後在 signal_rules.py 調參數，這段文案就會變成錯的（專案通則）。
+     措辭維持「規則判定」而非建議，也不暗示哪一種報酬較高
+     （回測裡每筆平均報酬最高的其實是穩健型，見 plan.html 的回測對照）。 */
+  var PROFILE_WHO = {
+    steady: '「寧可空手等機會，也不想勉強買」的人 —— 門檻訂得最高，所以常常一檔都沒有，而且已經漲一大段的不追。',
+    balanced: '「想有標的可以挑，但也不想追太兇」的人 —— 門檻、追高的容忍度、停損的寬度都取中間，多數人從這裡開始最好懂。',
+    aggressive: '「希望每天都有幾檔可以選，追高也還能接受」的人 —— 代價是停損設得最緊，比較容易先被洗出場。'
+  };
 
   /* ---------------------------------------------------- 格式化小工具 */
   // NT$ 與數字之間一律用 &nbsp;，否則容器壓縮時會被拆成兩行（專案通則）
@@ -847,6 +890,22 @@
     var h = '<div class="section" id="sec-picks">';
     h += '<div class="section-head"><h2>🎯 第三步：依你的風險屬性，目前條件成立的是哪幾檔</h2>';
     h += '<span class="sh-note">三種屬性的評分完全相同，差別只在入選門檻與停損停利的寬度</span></div>';
+
+    h += '<div class="profile-who">';
+    (DATA.profileOrder || []).forEach(function (k) {
+      var p = DATA.profiles[k];
+      if (!p) return;
+      var who = PROFILE_WHO[k] || p.desc || '';
+      h += '<button type="button" class="profile-who-item ' + (k === PROFILE ? 'active' : '') +
+           '" onclick="setProfile(\'' + k + '\')">' +
+           '<div class="pw-name">' + esc(p.name) + '</div>' +
+           '<div class="pw-line">' + esc(who) + '</div>' +
+           '</button>';
+    });
+    h += '</div>';
+    h += '<div class="profile-who-foot">這三種<strong>不是「風險由低到高」</strong> —— ' +
+         '單筆真正會賠多少，是由你的部位大小決定的，不是由這裡決定的；' +
+         '可到<a href="plan.html">投資方案規劃</a>頁試算。</div>';
 
     h += '<div class="profile-switch">';
     (DATA.profileOrder || []).forEach(function (k) {
