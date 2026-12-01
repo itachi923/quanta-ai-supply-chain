@@ -693,17 +693,11 @@
   var PROFILE = 'balanced';   // 預設風險屬性
   var SHOW_ALL_ALERTS = false;
 
-  /* 三種風險屬性的「這是給哪一種人的」一句話。
-     使用者回饋：原本只有機制說明（門檻幾分、停損幾倍 ATR），看不出自己該選哪一種。
-     這裡刻意不寫任何數字 —— 數字一律由下方 .profile-desc 從 signals.json 即時讀出，
-     否則日後在 signal_rules.py 調參數，這段文案就會變成錯的（專案通則）。
-     措辭維持「規則判定」而非建議，也不暗示哪一種報酬較高
-     （回測裡每筆平均報酬最高的其實是穩健型，見 plan.html 的回測對照）。 */
-  var PROFILE_WHO = {
-    steady: '「寧可空手等機會，也不想勉強買」的人 —— 門檻訂得最高，所以常常一檔都沒有，而且已經漲一大段的不追。',
-    balanced: '「想有標的可以挑，但也不想追太兇」的人 —— 門檻、追高的容忍度、停損的寬度都取中間，多數人從這裡開始最好懂。',
-    aggressive: '「希望每天都有幾檔可以選，追高也還能接受」的人 —— 代價是停損設得最緊，比較容易先被洗出場。'
-  };
+  /* 「這是給哪一種人的」一句話，讀 signals.json 的 profiles[].who
+     （定義在 scripts/signal_rules.py），plan.html 讀的是同一份 ——
+     寫在生成端才不會兩頁各寫一份然後講得不一樣。
+     who 刻意不含任何數字：數字由下方 .profile-desc 即時讀出，
+     日後調參數文案才不會變成錯的（專案通則）。 */
 
   /* ---------------------------------------------------- 格式化小工具 */
   // NT$ 與數字之間一律用 &nbsp;，否則容器壓縮時會被拆成兩行（專案通則）
@@ -895,7 +889,7 @@
     (DATA.profileOrder || []).forEach(function (k) {
       var p = DATA.profiles[k];
       if (!p) return;
-      var who = PROFILE_WHO[k] || p.desc || '';
+      var who = p.who || p.desc || '';
       h += '<button type="button" class="profile-who-item ' + (k === PROFILE ? 'active' : '') +
            '" onclick="setProfile(\'' + k + '\')">' +
            '<div class="pw-name">' + esc(p.name) + '</div>' +

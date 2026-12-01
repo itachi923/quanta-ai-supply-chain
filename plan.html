@@ -220,6 +220,30 @@
     .pg-card .pa { font-size: 0.82rem; line-height: 1.8; }
     .pg-card .pa b { color: var(--blue-primary); }
     .pg-hl { background: #fffbeb; }
+    /* 三種型態各一句白話定位（和「投資策略與訊號」頁同一份文案，
+       都讀 signals.json 的 profiles[].who）。用 <button> 才按得到鍵盤。 */
+    .pg-who {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(min(230px, 100%), 1fr));
+      gap: 10px; margin: 12px 0;
+    }
+    .pg-who-item {
+      min-width: 0; width: 100%; text-align: left; cursor: pointer;
+      background: #fff; border: 1px solid var(--card-border);
+      border-left: 4px solid var(--card-border);
+      border-radius: 10px; padding: 12px 14px;
+      font-family: var(--font-main);
+      transition: border-color 0.18s, background 0.18s;
+    }
+    .pg-who-item:hover { border-color: var(--blue-primary); border-left-color: var(--blue-primary); }
+    .pg-who-item.pg-who-on {
+      border-color: var(--blue-navy); border-left-color: var(--blue-navy); background: #f8fbff;
+    }
+    .pg-who-item .pw-name {
+      font-size: 0.86rem; font-weight: 800; color: var(--blue-navy); margin-bottom: 5px;
+    }
+    .pg-who-item .pw-line {
+      font-size: 0.82rem; font-weight: 400; color: var(--text-body); line-height: 1.8;
+    }
     table.plain th.pg-head-on { background: var(--blue-primary); }
 
     /* ---------------- 學術方法區塊 ---------------- */
@@ -556,7 +580,7 @@
             <label>你的投資型態</label>
             <span class="hint">
               三種型態的<strong>評分規則完全相同</strong>，差別只在門檻訂多嚴、要不要追高、停損停利設多寬。
-              <strong>不確定自己是哪一種？下面有對照表與三個判斷問題。</strong>
+              <strong>不確定自己是哪一種？下面每一種都有一句白話說明，還有三個判斷問題與對照表。</strong>
             </span>
             <div class="opt-row" id="opt-profile"></div>
             <div id="profile-guide"></div>
@@ -891,6 +915,20 @@
          '型態決定的是<strong>選什麼股、什麼時候出場</strong> —— ' +
          '門檻訂多高才願意買、已經漲一段了還追不追、停損設多寬、目標設多遠。</div>';
 
+    // 三種各一句白話定位：先知道「這是給哪種人的」，再去看下面的判斷問題。
+    // 文案來自 signals.json 的 profiles[].who（定義在 scripts/signal_rules.py），
+    // 和「投資策略與訊號」頁讀同一份，不在這裡另寫一份，否則兩頁會各說各話。
+    h += '<div class="pg-who">';
+    order.forEach(function (k) {
+      var p = P[k];
+      if (!p) return;
+      h += '<button type="button" class="pg-who-item" data-pk="' + k + '">' +
+           '<div class="pw-name">' + esc(p.name) + '</div>' +
+           '<div class="pw-line">' + esc(p.who || p.desc || '') + '</div>' +
+           '</button>';
+    });
+    h += '</div>';
+
     // 三個能對應到實際參數的自我判斷問題
     h += '<div class="pg-q">';
     h += '<div class="pg-card"><div class="pq">① 沒有標的可買的時候，你受得了嗎？</div><div class="pa">' +
@@ -984,6 +1022,7 @@
       var on = el.getAttribute('data-pk') === PROFILE;
       el.classList.toggle('pg-hl', on && el.tagName === 'TD');
       el.classList.toggle('pg-head-on', on && el.tagName === 'TH');
+      el.classList.toggle('pg-who-on', on && el.classList.contains('pg-who-item'));
     });
   }
 
@@ -1005,6 +1044,17 @@
     var pg = document.getElementById('profile-guide');
     if (pg) pg.innerHTML = profileGuideHtml();
     syncGuideHighlight();
+
+    /* 點白話卡＝選那一種。這裡刻意不自己改 PROFILE，而是去觸發上面那組選項，
+       狀態永遠只有一份，不會出現卡片與圓鈕各指一種的情況。 */
+    if (pg) pg.addEventListener('click', function (e) {
+      var card = e.target.closest('.pg-who-item');
+      if (!card) return;
+      var inp = document.querySelector(
+        '#opt-profile input[name="profile"][value="' + card.getAttribute('data-pk') + '"]');
+      var opt = inp && inp.closest('.opt');
+      if (opt) opt.click();
+    });
 
     document.querySelectorAll('.opt-row').forEach(function (row) {
       row.addEventListener('click', function (e) {
