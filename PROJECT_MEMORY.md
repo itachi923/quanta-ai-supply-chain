@@ -136,8 +136,16 @@ log 寫 `can't open file ...\scripts\build_index_compare.py: [Errno 2] No such f
 
 #### 待辦（使用者尚未決定要不要做）
 
-1. 若 12/01 量到的時間顯示日線與指數遠早於 17:15 出爐，就把主排程往前挪
-   （`report-source-timing` 會給建議）。
+1. ~~若 12/01 量到的時間顯示日線與指數遠早於 17:15 出爐，就把主排程往前挪~~
+   **已量測，結論相反：不能往前，12-01 已往後挪到 17:30。**
+   當天各資料源首次出現的時間（`logs/source_timing_2026-12-01.log`）：
+   MIS 收盤價 13:56、FinMind 日線 15:22、三大法人 16:26、
+   **證交所 MI_INDEX 類股指數 17:01**、外資持股當天沒出（本來就晚一天）。
+   原本的 17:15 距離最晚那個只有 14 分鐘，而 MI_INDEX 在 16:11~16:56 之間
+   被拒了 28 次（307 轉址、連線被強制關閉），17:01 才穩定供應。
+   > 探測腳本那天沒寫出 JSON：17:39 之後機器進入睡眠，任務被中止
+   > （`LastTaskResult = 3221225786` = `STATUS_CONTROL_C_EXIT`），撐不到 18:00
+   > 的收工點。數字只存在 `.log` 裡，就是上面這幾筆。
 2. ~~要不要把 MorningIndex 的 `WakeToRun` 打開~~ **12-01 10:10 已打開**，
    並補開電池狀態的喚醒計時器 —— 見上面 ④，驗收在 12/02 早上。
 3. ~~先查清楚 ③、決定留哪一套~~ **已結案**：Actions 的 schedule 已停用、
@@ -292,7 +300,7 @@ powershell -ExecutionPolicy Bypass -File scripts\daily_update.ps1
 - 提交訊息寫清楚「為什麼」與「踩到什麼」，不要只寫「修正 bug」。
 
 **和本機排程共存（實際踩過）**
-- 排程（每日 17:15，錯過會在開機後補跑）會**自己 `git add` / `commit` / `push`**，
+- 排程（每日 17:30，錯過會在開機後補跑）會**自己 `git add` / `commit` / `push`**，
   而且會把你尚未推送的 commit 一起帶上去。
 - 因此：**提交前先確認資料不是排程執行中途的快照。**
   曾在排程跑到一半時提交，抓到 `build_sector_data.py` 已覆寫、
@@ -314,7 +322,7 @@ powershell -ExecutionPolicy Bypass -File scripts\daily_update.ps1
   - 💻 **首頁（電腦及週邊設備類股中樞）**：[https://itachi923.github.io/quanta-ai-supply-chain/](https://itachi923.github.io/quanta-ai-supply-chain/)
   - 📰 **新聞與市場情報中心**：[https://itachi923.github.io/quanta-ai-supply-chain/news.html](https://itachi923.github.io/quanta-ai-supply-chain/news.html)
   - 🤖 **廣達旗艦專頁（廣達 2382 全景深度研究）**：[https://itachi923.github.io/quanta-ai-supply-chain/quanta.html](https://itachi923.github.io/quanta-ai-supply-chain/quanta.html)
-- **自動更新**：Windows 工作排程器 `QuantaSectorSite-DailyUpdate`（每日 17:15，錯過會在下次開機補跑）
+- **自動更新**：Windows 工作排程器 `QuantaSectorSite-DailyUpdate`（每日 17:30，錯過會在下次開機補跑）
 
 ---
 
@@ -433,7 +441,7 @@ c:\Users\User\Desktop\0923\quanta-ai-supply-chain\
     ├── update_sector_subgroups.py  # 更新 5 大子族群分組與龍頭標記
     ├── update_stock.py             # 更新廣達最新日線資料（同時提供交易日曆給指數腳本）
     ├── probe_source_timing.py      # 診斷工具：量各資料源當天幾點才出現（不在每日排程）
-    ├── daily_update.ps1            # 本機排程主腳本：依序跑完全部更新並提交推送（每日 17:15）
+    ├── daily_update.ps1            # 本機排程主腳本：依序跑完全部更新並提交推送（每日 17:30）
     ├── refresh_quotes.ps1          # 收盤排程：只跑報價腳本更新收盤價並提交（每日 13:35）
     └── refresh_index.ps1           # 清晨排程：只跑指數腳本補美股收盤並提交（每日 07:00）
 ```
@@ -581,8 +589,8 @@ c:\Users\User\Desktop\0923\quanta-ai-supply-chain\
   2. **時差**：美股某日的收盤發生在台股同日收盤**之後**。同列並排只是方便比較走勢，
      不代表台股收盤時就知道那個數字。**頁面上已寫明這件事，不要拿掉。**
   3. **排程時間造成的一日落差（已由清晨排程補掉）**：
-     主排程是台北 **17:15** 跑，那時美股當天還沒收盤（美東 04:15，當天收盤在台北隔天 04:00~05:00），
-     所以 17:15 跑完時，**最新那一列的美股值是前一個美股交易日的收盤**。
+     主排程是台北 **17:30** 跑，那時美股當天還沒收盤（美東 04:15，當天收盤在台北隔天 04:00~05:00），
+     所以 17:30 跑完時，**最新那一列的美股值是前一個美股交易日的收盤**。
      因此另外加了 `scripts/refresh_index.ps1`（工作排程器 `QuantaSectorSite-MorningIndex`，
      每日台北 **07:00**），在美股收完盤後只跑這支指數腳本並提交。
      美股不做增量、整段重抓重對齊，所以清晨那次就會把前一個台股交易日那一列補成同日收盤。
@@ -602,7 +610,7 @@ c:\Users\User\Desktop\0923\quanta-ai-supply-chain\
   交易日曆直接取自 `quanta_latest.json` 的日線日期，不會把週末與休市日也打一遍。
   首次建立 217 個交易日約需 3 分鐘，之後每天只多抓一天。
 - **自動更新**：本機排程（Windows 工作排程器 `QuantaSectorSite-DailyUpdate`，
-  每日台北 17:15）會跑 `scripts\daily_update.ps1`，其中第 5 步就是本腳本，
+  每日台北 17:30）會跑 `scripts\daily_update.ps1`，其中第 5 步就是本腳本，
   `data/index_compare.json` 也在提交清單裡 —— **這份資料本來就每日更新**。
   （`.github/workflows/daily-data-update.yml` 仍在，但 GitHub 的排程不可靠，見 3-6。）
 
@@ -691,7 +699,7 @@ c:\Users\User\Desktop\0923\quanta-ai-supply-chain\
   卡住的排隊任務（queued / in_progress / waiting 皆為 0）。
   研判為 GitHub 端問題，可能與帳號較新（建立於 2026-09-30）有關，無法從外部驗證。
 - **解法**：改由 Windows 工作排程器執行 `scripts/daily_update.ps1`。
-  - 工作名稱：`QuantaSectorSite-DailyUpdate`，每日 17:15
+  - 工作名稱：`QuantaSectorSite-DailyUpdate`，每日 17:30
   - 勾選 **StartWhenAvailable**：關機期間錯過的執行會在下次開機後自動補跑，
     所以電腦不需要整天開著（收盤價是固定的，晚幾小時抓結果一樣）
   - 以 **Interactive** 身分執行：git 憑證管理員需要使用者工作階段才能推送
@@ -712,14 +720,14 @@ c:\Users\User\Desktop\0923\quanta-ai-supply-chain\
     而 MIS 在 13:30 收盤後馬上就有收盤價，不必等 FinMind 的盤後日線。
   - **它只更新報價**。K 線最後一根、60 日線、財報、類股與美股指數、籌碼、訊號
     都要等證交所出盤後檔，13:35 還拿不到。
-    所以 13:35~17:15 之間頁面是混合的：報價是當天、K 線最後一根是前一日。
+    所以 13:35~17:30 之間頁面是混合的：報價是當天、K 線最後一根是前一日。
     **這是刻意接受的取捨，頁面上也寫明了**，不要當成 bug 去「修」。
 
 - **第三支排程：`QuantaSectorSite-MorningIndex`（每日 07:00，2026-11-30 新增）**
   - 只跑 `scripts/refresh_index.ps1` → `build_index_compare.py`，只提交 `data/index_compare.json`。
-  - 存在理由：主排程 17:15 跑時美股當天還沒收盤，最新一列的美股值會落後一天（見 3-3）。
+  - 存在理由：主排程 17:30 跑時美股當天還沒收盤，最新一列的美股值會落後一天（見 3-3）。
   - 兩支排程時間錯開九小時以上，而且只有這支會碰 `index_compare.json`，不會互相覆蓋。
-  - 推送失敗時一樣把提交留在本地，當天 17:15 那支會一併推上去。
+  - 推送失敗時一樣把提交留在本地，當天 17:30 那支會一併推上去。
 
 > ⚠️ **兩個 Windows 特有的坑，都實際踩過**
 > 1. **PowerShell 5.1 需要 UTF-8 BOM**。沒有 BOM 時它以 ANSI(cp950) 讀取 .ps1，

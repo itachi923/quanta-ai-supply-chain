@@ -3334,7 +3334,7 @@
       renderIdxRsChart(rows, base);
       if (idxTableOpen) renderIdxTable();
 
-      // 美股截止日單獨標出來：排程在台北 17:15 跑，美股當天還沒收盤，
+      // 美股截止日單獨標出來：排程在台北 17:30 跑，美股當天還沒收盤，
       // 所以最後一列的美股常常是前一個交易日，隔天跑完才會補正。
       const usAsOf = indexCompareData.usLatestDate || last.usDate;
       const usNote = usAsOf
