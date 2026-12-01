@@ -1,7 +1,7 @@
 # 台灣電腦及週邊設備類股與廣達 AI 產業鏈中樞 —— 專案全景交接記憶檔 (Project Memory & Handover)
 
 > **產生時間**：2026-11-26  
-> **最後更新**：2026-12-01（排程結束碼修正；查出 Actions 與本機排程雙寫問題；見 0-0、3-7、3-8）  
+> **最後更新**：2026-12-01（排程結束碼修正；Actions 雙寫問題結案；MorningIndex 補開 WakeToRun 與電池喚醒計時器；見 0-0、3-7、3-8）  
 > **專案狀態**：七頁全部完成並部署上線，資料由本機排程每日更新（Actions 排程已於 2026-12-01 停用，見 3-8）  
 > **適用對象**：接手的 AI 助手（如 Claude）、開發者或專案維護人員
 
@@ -102,18 +102,46 @@ Yahoo 回的是當下的盤中值，於是 11-30 那一列的美股欄位寫進�
 > 不能看本地工作目錄。** 本機排程與 Actions bot 都會在你不知道的時候推送。
 
 **④ MorningIndex 07:00 沒跑 —— 不是壞掉，是機器在睡覺。**
-機器 00:13 進入睡眠，任務的 `WakeToRun = False`，所以 07:00 沒有被喚醒；
-`StartWhenAvailable = True`，會在睡醒後補跑（11-30 就是睡醒後 10:15 才跑的）。
-這次因為有 Actions bot 頂著，資料沒有受影響，
-但**不能依賴這件事** —— 除非先查清楚 ③。
+機器 00:13 進入睡眠，任務的 `WakeToRun = False`，所以 07:00 沒有被喚醒。
+
+⚠️ **而且 `StartWhenAvailable = True` 這次並沒有把它補回來。**
+11-30 是睡醒後 10:15 補跑成功，所以原本以為「錯過會自己補」；
+但 12-01 到了 10:08 仍然沒跑，排程器的 `LastRunTime` 還停在 11/30 10:15，
+`NextRunTime` 直接跳到 12/02 07:00 —— 當天不再重試。
+**不要把 `StartWhenAvailable` 當成保證，它只是「有可能」補。**
+12-01 當天資料沒受影響，純粹是 Actions bot 在 06:27 頂住了
+（`index_compare.json` 的 `updated_at` = 2026-12-01 06:27:47），
+而 Actions 的 schedule 當天 10:04 就被停用了 —— **這個後備已經不存在。**
+
+> **已處理（12-01 10:10）**：`WakeToRun` 改為 `True`，
+> 並把電源方案「允許喚醒計時器」的**電池（DC）**設定從「停用」改為「啟用」。
+> 原本只有插電（AC）是啟用，在電池上 RTC 喚醒會被電源方案直接擋掉，
+> `WakeToRun` 等於白設 —— **兩個都要開才有用。**
+> 查法：`powercfg /query SCHEME_CURRENT SUB_SLEEP RTCWAKE`，AC/DC 兩個索引都要是 1。
+> 這台是 **Modern Standby（S0 低電源閒置，網路保持連線）**，不是傳統 S3；
+> `powercfg /waketimers` 要管理員權限才看得到已排定的喚醒項目。
+>
+> **驗收看 12/02 早上**：`LastRunTime` 應為 07:00 左右且 `LastTaskResult = 0`，
+> `logs/refresh_index_2026-12.log` 要有 12-02 07:00 的段落，
+> 而且 `index_compare.json` **最後一列（12-01）的 `spx`/`ixic`/`dji`/`sox` 要真的變動**。
+> 只有 `updated_at` 變新、美股欄位沒動，就是又踩到那個「安靜地不做事」。
+
+**⑤ 09:39 手動測 `refresh_index.ps1` 失敗（結束碼 2），原因未查明 —— 若再發生要追。**
+log 寫 `can't open file ...\scripts\build_index_compare.py: [Errno 2] No such file or directory`，
+但那支檔案的 mtime 是 11-30 10:14、之後從未被動過，現在 Python 也開得起來，
+路徑邏輯（`Split-Path -Parent $PSScriptRoot` + `Set-Location $Repo`）也沒問題。
+時間點夾在 09:42 的 commit 與 09:43 的 `reset HEAD~1` 之間，疑似 git 操作進行中的瞬間狀態。
+**那次不是排程跑的**（排程器 `LastRunTime` 仍是 11/30），是手動測試，資料沒受影響。
+附帶證明 3-7 的結束碼傳遞確實生效 —— log 最後一行有「結束碼 2，工作排程器會標記為失敗」。
 
 #### 待辦（使用者尚未決定要不要做）
 
 1. 若 12/01 量到的時間顯示日線與指數遠早於 17:15 出爐，就把主排程往前挪
    （`report-source-timing` 會給建議）。
-2. 要不要把 MorningIndex 的 `WakeToRun` 打開（見上面 ④）。
-3. ~~先查清楚 ③~~ **已查證：Actions 排程確實在跑**。
-   要決定留哪一套，並補上 `git pull --rebase` —— 見本節開頭的 🚨 與 3-8。
+2. ~~要不要把 MorningIndex 的 `WakeToRun` 打開~~ **12-01 10:10 已打開**，
+   並補開電池狀態的喚醒計時器 —— 見上面 ④，驗收在 12/02 早上。
+3. ~~先查清楚 ③、決定留哪一套~~ **已結案**：Actions 的 schedule 已停用、
+   本機腳本已補上推送前同步 —— 見本節開頭的 ✅ 與 3-8。
 
 
 ### 這是什麼
