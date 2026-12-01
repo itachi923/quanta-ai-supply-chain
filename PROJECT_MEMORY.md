@@ -1,8 +1,8 @@
 # 台灣電腦及週邊設備類股與廣達 AI 產業鏈中樞 —— 專案全景交接記憶檔 (Project Memory & Handover)
 
 > **產生時間**：2026-11-26  
-> **最後更新**：2026-12-01（排程結束碼修正；Actions 雙寫問題結案；MorningIndex 補開 WakeToRun 與電池喚醒計時器；見 0-0、3-7、3-8）  
-> **專案狀態**：七頁全部完成並部署上線，資料由本機排程每日更新（Actions 排程已於 2026-12-01 停用，見 3-8）  
+> **最後更新**：2026-12-01（排程結束碼修正；主排程改 17:30；美股盤中價根因修掉；Actions 排程重新啟用當保底；見 0-0、3-7、3-8）  
+> **專案狀態**：七頁全部完成並部署上線。**資料由兩套排程更新：本機 Windows 工作排程器（快速路徑）＋ GitHub Actions（保底，電腦沒開機時照跑）**，見 0-0 與 3-8  
 > **適用對象**：接手的 AI 助手（如 Claude）、開發者或專案維護人員
 
 ---
@@ -13,22 +13,28 @@
 
 > 這一節有時效性，但 🚨 那一段**在解決之前不要刪**。
 
-#### ✅ 曾經的雙寫問題（2026-12-01 已結案，保留供理解現況）
+#### ✅ 雙寫問題（2026-12-01 已結案）與現在的更新架構
 
-一度有兩套排程在寫同一批 `data/*.json` 並各自 `git push`。兩邊都處理掉了：
+一度有兩套排程在寫同一批 `data/*.json` 並各自 `git push`，而且本機從不 `pull`。
+12-01 當天先停用 Actions、晚上又重新啟用 —— 兩個決定的理由不同，都要讀：
 
-1. **GitHub Actions 的 `schedule:` 已停用**（保留 `workflow_dispatch` 當手動備援）。
-   它確實會觸發，但**落後 cron 9～13 小時且不固定**，會跑在美股交易時段，
-   **實際寫進過美股盤中價**（11-30 19:05 UTC 那次 S&P 500 寫成 7350.36，
-   真收盤是 7344.73）。理由完整寫在 workflow 檔自己的註解裡。
-2. **三支本機包裝腳本現在會先同步再推。**
+1. **本機三支包裝腳本會先同步再推。**
    原本只有 add/commit/push、從不 pull，遠端一旦領先就會**永遠**被拒。
    現在是 `git fetch` → 必要時 `git pull --rebase -X theirs` → 再 push，
    而且不論本次有沒有新資料都會跑，所以卡住的狀態會自己復原。
+2. **Actions 當初停用，是因為它會寫進美股盤中價**（落後 cron 9~13 小時、
+   跑在美股交易時段；11-30 19:05 UTC 那次 S&P 500 寫成 7350.36，真收盤 7344.73）。
+3. **12-01 晚上把那個根因修掉後重新啟用。** 修的不是 Actions 是腳本：
+   `fetch_us()` 現在讀 Yahoo 的 `meta.currentTradingPeriod.regular`，
+   **這一盤還沒收就丟掉那根 K 棒**。幾點跑都安全，延遲多久都無所謂。
 
-> **現在只有本機排程會更新資料。** 這代表：
-> **電腦沒開機就不會更新**（工作排程器勾了 StartWhenAvailable，開機後會補跑）。
-> 真的需要頂一下時，到 GitHub 的 Actions 頁手動觸發「每日情報資料更新」。
+> **現在是兩套一起跑：本機是快速路徑，Actions 是保底。**
+> 腳本只在資料真的有變動時才提交，所以本機先跑過的話 Actions 不會重複提交。
+>
+> 為什麼需要保底：**喚醒計時器只能從睡眠叫醒，關機叫不醒**，
+> 而且 12-01 實測 `StartWhenAvailable` 的補跑並不可靠
+> （MorningIndex 07:00 沒跑，機器 09:35 醒來後也沒補，`NextRunTime` 直接跳隔天）。
+> 純本機排程做不到「每天都更新」，只能做到「開機那天會更新」。
 
 做法與實測見 **3-8**。
 
@@ -87,9 +93,15 @@ Yahoo 回的是當下的盤中值，於是 11-30 那一列的美股欄位寫進�
 | 那斯達克 | 24,357.90 | **24,479.21** |
 
 差距十幾到一百多點，不是捨入誤差。
-> **台北時間 22:30 ~ 隔天 05:00 之間不要手動跑 `build_index_compare.py`**，
-> 那段時間美股正在交易。真要跑，隔天早上必須再跑一次蓋掉。
-> 這也正是 MorningIndex 排在 07:00 的原因（美東冬令收盤 = 台北 05:00）。
+
+> ✅ **12-01 晚上已從根本修掉，這條規矩不再需要。**
+> 原本的對策是「台北 22:30 ~ 隔天 05:00 之間不要手動跑
+> `build_index_compare.py`」—— 但那是一條靠人記住的規矩，
+> 排程不會記得，Actions 延遲 9~13 小時更不會。
+> 現在 `fetch_us()` 會讀 Yahoo 的 `meta.currentTradingPeriod.regular`，
+> 只要「這一盤還沒收」就丟掉那根 K 棒，**什麼時間跑都安全**。
+> MorningIndex 仍排在 07:00，理由不變（美東冬令收盤 = 台北 05:00，
+> 那時美股當天的收盤才存在，不是為了避開盤中）。
 
 **③ GitHub Actions 的排程又在跑了 —— 已查證，詳見 3-8 與本節開頭的 🚨。**
 使用者確認不是他手動觸發的；公開 API 顯示三次執行全部是 `event=schedule`。
@@ -234,7 +246,7 @@ powershell -ExecutionPolicy Bypass -File scripts\daily_update.ps1
 | 12 | **`EquityAttributableToOwnersOfParent` 在兩個資料集意義不同** | 損益表是「淨利」、資產負債表才是「權益」；誤用讓 ROE 跑出 756% | 11-3 |
 | 13 | **Three.js 的 metalness 接近 1 且無環境貼圖 → 全黑** | 第一版滑軌完全看不出形狀 | 10-3 |
 | 14 | **兩套排程同時寫同一批 JSON，而本機腳本從不 `git pull`** | 遠端一旦領先，本機 push 永遠被拒，網站安靜停更 | 3-8 |
-| 15 | **GitHub Actions 的 schedule 落後 cron 9~13 小時** | 跑在美股交易時段，把美股**盤中價**當收盤價寫進指數資料 | 3-8 |
+| 15 | **GitHub Actions 的 schedule 落後 cron 9~13 小時** | 曾跑在美股交易時段，把美股**盤中價**當收盤價寫進指數資料。12-01 已從腳本端修掉（`fetch_us` 丟掉未收盤的 K 棒），延遲本身仍在，只是變得無所謂 | 3-8 |
 
 **共通教訓：這個專案最危險的錯誤都是「無聲」的** —— 不會報錯，只會顯示錯的東西。
 改完任何資料管線，一定要實際開瀏覽器看畫面，不要只看檔案。
@@ -322,7 +334,7 @@ powershell -ExecutionPolicy Bypass -File scripts\daily_update.ps1
   - 💻 **首頁（電腦及週邊設備類股中樞）**：[https://itachi923.github.io/quanta-ai-supply-chain/](https://itachi923.github.io/quanta-ai-supply-chain/)
   - 📰 **新聞與市場情報中心**：[https://itachi923.github.io/quanta-ai-supply-chain/news.html](https://itachi923.github.io/quanta-ai-supply-chain/news.html)
   - 🤖 **廣達旗艦專頁（廣達 2382 全景深度研究）**：[https://itachi923.github.io/quanta-ai-supply-chain/quanta.html](https://itachi923.github.io/quanta-ai-supply-chain/quanta.html)
-- **自動更新**：Windows 工作排程器 `QuantaSectorSite-DailyUpdate`（每日 17:30，錯過會在下次開機補跑）
+- **自動更新**：兩套並行 —— 本機 Windows 工作排程器 `QuantaSectorSite-DailyUpdate`（每日 17:30，快速路徑）＋ GitHub Actions `每日情報資料更新`（保底，電腦沒開機時照跑）。詳見 0-0 與 3-8
 
 ---
 
@@ -930,35 +942,55 @@ grep -c "git pull\|git fetch" scripts/*.ps1   →  全部是 0
 第二項同時驗證了「卡住自我復原」：那一輪沒有新資料、沒有新 commit，
 但先前卡住的提交仍然被同步並推了出去。
 
-#### ✅ 另一半：Actions 的 schedule 已停用（2026-12-01）
+#### 另一半：Actions 的 schedule —— 12-01 早上停用、同日晚上重新啟用
 
-`daily-data-update.yml` 的 `on:` 底下，`schedule:` 那幾行已整段註解掉，
-只留 `workflow_dispatch:`。停用理由寫在該檔自己的註解裡，不必翻這份文件也看得到。
-
-**為什麼同步機制還不夠、非得停用不可：**
-同步機制解決的是「兩個寫入者互相卡死」，
+**先停用的理由**：同步機制解決的是「兩個寫入者互相卡死」，
 **但沒有解決「Actions 會把美股盤中價寫進 `index_compare.json`」** ——
-那是資料正確性問題，不是 git 問題。兩者必須分開處理。
+那是資料正確性問題，不是 git 問題，兩者必須分開處理。
+當時的做法是把 `schedule:` 整段註解掉、只留 `workflow_dispatch:`。
 
-**停用前確認過覆蓋範圍**：workflow 跑的是同一批 9 支腳本
+**當晚又啟用的理由**：使用者指出「我的電腦不會一直開機」。
+這一句話推翻了「只靠本機排程」的前提 ——
+**喚醒計時器只能從睡眠叫醒，關機叫不醒**（那要主機板 BIOS 的 RTC Alarm），
+而且 12-01 實測 `StartWhenAvailable` 的補跑並不可靠：
+MorningIndex 07:00 沒跑，機器 09:35 醒來後也沒補，`NextRunTime` 直接跳到隔天。
+所以純本機排程做不到「每天都更新」，只能做到「開機那天會更新」。
+
+**啟用的前提是先把根因修掉，而且修的不是 Actions 是腳本：**
+`build_index_compare.py` 的 `fetch_us()` 現在會讀 Yahoo 的
+`meta.currentTradingPeriod.regular`（這一盤的 `start` / `end`，epoch 秒），
+**現在還沒到 `end` 就丟掉日期等於 `start` 那天的 K 棒** —— 那根是還沒結束的盤中值。
+
+```
+currentTradingPeriod.regular.start = 2026-12-01 14:30 UTC   (09:30 ET 開盤)
+currentTradingPeriod.regular.end   = 2026-12-01 21:00 UTC   (16:00 ET 收盤)
+```
+
+三種情境都用假的 Yahoo 回應實測過（盤中 → 丟掉、已收盤 → 保留、
+`meta` 缺 `currentTradingPeriod` → 印警告並維持原狀）。
+盤中那一例丟掉的正是 7350.36，保留的是真收盤 7344.73。
+
+**這同時廢掉了一條靠人記住的規矩**（原本是「台北 22:30~05:00 不要手動跑這支」）。
+那種規矩本來就是遲早要還的債：排程不會記得，Actions 延遲 9~13 小時更不會。
+
+**覆蓋範圍確認過**：workflow 跑的是同一批 9 支腳本
 （`fetch_realtime_quotes` → `update_stock` → `build_sector_data` →
 `build_financials_history` → `build_index_compare` → `build_institutional_data` →
 `build_news` → `build_signals` → `build_leader_history`），
-與 `scripts/daily_update.ps1` 完全相同，所以停用不會少做任何事。
+與 `scripts/daily_update.ps1` 完全相同，順序也一樣。
 
-**代價要講清楚**：現在只有本機排程會更新資料，**電腦沒開機就不會更新**。
-工作排程器勾了 StartWhenAvailable，開機後會補跑；
-真的需要立刻更新時，到 GitHub 的 Actions 頁手動觸發該 workflow。
+**兩套怎麼共存**：本機是快速路徑（開著機時更早拿到資料），Actions 是保底。
+所有腳本都只在資料真的有變動時才提交，所以本機先跑過的話，
+Actions 會發現沒變、不提交，不會產生重複的 commit。
+本機推送前會先 `fetch` + `pull --rebase -X theirs`，遠端領先也不會被永久拒絕。
 
-**要恢復的話**：把 `schedule:` 那幾行取消註解。
-但恢復之前要先確認 GitHub 的延遲問題改善了，否則盤中價的問題會再次發生；
-而且恢復後會再次變成兩個寫入者（同步機制會擋住卡死，但盤中價問題會回來）。
+> ⚠️ **Actions 的延遲沒有被修好，是被「變得無所謂」。**
+> 它仍然落後 cron 9~13 小時且不固定。現在可以接受，是因為腳本只會寫
+> 已經收盤的資料 —— 晚跑只代表晚一點拿到，不會因此寫錯。
+> 如果日後有人加了「依賴準時」的步驟，這個前提就不成立了。
 
-#### 順帶記下兩件事
+#### 順帶記下一件事
 
-- **台北 22:30 ~ 隔天 05:00 之間不要手動跑 `build_index_compare.py`**，
-  那段時間美股正在交易，會寫進盤中價。真要跑，隔天早上必須再跑一次蓋掉。
-  （MorningIndex 排 07:00 就是為了這個：美東冬令收盤 = 台北 05:00。）
 - **判斷「線上資料對不對」不能看本地工作目錄。**
   我在 12-01 早上看本地 `index_compare.json` 是盤中價，就下結論說線上錯了一早上，
   實際上只是我沒 `git fetch` —— 線上在台北 06:29 就已經被 Actions 修正。

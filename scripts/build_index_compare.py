@@ -161,6 +161,7 @@ def fetch_us(symbol, period="2y"):
             print("    [warn] %s 無資料：%s" % (symbol, (j.get("chart") or {}).get("error")))
             return {}
         res = res[0]
+        meta = res.get("meta") or {}
         stamps = res.get("timestamp") or []
         closes = (((res.get("indicators") or {}).get("quote") or [{}])[0]).get("close") or []
         out = {}
@@ -173,6 +174,32 @@ def fetch_us(symbol, period="2y"):
             # Yahoo 回的是 float64，寫進 JSON 會變成 7297.490234375 這種長尾巴，
             # 指數只需要小數兩位，順便讓檔案小一點
             out[d] = round(float(close), 2)
+
+        # ------------------------------------------------------------------
+        # 丟掉「還沒收盤那一盤」的 K 棒（2026-11-30 實際踩到）
+        # ------------------------------------------------------------------
+        # 美股交易中時，Yahoo 當天那根日線的 close 是「當下的盤中價」，
+        # 長得和收盤價一模一樣，寫進去就變成假的收盤價。
+        # 11-30 19:05 UTC（美東 14:05，交易中）那次把 S&P 500 寫成 7350.36，
+        # 真收盤是 7344.73 —— 差十幾點，不是捨入誤差。
+        #
+        # 以前的對策是一條靠人記住的規矩（「台北 22:30~05:00 不要跑這支」），
+        # 但排程不會記得，GitHub Actions 延遲 9~13 小時更不會。改成從資料本身判斷：
+        # meta.currentTradingPeriod.regular 給的是「這一盤」的 start / end（epoch 秒），
+        # 現在還沒到 end 就代表這一盤沒結束，那一天的 K 棒不能用。
+        cp = (meta.get("currentTradingPeriod") or {}).get("regular") or {}
+        start, end = cp.get("start"), cp.get("end")
+        if isinstance(start, int) and isinstance(end, int):
+            if time.time() < end:
+                d_open = datetime.fromtimestamp(
+                    start - 5 * 3600, tz=timezone.utc).strftime("%Y-%m-%d")
+                if d_open in out:
+                    print("    [盤中] %s %s 這一盤還沒收，丟掉盤中值 %s"
+                          % (symbol, d_open, out.pop(d_open)))
+        else:
+            # 判斷不了就維持原狀並說出來 —— 不要在不確定的情況下安靜地沿用舊行為
+            print("    [warn] %s 的 meta 沒有 currentTradingPeriod，"
+                  "無法判斷是否盤中，最後一根可能是盤中價" % symbol)
         return out
     except Exception as exc:
         print("    [warn] %s 抓取失敗：%s" % (symbol, exc))
