@@ -11,6 +11,10 @@
   <!-- Chart.js 專業財務與走勢圖表庫 -->
   <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js"></script>
+  <!-- 3D 六角浮島用：沿用上面同一版 r128 的附加元件，不另外載一份 r160 ES Modules，
+       同頁兩份 Three.js 要多扛 600KB+，而這一節用到的功能 r128 都有。 -->
+  <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/renderers/CSS2DRenderer.js"></script>
   <script src="assets/product-3d.js"></script>
 
   <style>
@@ -942,6 +946,80 @@
       transition: stroke-width 0.15s, stroke 0.15s, filter 0.15s;
     }
 
+
+    /* ---------------- 類股 3D 六角浮島 ---------------- */
+    .hx-toolbar {
+      display: flex; flex-wrap: wrap; gap: 14px 22px; align-items: center;
+      margin: 4px 0 12px; padding: 10px 14px;
+      background: #f8fbff; border: 1px solid var(--card-border); border-radius: 10px;
+    }
+    .hx-group { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; min-width: 0; }
+    .hx-label { font-size: 0.78rem; font-weight: 800; color: var(--text-muted); }
+    .hx-btn {
+      background: #fff; border: 1.5px solid var(--card-border); color: var(--text-body);
+      padding: 6px 12px; border-radius: 999px; cursor: pointer;
+      font-family: var(--font-main); font-size: 0.82rem; font-weight: 700;
+      transition: all 0.16s; white-space: nowrap;
+    }
+    .hx-btn:hover { border-color: var(--blue-quanta); color: var(--blue-quanta); }
+    .hx-btn.active { background: var(--blue-navy); border-color: var(--blue-navy); color: #fff; }
+    .hx-stage {
+      position: relative; width: 100%; height: 560px;
+      border-radius: var(--radius-md); overflow: hidden;
+      background: linear-gradient(180deg, #cfe6fb 0%, #eaf4fd 100%);
+      border: 1px solid var(--card-border);
+      /* pan-y 而不是 none：手機上這塊有 420px 高，若整個手勢都給 OrbitControls，
+         使用者從這裡往下滑會變成轉場景、頁面捲不動。pan-y 把「垂直滑動」留給瀏覽器
+         捲頁，水平拖曳才交給 OrbitControls 旋轉。 */
+      touch-action: pan-y;
+    }
+    .hx-stage canvas { display: block; }
+    .hx-labels {
+      position: absolute; inset: 0; pointer-events: none; overflow: hidden;
+    }
+    .hx-pin {
+      font-family: var(--font-main); font-size: 0.72rem; font-weight: 800;
+      color: var(--blue-navy); background: rgba(255, 255, 255, 0.93);
+      border: 1px solid rgba(15, 44, 77, 0.16); border-left-width: 4px;
+      padding: 3px 8px; border-radius: 7px; white-space: nowrap;
+      box-shadow: 0 2px 6px rgba(15, 44, 77, 0.16);
+      transform: translateY(-6px);
+    }
+    .hx-pin .hx-pin-sub {
+      display: block; font-size: 0.64rem; font-weight: 700;
+      color: var(--text-muted); font-family: var(--font-mono);
+    }
+    .hx-detail {
+      position: absolute; left: 14px; bottom: 14px; width: min(320px, calc(100% - 28px));
+      background: rgba(255, 255, 255, 0.97); border: 1px solid var(--card-border);
+      border-radius: var(--radius-md); padding: 13px 15px;
+      box-shadow: var(--shadow-md); font-size: 0.84rem; line-height: 1.75;
+    }
+    .hx-detail h4 { font-size: 1rem; color: var(--blue-navy); margin-bottom: 2px; }
+    .hx-detail .hx-d-sub { font-size: 0.76rem; color: var(--text-muted); margin-bottom: 8px; }
+    .hx-detail .hx-d-row { display: flex; justify-content: space-between; gap: 10px; }
+    .hx-detail .hx-d-row span:last-child { font-family: var(--font-mono); font-weight: 800; }
+    .hx-detail .hx-d-close {
+      position: absolute; top: 8px; right: 10px; border: 0; background: none;
+      cursor: pointer; font-size: 1rem; color: var(--text-muted);
+    }
+    .hx-loading {
+      position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
+      font-size: 0.9rem; font-weight: 700; color: var(--text-muted);
+      background: #eaf4fd; z-index: 3;
+    }
+    .hx-foot {
+      margin-top: 9px; font-size: 0.78rem; color: var(--text-muted); line-height: 1.7;
+    }
+    @media (max-width: 760px) {
+      .hx-stage { height: 420px; }
+      .hx-toolbar { gap: 9px 14px; padding: 9px 10px; }
+      .hx-btn { padding: 5px 10px; font-size: 0.78rem; }
+      /* 手機畫面只有 278px 寬，16 個名牌會疊成一團：縮小並收掉股號，
+         要看完整資料點島就有（詳情卡會跳出來）。 */
+      .hx-pin { font-size: 0.64rem; padding: 2px 5px; border-left-width: 3px; }
+      .hx-pin .hx-pin-sub { display: none; }
+    }
     /* ---------------- 產業鏈圖的等角立體化 ----------------
        和 index.html 的個股彈窗用同一套視覺。
        懸停只位移內層 .node-card：外層 <g> 的 transform 屬性是節點座標，
@@ -1570,6 +1648,52 @@
             <!-- 動態填入 -->
           </div>
         </div>
+      </div>
+    </section>
+
+    <!-- ========================================================
+         章節 4.5：類股 3D 六角浮島總覽
+         ======================================================== -->
+    <section id="chain3d-area" class="section-card" style="border: 2px solid #c7d2fe;">
+      <div class="section-header">
+        <div>
+          <span class="section-tag">3D HEX ISLAND ATLAS</span>
+          <h2 class="section-title">🏝️ 本站 16 檔的 3D 立體產業鏈浮島</h2>
+          <p class="section-desc">
+            上面那張樹狀圖講的是「廣達這一家」的上下游；這一張把<strong>本站追蹤的 16 檔全部放進同一個立體場景</strong>，
+            由左而右依產業鏈位置排成五個島群，島與島之間的橋與流向弧線是<strong>資料裡真實存在的供應關係</strong>。
+            可用滑鼠拖曳旋轉、滾輪縮放，點任何一座島看它的資料。
+          </p>
+        </div>
+      </div>
+
+      <div class="hx-toolbar">
+        <div class="hx-group">
+          <span class="hx-label">時段</span>
+          <button class="hx-btn active" data-tod="day">☀️ 白天</button>
+          <button class="hx-btn" data-tod="dawn">🌅 清晨</button>
+          <button class="hx-btn" data-tod="dusk">🌇 黃昏</button>
+          <button class="hx-btn" data-tod="night">🌙 夜晚</button>
+        </div>
+        <div class="hx-group">
+          <span class="hx-label">視角</span>
+          <button class="hx-btn" data-view="bird">🦅 鳥瞰</button>
+          <button class="hx-btn" data-view="reset">↺ 全景</button>
+        </div>
+        <div class="hx-group">
+          <span class="hx-label">島群</span>
+          <button class="hx-btn active" data-stage="all">全部</button>
+        </div>
+      </div>
+
+      <div id="hx-stage" class="hx-stage">
+        <div id="hx-loading" class="hx-loading">⏳ 正在建立 3D 場景…</div>
+        <div id="hx-labels" class="hx-labels"></div>
+        <div id="hx-detail" class="hx-detail" hidden></div>
+      </div>
+
+      <div class="hx-foot">
+        <span id="hx-tip">🖱️ 拖曳旋轉 · 滾輪縮放 · 點島看資料。橋＝兩座島在六角網格上相鄰；弧線＝資料中真實的供應關係。</span>
       </div>
     </section>
 
@@ -3887,6 +4011,11 @@
       fetch('data/financials_history.json?t=' + Date.now())
         .then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; })
     ]).then(function (res) {
+      // 3D 浮島那一節也要這份資料，但它是延遲初始化的，用一個 deferred 交棒，
+      // 避免為了同一份 360KB 的 JSON 再抓一次。
+      if (window.__sectorReady && window.__sectorReady.__resolve) {
+        window.__sectorReady.__resolve(res[0]);
+      }
       var self2382 = (res[0] || []).filter(function (x) { return x.id === '2382'; })[0];
       if (self2382) { quantaSelfFin = self2382; renderHeadlineMetrics(); }
       renderSwitch(res[0]);
@@ -3910,6 +4039,550 @@
       if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', go);
       else go();
     })();
+  </script>
+
+  <!-- ========================================================
+       類股 3D 六角浮島總覽
+       --------------------------------------------------------
+       依 hex-island-3d-map skill 的核心約定實作，三處刻意偏離：
+         1. 用頁面既有的 Three.js r128 全域版本（skill 寫 r160 ES Modules）——
+            同頁載兩份 Three.js 要多扛 600KB+，這一節用到的功能 r128 都有。
+         2. 沒有 Blender / GLB，走 skill 自己寫明的 fallback：
+            用 CylinderGeometry(r, r, h, 6) 等基本幾何程序化生成島與地標。
+         3. 完全不做 Lyria 3 配樂與 Gemini TTS 語音導覽 —— 那兩項要 Python 後端
+            與 OpenRouter 金鑰，本站是 GitHub Pages 純靜態，金鑰放上去等於公開。
+       ======================================================== -->
+  <script>
+  window.__sectorReady = window.__sectorReady || (function () {
+    var r; var pr = new Promise(function (res) { r = res; }); pr.__resolve = r; return pr;
+  })();
+
+  (function () {
+    'use strict';
+
+    // 六角網格常數：SPACING > R，島與島之間才會留出水道（skill 的約定）
+    var HEX_R = 2.02, HEX_SPACING = 2.34;
+
+    // 島群＝頁面既有的 CHAIN_STAGES（章節 6 的「整條鏈的利潤分布」用同一份），
+    // 由左而右就是上游 -> 中游 -> 下游，兩節不會各講一套。
+    var STAGES = [
+      { sub: '關鍵零組件與水冷散熱', pos: '上游 · 關鍵零組件', color: 0x0369a1, kind: 'cooler' },
+      { sub: '週邊設備與智慧顯示', pos: '上游 · 週邊與感測', color: 0x7c3aed, kind: 'sensor' },
+      { sub: 'AI伺服器整機與系統代工', pos: '中游 · 系統組裝', color: 0x2563eb, kind: 'rack' },
+      { sub: '電腦品牌與電競旗艦', pos: '下游 · 終端品牌', color: 0xf59e0b, kind: 'laptop' },
+      { sub: '工業電腦與邊緣物聯網', pos: '終端 · 工業應用', color: 0x0f766e, kind: 'factory' }
+    ];
+
+    var TOD = {
+      dawn:  { zen: 0x4a6fa5, hor: 0xf3b48a, gnd: 0xdfe9f3, sun: 0xffd3a3, si: 0.75, amb: 0.55, water: 0x9fc4e8, emis: 0.35 },
+      day:   { zen: 0x4f9be8, hor: 0xd8ecfb, gnd: 0xeaf4fd, sun: 0xffffff, si: 1.05, amb: 0.78, water: 0x8fc0e6, emis: 0.0 },
+      dusk:  { zen: 0x2d3f6b, hor: 0xf0956b, gnd: 0xcdd8e6, sun: 0xffb066, si: 0.6,  amb: 0.45, water: 0x7a93bb, emis: 0.6 },
+      night: { zen: 0x0b1733, hor: 0x1d3157, gnd: 0x16233d, sun: 0x9fb6e0, si: 0.25, amb: 0.28, water: 0x14243f, emis: 1.0 }
+    };
+
+    var booted = false, raf = 0, visible = false;
+    var scene, camera, renderer, labelRenderer, controls, clock;
+    var islands = [], emissives = [], flows = [], bridges = [], water, skyMat, sun, hemi;
+    var activeId = null, curTod = 'day', fitR = 18;
+
+    // 依島群半徑算鏡頭距離：水平視角比垂直寬，取較嚴格的那一邊才不會被切到
+    function fitDistance() {
+      var vFov = camera.fov * Math.PI / 180;
+      var hFov = 2 * Math.atan(Math.tan(vFov / 2) * camera.aspect);
+      // 1.3 的餘裕是實測出來的：1.12 時最近的那座島會被下緣切掉，
+      // 因為透視傾角會讓近端比包圍盒再往外延一點。
+      return (fitR / Math.tan(Math.min(vFov, hFov) / 2)) * 1.3;
+    }
+    function frameAll() {
+      var d = fitDistance();
+      camera.position.set(0, d * 0.58, d * 0.74);
+      controls.target.set(0, 0.8, 0);
+    }
+    function frameBird() {
+      var d = fitDistance();
+      camera.position.set(0, d * 1.02, 0.1);
+      controls.target.set(0, 0, 0);
+    }
+
+    function axialToWorld(q, r) {
+      return {
+        x: HEX_SPACING * Math.sqrt(3) * (q + r / 2),
+        z: HEX_SPACING * 1.5 * r
+      };
+    }
+    function hexDist(a, b) {
+      var dq = a.q - b.q, dr = a.r - b.r;
+      return (Math.abs(dq) + Math.abs(dq + dr) + Math.abs(dr)) / 2;
+    }
+
+    function parseNum(v) {
+      if (v === null || v === undefined) return 0;
+      var m = String(v).replace(/[^0-9.\-]/g, '');
+      return parseFloat(m) || 0;
+    }
+
+    /* ---- 地標：低面數程序化生成，每個島群一種，讓人一眼分得出來 ---- */
+    function landmark(kind, color, deck) {
+      var g = new THREE.Group();
+      var body = new THREE.MeshStandardMaterial({ color: color, roughness: 0.62, metalness: 0.15 });
+      var warm = new THREE.MeshStandardMaterial({
+        color: 0xffe6b0, roughness: 0.4, emissive: new THREE.Color(0xffc368), emissiveIntensity: 0
+      });
+      emissives.push(warm);
+
+      if (kind === 'rack') {               // 中游：伺服器機櫃
+        var rack = new THREE.Mesh(new THREE.BoxGeometry(0.74, 1.5, 0.62), body);
+        rack.position.y = 0.75; g.add(rack);
+        for (var i = 0; i < 4; i++) {
+          var slot = new THREE.Mesh(new THREE.BoxGeometry(0.78, 0.1, 0.08), warm);
+          slot.position.set(0, 0.32 + i * 0.3, 0.31); g.add(slot);
+        }
+      } else if (kind === 'cooler') {      // 上游零組件：散熱鰭片
+        var base = new THREE.Mesh(new THREE.BoxGeometry(0.95, 0.22, 0.8), body);
+        base.position.y = 0.11; g.add(base);
+        for (var f = 0; f < 5; f++) {
+          var fin = new THREE.Mesh(new THREE.BoxGeometry(0.08, 0.8, 0.78), body);
+          fin.position.set(-0.36 + f * 0.18, 0.6, 0); g.add(fin);
+        }
+      } else if (kind === 'sensor') {      // 週邊與感測：鏡頭模組
+        var can = new THREE.Mesh(new THREE.CylinderGeometry(0.33, 0.38, 0.6, 14), body);
+        can.position.y = 0.3; g.add(can);
+        var lens = new THREE.Mesh(new THREE.SphereGeometry(0.26, 14, 10), warm);
+        lens.position.y = 0.72; g.add(lens);
+      } else if (kind === 'laptop') {      // 下游品牌：筆電
+        var deckM = new THREE.Mesh(new THREE.BoxGeometry(1.0, 0.08, 0.68), body);
+        deckM.position.y = 0.12; g.add(deckM);
+        var scr = new THREE.Mesh(new THREE.BoxGeometry(1.0, 0.62, 0.06), warm);
+        scr.position.set(0, 0.44, -0.32); scr.rotation.x = -0.22; g.add(scr);
+      } else {                             // 終端工業：廠房
+        var hall = new THREE.Mesh(new THREE.BoxGeometry(1.0, 0.62, 0.78), body);
+        hall.position.y = 0.31; g.add(hall);
+        var stack = new THREE.Mesh(new THREE.CylinderGeometry(0.12, 0.15, 0.85, 10), body);
+        stack.position.set(0.36, 0.86, -0.2); g.add(stack);
+        var win = new THREE.Mesh(new THREE.BoxGeometry(0.82, 0.16, 0.02), warm);
+        win.position.set(0, 0.36, 0.4); g.add(win);
+      }
+      g.traverse(function (o) { if (o.isMesh) { o.castShadow = true; o.receiveShadow = true; } });
+      return g;
+    }
+
+    function buildIsland(stock, stage, q, r) {
+      var grp = new THREE.Group();
+      var w = axialToWorld(q, r);
+      grp.position.set(w.x, 0, w.z);
+
+      // 島體：六角柱（pointy-top 要轉 30 度）
+      var deckCol = new THREE.Color(stage.color).lerp(new THREE.Color(0xffffff), 0.55);
+      var deck = new THREE.Mesh(
+        new THREE.CylinderGeometry(HEX_R, HEX_R, 0.34, 6),
+        new THREE.MeshStandardMaterial({ color: deckCol, roughness: 0.85 }));
+      deck.rotation.y = Math.PI / 6;
+      deck.position.y = 0.17;
+      deck.receiveShadow = true;
+      grp.add(deck);
+
+      // 島底：倒錐，做出「浮島」的感覺
+      var keel = new THREE.Mesh(
+        new THREE.CylinderGeometry(HEX_R * 0.96, HEX_R * 0.18, 1.5, 6),
+        new THREE.MeshStandardMaterial({ color: new THREE.Color(stage.color).multiplyScalar(0.55), roughness: 0.95 }));
+      keel.rotation.y = Math.PI / 6;
+      keel.position.y = -0.75;
+      grp.add(keel);
+
+      var lm = landmark(stage.kind, stage.color, deckCol);
+      lm.position.y = 0.34;
+      grp.add(lm);
+
+      grp.userData = { id: stock.id, stock: stock, stage: stage, q: q, r: r, baseY: 0 };
+      grp.traverse(function (o) { if (o.isMesh) o.userData.islandId = stock.id; });
+
+      // CSS2D 名牌：高度依島的實際包圍盒決定，地標高矮不同也不會疊到
+      var box = new THREE.Box3().setFromObject(grp);
+      var el = document.createElement('div');
+      el.className = 'hx-pin';
+      el.style.borderLeftColor = '#' + new THREE.Color(stage.color).getHexString();
+      el.innerHTML = '<span>' + stock.name + '</span><span class="hx-pin-sub">' + stock.id + '</span>';
+      var pin = new THREE.CSS2DObject(el);
+      pin.position.set(0, box.max.y - grp.position.y + 0.35, 0);
+      grp.add(pin);
+      grp.userData.pin = pin;   // 篩選時要連名牌一起藏，見 applyStageFilter
+
+      return grp;
+    }
+
+    function buildSky() {
+      skyMat = new THREE.ShaderMaterial({
+        side: THREE.BackSide, depthWrite: false,
+        uniforms: {
+          uZenith: { value: new THREE.Color(TOD.day.zen) },
+          uHorizon: { value: new THREE.Color(TOD.day.hor) },
+          uGround: { value: new THREE.Color(TOD.day.gnd) }
+        },
+        vertexShader:
+          'varying vec3 vP; void main(){ vP = position; ' +
+          'gl_Position = projectionMatrix * modelViewMatrix * vec4(position,1.0); }',
+        fragmentShader:
+          'uniform vec3 uZenith; uniform vec3 uHorizon; uniform vec3 uGround; varying vec3 vP;' +
+          'void main(){ float h = normalize(vP).y;' +
+          'vec3 c = h > 0.0 ? mix(uHorizon, uZenith, pow(h, 0.65)) : mix(uHorizon, uGround, pow(-h, 0.5));' +
+          'gl_FragColor = vec4(c, 1.0); }'
+      });
+      var sky = new THREE.Mesh(new THREE.SphereGeometry(140, 24, 16), skyMat);
+      scene.add(sky);
+    }
+
+    function setTimeOfDay(k) {
+      var t = TOD[k]; if (!t) return;
+      curTod = k;
+      skyMat.uniforms.uZenith.value.setHex(t.zen);
+      skyMat.uniforms.uHorizon.value.setHex(t.hor);
+      skyMat.uniforms.uGround.value.setHex(t.gnd);
+      sun.color.setHex(t.sun); sun.intensity = t.si;
+      hemi.intensity = t.amb;
+      water.material.color.setHex(t.water);
+      scene.fog.color.setHex(t.hor);
+      emissives.forEach(function (m) { m.emissiveIntensity = t.emis; });
+      var stageEl = document.getElementById('hx-stage');
+      if (stageEl) {
+        stageEl.style.background = (k === 'night' || k === 'dusk')
+          ? 'linear-gradient(180deg, #16233d 0%, #22304d 100%)'
+          : 'linear-gradient(180deg, #cfe6fb 0%, #eaf4fd 100%)';
+      }
+    }
+
+    function boot(sector) {
+      var host = document.getElementById('hx-stage');
+      if (!host || typeof THREE === 'undefined' || !THREE.OrbitControls || !THREE.CSS2DRenderer) {
+        var ld = document.getElementById('hx-loading');
+        if (ld) ld.textContent = '這個瀏覽器載入 3D 元件失敗，本節略過（不影響其他章節）。';
+        return;
+      }
+      var W = host.clientWidth, H = host.clientHeight;
+      if (!W || !H) return;   // 容器寬高為 0 時不要建，否則畫布永遠是空的
+
+      scene = new THREE.Scene();
+      scene.fog = new THREE.Fog(TOD.day.hor, 34, 96);
+      clock = new THREE.Clock();
+
+      camera = new THREE.PerspectiveCamera(42, W / H, 0.1, 400);
+      camera.position.set(0, 26, 34);
+
+      renderer = new THREE.WebGLRenderer({ antialias: true, alpha: false });
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.6));
+      renderer.setSize(W, H);
+      renderer.shadowMap.enabled = true;
+      renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+      renderer.outputEncoding = THREE.sRGBEncoding;
+      host.appendChild(renderer.domElement);
+
+      labelRenderer = new THREE.CSS2DRenderer();
+      labelRenderer.setSize(W, H);
+      var labelHost = document.getElementById('hx-labels');
+      labelRenderer.domElement.style.position = 'absolute';
+      labelRenderer.domElement.style.top = '0';
+      labelRenderer.domElement.style.pointerEvents = 'none';
+      labelHost.appendChild(labelRenderer.domElement);
+
+      controls = new THREE.OrbitControls(camera, renderer.domElement);
+      controls.enableDamping = true;
+      controls.dampingFactor = 0.08;
+      controls.maxPolarAngle = Math.PI / 2.15;
+      controls.minDistance = 8;
+      controls.maxDistance = 140;
+      controls.target.set(0, 0, 0);
+
+      hemi = new THREE.HemisphereLight(0xffffff, 0x4a6b8a, TOD.day.amb);
+      scene.add(hemi);
+      sun = new THREE.DirectionalLight(0xffffff, TOD.day.si);
+      sun.position.set(-18, 26, 14);
+      sun.castShadow = true;
+      sun.shadow.mapSize.set(1024, 1024);
+      sun.shadow.camera.left = -34; sun.shadow.camera.right = 34;
+      sun.shadow.camera.top = 34; sun.shadow.camera.bottom = -34;
+      scene.add(sun);
+
+      buildSky();
+
+      water = new THREE.Mesh(
+        new THREE.PlaneGeometry(260, 260),
+        new THREE.MeshStandardMaterial({
+          color: TOD.day.water, roughness: 0.28, metalness: 0.32,
+          transparent: true, opacity: 0.93
+        }));
+      water.rotation.x = -Math.PI / 2;
+      water.position.y = -1.9;
+      water.receiveShadow = true;
+      scene.add(water);
+
+      /* ---- 依島群把 16 檔排到六角網格上 ---- */
+      var byId = {};
+      STAGES.forEach(function (stage, col) {
+        var members = sector.filter(function (x) { return x.subGroupName === stage.sub; });
+        var n = members.length;
+        members.forEach(function (stock, i) {
+          var row = i - Math.floor(n / 2);
+          // odd-r 偏移座標 -> 軸向座標，這樣同欄垂直、鄰欄交錯，
+          // 相鄰關係（hexDist === 1）才會自然成立
+          var q = col - (row - (row & 1)) / 2;
+          var isl = buildIsland(stock, stage, q, row);
+          scene.add(isl);
+          islands.push(isl);
+          byId[stock.id] = isl;
+        });
+      });
+
+      // 置中：把整群島移到原點附近
+      var box = new THREE.Box3();
+      islands.forEach(function (i) { box.expandByObject(i); });
+      var c = box.getCenter(new THREE.Vector3());
+      islands.forEach(function (i) { i.position.x -= c.x; i.position.z -= c.z; i.userData.baseY = i.position.y; });
+
+      // 鏡頭依實際島群大小取景，不要寫死距離 ——
+      // 島數或島群數一改，寫死的距離就會變成「一片空白中間一小團島」。
+      var span = new THREE.Box3();
+      islands.forEach(function (i) { span.expandByObject(i); });
+      var size = span.getSize(new THREE.Vector3());
+      fitR = Math.max(size.x, size.z) * 0.5;
+
+      /* ---- 橋：六角網格上相鄰的兩座島 ---- */
+      var bridgeMat = new THREE.MeshStandardMaterial({ color: 0xcbb79a, roughness: 0.9 });
+      for (var a = 0; a < islands.length; a++) {
+        for (var b = a + 1; b < islands.length; b++) {
+          var A = islands[a], B = islands[b];
+          if (hexDist(A.userData, B.userData) !== 1) continue;
+          var pa = A.position, pb = B.position;
+          var len = pa.distanceTo(pb) - HEX_R * 1.72;
+          if (len <= 0.08) continue;
+          var br = new THREE.Mesh(new THREE.BoxGeometry(len, 0.1, 0.46), bridgeMat);
+          br.position.set((pa.x + pb.x) / 2, 0.08, (pa.z + pb.z) / 2);
+          br.rotation.y = -Math.atan2(pb.z - pa.z, pb.x - pa.x);
+          br.receiveShadow = true;
+          scene.add(br);
+          bridges.push({ mesh: br, a: A.userData.id, b: B.userData.id });
+        }
+      }
+
+      /* ---- 流向弧線：資料裡真實存在的供應關係（從 treeChain 的公司代號推出來）---- */
+      var seen = {};
+      sector.forEach(function (st) {
+        var tc = st.treeChain || {};
+        [['upstreamLeaves', 'up'], ['downstreamLeaves', 'down']].forEach(function (pair) {
+          (tc[pair[0]] || []).forEach(function (leaf) {
+            var m = /(\d{4})/.exec(leaf.name || '');
+            if (!m) return;
+            var other = m[1];
+            if (!byId[other] || other === st.id) return;
+            var from = pair[1] === 'up' ? other : st.id;
+            var to = pair[1] === 'up' ? st.id : other;
+            var key = from + '>' + to;
+            if (seen[key]) return;
+            seen[key] = 1;
+
+            var p0 = byId[from].position.clone(); p0.y = 0.5;
+            var p2 = byId[to].position.clone(); p2.y = 0.5;
+            var mid = p0.clone().lerp(p2, 0.5);
+            mid.y = 0.5 + p0.distanceTo(p2) * 0.34;
+            var curve = new THREE.CatmullRomCurve3([p0, mid, p2]);
+            var tube = new THREE.Mesh(
+              new THREE.TubeGeometry(curve, 26, 0.045, 7, false),
+              new THREE.MeshStandardMaterial({
+                color: 0x38bdf8, roughness: 0.4,
+                emissive: new THREE.Color(0x0ea5e9), emissiveIntensity: 0.35,
+                transparent: true, opacity: 0.55
+              }));
+            scene.add(tube);
+
+            // 沿著弧線跑的小球：用動的東西表示「流向」，比箭頭清楚
+            var dot = new THREE.Mesh(
+              new THREE.SphereGeometry(0.14, 10, 8),
+              new THREE.MeshBasicMaterial({ color: 0xfacc15 }));
+            scene.add(dot);
+            flows.push({ curve: curve, dot: dot, tube: tube, from: from, to: to,
+                         t: Math.random(), speed: 0.1 + Math.random() * 0.06 });
+          });
+        });
+      });
+
+      /* ---- 互動 ---- */
+      var ray = new THREE.Raycaster(), ndc = new THREE.Vector2();
+      function pick(ev) {
+        var rect = renderer.domElement.getBoundingClientRect();
+        ndc.x = ((ev.clientX - rect.left) / rect.width) * 2 - 1;
+        ndc.y = -((ev.clientY - rect.top) / rect.height) * 2 + 1;
+        ray.setFromCamera(ndc, camera);
+        var hit = ray.intersectObjects(islands, true)[0];
+        return hit && hit.object.userData.islandId;
+      }
+      var downAt = null;
+      renderer.domElement.addEventListener('pointerdown', function (e) { downAt = [e.clientX, e.clientY]; });
+      renderer.domElement.addEventListener('pointerup', function (e) {
+        if (!downAt) return;
+        var moved = Math.abs(e.clientX - downAt[0]) + Math.abs(e.clientY - downAt[1]);
+        downAt = null;
+        if (moved > 6) return;        // 拖曳旋轉不要觸發點選
+        var id = pick(e);
+        if (id) focusIsland(id); else closeDetail();
+      });
+
+      buildStageButtons(sector);
+      wireToolbar();
+
+      var ld = document.getElementById('hx-loading');
+      if (ld) ld.remove();
+
+      frameAll();
+
+      window.addEventListener('resize', onResize);
+      onResize();
+      booted = true;
+      loop();
+    }
+
+    function onResize() {
+      var host = document.getElementById('hx-stage');
+      if (!host || !renderer) return;
+      var W = host.clientWidth, H = host.clientHeight;
+      if (!W || !H) return;
+      camera.aspect = W / H; camera.updateProjectionMatrix();
+      renderer.setSize(W, H);
+      labelRenderer.setSize(W, H);
+    }
+
+    function focusIsland(id) {
+      activeId = id;
+      var isl = islands.filter(function (i) { return i.userData.id === id; })[0];
+      if (!isl) return;
+      controls.target.lerp(new THREE.Vector3(isl.position.x, 0.6, isl.position.z), 0.9);
+      var s = isl.userData.stock, stage = isl.userData.stage;
+      var box = document.getElementById('hx-detail');
+      var f = s.financials || {};
+      box.hidden = false;
+      box.innerHTML =
+        '<button class="hx-d-close" aria-label="關閉">✕</button>' +
+        '<h4>' + s.name + ' (' + s.id + ')</h4>' +
+        '<div class="hx-d-sub">' + stage.pos + '　·　' + (s.description ? '' : '') + (s.leaderRole || s.subGroupName || '') + '</div>' +
+        '<div class="hx-d-row"><span>收盤價</span><span>' + (s.price != null ? s.price : '—') + '</span></div>' +
+        '<div class="hx-d-row"><span>近四季 EPS</span><span>' + (f.trailingEPS != null ? f.trailingEPS : '—') + '</span></div>' +
+        '<div class="hx-d-row"><span>毛利率</span><span>' + (f.grossMargin || '—') + '</span></div>' +
+        '<div class="hx-d-row"><span>單季營收</span><span>' + (f.q3Revenue || '—') + '</span></div>';
+      box.querySelector('.hx-d-close').onclick = closeDetail;
+
+      flows.forEach(function (fl) {
+        var on = (fl.from === id || fl.to === id);
+        fl.tube.material.opacity = on ? 0.95 : 0.18;
+        fl.tube.material.emissiveIntensity = on ? 0.9 : 0.12;
+        if (fl.tube.visible) fl.dot.visible = on;   // 被篩選藏起來的不要又冒出來
+      });
+      var tip = document.getElementById('hx-tip');
+      if (tip) tip.innerHTML = '目前聚焦：<strong>' + s.name + '</strong>（' + stage.pos +
+        '）。亮起來的弧線是它在資料中實際往來的對象。';
+    }
+
+    function closeDetail() {
+      activeId = null;
+      var box = document.getElementById('hx-detail');
+      if (box) { box.hidden = true; box.innerHTML = ''; }
+      flows.forEach(function (fl) {
+        fl.tube.material.opacity = 0.55;
+        fl.tube.material.emissiveIntensity = 0.35;
+        fl.dot.visible = fl.tube.visible;
+      });
+      var tip = document.getElementById('hx-tip');
+      if (tip) tip.innerHTML = '🖱️ 拖曳旋轉 · 滾輪縮放 · 點島看資料。橋＝兩座島在六角網格上相鄰；弧線＝資料中真實的供應關係。';
+    }
+
+    function buildStageButtons(sector) {
+      var grp = document.querySelector('[data-stage="all"]');
+      if (!grp) return;
+      var holder = grp.parentNode;
+      STAGES.forEach(function (st) {
+        if (!sector.some(function (x) { return x.subGroupName === st.sub; })) return;
+        var b = document.createElement('button');
+        b.className = 'hx-btn';
+        b.setAttribute('data-stage', st.sub);
+        b.textContent = st.pos.split(' · ')[1] || st.pos;
+        b.style.borderLeft = '4px solid #' + new THREE.Color(st.color).getHexString();
+        holder.appendChild(b);
+      });
+    }
+
+    function applyStageFilter(sub) {
+      var shown = {};
+      islands.forEach(function (i) {
+        var on = (sub === 'all' || i.userData.stage.sub === sub);
+        i.visible = on;
+        shown[i.userData.id] = on;
+        // r128 的 CSS2DRenderer 每一幀都會依「CSS2DObject 自己的 visible」改寫
+        // element.style.display，而它不看父層的 visible —— 所以直接改 style 沒用
+        // （改完下一幀就被蓋回去，實測確認過），要改這個物件自己的 visible。
+        if (i.userData.pin) i.userData.pin.visible = on;
+      });
+      bridges.forEach(function (b) { b.mesh.visible = shown[b.a] && shown[b.b]; });
+      flows.forEach(function (f) {
+        var on = shown[f.from] && shown[f.to];
+        f.tube.visible = on;
+        f.dot.visible = on;
+      });
+    }
+
+    function wireToolbar() {
+      document.querySelectorAll('#chain3d-area .hx-btn').forEach(function (b) {
+        b.addEventListener('click', function () {
+          var sibs = b.parentNode.querySelectorAll('.hx-btn');
+          if (b.dataset.tod || b.dataset.stage) {
+            sibs.forEach(function (x) { x.classList.remove('active'); });
+            b.classList.add('active');
+          }
+          if (b.dataset.tod) setTimeOfDay(b.dataset.tod);
+          if (b.dataset.stage) applyStageFilter(b.dataset.stage);
+          if (b.dataset.view === 'bird') frameBird();
+          if (b.dataset.view === 'reset') { frameAll(); closeDetail(); }
+        });
+      });
+    }
+
+    function loop() {
+      raf = requestAnimationFrame(loop);
+      if (!visible || document.hidden) return;    // 看不到就不要燒 GPU
+      var t = clock.getElapsedTime(), dt = clock.getDelta();
+      islands.forEach(function (isl, i) {
+        if (!isl.visible) return;
+        isl.position.y = isl.userData.baseY + Math.sin(t * 0.7 + i * 0.6) * 0.09;
+      });
+      flows.forEach(function (fl) {
+        fl.t = (fl.t + dt * fl.speed) % 1;
+        fl.dot.position.copy(fl.curve.getPointAt(fl.t));
+      });
+      controls.update();
+      renderer.render(scene, camera);
+      labelRenderer.render(scene, camera);
+    }
+
+    /* ---- 延遲初始化：捲到看得見才建，避免容器寬度為 0，也不拖慢首次載入 ---- */
+    function watch() {
+      var host = document.getElementById('hx-stage');
+      if (!host) return;
+      var io = new IntersectionObserver(function (es) {
+        es.forEach(function (e) {
+          visible = e.isIntersecting;
+          if (e.isIntersecting && !booted) {
+            window.__sectorReady.then(function (sector) {
+              if (!booted) { try { boot(sector); } catch (err) {
+                console.error('[hex-island]', err);
+                var ld = document.getElementById('hx-loading');
+                if (ld) ld.textContent = '3D 場景建立失敗，本節略過（不影響其他章節）。';
+              } }
+            });
+          }
+        });
+      }, { rootMargin: '200px' });
+      io.observe(host);
+    }
+
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', watch);
+    } else { watch(); }
+  })();
   </script>
 </body>
 </html>
