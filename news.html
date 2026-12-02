@@ -266,10 +266,13 @@
       font-size: 0.82rem; line-height: 1.85; color: var(--warn-text, #92400e);
     }
     .ew-caveat strong { color: inherit; }
-    .ew-spark { display: inline-flex; gap: 3px; align-items: flex-end; }
-    .ew-spark i {
-      display: inline-block; width: 9px; border-radius: 2px; font-style: normal;
+    .ew-row-hi td { background: #fff8e7; }
+    .ew-tag {
+      display: inline-block; padding: 1px 6px; border-radius: 999px;
+      font-size: 0.7rem; font-weight: 800; white-space: nowrap;
     }
+    .ew-tag.ok { background: #dcfce7; color: #15803d; }
+    .ew-tag.warn { background: #fef3c7; color: #92400e; }
     .ew-up { color: var(--stock-red, #dc2626); font-weight: 800; }
     /* 跌用 #15803d 而不是全站的 --stock-green(#16a34a)：後者在白底 13.8px
        量到對比只有 3.3，低於小字需要的 4.5（專案驗收清單第 11 條）。
@@ -561,11 +564,12 @@
     <section class="panel" id="ewPanel">
       <div class="panel-head">
         <div>
-          <h2 class="panel-title">📅 年報週行情比較 · 公布年報的那一週，真的會有明顯漲跌嗎？</h2>
+          <h2 class="panel-title">📅 年報行情比較 · 公布前後各兩週，五段分開看</h2>
           <p class="panel-desc">
-            台股年報依規定必須在次年 <strong>3/31</strong> 前公告申報，絕大多數公司會壓在期限前幾天公布。
-            這裡把 <strong>3/31 之前的那 5 個交易日</strong>當作「年報週」，
-            比較 16 檔在這一週的表現與平常有什麼不同，並依五大子族群分組對照。
+            台股年報依規定必須在次年 <strong>3/31</strong> 前公告申報。
+            這裡以「3/31 之前最近的交易日」為基準，往前往後各切兩段、每段 5 個交易日，
+            看 16 檔在<strong>前兩週 → 前一週 → 年報週 → 後一週 → 後兩週</strong>分別發生什麼，
+            並依五大子族群分組對照。
           </p>
         </div>
         <span class="data-stamp" id="ewStamp"></span>
@@ -573,40 +577,43 @@
 
       <div id="ewVerdict" class="ew-verdict"></div>
 
-      <h3 class="ew-h3">① 逐年看：四年裡發生了什麼</h3>
+      <h3 class="ew-h3">① 五段總覽</h3>
+      <p class="ew-note">
+        「波動倍數」＝該段的單日波動 ÷ 該檔平常的單日波動，<strong>1.0 代表和平常一樣</strong>。
+        最右欄是穩健性檢查：<strong>把四年中的任一年拿掉重算</strong>，平均報酬會落在哪個範圍 ——
+        只有四個觀測年，一次大事件就能決定平均值，所以這一欄比平均數本身更值得看。
+      </p>
+      <div class="flow-table-wrap">
+        <table class="flow-table" id="ewPhaseTable">
+          <thead><tr>
+            <th>階段</th><th>平均報酬</th><th>中位數</th><th>上漲率</th>
+            <th>波動倍數</th><th>拿掉任一年後的平均範圍</th>
+          </tr></thead>
+          <tbody id="ewPhaseBody"></tbody>
+        </table>
+      </div>
+
+      <h3 class="ew-h3">② 逐年 × 階段</h3>
       <p class="ew-note" id="ewYearNote"></p>
       <div class="flow-table-wrap">
         <table class="flow-table" id="ewYearTable">
-          <thead><tr>
-            <th>年報週</th><th>區間</th><th>平均報酬</th><th>中位數</th>
-            <th>上漲檔數</th><th>平均單日波動</th><th>相對同業</th>
-          </tr></thead>
+          <thead><tr id="ewYearHead"><th>年份</th></tr></thead>
           <tbody id="ewYearBody"></tbody>
         </table>
       </div>
 
-      <h3 class="ew-h3">② 依子族群看</h3>
-      <p class="ew-note">
-        「波動倍數」＝年報週的單日波動 ÷ 該檔平常的單日波動。
-        <strong>1.0 代表和平常一樣</strong>，大於 1 才是「年報週特別會動」。
-        「相對同業」扣掉了同一週 16 檔的等權平均，用來分辨是這個族群自己的事，還是整個類股一起漲跌。
-      </p>
+      <h3 class="ew-h3">③ 子族群 × 階段（平均報酬）</h3>
       <div class="flow-table-wrap">
         <table class="flow-table" id="ewGroupTable">
-          <thead><tr>
-            <th>子族群</th><th>檔數</th><th>波動倍數</th><th>平均報酬</th><th>相對同業</th><th>上漲率</th>
-          </tr></thead>
+          <thead><tr id="ewGroupHead"><th>子族群</th><th>檔數</th></tr></thead>
           <tbody id="ewGroupBody"></tbody>
         </table>
       </div>
 
-      <h3 class="ew-h3">③ 16 檔個股明細</h3>
+      <h3 class="ew-h3">④ 16 檔個股 × 階段（平均報酬）</h3>
       <div class="flow-table-wrap">
         <table class="flow-table" id="ewStockTable">
-          <thead><tr>
-            <th>個股</th><th>子族群</th><th>波動倍數</th><th>平均報酬</th>
-            <th>相對同業</th><th>上漲率</th><th>逐年（舊→新）</th>
-          </tr></thead>
+          <thead><tr id="ewStockHead"><th>個股</th><th>子族群</th></tr></thead>
           <tbody id="ewStockBody"></tbody>
         </table>
       </div>
@@ -702,13 +709,15 @@
     }
 
 
-    // ---------------- 區塊 4：年報週行情比較 ----------------
-    // 所有數字都從 data/earnings_week.json 讀，頁面不自己算、也不寫死任何結論：
-    // 重跑 scripts/build_earnings_week.py 之後，下面的判讀句子會跟著改變。
+    // ---------------- 區塊 4：年報行情比較（公布前後各兩週） ----------------
+    // 所有數字與判讀句子都從 data/earnings_week.json 即時組出來，頁面不寫死任何結論：
+    // 重跑 scripts/build_earnings_week.py 之後，下面的說法會跟著改變。
     let earningsWeek = null;
 
-    function ewSign(v, suffix) {
-      const t = (v > 0 ? '+' : '') + v.toFixed(2) + (suffix || '%');
+    function ewSign(v, dp) {
+      if (v === null || v === undefined) return '<span class="ew-flat">—</span>';
+      const d = (dp === undefined) ? 2 : dp;
+      const t = (v > 0 ? '+' : '') + v.toFixed(d) + '%';
       const cls = v > 0.05 ? 'ew-up' : (v < -0.05 ? 'ew-dn' : 'ew-flat');
       return '<span class="' + cls + '">' + t + '</span>';
     }
@@ -717,116 +726,156 @@
       const d = earningsWeek;
       const panel = document.getElementById('ewPanel');
       if (!panel) return;
-      if (!d || !d.stocks || !d.stocks.length) {
-        panel.querySelector('#ewVerdict').innerHTML =
+      if (!d || !d.byPhase || !d.byPhase.length) {
+        document.getElementById('ewVerdict').innerHTML =
           '<strong>這一節的資料檔尚未產生。</strong>它由 <code>scripts/build_earnings_week.py</code> 手動執行後寫出，' +
           '不在每日排程裡（年報一年只有一次）。';
-        ['ewYearTable', 'ewGroupTable', 'ewStockTable'].forEach(function (id) {
+        ['ewPhaseTable', 'ewYearTable', 'ewGroupTable', 'ewStockTable'].forEach(function (id) {
           const t = document.getElementById(id); if (t) t.style.display = 'none';
         });
         return;
       }
 
-      const o = d.overall, ys = d.years || [];
-      const upYears = ys.filter(function (y) { return y.avgRet > 0; }).length;
-      const dnYears = ys.length - upYears;
+      const phases = d.phases || [];
+      const w0 = d.byPhase.filter(function (p) { return p.key === 'W0'; })[0];
+      const stable = d.byPhase.filter(function (p) { return p.signStable; });
+      const flips = d.byPhase.filter(function (p) { return !p.signStable; });
+      const worst = d.byPhase.slice().sort(function (a, b) { return a.upRate - b.upRate; })[0];
 
-      // 判讀句子完全由數字決定
-      let volLine;
-      if (o.medAmpl >= 1.05) {
-        volLine = '年報週的波動<strong>確實比平常大</strong>（中位數 ' + o.medAmpl + ' 倍，' +
-                  o.overHalf + '/' + d.stocks.length + ' 檔大於 1.0）。';
-      } else if (o.medAmpl <= 0.95) {
-        volLine = '年報週的波動<strong>反而比平常小</strong>（中位數 ' + o.medAmpl + ' 倍，' +
-                  '只有 ' + o.overHalf + '/' + d.stocks.length + ' 檔大於 1.0）—— ' +
-                  '這和「財報週特別刺激」的直覺相反。';
+      // ---- 判讀 ----
+      // 「方向穩定」不等於「只有年報週站得住」—— 前一週通常也是穩定的（穩定偏多）。
+      // 第一版這裡寫成「唯一禁得起檢查的一段」，是把 stable 算錯成只有一個，實際有兩段。
+      const stableUp = stable.filter(function (p) { return p.avgRet > 0; });
+      const stableDn = stable.filter(function (p) { return p.avgRet < 0; });
+      let lines = [];
+      if (stable.length) {
+        lines.push('<strong>結論：' + phases.length + ' 段裡有 ' + stable.length +
+          ' 段的方向禁得起檢查（' +
+          stable.map(function (p) { return '「' + p.label + '」' + (p.avgRet > 0 ? '偏多' : '偏空'); }).join('、') +
+          '），其餘 ' + flips.length + ' 段少算一年就會變號。</strong>');
       } else {
-        volLine = '年報週的波動<strong>和平常差不多</strong>（中位數 ' + o.medAmpl + ' 倍）。';
+        lines.push('<strong>結論：' + phases.length + ' 段的方向全都不穩定 —— ' +
+          '每一段少算一年都會變號，看不出可靠的規律。</strong>');
       }
-
-      let dirLine;
-      if (upYears && dnYears) {
-        dirLine = '方向上<strong>沒有穩定的規律</strong>：' + ys.length + ' 年裡 ' + upYears +
-                  ' 年平均收漲、' + dnYears + ' 年收跌。';
-      } else if (dnYears === ys.length) {
-        dirLine = '方向上<strong>' + ys.length + ' 年全部收跌</strong>。';
-      } else {
-        dirLine = '方向上<strong>' + ys.length + ' 年全部收漲</strong>。';
+      if (stableDn.length && worst) {
+        lines.push('其中<strong>只有「' + stableDn.map(function (p) { return p.label; }).join('、') +
+          '」是穩定偏空的</strong>，而且「' + worst.label + '」的上漲率 ' + worst.upRate.toFixed(1) +
+          '% 是五段最低。');
       }
-
-      const relLine = Math.abs(o.avgRel) < 1.0
-        ? '而且相對同業只有 ' + ewSign(o.avgRel) + ' —— 漲跌幾乎都是<strong>整個類股一起動</strong>，' +
-          '不是哪一檔因為自己的年報被單獨拉開。'
-        : '相對同業平均 ' + ewSign(o.avgRel) + '，族群之間確實有差異。';
-
-      document.getElementById('ewVerdict').innerHTML =
-        '<strong>結論：看不出「年報週必漲或必跌」這回事。</strong><br>' +
-        volLine + '<br>' + dirLine + relLine + '<br>' +
-        '<span style="color:var(--text-muted);">樣本：' + o.stocks + ' 檔 × ' + ys.length +
-        ' 次年報週 = ' + o.events + ' 個事件，資料範圍 ' + d.dataRange.start + ' ~ ' + d.dataRange.end +
-        '（' + d.dataRange.tradingDays + ' 個交易日）。</span>';
+      if (w0) {
+        lines.push('年報週平均 ' + ewSign(w0.avgRet) + '、中位數 ' + ewSign(w0.medRet) +
+          '；就算把四年中的任一年拿掉重算，平均仍落在 ' + ewSign(w0.looMin) + ' ~ ' + ewSign(w0.looMax) +
+          '，<strong>方向不會翻轉</strong>。');
+      }
+      if (flips.length) {
+        lines.push('相對的，' + flips.map(function (p) { return '「' + p.label + '」'; }).join('、') +
+          ' 的平均報酬<strong>只要少算一年就會變號</strong> —— ' +
+          '這幾段的數字主要是被單一年份的大行情決定的，不該當成年報造成的。');
+      }
+      const amps = d.byPhase.filter(function (p) { return p.ampl != null && p.ampl > 1.0; });
+      lines.push(amps.length
+        ? '波動方面，只有 ' + amps.map(function (p) { return '「' + p.label + '」（' + p.ampl + ' 倍）'; }).join('、') +
+          ' 高於平常水準，其餘各段都比平常小。'
+        : '波動方面，<strong>五段全部都比平常小</strong>（倍數都不到 1.0）—— ' +
+          '這和「財報期間特別刺激」的直覺相反。');
+      lines.push('<span style="color:var(--text-muted);">樣本：' + d.stocks.length + ' 檔 × ' +
+        (d.years || []).length + ' 年 × ' + phases.length + ' 段，資料範圍 ' +
+        d.dataRange.start + ' ~ ' + d.dataRange.end + '。</span>');
+      document.getElementById('ewVerdict').innerHTML = lines.join('<br>');
 
       document.getElementById('ewStamp').textContent =
         '分析產生於 ' + (d.updated_at || '').slice(0, 10) + '（手動更新）';
 
-      // ---- 逐年 ----
-      const worstYear = ys.slice().sort(function (a, b) { return a.avgRet - b.avgRet; })[0];
-      document.getElementById('ewYearNote').innerHTML =
-        '平均值很容易被單一年份帶走，所以先看逐年。' +
-        (worstYear ? '這份資料裡最弱的是 <strong>' + worstYear.year + ' 年</strong>（平均 ' +
-          ewSign(worstYear.avgRet) + '，' + worstYear.up + '/' + worstYear.n + ' 檔收漲）。' : '');
+      // ---- ① 五段總覽 ----
+      document.getElementById('ewPhaseBody').innerHTML = d.byPhase.map(function (p) {
+        const isW0 = p.key === 'W0';
+        const rng = (p.looMin != null)
+          ? ewSign(p.looMin) + ' ~ ' + ewSign(p.looMax) +
+            (p.signStable ? ' <span class="ew-tag ok">方向穩定</span>'
+                          : ' <span class="ew-tag warn">少算一年就變號</span>')
+          : '—';
+        return '<tr' + (isW0 ? ' class="ew-row-hi"' : '') + '>' +
+          '<td><strong>' + p.label + '</strong> ' +
+          '<span style="color:var(--text-muted); font-family:var(--font-mono); font-size:0.76rem;">' +
+          p.key + '</span></td>' +
+          '<td>' + ewSign(p.avgRet) + '</td>' +
+          '<td>' + ewSign(p.medRet) + '</td>' +
+          '<td>' + p.upRate.toFixed(1) + '%</td>' +
+          '<td>' + (p.ampl != null ? p.ampl.toFixed(2) + ' 倍' : '—') + '</td>' +
+          '<td style="font-size:0.8rem;">' + rng + '</td></tr>';
+      }).join('');
 
-      document.getElementById('ewYearBody').innerHTML = ys.map(function (y) {
+      // ---- ② 逐年 × 階段 ----
+      const headHtml = phases.map(function (p) { return '<th>' + p.label + '</th>'; }).join('');
+      document.getElementById('ewYearHead').innerHTML = '<th>年份</th><th>年報週區間</th>' + headHtml;
+      document.getElementById('ewYearBody').innerHTML = (d.byYear || []).map(function (y) {
+        const cells = phases.map(function (p) {
+          const c = y.cells[p.key];
+          return '<td>' + (c ? ewSign(c.avgRet) + ' <span style="color:var(--text-muted); font-size:0.74rem;">' +
+            c.up + '/' + c.n + '</span>' : '—') + '</td>';
+        }).join('');
         return '<tr><td><strong>' + y.year + ' 年</strong></td>' +
-          '<td style="font-family:var(--font-mono); font-size:0.8rem;">' + y.start + ' ~ ' + y.end + '</td>' +
-          '<td>' + ewSign(y.avgRet) + '</td>' +
-          '<td>' + ewSign(y.medRet) + '</td>' +
-          '<td>' + y.up + ' / ' + y.n + '</td>' +
-          '<td>' + y.avgSd.toFixed(2) + '%</td>' +
-          '<td>' + ewSign(y.avgRel) + '</td></tr>';
+          '<td style="font-family:var(--font-mono); font-size:0.76rem;">' + y.w0[0] + ' ~ ' + y.w0[1] + '</td>' +
+          cells + '</tr>';
       }).join('');
 
-      // ---- 子族群 ----
-      document.getElementById('ewGroupBody').innerHTML = (d.groups || []).map(function (g) {
-        return '<tr><td><strong>' + g.sub + '</strong></td>' +
-          '<td>' + g.n + '</td>' +
-          '<td>' + (g.ampl != null ? g.ampl.toFixed(2) + ' 倍' : '—') + '</td>' +
-          '<td>' + ewSign(g.avgRet) + '</td>' +
-          '<td>' + ewSign(g.avgRel) + '</td>' +
-          '<td>' + g.upRate.toFixed(0) + '%</td></tr>';
+      // 自動指出哪一年哪一段最極端，提醒讀的人平均值是被誰帶走的
+      let ext = null;
+      (d.byYear || []).forEach(function (y) {
+        phases.forEach(function (p) {
+          const c = y.cells[p.key];
+          if (c && (!ext || Math.abs(c.avgRet) > Math.abs(ext.v))) {
+            ext = { v: c.avgRet, year: y.year, label: p.label };
+          }
+        });
+      });
+      document.getElementById('ewYearNote').innerHTML =
+        '格子裡的小字是「該段收漲檔數 / 總檔數」。' +
+        (ext ? '這張表最極端的一格是 <strong>' + ext.year + ' 年的' + ext.label + '</strong>（' +
+          ewSign(ext.v) + '）—— 上面那張表的穩健性欄位，量的就是這種格子的影響力。' : '');
+
+      // ---- ③ 子族群 × 階段 ----
+      document.getElementById('ewGroupHead').innerHTML = '<th>子族群</th><th>檔數</th>' + headHtml;
+      document.getElementById('ewGroupBody').innerHTML = (d.byGroup || []).map(function (g) {
+        const cells = phases.map(function (p) {
+          const c = g.cells[p.key];
+          return '<td>' + (c ? ewSign(c.avgRet) : '—') + '</td>';
+        }).join('');
+        return '<tr><td><strong>' + g.sub + '</strong></td><td>' + g.n + '</td>' + cells + '</tr>';
       }).join('');
 
-      // ---- 個股 ----
-      document.getElementById('ewStockBody').innerHTML = (d.stocks || []).map(function (st) {
-        const spark = st.events.map(function (e) {
-          const cls = e.ret > 0 ? 'ew-up' : (e.ret < 0 ? 'ew-dn' : 'ew-flat');
-          return '<span class="' + cls + '" title="' + e.year + ' 年 ' + e.start + '~' + e.end + '">' +
-                 (e.ret > 0 ? '▲' : (e.ret < 0 ? '▼' : '—')) + '</span>';
-        }).join(' ');
+      // ---- ④ 個股 × 階段 ----
+      document.getElementById('ewStockHead').innerHTML = '<th>個股</th><th>子族群</th>' + headHtml;
+      const sorted = (d.stocks || []).slice().sort(function (a, b) {
+        const av = (a.phases.W0 || {}).avgRet, bv = (b.phases.W0 || {}).avgRet;
+        return (av == null ? 1 : av) - (bv == null ? 1 : bv);
+      });
+      document.getElementById('ewStockBody').innerHTML = sorted.map(function (st) {
+        const cells = phases.map(function (p) {
+          const c = st.phases[p.key];
+          return '<td>' + (c ? ewSign(c.avgRet) : '—') + '</td>';
+        }).join('');
         return '<tr><td><strong>' + st.name + '</strong> ' +
-          '<span style="color:var(--text-muted); font-family:var(--font-mono); font-size:0.78rem;">' +
+          '<span style="color:var(--text-muted); font-family:var(--font-mono); font-size:0.76rem;">' +
           st.id + '</span>' + (st.isLeader ? ' 👑' : '') + '</td>' +
-          '<td style="font-size:0.8rem;">' + st.sub + '</td>' +
-          '<td>' + (st.ampl != null ? st.ampl.toFixed(2) + ' 倍' : '—') + '</td>' +
-          '<td>' + ewSign(st.avgRet) + '</td>' +
-          '<td>' + ewSign(st.avgRel) + '</td>' +
-          '<td>' + st.upRate.toFixed(0) + '%</td>' +
-          '<td>' + spark + '</td></tr>';
+          '<td style="font-size:0.78rem;">' + st.sub + '</td>' + cells + '</tr>';
       }).join('');
 
       // ---- 限制 ----
-      const m = d.method || {};
+      const m2 = d.method || {};
       document.getElementById('ewCaveat').innerHTML =
-        '⚠️ <strong>這張表的三個限制，看數字之前要先知道：</strong><br>' +
-        '1. <strong>錨點是法定申報期限，不是實際公布日。</strong>' + (m.caveat || '') + '<br>' +
-        '2. <strong>樣本只有 ' + (d.years || []).length + ' 次年報週。</strong>' +
-        '四個觀測值算不出統計上的顯著性，這裡呈現的是描述性事實，不是檢定結果。<br>' +
-        '3. <strong>「波動倍數」的分母是該檔全期扣掉年報週後的所有交易日</strong>' +
-        '（平均單日波動 ' + (d.overall.avgBaseSd != null ? d.overall.avgBaseSd + '%' : '—') + '），' +
-        '其中包含 AI 行情與急跌等高波動時期，所以分母偏大、倍數容易小於 1。<br>' +
+        '⚠️ <strong>這幾張表的四個限制，看數字之前要先知道：</strong><br>' +
+        '1. <strong>錨點是法定申報期限，不是實際公布日。</strong>' + (m2.caveat || '') +
+        '多數公司會壓在期限前幾天公布，故視窗涵蓋得到，但無法指認某一天。<br>' +
+        '2. <strong>「前兩週」與「前一週」不是乾淨的對照組。</strong>' + (m2.caveat2 || '') + '<br>' +
+        '3. <strong>樣本只有 ' + (d.years || []).length + ' 個年度。</strong>' +
+        '四個觀測值算不出統計上的顯著性，這裡呈現的是描述性事實，不是檢定結果 —— ' +
+        '這也正是表格最右欄要做「拿掉任一年」檢查的原因。<br>' +
+        '4. <strong>波動倍數的分母偏大。</strong>分母是該檔全期扣掉這五段之後的所有交易日' +
+        '（平均單日波動 ' + (d.avgBaseSd != null ? d.avgBaseSd + '%' : '—') + '），' +
+        '其中含 AI 行情與急跌等高波動時期，所以倍數容易小於 1。<br>' +
         '資料來源：' + (d.source || '') + '。本節由 <code>scripts/build_earnings_week.py</code> 手動產生，不在每日排程。';
     }
-
     // ---------------- 區塊 1：盤面速覽 ----------------
     function renderQuotes() {
       const grid = document.getElementById('quoteGrid');

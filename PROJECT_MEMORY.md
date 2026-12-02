@@ -210,7 +210,7 @@ powershell -ExecutionPolicy Bypass -File scripts\daily_update.ps1
 | `leaders_history.json` | `build_leader_history.py` | ❌ | 6 檔龍頭 300 日線（增量累積） |
 | `company_profiles.json` | **人工維護** | — | 16 檔的投資催化劑與風險（`thesis`）＋ 6 檔龍頭的沿革與龍頭論據（`leaderCase`），**排程不會覆寫** |
 | `backtest.json` | `backtest_signals.py` | ❌ | 回測統計，**手動執行、不在排程** |
-| `earnings_week.json` | `build_earnings_week.py` | ❌ | 年報週行情比較，**手動執行、不在排程**；讀 `history_long.json` |
+| `earnings_week.json` | `build_earnings_week.py` | ❌ | 年報行情比較（公布前後五段），**手動執行、不在排程**；讀 `history_long.json` |
 | `history_long.json` | `fetch_long_history.py` | ✅ | 回測用長期資料，**已 gitignore** |
 | `backtest_trades.json` | `backtest_signals.py` | ❌ | 完整交易明細，**已 gitignore** |
 
