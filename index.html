@@ -613,8 +613,8 @@
     .modal-tree-link.highlighted {
       stroke: #0284c7;
       stroke-width: 3.8px;
-      stroke-dasharray: 6, 4;
-      animation: flowStroke 1s linear infinite;
+      /* 虛線流動交給 .modal-tree-link-flow 那一層獨佔：
+         兩層同時跑虛線會疊成藍橘相間的雜訊（實際畫面上看過）。 */
     }
     .modal-tree-link.faded {
       opacity: 0.15;
@@ -641,14 +641,55 @@
       stroke-width: 1.8px;
       transition: stroke-width 0.15s, stroke 0.15s, filter 0.15s;
     }
-    .modal-node-group:hover .modal-node-box {
-      stroke-width: 3px;
-      filter: drop-shadow(0 2px 8px rgba(2, 132, 199, 0.45));
-    }
+    .modal-node-group:hover .modal-node-box { stroke-width: 3px; }
     .modal-node-group.active .modal-node-box {
       stroke-width: 3.5px;
       stroke: #f59e0b !important;
-      filter: drop-shadow(0 0 12px rgba(245, 158, 11, 0.6));
+    }
+
+    /* ---------------- 產業鏈圖的等角立體化 ----------------
+       一張卡 = 往右下偏移的同形狀背板（露出來的 L 形就是厚度）
+              + 正面白底卡 + 一層由上而下的受光漸層。
+       懸停時只位移內層 .mnode-card：外層 <g> 的 transform 屬性是節點座標，
+       用 CSS transform 去動外層會直接蓋掉座標，整張圖會跑位。 */
+    .mnode-card {
+      transition: transform 0.16s ease, filter 0.16s ease;
+      filter: drop-shadow(1.5px 2.5px 2.5px rgba(15, 44, 77, 0.22));
+    }
+    .modal-node-group:hover .mnode-card {
+      filter: drop-shadow(3px 5px 5px rgba(15, 44, 77, 0.3));
+    }
+    .modal-node-group:hover .mnode-card { transform: translate(-2.5px, -2.5px); }
+    .modal-node-group.active .mnode-card { transform: translate(-3.5px, -3.5px); }
+    .mnode-side { transition: opacity 0.16s ease; }
+    .modal-node-group:hover .mnode-side { opacity: 0.95; }
+    .mnode-face-light { pointer-events: none; }
+
+    /* 連線：底下墊一條深色粗線做厚度，上面再疊一層流動虛線顯示流向 */
+    .modal-tree-link-base {
+      fill: none;
+      stroke: rgba(15, 44, 77, 0.16);
+      stroke-width: 5px;
+      stroke-linecap: round;
+      transition: opacity 0.25s;
+    }
+    .modal-tree-link-flow {
+      fill: none;
+      stroke: #93c5fd;
+      stroke-width: 2.2px;
+      stroke-linecap: round;
+      stroke-dasharray: 9 15;
+      opacity: 0.85;
+      animation: mlinkFlow 2.6s linear infinite;
+      pointer-events: none;
+    }
+    .modal-tree-link-flow.highlighted { stroke: #f59e0b; opacity: 1; }
+    .modal-tree-link-flow.faded { opacity: 0.12; animation: none; }
+    .modal-tree-link-base.faded { opacity: 0.18; }
+    @keyframes mlinkFlow { to { stroke-dashoffset: -24; } }
+    @media (prefers-reduced-motion: reduce) {
+      .modal-tree-link-flow { animation: none; }
+      .mnode-card { transition: none; }
     }
 
     /* 彈窗內容網格 */
@@ -1848,7 +1889,7 @@
             <button class="tool-btn-sm" onclick="zoomModalTree(0.85)">🔎 縮小 (-)</button>
             <button class="tool-btn-sm" onclick="resetModalTreeZoom()">⚡ 復原置中</button>
           </div>
-          <svg id="modal-tree-svg" width="100%" height="100%" viewBox="0 0 1320 440"></svg>
+          <svg id="modal-tree-svg" width="100%" height="100%" viewBox="-6 -6 1344 462"></svg>
         </div>
 
         <div id="tree-alert-bar" class="tree-alert-bar">
@@ -2732,6 +2773,16 @@
       const svg = document.getElementById('modal-tree-svg');
       svg.innerHTML = '';
 
+      // 受光漸層定義一次就好
+      const defs = document.createElementNS('http://www.w3.org/2000/svg', 'defs');
+      defs.innerHTML =
+        '<linearGradient id="mnodeFaceLight" x1="0" y1="0" x2="0.25" y2="1">' +
+        '<stop offset="0%" stop-color="#ffffff" stop-opacity="0.85"/>' +
+        '<stop offset="55%" stop-color="#ffffff" stop-opacity="0.05"/>' +
+        '<stop offset="100%" stop-color="#0f2c4d" stop-opacity="0.10"/>' +
+        '</linearGradient>';
+      svg.appendChild(defs);
+
       const g = document.createElementNS('http://www.w3.org/2000/svg', 'g');
       g.setAttribute('id', 'modal-tree-group');
       g.setAttribute('transform', 'translate(0, 0) scale(1)');
@@ -2885,11 +2936,27 @@
         const dx = Math.abs(x2 - x1) * 0.5;
 
         const pathData = `M ${x1} ${y1} C ${x1 + dx} ${y1}, ${x2 - dx} ${y2}, ${x2} ${y2}`;
+
+        // 底層：同一條線往下偏移 2.5px 的深色粗線 = 連線的厚度
+        const base = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+        base.setAttribute('d', pathData);
+        base.setAttribute('class', 'modal-tree-link-base');
+        base.setAttribute('id', `mlinkbase-${l.source}-${l.target}`);
+        base.setAttribute('transform', 'translate(0, 2.5)');
+        g.appendChild(base);
+
         const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
         path.setAttribute('d', pathData);
         path.setAttribute('class', 'modal-tree-link');
         path.setAttribute('id', `mlink-${l.source}-${l.target}`);
         g.appendChild(path);
+
+        // 流動虛線：顯示料流方向（上游 -> 核心 -> 下游）
+        const flow = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+        flow.setAttribute('d', pathData);
+        flow.setAttribute('class', 'modal-tree-link-flow');
+        flow.setAttribute('id', `mlinkflow-${l.source}-${l.target}`);
+        g.appendChild(flow);
       });
 
       // 繪製所有節點卡片 (Node Groups)
@@ -2902,18 +2969,42 @@
 
         const isCore = node.type === 'core';
 
-        // 背景卡片矩形
+        // 內層卡片：懸停只動這一層，外層保留節點座標
+        const card = document.createElementNS('http://www.w3.org/2000/svg', 'g');
+        card.setAttribute('class', 'mnode-card');
+        group.appendChild(card);
+
+        // 厚度：往右下偏移 D 的同形狀背板，露出來的 L 形就是側面
+        const D = isCore ? 8 : 6;
+        const side = document.createElementNS('http://www.w3.org/2000/svg', 'rect');
+        side.setAttribute('x', D);
+        side.setAttribute('y', D);
+        side.setAttribute('width', node.w);
+        side.setAttribute('height', node.h);
+        side.setAttribute('rx', 7);
+        side.setAttribute('class', 'mnode-side');
+        side.setAttribute('fill', isCore ? '#1e60d5' : node.color);
+        side.setAttribute('opacity', isCore ? '0.62' : '0.72');
+        card.appendChild(side);
+
+        // 正面卡
         const rect = document.createElementNS('http://www.w3.org/2000/svg', 'rect');
         rect.setAttribute('width', node.w);
         rect.setAttribute('height', node.h);
         rect.setAttribute('class', 'modal-node-box');
         rect.setAttribute('fill', isCore ? '#eff6ff' : '#ffffff');
         rect.setAttribute('stroke', isCore ? '#1e60d5' : node.color);
-        if (isCore) {
-          rect.setAttribute('stroke-width', '2.5px');
-          rect.setAttribute('filter', 'drop-shadow(0 4px 14px rgba(30, 96, 213, 0.25))');
-        }
-        group.appendChild(rect);
+        if (isCore) rect.setAttribute('stroke-width', '2.5px');
+        card.appendChild(rect);
+
+        // 受光漸層：讓平面看起來是一個被照亮的面
+        const lit = document.createElementNS('http://www.w3.org/2000/svg', 'rect');
+        lit.setAttribute('width', node.w);
+        lit.setAttribute('height', node.h);
+        lit.setAttribute('rx', 7);
+        lit.setAttribute('class', 'mnode-face-light');
+        lit.setAttribute('fill', 'url(#mnodeFaceLight)');
+        card.appendChild(lit);
 
         // 主標題
         const textTitle = document.createElementNS('http://www.w3.org/2000/svg', 'text');
@@ -2926,7 +3017,7 @@
         textTitle.setAttribute('font-weight', '800');
         textTitle.setAttribute('fill', isCore ? '#1e40af' : '#0f2c4d');
         textTitle.textContent = titleStr;
-        group.appendChild(textTitle);
+        card.appendChild(textTitle);
 
         // 次標題 / 代號 / 角色
         if (node.h > 36) {
@@ -2941,7 +3032,7 @@
           textSub.setAttribute('fill', isCore ? '#dc2626' : node.color);
           textSub.setAttribute('font-family', 'var(--font-mono)');
           textSub.textContent = subStr;
-          group.appendChild(textSub);
+          card.appendChild(textSub);
         }
 
         g.appendChild(group);
@@ -3004,6 +3095,14 @@
           el.classList.remove('highlighted');
           el.classList.add('faded');
         }
+      });
+
+      // 厚度層與流動層跟著同一組判斷，否則三層會各自為政
+      document.querySelectorAll('.modal-tree-link-flow, .modal-tree-link-base').forEach(el => {
+        const key = 'mlink-' + el.id.replace(/^mlink(flow|base)-/, '');
+        const on = connectedLinks.has(key);
+        el.classList.toggle('highlighted', on && el.classList.contains('modal-tree-link-flow'));
+        el.classList.toggle('faded', !on);
       });
 
       const roleType = clicked.type.includes('up') ? '⬆️ 上游環節' : '⬇️ 下游市場';

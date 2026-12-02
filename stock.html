@@ -265,6 +265,49 @@
     .tlink.faded { opacity: 0.12; }
     .tlink.hot { stroke: #f59e0b !important; stroke-width: 3 !important; opacity: 1 !important; }
 
+    /* ---------------- 產業鏈圖的等角立體化 ----------------
+       與 index.html 的個股彈窗用同一套視覺：
+       卡 = 往右下偏移的同形狀背板（露出的 L 形就是厚度）+ 正面卡 + 受光漸層，
+       連線 = 深色厚度層 + 原線 + 流動虛線（顯示料流方向）。 */
+    /* 這一頁的節點座標是直接寫在 rect 的 x/y 上、<g> 沒有 transform 屬性，
+       所以可以安全地用 CSS transform 做懸停浮起（index.html 那頁不行）。 */
+    .tnode {
+      transition: opacity 0.18s, transform 0.16s ease, filter 0.16s ease;
+      filter: drop-shadow(1.5px 2.5px 2.5px rgba(15, 44, 77, 0.22));
+    }
+    .tnode:hover {
+      transform: translate(-2.5px, -2.5px);
+      filter: drop-shadow(3px 5px 5px rgba(15, 44, 77, 0.3));
+    }
+    .tnode-side { transition: opacity 0.16s ease; }
+    .tnode:hover .tnode-side { opacity: 0.95; }
+    .tnode-light { pointer-events: none; }
+    .tlink-base {
+      fill: none;
+      stroke: rgba(15, 44, 77, 0.16);
+      stroke-width: 4.6px;
+      stroke-linecap: round;
+      transition: opacity 0.18s;
+    }
+    .tlink-base.faded { opacity: 0.12; }
+    .tlink-flow {
+      fill: none;
+      stroke: #93c5fd;
+      stroke-width: 1.9px;
+      stroke-linecap: round;
+      stroke-dasharray: 9 15;
+      opacity: 0.85;
+      animation: tlinkFlow 2.6s linear infinite;
+      pointer-events: none;
+    }
+    .tlink-flow.hot { stroke: #f59e0b; opacity: 1; }
+    .tlink-flow.faded { opacity: 0.1; animation: none; }
+    @keyframes tlinkFlow { to { stroke-dashoffset: -24; } }
+    @media (prefers-reduced-motion: reduce) {
+      .tlink-flow { animation: none; }
+      .tnode { transition: opacity 0.18s; }
+    }
+
     /* ---------------- 供應鏈清單 ---------------- */
     .chain-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
     .chain-col h4 {
@@ -923,11 +966,21 @@
 
     svg.setAttribute('width', width);
     svg.setAttribute('height', height);
-    svg.setAttribute('viewBox', '0 0 ' + width + ' ' + height);
+    // 多留 10px 給厚度與陰影，否則最右／最下那排會被切掉
+    svg.setAttribute('viewBox', '-4 -4 ' + (width + 14) + ' ' + (height + 14));
     svg.style.minWidth = width + 'px';
 
     function yStart(total) { return (height - total) / 2; }
     var pos = {};   // id -> {x,y,w,h}
+
+    var defs = el('defs', {});
+    defs.innerHTML =
+      '<linearGradient id="tnodeFaceLight" x1="0" y1="0" x2="0.25" y2="1">' +
+      '<stop offset="0%" stop-color="#ffffff" stop-opacity="0.85"/>' +
+      '<stop offset="55%" stop-color="#ffffff" stop-opacity="0.05"/>' +
+      '<stop offset="100%" stop-color="#0f2c4d" stop-opacity="0.10"/>' +
+      '</linearGradient>';
+    svg.appendChild(defs);
 
     var linkLayer = el('g', {});
     var nodeLayer = el('g', {});
@@ -936,8 +989,13 @@
 
     function node(x, y, w, h, label, sub, fill, stroke, textColor, key, cls) {
       var g = el('g', { class: 'tnode ' + (cls || ''), 'data-key': key || '' });
+      // 厚度：往右下偏移 6px 的同形狀背板，露出來的 L 形就是側面
+      g.appendChild(el('rect', { x: x + 6, y: y + 6, width: w, height: h, rx: 9,
+        fill: stroke, opacity: 0.72, class: 'tnode-side' }));
       g.appendChild(el('rect', { x: x, y: y, width: w, height: h, rx: 9,
         fill: fill, stroke: stroke, 'stroke-width': 1.6 }));
+      g.appendChild(el('rect', { x: x, y: y, width: w, height: h, rx: 9,
+        fill: 'url(#tnodeFaceLight)', class: 'tnode-light' }));
       var fs = fitSize(label, w - 18, sub ? 13 : 14);
       var t = el('text', { x: x + w / 2, y: y + (sub ? h / 2 - 3 : h / 2 + 5),
         'text-anchor': 'middle', 'font-size': fs, 'font-weight': 800, fill: textColor });
@@ -960,12 +1018,17 @@
       var p = pos[a], q = pos[b];
       var x1 = p.x + p.w, y1 = p.y + p.h / 2, x2 = q.x, y2 = q.y + q.h / 2;
       var dx = (x2 - x1) / 2;
+      var d = 'M ' + x1 + ' ' + y1 + ' C ' + (x1 + dx) + ' ' + y1 + ', ' + (x2 - dx) + ' ' + y2 + ', ' + x2 + ' ' + y2;
+      linkLayer.appendChild(el('path', {
+        d: d, class: 'tlink-base', 'data-a': a, 'data-b': b, transform: 'translate(0, 2.5)'
+      }));
       var path = el('path', {
-        d: 'M ' + x1 + ' ' + y1 + ' C ' + (x1 + dx) + ' ' + y1 + ', ' + (x2 - dx) + ' ' + y2 + ', ' + x2 + ' ' + y2,
+        d: d,
         fill: 'none', stroke: color, 'stroke-width': 1.8, opacity: 0.5,
         class: 'tlink', 'data-a': a, 'data-b': b
       });
       linkLayer.appendChild(path);
+      linkLayer.appendChild(el('path', { d: d, class: 'tlink-flow', 'data-a': a, 'data-b': b }));
     }
 
     // 上游葉子
@@ -1034,6 +1097,12 @@
       p.classList.toggle('hot', on);
       p.classList.toggle('faded', !on);
     });
+    // 厚度層與流動層跟著同一組判斷，否則三層會各自為政
+    svg.querySelectorAll('.tlink-base, .tlink-flow').forEach(function (p) {
+      var on = chain.has(p.getAttribute('data-a')) && chain.has(p.getAttribute('data-b'));
+      p.classList.toggle('hot', on && p.classList.contains('tlink-flow'));
+      p.classList.toggle('faded', !on);
+    });
     var tip = document.getElementById('tree-tip');
     if (tip) tip.innerHTML = '已高亮：<strong>' + esc(label) + '</strong> 與 ' + esc(STOCK.name) + ' 的關聯路徑';
   }
@@ -1042,7 +1111,9 @@
     var svg = document.getElementById('treeSvg');
     if (!svg) return;
     svg.querySelectorAll('.tnode').forEach(function (g) { g.classList.remove('faded'); });
-    svg.querySelectorAll('.tlink').forEach(function (p) { p.classList.remove('hot', 'faded'); });
+    svg.querySelectorAll('.tlink, .tlink-base, .tlink-flow').forEach(function (p) {
+      p.classList.remove('hot', 'faded');
+    });
     var tip = document.getElementById('tree-tip');
     if (tip) tip.textContent = '點擊節點查看關聯';
   }

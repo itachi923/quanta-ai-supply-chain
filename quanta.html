@@ -913,8 +913,7 @@
     .tree-link.highlighted {
       stroke: #0284c7;
       stroke-width: 4px;
-      stroke-dasharray: 8, 4;
-      animation: flowStroke 1s linear infinite;
+      /* 虛線流動交給 .tree-link-flow 那一層獨佔，兩層一起跑會疊成雜訊 */
     }
     .tree-link.faded {
       opacity: 0.15;
@@ -942,14 +941,53 @@
       stroke-width: 1.8px;
       transition: stroke-width 0.15s, stroke 0.15s, filter 0.15s;
     }
-    .node-group:hover .node-box {
-      stroke-width: 3.5px;
-      filter: drop-shadow(0 3px 10px rgba(2, 132, 199, 0.45));
+
+    /* ---------------- 產業鏈圖的等角立體化 ----------------
+       和 index.html 的個股彈窗用同一套視覺。
+       懸停只位移內層 .node-card：外層 <g> 的 transform 屬性是節點座標，
+       用 CSS transform 去動外層會蓋掉座標，整張圖會跑位。 */
+    .node-card {
+      transition: transform 0.16s ease, filter 0.16s ease;
+      filter: drop-shadow(1.5px 2.5px 2.5px rgba(15, 44, 77, 0.22));
     }
+    .node-group:hover .node-card {
+      transform: translate(-2.5px, -2.5px);
+      filter: drop-shadow(3px 5px 5px rgba(15, 44, 77, 0.3));
+    }
+    .node-group.active .node-card { transform: translate(-3.5px, -3.5px); }
+    .node-side { transition: opacity 0.16s ease; }
+    .node-group:hover .node-side { opacity: 0.95; }
+    .node-light { pointer-events: none; }
+
+    .tree-link-base {
+      fill: none;
+      stroke: rgba(15, 44, 77, 0.16);
+      stroke-width: 5px;
+      stroke-linecap: round;
+      transition: opacity 0.3s;
+    }
+    .tree-link-base.faded { opacity: 0.15; }
+    .tree-link-flow {
+      fill: none;
+      stroke: #93c5fd;
+      stroke-width: 2.2px;
+      stroke-linecap: round;
+      stroke-dasharray: 9 15;
+      opacity: 0.85;
+      animation: qlinkFlow 2.6s linear infinite;
+      pointer-events: none;
+    }
+    .tree-link-flow.highlighted { stroke: #f59e0b; opacity: 1; }
+    .tree-link-flow.faded { opacity: 0.1; animation: none; }
+    @keyframes qlinkFlow { to { stroke-dashoffset: -24; } }
+    @media (prefers-reduced-motion: reduce) {
+      .tree-link-flow { animation: none; }
+      .node-card { transition: none; }
+    }
+    .node-group:hover .node-box { stroke-width: 3.5px; }
     .node-group.active .node-box {
       stroke-width: 3.8px;
       stroke: #f59e0b !important;
-      filter: drop-shadow(0 0 14px rgba(245, 158, 11, 0.6));
     }
 
     /* 4. 機櫃 BOM 表成本結構 */
@@ -1523,7 +1561,7 @@
         </div>
 
         <!-- 樹狀 SVG 畫布 -->
-        <svg id="tree-svg" width="100%" height="100%" viewBox="0 0 1340 760"></svg>
+        <svg id="tree-svg" width="100%" height="100%" viewBox="-6 -6 1364 782"></svg>
 
         <!-- 點擊透視面板 (Inspector Panel) -->
         <div id="inspector" class="inspector-panel">
@@ -2609,6 +2647,16 @@
       const svg = document.getElementById("tree-svg");
       svg.innerHTML = "";
 
+      // 受光漸層：讓卡片正面看起來是一個被照亮的面
+      const defs = document.createElementNS("http://www.w3.org/2000/svg", "defs");
+      defs.innerHTML =
+        '<linearGradient id="qnodeFaceLight" x1="0" y1="0" x2="0.25" y2="1">' +
+        '<stop offset="0%" stop-color="#ffffff" stop-opacity="0.85"/>' +
+        '<stop offset="55%" stop-color="#ffffff" stop-opacity="0.05"/>' +
+        '<stop offset="100%" stop-color="#0f2c4d" stop-opacity="0.10"/>' +
+        '</linearGradient>';
+      svg.appendChild(defs);
+
       const g = document.createElementNS("http://www.w3.org/2000/svg", "g");
       g.setAttribute("id", "tree-canvas-group");
       g.setAttribute("transform", `translate(0, 0) scale(${currentZoom})`);
@@ -2626,11 +2674,26 @@
         const dx = Math.abs(x2 - x1) * 0.5;
         const pathData = `M ${x1} ${y1} C ${x1 + dx} ${y1}, ${x2 - dx} ${y2}, ${x2} ${y2}`;
 
+        // 底層：同一條線往下偏移 2.5px 的深色粗線 = 連線的厚度
+        const base = document.createElementNS("http://www.w3.org/2000/svg", "path");
+        base.setAttribute("d", pathData);
+        base.setAttribute("class", "tree-link-base");
+        base.setAttribute("id", `linkbase-${link.source}-${link.target}`);
+        base.setAttribute("transform", "translate(0, 2.5)");
+        g.appendChild(base);
+
         const path = document.createElementNS("http://www.w3.org/2000/svg", "path");
         path.setAttribute("d", pathData);
         path.setAttribute("class", "tree-link");
         path.setAttribute("id", `link-${link.source}-${link.target}`);
         g.appendChild(path);
+
+        // 流動虛線：顯示料流方向
+        const flow = document.createElementNS("http://www.w3.org/2000/svg", "path");
+        flow.setAttribute("d", pathData);
+        flow.setAttribute("class", "tree-link-flow");
+        flow.setAttribute("id", `linkflow-${link.source}-${link.target}`);
+        g.appendChild(flow);
       });
 
       function getFittedFontSize(text, maxWidth, defaultSize) {
@@ -2652,13 +2715,41 @@
         group.setAttribute("transform", `translate(${node.x}, ${node.y})`);
         group.setAttribute("onclick", `onNodeClick('${node.id}')`);
 
+        const isCore = node.id === "quanta";
+
+        // 內層卡片：懸停只動這一層，外層 <g> 的 transform 是節點座標不能碰
+        const card = document.createElementNS("http://www.w3.org/2000/svg", "g");
+        card.setAttribute("class", "node-card");
+        group.appendChild(card);
+
+        // 厚度：往右下偏移的同形狀背板
+        const D = isCore ? 8 : 6;
+        const side = document.createElementNS("http://www.w3.org/2000/svg", "rect");
+        side.setAttribute("x", D);
+        side.setAttribute("y", D);
+        side.setAttribute("width", node.w);
+        side.setAttribute("height", node.h);
+        side.setAttribute("rx", 7);
+        side.setAttribute("class", "node-side");
+        side.setAttribute("fill", isCore ? "#1e60d5" : node.color);
+        side.setAttribute("opacity", isCore ? "0.62" : "0.72");
+        card.appendChild(side);
+
         const rect = document.createElementNS("http://www.w3.org/2000/svg", "rect");
         rect.setAttribute("width", node.w);
         rect.setAttribute("height", node.h);
         rect.setAttribute("class", "node-box");
-        rect.setAttribute("fill", node.id === "quanta" ? "#eff6ff" : "#ffffff");
-        rect.setAttribute("stroke", node.id === "quanta" ? "#1e60d5" : node.color);
-        group.appendChild(rect);
+        rect.setAttribute("fill", isCore ? "#eff6ff" : "#ffffff");
+        rect.setAttribute("stroke", isCore ? "#1e60d5" : node.color);
+        card.appendChild(rect);
+
+        const lit = document.createElementNS("http://www.w3.org/2000/svg", "rect");
+        lit.setAttribute("width", node.w);
+        lit.setAttribute("height", node.h);
+        lit.setAttribute("rx", 7);
+        lit.setAttribute("class", "node-light");
+        lit.setAttribute("fill", "url(#qnodeFaceLight)");
+        card.appendChild(lit);
 
         const textTitle = document.createElementNS("http://www.w3.org/2000/svg", "text");
         const titleStr = `${node.icon || ''} ${node.name}`;
@@ -2670,7 +2761,7 @@
         textTitle.setAttribute("font-weight", "700");
         textTitle.setAttribute("fill", "#0f2c4d");
         textTitle.textContent = titleStr;
-        group.appendChild(textTitle);
+        card.appendChild(textTitle);
 
         if (node.h > 40) {
           const textSub = document.createElementNS("http://www.w3.org/2000/svg", "text");
@@ -2683,7 +2774,7 @@
           textSub.setAttribute("fill", node.color);
           textSub.setAttribute("font-family", "var(--font-mono)");
           textSub.textContent = subStr;
-          group.appendChild(textSub);
+          card.appendChild(textSub);
         }
 
         g.appendChild(group);
@@ -2773,6 +2864,14 @@
         }
       });
 
+      // 厚度層與流動層跟著同一組判斷，否則三層會各自為政
+      document.querySelectorAll(".tree-link-base, .tree-link-flow").forEach(el => {
+        const key = "link-" + el.id.replace(/^link(flow|base)-/, "");
+        const on = connectedLinks.has(key);
+        el.classList.toggle("highlighted", on && el.classList.contains("tree-link-flow"));
+        el.classList.toggle("faded", !on);
+      });
+
       showInspector(nodeId);
     }
 
@@ -2838,7 +2937,8 @@
 
     function resetHighlight() {
       document.querySelectorAll(".node-group").forEach(el => el.classList.remove("faded", "active"));
-      document.querySelectorAll(".tree-link").forEach(el => el.classList.remove("faded", "highlighted"));
+      document.querySelectorAll(".tree-link, .tree-link-base, .tree-link-flow")
+        .forEach(el => el.classList.remove("faded", "highlighted"));
       document.querySelectorAll(".filter-btn").forEach(btn => btn.classList.remove("active"));
       closeInspector();
     }
