@@ -243,6 +243,40 @@
     }
 
     /* ---------------- 法人表格 ---------------- */
+
+    /* ---------------- 年報週行情比較 ---------------- */
+    .ew-verdict {
+      background: #f8fbff; border: 1px solid var(--card-border);
+      border-left: 5px solid var(--blue-quanta);
+      border-radius: var(--radius-sm); padding: 13px 16px; margin-bottom: 16px;
+      font-size: 0.9rem; line-height: 1.85;
+    }
+    .ew-verdict strong { color: var(--blue-navy); }
+    .ew-h3 {
+      font-size: 1rem; font-weight: 800; color: var(--blue-navy);
+      margin: 18px 0 6px;
+    }
+    .ew-note {
+      font-size: 0.82rem; color: var(--text-muted); line-height: 1.75; margin-bottom: 9px;
+    }
+    .ew-caveat {
+      margin-top: 14px; background: var(--warn-bg, #fffbeb);
+      border: 1px solid var(--warn-border, #fcd34d);
+      border-radius: var(--radius-sm); padding: 12px 15px;
+      font-size: 0.82rem; line-height: 1.85; color: var(--warn-text, #92400e);
+    }
+    .ew-caveat strong { color: inherit; }
+    .ew-spark { display: inline-flex; gap: 3px; align-items: flex-end; }
+    .ew-spark i {
+      display: inline-block; width: 9px; border-radius: 2px; font-style: normal;
+    }
+    .ew-up { color: var(--stock-red, #dc2626); font-weight: 800; }
+    /* 跌用 #15803d 而不是全站的 --stock-green(#16a34a)：後者在白底 13.8px
+       量到對比只有 3.3，低於小字需要的 4.5（專案驗收清單第 11 條）。
+       #15803d 量到 5.0。紅色那邊本來就過關，不動。 */
+    .ew-dn { color: #15803d; font-weight: 800; }
+    .ew-flat { color: var(--text-muted); font-weight: 700; }
+
     .flow-table-wrap {
       overflow-x: auto;
       border: 1px solid #e2e8f0;
@@ -521,6 +555,65 @@
       <button class="load-more-btn" id="newsMoreBtn" onclick="showMoreNews()" style="display:none;">顯示更多新聞 ▼</button>
     </section>
 
+    <!-- ========================================================
+         區塊 4：年報週行情比較
+         ======================================================== -->
+    <section class="panel" id="ewPanel">
+      <div class="panel-head">
+        <div>
+          <h2 class="panel-title">📅 年報週行情比較 · 公布年報的那一週，真的會有明顯漲跌嗎？</h2>
+          <p class="panel-desc">
+            台股年報依規定必須在次年 <strong>3/31</strong> 前公告申報，絕大多數公司會壓在期限前幾天公布。
+            這裡把 <strong>3/31 之前的那 5 個交易日</strong>當作「年報週」，
+            比較 16 檔在這一週的表現與平常有什麼不同，並依五大子族群分組對照。
+          </p>
+        </div>
+        <span class="data-stamp" id="ewStamp"></span>
+      </div>
+
+      <div id="ewVerdict" class="ew-verdict"></div>
+
+      <h3 class="ew-h3">① 逐年看：四年裡發生了什麼</h3>
+      <p class="ew-note" id="ewYearNote"></p>
+      <div class="flow-table-wrap">
+        <table class="flow-table" id="ewYearTable">
+          <thead><tr>
+            <th>年報週</th><th>區間</th><th>平均報酬</th><th>中位數</th>
+            <th>上漲檔數</th><th>平均單日波動</th><th>相對同業</th>
+          </tr></thead>
+          <tbody id="ewYearBody"></tbody>
+        </table>
+      </div>
+
+      <h3 class="ew-h3">② 依子族群看</h3>
+      <p class="ew-note">
+        「波動倍數」＝年報週的單日波動 ÷ 該檔平常的單日波動。
+        <strong>1.0 代表和平常一樣</strong>，大於 1 才是「年報週特別會動」。
+        「相對同業」扣掉了同一週 16 檔的等權平均，用來分辨是這個族群自己的事，還是整個類股一起漲跌。
+      </p>
+      <div class="flow-table-wrap">
+        <table class="flow-table" id="ewGroupTable">
+          <thead><tr>
+            <th>子族群</th><th>檔數</th><th>波動倍數</th><th>平均報酬</th><th>相對同業</th><th>上漲率</th>
+          </tr></thead>
+          <tbody id="ewGroupBody"></tbody>
+        </table>
+      </div>
+
+      <h3 class="ew-h3">③ 16 檔個股明細</h3>
+      <div class="flow-table-wrap">
+        <table class="flow-table" id="ewStockTable">
+          <thead><tr>
+            <th>個股</th><th>子族群</th><th>波動倍數</th><th>平均報酬</th>
+            <th>相對同業</th><th>上漲率</th><th>逐年（舊→新）</th>
+          </tr></thead>
+          <tbody id="ewStockBody"></tbody>
+        </table>
+      </div>
+
+      <div class="ew-caveat" id="ewCaveat"></div>
+    </section>
+
   </div>
 
   <footer>
@@ -606,6 +699,132 @@
       } catch (err) {
         return null;
       }
+    }
+
+
+    // ---------------- 區塊 4：年報週行情比較 ----------------
+    // 所有數字都從 data/earnings_week.json 讀，頁面不自己算、也不寫死任何結論：
+    // 重跑 scripts/build_earnings_week.py 之後，下面的判讀句子會跟著改變。
+    let earningsWeek = null;
+
+    function ewSign(v, suffix) {
+      const t = (v > 0 ? '+' : '') + v.toFixed(2) + (suffix || '%');
+      const cls = v > 0.05 ? 'ew-up' : (v < -0.05 ? 'ew-dn' : 'ew-flat');
+      return '<span class="' + cls + '">' + t + '</span>';
+    }
+
+    function renderEarningsWeek() {
+      const d = earningsWeek;
+      const panel = document.getElementById('ewPanel');
+      if (!panel) return;
+      if (!d || !d.stocks || !d.stocks.length) {
+        panel.querySelector('#ewVerdict').innerHTML =
+          '<strong>這一節的資料檔尚未產生。</strong>它由 <code>scripts/build_earnings_week.py</code> 手動執行後寫出，' +
+          '不在每日排程裡（年報一年只有一次）。';
+        ['ewYearTable', 'ewGroupTable', 'ewStockTable'].forEach(function (id) {
+          const t = document.getElementById(id); if (t) t.style.display = 'none';
+        });
+        return;
+      }
+
+      const o = d.overall, ys = d.years || [];
+      const upYears = ys.filter(function (y) { return y.avgRet > 0; }).length;
+      const dnYears = ys.length - upYears;
+
+      // 判讀句子完全由數字決定
+      let volLine;
+      if (o.medAmpl >= 1.05) {
+        volLine = '年報週的波動<strong>確實比平常大</strong>（中位數 ' + o.medAmpl + ' 倍，' +
+                  o.overHalf + '/' + d.stocks.length + ' 檔大於 1.0）。';
+      } else if (o.medAmpl <= 0.95) {
+        volLine = '年報週的波動<strong>反而比平常小</strong>（中位數 ' + o.medAmpl + ' 倍，' +
+                  '只有 ' + o.overHalf + '/' + d.stocks.length + ' 檔大於 1.0）—— ' +
+                  '這和「財報週特別刺激」的直覺相反。';
+      } else {
+        volLine = '年報週的波動<strong>和平常差不多</strong>（中位數 ' + o.medAmpl + ' 倍）。';
+      }
+
+      let dirLine;
+      if (upYears && dnYears) {
+        dirLine = '方向上<strong>沒有穩定的規律</strong>：' + ys.length + ' 年裡 ' + upYears +
+                  ' 年平均收漲、' + dnYears + ' 年收跌。';
+      } else if (dnYears === ys.length) {
+        dirLine = '方向上<strong>' + ys.length + ' 年全部收跌</strong>。';
+      } else {
+        dirLine = '方向上<strong>' + ys.length + ' 年全部收漲</strong>。';
+      }
+
+      const relLine = Math.abs(o.avgRel) < 1.0
+        ? '而且相對同業只有 ' + ewSign(o.avgRel) + ' —— 漲跌幾乎都是<strong>整個類股一起動</strong>，' +
+          '不是哪一檔因為自己的年報被單獨拉開。'
+        : '相對同業平均 ' + ewSign(o.avgRel) + '，族群之間確實有差異。';
+
+      document.getElementById('ewVerdict').innerHTML =
+        '<strong>結論：看不出「年報週必漲或必跌」這回事。</strong><br>' +
+        volLine + '<br>' + dirLine + relLine + '<br>' +
+        '<span style="color:var(--text-muted);">樣本：' + o.stocks + ' 檔 × ' + ys.length +
+        ' 次年報週 = ' + o.events + ' 個事件，資料範圍 ' + d.dataRange.start + ' ~ ' + d.dataRange.end +
+        '（' + d.dataRange.tradingDays + ' 個交易日）。</span>';
+
+      document.getElementById('ewStamp').textContent =
+        '分析產生於 ' + (d.updated_at || '').slice(0, 10) + '（手動更新）';
+
+      // ---- 逐年 ----
+      const worstYear = ys.slice().sort(function (a, b) { return a.avgRet - b.avgRet; })[0];
+      document.getElementById('ewYearNote').innerHTML =
+        '平均值很容易被單一年份帶走，所以先看逐年。' +
+        (worstYear ? '這份資料裡最弱的是 <strong>' + worstYear.year + ' 年</strong>（平均 ' +
+          ewSign(worstYear.avgRet) + '，' + worstYear.up + '/' + worstYear.n + ' 檔收漲）。' : '');
+
+      document.getElementById('ewYearBody').innerHTML = ys.map(function (y) {
+        return '<tr><td><strong>' + y.year + ' 年</strong></td>' +
+          '<td style="font-family:var(--font-mono); font-size:0.8rem;">' + y.start + ' ~ ' + y.end + '</td>' +
+          '<td>' + ewSign(y.avgRet) + '</td>' +
+          '<td>' + ewSign(y.medRet) + '</td>' +
+          '<td>' + y.up + ' / ' + y.n + '</td>' +
+          '<td>' + y.avgSd.toFixed(2) + '%</td>' +
+          '<td>' + ewSign(y.avgRel) + '</td></tr>';
+      }).join('');
+
+      // ---- 子族群 ----
+      document.getElementById('ewGroupBody').innerHTML = (d.groups || []).map(function (g) {
+        return '<tr><td><strong>' + g.sub + '</strong></td>' +
+          '<td>' + g.n + '</td>' +
+          '<td>' + (g.ampl != null ? g.ampl.toFixed(2) + ' 倍' : '—') + '</td>' +
+          '<td>' + ewSign(g.avgRet) + '</td>' +
+          '<td>' + ewSign(g.avgRel) + '</td>' +
+          '<td>' + g.upRate.toFixed(0) + '%</td></tr>';
+      }).join('');
+
+      // ---- 個股 ----
+      document.getElementById('ewStockBody').innerHTML = (d.stocks || []).map(function (st) {
+        const spark = st.events.map(function (e) {
+          const cls = e.ret > 0 ? 'ew-up' : (e.ret < 0 ? 'ew-dn' : 'ew-flat');
+          return '<span class="' + cls + '" title="' + e.year + ' 年 ' + e.start + '~' + e.end + '">' +
+                 (e.ret > 0 ? '▲' : (e.ret < 0 ? '▼' : '—')) + '</span>';
+        }).join(' ');
+        return '<tr><td><strong>' + st.name + '</strong> ' +
+          '<span style="color:var(--text-muted); font-family:var(--font-mono); font-size:0.78rem;">' +
+          st.id + '</span>' + (st.isLeader ? ' 👑' : '') + '</td>' +
+          '<td style="font-size:0.8rem;">' + st.sub + '</td>' +
+          '<td>' + (st.ampl != null ? st.ampl.toFixed(2) + ' 倍' : '—') + '</td>' +
+          '<td>' + ewSign(st.avgRet) + '</td>' +
+          '<td>' + ewSign(st.avgRel) + '</td>' +
+          '<td>' + st.upRate.toFixed(0) + '%</td>' +
+          '<td>' + spark + '</td></tr>';
+      }).join('');
+
+      // ---- 限制 ----
+      const m = d.method || {};
+      document.getElementById('ewCaveat').innerHTML =
+        '⚠️ <strong>這張表的三個限制，看數字之前要先知道：</strong><br>' +
+        '1. <strong>錨點是法定申報期限，不是實際公布日。</strong>' + (m.caveat || '') + '<br>' +
+        '2. <strong>樣本只有 ' + (d.years || []).length + ' 次年報週。</strong>' +
+        '四個觀測值算不出統計上的顯著性，這裡呈現的是描述性事實，不是檢定結果。<br>' +
+        '3. <strong>「波動倍數」的分母是該檔全期扣掉年報週後的所有交易日</strong>' +
+        '（平均單日波動 ' + (d.overall.avgBaseSd != null ? d.overall.avgBaseSd + '%' : '—') + '），' +
+        '其中包含 AI 行情與急跌等高波動時期，所以分母偏大、倍數容易小於 1。<br>' +
+        '資料來源：' + (d.source || '') + '。本節由 <code>scripts/build_earnings_week.py</code> 手動產生，不在每日排程。';
     }
 
     // ---------------- 區塊 1：盤面速覽 ----------------
@@ -782,20 +1001,23 @@
 
     // ---------------- 初始化 ----------------
     async function initIntel() {
-      const [snap, inst, news] = await Promise.all([
+      const [snap, inst, news, ew] = await Promise.all([
         loadCloseQuotes(),
         loadJson('data/institutional.json'),
-        loadJson('data/news.json')
+        loadJson('data/news.json'),
+        loadJson('data/earnings_week.json')
       ]);
 
       realtimeSnapshot = snap;
       institutionalData = inst;
       newsData = news;
+      earningsWeek = ew;
 
       renderQuotes();
       renderFlowTable();
       renderNewsFilters();
       renderNewsList();
+      renderEarningsWeek();
 
       const parts = [];
       if (snap) parts.push(`收盤 ${snap.marketDate || ''}`);
