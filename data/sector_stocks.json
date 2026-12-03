@@ -7614,20 +7614,20 @@
       {
         "date": "2026-12-03",
         "stock_id": "3017",
-        "Trading_Volume": 3457231,
-        "Trading_money": 10336325055,
+        "Trading_Volume": 3464231,
+        "Trading_money": 10357535265,
         "open": 2885.0,
         "max": 3070.0,
         "min": 2865.0,
         "close": 3045.0,
         "spread": 215.0,
-        "Trading_turnover": 13219
+        "Trading_turnover": 13220
       }
     ],
     "price": 3045.0,
     "spread": 215.0,
     "pct": 7.6,
-    "volume": 3457,
+    "volume": 3464,
     "date": "2026-12-03",
     "treeChain": {
       "title": "奇鋐 (3017) 伺服器水冷散熱產業鏈",
