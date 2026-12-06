@@ -9,9 +9,27 @@
 #   repo 設定、GitHub 服務狀態都已排除，判斷是 GitHub 端的問題。
 #   因此改由本機排程負責，GitHub Actions 退居備援。
 #
-# 電腦不需要整天開著：
-#   工作排程器勾選「錯過排定時間後盡快啟動」，關機期間錯過的執行會在下次開機後補跑。
-#   收盤價是固定的，晚幾小時抓結果完全一樣。
+# 電腦不需要整天開著（2026-12-06 改版）：
+#   這支工作排程器任務現在有兩個觸發器，共用同一個動作（不帶參數）：
+#     1. 每日 17:30
+#     2. 登入後 3 分鐘（開機補跑）
+#   原本只靠「錯過排定時間後盡快啟動」(StartWhenAvailable)，但 12-01 實測它並不可靠：
+#   MorningIndex 錯過 07:00 之後，機器 09:35 醒來也沒補，NextRunTime 直接跳到隔天。
+#
+#   因為同一個任務的多個觸發器無法各自帶參數（而新建任務要管理員權限），
+#   所以不靠參數分辨來源，改成「腳本自己判斷現在該不該跑」。兩道守衛：
+#
+#     a. 13:30 ~ 17:30 之間不跑。
+#        這段時間 CloseQuotes 已經把 realtime.json 寫成今天，
+#        但 FinMind 日線要 15:22、類股指數要 17:01 才出得來（見交接檔歷史清單 #13）。
+#        此時跑 build_index_compare.py 會因為「交易日曆落後 marketDate」而以結束碼 2 收尾
+#        —— 那是誤報，不是真的壞掉。17:30 的正常執行不在這個區間內，不受影響。
+#        13:30 之前跑則完全安全：那時 realtime 還是昨天，各檔日期一致，剛好補昨天的資料。
+#
+#     b. 今天 17:30 之後已經成功跑過一次就不再跑。
+#        戳記記的是「上次成功完成的時間」，所以早上的補跑不會擋掉當天 17:30 那次。
+#
+#   手動要強制跑（例如想在盤中重抓）：加 -Force 跳過這兩道守衛。
 #
 # 手動執行：
 #   powershell -ExecutionPolicy Bypass -File scripts\daily_update.ps1
@@ -29,6 +47,11 @@
 #    驗收一律看資料檔最後一列的日期，不要看結束碼，也不要看 updated_at。
 # =====================================================================
 
+param(
+    # 跳過下方兩道「現在該不該跑」的守衛，直接執行。只影響要不要跑，不影響跑起來做什麼。
+    [switch]$Force
+)
+
 $ErrorActionPreference = 'Continue'
 
 # PowerShell 預設用主控台的 ANSI 編碼(cp950)讀取子程序輸出，
@@ -41,6 +64,10 @@ $LogDir = Join-Path $Repo 'logs'
 $LogFile = Join-Path $LogDir ("daily_update_{0}.log" -f (Get-Date -Format 'yyyy-MM'))
 
 if (-not (Test-Path $LogDir)) { New-Item -ItemType Directory -Path $LogDir | Out-Null }
+
+# 記錄「上次成功完成的時間」。放在 logs/ 底下，logs/ 已 gitignore，不會進版控。
+# 存完整時間而不是只存日期：早上的補跑不該擋掉當天 17:30 那一次。
+$StampFile = Join-Path $LogDir 'last_full_run.txt'
 
 function Write-Log {
     param([string]$Message)
@@ -65,6 +92,35 @@ function Resolve-Python {
 }
 
 Set-Location $Repo
+# ---------------------------------------------------------------------
+# 「現在該不該跑」的兩道守衛（理由見檔頭；-Force 可跳過）
+# ---------------------------------------------------------------------
+if (-not $Force) {
+    $Now = Get-Date
+    $Blind = [datetime]::Today.AddHours(13).AddMinutes(30)   # 盤後但資料還沒齊的區間起點
+    $Ready = [datetime]::Today.AddHours(17).AddMinutes(30)   # 資料齊了
+
+    if ($Now -ge $Blind -and $Now -lt $Ready) {
+        Write-Log ("===== 現在 {0} 落在 13:30~17:30 的空窗期（日線 15:22、指數 17:01 才出得來），" -f $Now.ToString('HH:mm'))
+        Write-Log "      此時跑只會拿到半套並誤報結束碼 2，直接結束。要強制跑請加 -Force。====="
+        exit 0
+    }
+
+    if (Test-Path $StampFile) {
+        # 必須宣告成 [datetime]：用 $null 初始化的話 TryParse 會丟
+        # 「Cannot find an overload for "TryParse" and the argument count: "2"」，
+        # 而 $ErrorActionPreference = 'Continue' 會讓它悄悄跳過整個判斷 ——
+        # 守衛看起來存在、實際上從來沒生效。2026-12-06 實測踩到。
+        [datetime]$Last = [datetime]::MinValue
+        if ([datetime]::TryParse((Get-Content $StampFile -Raw).Trim(), [ref]$Last)) {
+            if ($Last -ge $Ready) {
+                Write-Log ("===== 今天 {0} 已經成功跑過一次，不重複執行，直接結束。要強制跑請加 -Force。=====" -f $Last.ToString('HH:mm'))
+                exit 0
+            }
+        }
+    }
+}
+
 Write-Log "===== 開始每日更新（$Repo）====="
 
 $Python = Resolve-Python
@@ -207,6 +263,9 @@ if ($PushFailed) { $Code = $Code + 4 }
 if ($SyncFailed) { $Code = $Code + 8 }
 
 if ($Code -eq 0) {
+    # 記下這次成功完成的時間，供後續「今天跑過了沒」的判斷。
+    # 只有結束碼 0 才寫：步驟失敗或推送失敗都不算跑完，下次開機仍然應該補跑。
+    Set-Content -Path $StampFile -Value (Get-Date -Format 'yyyy-MM-dd HH:mm:ss') -Encoding ascii
     Write-Log "===== 結束（結束碼 0）====="
 } else {
     Write-Log "===== 結束（結束碼 $Code，工作排程器會標記為失敗）====="

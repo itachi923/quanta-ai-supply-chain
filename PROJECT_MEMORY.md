@@ -84,8 +84,42 @@ log 停在「--- 三大法人買賣超 ---」就斷了 —— **機器在排程�
 
 1. ~~要不要乾脆把 `MorningIndex` 停用~~ **12-06 已停用**（見上）。
    腳本保留當手動工具，本機排程剩 `CloseQuotes` 與 `DailyUpdate` 兩支。
-2. **要不要讓本機主排程改成「開機後補跑」而不是固定 17:30。**
-   目前 `StartWhenAvailable = True` 但實測補跑並不可靠（12-01 驗證過）。
+2. ~~要不要讓本機主排程改成「開機後補跑」~~ **12-06 已加上**（見下）。
+   保留 17:30 的觸發，另外在**使用者啟動資料夾**放一個捷徑，登入後 3 分鐘跑同一支腳本。
+
+> **「開機後補跑」是怎麼做的（12-06）**
+>
+> 原本只靠工作排程器的 `StartWhenAvailable`，但 12-01 實測它並不可靠
+> （MorningIndex 錯過 07:00 後，機器醒來也沒補，`NextRunTime` 直接跳隔天）。
+>
+> **想用工作排程器的登入觸發器，但做不到**：這台機器上
+> `Register-ScheduledTask`（新建任務）與 `Set-ScheduledTask -Trigger`（加登入觸發器）
+> 都會 **Access denied**，需要管理員權限。
+> 但改既有任務的「時間」或「啟用狀態」可以（12-01 改 17:30、12-06 停用 MorningIndex 都成功）。
+>
+> 所以改用**使用者啟動資料夾**（不需要權限）：
+> `…\Start Menu\Programs\Startup\QuantaSectorSite 開機補跑.lnk`
+> → `wscript.exe "…\scripts\catchup_on_logon.vbs"`
+> VBS 先等 3 分鐘（剛登入時網路還沒好，太早跑會整批 DNS 失敗、留下假的失敗紀錄），
+> 再以隱藏視窗跑 `daily_update.ps1`。
+>
+> **「現在該不該跑」全部由 `daily_update.ps1` 自己判斷**（因為同一支任務的多個觸發器
+> 無法各自帶參數，而且啟動資料夾也傳不了情境），兩道守衛：
+>
+> | 守衛 | 規則 | 為什麼 |
+> |---|---|---|
+> | 一 | **13:30 ~ 17:30 之間不跑** | 這段時間 `realtime.json` 已是今天，但 FinMind 日線要 15:22、類股指數要 17:01 才出得來。此時跑 `build_index_compare.py` 會因「交易日曆落後 `marketDate`」而以結束碼 2 收尾 —— 那是誤報。13:30 之前跑則完全安全（各檔日期一致，剛好補昨天） |
+> | 二 | **今天 17:30 之後已成功跑過就不跑** | 一天開機好幾次不必重跑。戳記 `logs/last_full_run.txt` 記的是**完整時間**不是日期，所以早上的補跑不會擋掉當天 17:30 那一次 |
+>
+> 兩道都只在沒帶 `-Force` 時生效。要強制跑（例如想在盤中重抓）：
+> `powershell -ExecutionPolicy Bypass -File scripts\daily_update.ps1 -Force`
+>
+> ⚠️ **寫這段時踩到一個無聲失敗，記下來**：守衛二原本寫
+> `$Last = $null; [datetime]::TryParse($s, [ref]$Last)`，
+> 但 PowerShell 會丟「Cannot find an overload for "TryParse" and the argument count: "2"」，
+> 而 `$ErrorActionPreference = 'Continue'` 讓它**悄悄跳過整個 if** ——
+> 守衛看起來存在、實際上從來沒生效（實測時整條流程照跑才發現）。
+> 必須宣告成 `[datetime]$Last = [datetime]::MinValue`。
 3. ~~`report-source-timing` 那支 Claude 排程可以考慮關掉~~ **12-06 已連同另一支一起刪除。**
 
 > **Claude 排程（這個 app 自己的排程，和 Windows 工作排程器無關）：現在一支都沒有。**
@@ -400,6 +434,7 @@ c:\Users\User\Desktop\0923\quanta-ai-supply-chain\
     ├── update_stock.py             # 更新廣達最新日線資料（同時提供交易日曆給指數腳本）
     ├── probe_source_timing.py      # 診斷工具：量各資料源當天幾點才出現（不在每日排程）
     ├── build_earnings_week.py      # 年報行情比較：公布前後五段的事件研究（手動執行，見 15-3）
+    ├── catchup_on_logon.vbs        # 登入後 3 分鐘補跑 daily_update.ps1（啟動資料夾捷徑指向它）
     ├── daily_update.ps1            # 本機排程主腳本：依序跑完全部更新並提交推送（每日 17:30）
     ├── refresh_quotes.ps1          # 收盤排程：只跑報價腳本更新收盤價並提交（每日 13:35）
     └── refresh_index.ps1           # 只跑指數腳本補美股收盤並提交
