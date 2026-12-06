@@ -2,7 +2,11 @@
    首頁產業地圖（index.html「16 檔產業地圖」區塊）
    - 16 檔照證交所／櫃買中心登記的總部住址插在台灣地圖上
    - 點一家公司：上游供應商（藍線，流向該公司）與下游客戶（橘線，從該公司流出）全部連出來
-   - 台灣的上下游公司在地圖上標點；海外公司不標點，線拉到地圖邊緣的地區標籤
+   - 台灣與海外的上下游公司都照總部位置標點，線直接連過去；有海外連線時預設飛到全球視角
+   - 經度以台灣為中心：西經的地方（美洲）+360 度，放在太平洋東側，
+     所以台灣到美國的線是往右上越過太平洋，而不是往左繞過歐洲
+   - 全球視角（縮放 < WORLD_ZOOM）時，台灣本地的點全部擠在同一處，所以只留被選的那家，
+     名牌後面註明「＋台灣 N 家」；按「全台」放大後台灣的點與線才展開
    - 上下游關係「不在這支檔案裡」，而是即時讀 sector_stocks.json 各檔的 treeChain，
      和個股彈窗的樹狀圖是同一份資料，不會兩邊講不一樣的話。
    - data/supply_map.json 只負責：treeChain 名稱 → 實體（aliases）、實體 → 點位（entities）。
@@ -26,16 +30,11 @@
   };
   const GROUP_ORDER = ['odm', 'components', 'brand_pc', 'ipc_iot', 'peripherals'];
 
-  // 海外地區標籤放在地圖左右兩側中段：台灣東邊（太平洋，美日韓）與西邊（台灣海峽，中國、歐洲）。
-  // 不放上緣：北部公司密集，窄螢幕時北端剛好在右上角，標籤會壓住名牌（375px 實測過）
-  const REGION_GROUP = { '美國': '美國', '日本': '日本', '韓國': '韓國', '中國': '中國', '英國': '歐洲', '德國': '歐洲', '瑞士': '歐洲' };
-  const REGION_ANCHOR = {
-    '日本': { side: 'right', t: 0.34 },
-    '韓國': { side: 'right', t: 0.44 },
-    '美國': { side: 'right', t: 0.54 },
-    '中國': { side: 'left',  t: 0.34 },
-    '歐洲': { side: 'left',  t: 0.48 }
-  };
+  // 縮放低於這個值就是「全球視角」：台灣南北 3 度只剩幾十個像素，北部 13 家會疊成一點
+  const WORLD_ZOOM = 6.5;
+  // 以台灣為中心的經度：西經（美洲）加 360 度，讓它落在太平洋東側
+  const pos = e => [e.lat, e.lng < -30 ? e.lng + 360 : e.lng];
+  const isTwKind = e => e.kind === 'tw16' || e.kind === 'tw';
 
   // 方位參考用的城市名（市中心附近，只是讓人認得出地圖在哪，不是資料點）
   const CITIES = [
@@ -45,8 +44,8 @@
 
   const state = {
     stocks: [], byId: {}, ents: {}, rel: {}, map: null, svg: null, gEdges: null, gNodes: null,
-    stage: null, badgeLayer: null, tip: null, panel: null, chipsBox: null,
-    selected: null, nodes: new Map(), edges: [], badges: new Map(), hoverKey: null,
+    stage: null, tip: null, panel: null, chipsBox: null,
+    selected: null, nodes: new Map(), edges: [], hoverKey: null,
     openModal: null, raf: 0, reduceMotion: false
   };
 
@@ -108,23 +107,17 @@
   /* ---------- 3. 選取狀態下：哪些點要出現、哪些線要畫 ---------- */
   function currentView() {
     const sel = state.selected;
-    const view = { connected: new Map(), overseas: new Map(), lines: [] };
+    const view = { connected: new Map(), lines: [], overseasN: 0, twN: 0 };
     if (!sel) return view;
     const r = state.rel[sel];
     const mark = (id, dir, info) => {
       const e = state.ents[id];
-      if (!e) return;
-      if (e.kind === 'overseas') {
-        const g = REGION_GROUP[e.region] || '美國';
-        if (!view.overseas.has(g)) view.overseas.set(g, { up: [], down: [] });
-        view.overseas.get(g)[dir].push(id);
-        view.lines.push({ key: dir + ':' + id, dir, id, region: g });
-      } else if (e.kind === 'tw' || e.kind === 'tw16') {
-        const c = view.connected.get(id) || { up: false, down: false };
-        c[dir] = true;
-        view.connected.set(id, c);
-        view.lines.push({ key: dir + ':' + id, dir, id });
-      }
+      if (!e || e.lat == null) return;   // 台灣未上市機構沒有可靠地址，不標點、不畫線（側欄照列）
+      if (!view.connected.has(id)) { if (e.kind === 'overseas') view.overseasN++; else view.twN++; }
+      const c = view.connected.get(id) || { up: false, down: false };
+      c[dir] = true;
+      view.connected.set(id, c);
+      view.lines.push({ key: dir + ':' + id, dir, id });
     };
     r.up.forEach((info, id) => mark(id, 'up', info));
     r.down.forEach((info, id) => mark(id, 'down', info));
@@ -137,12 +130,10 @@
     state.view = view;
     state.gEdges.textContent = '';
     state.gNodes.textContent = '';
-    state.badgeLayer.textContent = '';
     state.nodes.clear();
     state.edges = [];
-    state.badges.clear();
 
-    // 節點：16 檔永遠在；台灣的上下游公司只在被連到時出現
+    // 節點：16 檔永遠在；其他台灣與海外的上下游公司只在被連到時出現
     const ids = state.stocks.map(s => s.id);
     view.connected.forEach((_, id) => { if (!ids.includes(id)) ids.push(id); });
 
@@ -153,8 +144,8 @@
       const conn = view.connected.get(id);
       const is16 = e.kind === 'tw16';
       const stock = state.byId[id];
-      const g = el('g', { class: 'smap-node' + (is16 ? ' is16' : ' isTw') + (isSel ? ' sel' : '') + (conn ? ' conn' : '') + (state.selected && !isSel && !conn ? ' dim' : ''), tabindex: is16 ? '0' : '-1', role: is16 ? 'button' : 'img' }, state.gNodes);
-      g.setAttribute('aria-label', is16 ? `${e.name} ${id}，點選顯示上下游` : `${e.name} ${id}`);
+      const g = el('g', { class: 'smap-node' + (is16 ? ' is16' : e.kind === 'overseas' ? ' isOv' : ' isTw') + (isSel ? ' sel' : '') + (conn ? ' conn' : '') + (state.selected && !isSel && !conn ? ' dim' : ''), tabindex: is16 ? '0' : '-1', role: is16 ? 'button' : 'img' }, state.gNodes);
+      g.setAttribute('aria-label', is16 ? `${e.name} ${id}，點選顯示上下游` : `${e.name}${e.hq ? '，總部' + e.hq : ''}`);
       const color = is16 ? (GROUPS[stock && stock.subGroup] || GROUPS.odm).c : '#ffffff';
       if (isSel) el('circle', { class: 'smap-pulse', r: 10, fill: 'none', stroke: color }, g);
       el('circle', { class: 'smap-hit', r: 15, fill: 'transparent' }, g);
@@ -164,7 +155,7 @@
       const leader = el('line', { class: 'smap-leader', x1: 0, y1: 0, x2: 0, y2: 0 }, g);
       const label = el('text', { class: 'smap-label' + (is16 ? '' : ' small'), 'text-anchor': 'start', 'dominant-baseline': 'middle' }, g);
       label.textContent = e.name;
-      const node = { id, e, g, label, leader, r: rr, is16, isSel, conn, w: 0, h: isSel ? 21 : is16 ? 18 : 16, x: 0, y: 0 };
+      const node = { id, e, g, label, leader, r: rr, is16, isSel, conn, isTw: isTwKind(e), w: 0, h: isSel ? 21 : is16 ? 18 : 16, x: 0, y: 0 };
       state.nodes.set(id, node);
 
       g.addEventListener('mouseenter', ev => showTip(id, ev));
@@ -175,7 +166,7 @@
         g.addEventListener('keydown', ev => { if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); select(id === state.selected ? null : id, true); } });
       }
     });
-    state.nodes.forEach(n => { try { n.w = n.label.getComputedTextLength() + 4; } catch (_) { n.w = n.e.name.length * 14; } });
+    state.nodes.forEach(n => { try { n.w = n.label.getComputedTextLength() + 4; } catch (_) { n.w = n.e.name.length * 14; } n.w0 = n.w; });
 
     // 線：每條兩層（底層畫出動畫 + 上層流動虛線）
     view.lines.forEach((ln, i) => {
@@ -184,19 +175,6 @@
       const under = el('path', { class: 'smap-edge-under', stroke: color }, g);
       const flow = el('path', { class: 'smap-edge-flow' }, g);
       state.edges.push(Object.assign({ g, under, flow, i }, ln));
-    });
-
-    // 海外地區標籤
-    view.overseas.forEach((v, region) => {
-      const b = document.createElement('div');
-      b.className = 'smap-badge';
-      const names = [...v.up, ...v.down].map(id => state.ents[id].name);
-      b.innerHTML = `<span class="smap-badge-region">${esc(region)}</span>` +
-        (v.up.length ? `<span class="smap-badge-n up">供 ${v.up.length}</span>` : '') +
-        (v.down.length ? `<span class="smap-badge-n down">客 ${v.down.length}</span>` : '');
-      b.title = `${region}：${names.join('、')}`;
-      state.badgeLayer.appendChild(b);
-      state.badges.set(region, { el: b, w: 0, h: 0, x: 0, y: 0 });
     });
 
     layout();
@@ -234,12 +212,32 @@
     state.svg.setAttribute('width', W);
     state.svg.setAttribute('height', H);
 
-    // 5-1 點位：同一條路上的公司（例如研華與致伸都在內湖瑞光路）會疊在一起，散開一點
+    // 全球視角：台灣本地的點擠成一團 → 只留被選的那家（沒選時只留一個「台灣 16 檔」名牌）
+    const world = state.map.getZoom() < WORLD_ZOOM;
+    const view = state.view || { twN: 0 };
+    const rep = state.selected || (state.stocks[0] && state.stocks[0].id);
+    state.svg.classList.toggle('world', world);
+    state.nodes.forEach(n => {
+      n.hidden = world && n.isTw && !n.isSel && (state.selected || n.id !== rep);
+      n.noLabel = false;
+      let text = n.e.name;
+      if (world && n.isTw && n.id === rep) {
+        if (!state.selected) text = '台灣 16 檔';
+        else if (view.twN) text = `${n.e.name}（＋台灣 ${view.twN} 家）`;
+      }
+      if (text !== n.label.textContent) {
+        n.label.textContent = text;
+        try { n.w = n.label.getComputedTextLength() + 4; } catch (_) { n.w = text.length * 14; }
+      }
+      n.g.style.display = n.hidden ? 'none' : '';
+    });
+
+    // 5-1 點位：同一條路上的公司（例如研華與致伸都在內湖瑞光路、輝達與超微都在聖塔克拉拉）會疊在一起，散開一點
     const pts = [];
     state.nodes.forEach(n => {
-      const p = state.map.latLngToContainerPoint([n.e.lat, n.e.lng]);
+      const p = state.map.latLngToContainerPoint(pos(n.e));
       n.tx = p.x; n.ty = p.y; n.x = p.x; n.y = p.y;
-      pts.push(n);
+      if (!n.hidden) pts.push(n);
     });
     const seen = new Set();
     pts.forEach(a => {
@@ -257,51 +255,30 @@
       grp.forEach(b => seen.add(b.id));
     });
 
-    // 5-3 海外標籤位置（貼地圖邊緣，同一側的不互相壓到）
-    const used = { left: [], right: [], top: [] };
-    state.badges.forEach((b, region) => {
-      const a = REGION_ANCHOR[region] || REGION_ANCHOR['美國'];
-      b.w = b.el.offsetWidth; b.h = b.el.offsetHeight;
-      let x, y;
-      if (a.side === 'right') { x = W - b.w - 10; y = a.t * H; }
-      else if (a.side === 'left') { x = 10; y = a.t * H; }
-      else { x = a.t * W - b.w / 2; y = 10; }
-      x = Math.max(8, Math.min(W - b.w - 8, x));
-      y = Math.max(8, Math.min(H - b.h - 24, y));
-      // 與同側既有標籤錯開
-      const lane = used[a.side];
-      while (lane.some(o => Math.abs(o.x - x) < b.w && Math.abs(o.y - y) < b.h + 4)) {
-        if (a.side === 'top') x -= b.w + 6; else y += b.h + 6;
-      }
-      lane.push({ x, y });
-      b.x = x; b.y = y;
-      b.el.style.transform = `translate(${x.toFixed(0)}px,${y.toFixed(0)}px)`;
-      b.side = a.side;
-    });
-
-    // 5-2 名牌：重要的先放；地區標籤先佔位，名牌避開它。
-    //     近處八個方位都被占走就往外推一圈並拉細引線；還是放不下：被選的那家照放，其餘藏起來（清單裡仍看得到）
+    // 5-2 名牌：重要的先放。近處八個方位都被占走就往外推一圈並拉細引線；
+    //     還是放不下：被選的那家照放，其餘藏起來（滑過點、側欄清單仍看得到）
     const placed = [];
-    state.nodes.forEach(n => placed.push({ x: n.x - n.r - 1, y: n.y - n.r - 1, w: 2 * n.r + 2, h: 2 * n.r + 2 }));
-    state.badges.forEach(b => placed.push({ x: b.x - 2, y: b.y - 2, w: b.w + 4, h: b.h + 4 }));
+    pts.forEach(n => placed.push({ x: n.x - n.r - 1, y: n.y - n.r - 1, w: 2 * n.r + 2, h: 2 * n.r + 2 }));
     const hit = b => placed.some(p => b.x < p.x + p.w && b.x + b.w > p.x && b.y < p.y + p.h && b.y + b.h > p.y);
     // 沒選任何公司時，族群龍頭的名牌優先（北部太密，總覽時一般成員的名牌可能讓位）
-    const prio = n => n.isSel ? 0 : n.conn && n.is16 ? 1 : n.conn ? 2 : (!state.selected && state.byId[n.id] && state.byId[n.id].isLeader) ? 2 : 3;
-    const order = [...state.nodes.values()].sort((a, b) => prio(a) - prio(b));
+    const prio = n => n.isSel || (world && !state.selected && n.id === rep) ? 0 : n.conn && n.is16 ? 1 : n.conn ? 2 : (!state.selected && state.byId[n.id] && state.byId[n.id].isLeader) ? 2 : 3;
+    const order = pts.slice().sort((a, b) => prio(a) - prio(b));
     const DIRS = [[1, 0, 'start'], [-1, 0, 'end'], [0, -1, 'middle'], [0, 1, 'middle'], [0.8, -0.8, 'start'], [-0.8, -0.8, 'end'], [0.8, 0.8, 'start'], [-0.8, 0.8, 'end']];
     order.forEach(n => {
       let pick = null;
       const rings = prio(n) <= 2 ? [0, 14, 28] : [0];
-      for (const extra of rings) {
-        for (const [ux, uy, anchor] of DIRS) {
-          const gap = n.r + 4 + extra;
-          const dx = ux * gap, dy = uy * (gap + (ux === 0 ? n.h / 2 : n.h / 2 - 2));
-          const bx = anchor === 'start' ? n.x + dx : anchor === 'end' ? n.x + dx - n.w : n.x + dx - n.w / 2;
-          const box = { x: bx, y: n.y + dy - n.h / 2, w: n.w, h: n.h };
-          if (box.x < 2 || box.x + box.w > W - 2 || box.y < 2 || box.y + box.h > H - 18) continue;
-          if (!hit(box)) { pick = { dx, dy, anchor, box, extra }; break; }
+      if (!(world && !state.selected && n.isTw && n.id !== rep)) {
+        for (const extra of rings) {
+          for (const [ux, uy, anchor] of DIRS) {
+            const gap = n.r + 4 + extra;
+            const dx = ux * gap, dy = uy * (gap + (ux === 0 ? n.h / 2 : n.h / 2 - 2));
+            const bx = anchor === 'start' ? n.x + dx : anchor === 'end' ? n.x + dx - n.w : n.x + dx - n.w / 2;
+            const box = { x: bx, y: n.y + dy - n.h / 2, w: n.w, h: n.h };
+            if (box.x < 2 || box.x + box.w > W - 2 || box.y < 2 || box.y + box.h > H - 18) continue;
+            if (!hit(box)) { pick = { dx, dy, anchor, box, extra }; break; }
+          }
+          if (pick) break;
         }
-        if (pick) break;
       }
       if (!pick && prio(n) === 0) pick = { dx: n.r + 4, dy: 0, anchor: 'start', box: { x: n.x + n.r + 4, y: n.y - n.h / 2, w: n.w, h: n.h }, extra: 0 };
       if (pick) {
@@ -323,9 +300,10 @@
       n.g.setAttribute('transform', `translate(${n.x.toFixed(1)},${n.y.toFixed(1)})`);
     });
 
-    // 5-2b 城市名：只在不壓到公司點與名牌時才畫（北部公司密集時，城市名讓位）
+    // 5-3 城市名：全球視角不畫；其他時候只在不壓到公司點與名牌時才畫
     CITIES.forEach(c => {
       if (!c.el) return;
+      if (world) { c.el.style.display = 'none'; return; }
       const p = state.map.latLngToContainerPoint([c[1], c[2]]);
       c.el.setAttribute('x', p.x.toFixed(1)); c.el.setAttribute('y', (p.y + 4).toFixed(1));
       const box = { x: p.x - 18, y: p.y - 8, w: 36, h: 16 };
@@ -333,24 +311,15 @@
       c.el.style.display = off || hit(box) ? 'none' : '';
     });
 
-    // 5-4 連線
+    // 5-4 連線：被選的公司 ↔ 每一家上下游（全球視角時，連到台灣本地公司的線收起來）
     const sel = state.nodes.get(state.selected);
-    state.edges.forEach((ed, k) => {
-      if (!sel) return;
+    state.edges.forEach(ed => {
+      const o = state.nodes.get(ed.id);
+      if (!sel || !o) return;
+      ed.g.style.display = o.hidden ? 'none' : '';
+      if (o.hidden) return;
       let ax, ay, bx, by;
-      if (ed.region) {
-        const b = state.badges.get(ed.region);
-        if (!b) return;
-        // 同一個地區有供也有客：供應線接標籤上半、客戶線接下半
-        const off = ed.dir === 'up' ? -0.22 : 0.22;
-        const px = b.side === 'right' ? b.x : b.side === 'left' ? b.x + b.w : b.x + b.w / 2 + off * b.w;
-        const py = b.side === 'top' ? b.y + b.h : b.y + b.h / 2 + off * b.h;
-        if (ed.dir === 'up') { ax = px; ay = py; bx = sel.x; by = sel.y; } else { ax = sel.x; ay = sel.y; bx = px; by = py; }
-      } else {
-        const o = state.nodes.get(ed.id);
-        if (!o) return;
-        if (ed.dir === 'up') { ax = o.x; ay = o.y; bx = sel.x; by = sel.y; } else { ax = sel.x; ay = sel.y; bx = o.x; by = o.y; }
-      }
+      if (ed.dir === 'up') { ax = o.x; ay = o.y; bx = sel.x; by = sel.y; } else { ax = sel.x; ay = sel.y; bx = o.x; by = o.y; }
       const mx = (ax + bx) / 2, my = (ay + by) / 2;
       const dx = bx - ax, dy = by - ay, len = Math.hypot(dx, dy) || 1;
       // 弧度：供應線往一邊彎、客戶線往另一邊彎，同一對公司互為上下游時兩條線才分得開
@@ -389,7 +358,7 @@
     const list = [...map.entries()].sort((a, b) => (order[state.ents[a[0]].kind] - order[state.ents[b[0]].kind]));
     list.forEach(([id, info]) => {
       const e = state.ents[id];
-      const where = e.kind === 'overseas' ? `海外 · ${esc(e.region)}` : e.kind === 'tw-unlisted' ? '台灣 · 未上市（未標點）' : `${e.market} · ${esc((e.address || '').replace(/^\(\d+\)/, '').slice(0, 6))}`;
+      const where = e.kind === 'overseas' ? `海外 · ${esc(e.hq || e.region)}` : e.kind === 'tw-unlisted' ? '台灣 · 未上市（未標點）' : `${e.market} · ${esc((e.address || '').replace(/^\(\d+\)/, '').slice(0, 6))}`;
       const via = info.via ? `<span class="smap-via">依${esc(state.byId[info.via] ? state.byId[info.via].name : info.via)}的${dir === 'up' ? '客戶' : '供應商'}清單</span>` : '';
       const role = info.role ? `<span class="smap-role">${esc(info.role)}</span>` : '';
       const leafNote = (info.leaf && /等|\//.test(info.leaf)) ? `<span class="smap-via">原文：${esc(info.leaf)}</span>` : '';
@@ -409,7 +378,7 @@
     if (!id) {
       p.innerHTML = `<div class="smap-empty">
         <div class="smap-empty-title">👆 點地圖上任一家公司</div>
-        <p>或點上方的公司名稱。藍線是<b class="t-up">上游供應商</b>（流向這家公司），橘線是<b class="t-down">下游客戶</b>（從這家公司流出）。台灣的上下游公司會在地圖上標出來，海外公司則把線拉到地圖邊緣的地區標籤。</p>
+        <p>或點上方的公司名稱。藍線是<b class="t-up">上游供應商</b>（流向這家公司），橘線是<b class="t-down">下游客戶</b>（從這家公司流出）。台灣與海外的上下游公司都照總部位置標在地圖上，有海外連線時地圖會拉遠到全球視角。</p>
         <p class="smap-empty-hint">北部公司很密集，可以先按左上角「北台灣」放大。</p></div>`;
       return;
     }
@@ -460,10 +429,6 @@
     state.edges.forEach(ed => ed.g.classList.toggle('hl', ed.key === key));
     const id = key ? key.split(':')[1] : null;
     state.nodes.forEach(n => n.g.classList.toggle('hl', n.id === id));
-    state.badges.forEach((b, region) => {
-      const on = !!key && state.edges.some(ed => ed.key === key && ed.region === region);
-      b.el.classList.toggle('hl', on);
-    });
   }
 
   /* ---------- 7. 提示框 ---------- */
@@ -472,6 +437,7 @@
     let html = `<b>${esc(e.name)}</b> <span class="mono">${esc(id)}</span>`;
     if (s) html += `<br>${esc((GROUPS[s.subGroup] || {}).n || '')}`;
     if (e.address) html += `<br><span class="muted">${esc(e.address.replace(/^\(\d+\)/, ''))}</span>`;
+    if (e.kind === 'overseas') html = `<b>${esc(e.name)}</b>${e.en && e.en !== e.name ? ` <span class="mono">${esc(e.en)}</span>` : ''}<br><span class="muted">總部：${esc(e.hq || e.region || '')}</span>`;
     if (!s && state.selected) {
       const c = state.view && state.view.connected.get(id);
       if (c) html += `<br>${c.up && c.down ? '既是供應商也是客戶' : c.up ? '上游供應商' : '下游客戶'}（對 ${esc(state.byId[state.selected].name)}）`;
@@ -496,24 +462,40 @@
     renderPanel();
     rebuild();
     state.stage.classList.toggle('has-sel', !!id);
+    state.stage.classList.toggle('has-ov', !!id && state.view.overseasN > 0);
     if (fly && state.map) {
       if (!id) { fitAll(); return; }
-      const pts = [[state.ents[id].lat, state.ents[id].lng]];
-      state.view.connected.forEach((_, k) => { const e = state.ents[k]; if (e.lat != null) pts.push([e.lat, e.lng]); });
-      // 上方留給工具列；有海外連線時右側與上方再留給地區標籤
-      const narrow = state.map.getSize().x < 520;
-      const ov = state.view.overseas.size > 0;
-      const tl = narrow ? [30, 64] : [60, 70], br = narrow ? [ov ? 70 : 30, 30] : [ov ? 130 : 60, 50];
-      if (pts.length === 1) state.map.flyTo(pts[0], Math.max(state.map.getZoom(), 9), { duration: 0.7 });
-      else state.map.flyToBounds(L.latLngBounds(pts), { paddingTopLeft: tl, paddingBottomRight: br, maxZoom: 10.5, duration: 0.8 });
+      if (state.view.overseasN) fitWorld(); else fitConnected();
     }
   }
+  // 上方留給工具列，手機窄螢幕留少一點
+  function pad() {
+    const narrow = state.map.getSize().x < 520;
+    return narrow ? { paddingTopLeft: [30, 64], paddingBottomRight: [30, 30] } : { paddingTopLeft: [60, 70], paddingBottomRight: [70, 50] };
+  }
+  function connectedPts(filter) {
+    const pts = [pos(state.ents[state.selected])];
+    state.view.connected.forEach((_, k) => { const e = state.ents[k]; if (e.lat != null && (!filter || filter(e))) pts.push(pos(e)); });
+    return pts;
+  }
+  // 只有台灣上下游：飛到這幾家的範圍
+  function fitConnected() {
+    const pts = connectedPts(isTwKind);
+    if (pts.length === 1) state.map.flyTo(pts[0], Math.max(state.map.getZoom(), 9), { duration: 0.7 });
+    else state.map.flyToBounds(L.latLngBounds(pts), Object.assign(pad(), { maxZoom: 10.5, duration: 0.8 }));
+  }
+  // 有海外上下游：拉遠到看得見所有連線的全球視角
+  function fitWorld() {
+    if (!state.selected) return;
+    const pts = connectedPts();
+    state.map.flyToBounds(L.latLngBounds(pts), Object.assign(pad(), { maxZoom: WORLD_ZOOM - 0.5, duration: 0.9 }));
+  }
   function fitAll() {
-    const pts = state.stocks.map(s => state.ents[s.id]).filter(e => e && e.lat != null).map(e => [e.lat, e.lng]);
+    const pts = state.stocks.map(s => state.ents[s.id]).filter(e => e && e.lat != null).map(pos);
     if (pts.length) state.map.flyToBounds(L.latLngBounds(pts), { paddingTopLeft: [30, 60], paddingBottomRight: [30, 30], duration: 0.7 });
   }
   function fitNorth() {
-    const pts = state.stocks.map(s => state.ents[s.id]).filter(e => e && e.lat > 24.5).map(e => [e.lat, e.lng]);
+    const pts = state.stocks.map(s => state.ents[s.id]).filter(e => e && e.lat > 24.5).map(pos);
     if (pts.length) state.map.flyToBounds(L.latLngBounds(pts), { paddingTopLeft: [40, 70], paddingBottomRight: [60, 40], duration: 0.7 });
   }
 
@@ -553,8 +535,8 @@
     const coarse = window.matchMedia && matchMedia('(pointer: coarse)').matches;
     const map = L.map(mapEl, {
       zoomControl: true, scrollWheelZoom: false, dragging: !coarse, tap: false,
-      minZoom: 6, maxZoom: 13, zoomSnap: 0.25, zoomDelta: 0.5,
-      maxBounds: [[19.5, 115.5], [28.5, 126.5]], attributionControl: true
+      minZoom: 0.5, maxZoom: 13, zoomSnap: 0.25, zoomDelta: 0.5,
+      maxBounds: [[-60, -20], [80, 340]], maxBoundsViscosity: 0.8, worldCopyJump: false, attributionControl: true
     });
     state.map = map;
     // 底圖：Esri 淺灰底圖 + 淺灰地名（免金鑰）。CARTO 的 basemaps 已改成要 API 金鑰，會整片顯示「API KEY REQUIRED」
@@ -565,7 +547,7 @@
     L.tileLayer(ESRI + 'World_Terrain_Base/MapServer/tile/{z}/{y}/{x}', { maxNativeZoom: 9, maxZoom: 16, opacity: 0.28, className: 'smap-relief' }).addTo(map);
     // 底圖自帶的地名是英文，改由疊圖畫幾個中文城市名當方位參考（見 CITIES）
 
-    // 疊圖：SVG（線與點）＋ HTML（海外標籤、提示框），都放在地圖容器裡、在圖磚之上
+    // 疊圖：SVG（線與點）放在地圖容器裡、在圖磚之上；提示框放在外框
     const svg = document.createElementNS(SVGNS, 'svg');
     svg.setAttribute('class', 'smap-overlay' + (state.reduceMotion ? ' still' : ''));
     state.gCities = el('g', { class: 'smap-cities' }, svg);
@@ -575,10 +557,6 @@
     map.getContainer().appendChild(svg);
     state.svg = svg;
     L.DomEvent.disableClickPropagation(svg);
-    const badgeLayer = document.createElement('div');
-    badgeLayer.className = 'smap-badges';
-    map.getContainer().appendChild(badgeLayer);
-    state.badgeLayer = badgeLayer;
     const tip = document.createElement('div');
     tip.className = 'smap-tip';
     state.stage.appendChild(tip);
@@ -589,12 +567,14 @@
     map.on('zoomend', () => { svg.classList.remove('zooming'); scheduleLayout(); });
     map.on('move resize viewreset', scheduleLayout);
 
-    const pts = stocks.map(s => state.ents[s.id]).filter(e => e && e.lat != null).map(e => [e.lat, e.lng]);
+    const pts = stocks.map(s => state.ents[s.id]).filter(e => e && e.lat != null).map(pos);
     map.fitBounds(L.latLngBounds(pts), { paddingTopLeft: [30, 60], paddingBottomRight: [30, 30] });
 
     root.querySelector('[data-smap="all"]').addEventListener('click', () => select(null, true));
     root.querySelector('[data-smap="north"]').addEventListener('click', fitNorth);
     root.querySelector('[data-smap="taiwan"]').addEventListener('click', fitAll);
+    const wb = root.querySelector('[data-smap="world"]');
+    if (wb) wb.addEventListener('click', fitWorld);
 
     if ('ResizeObserver' in window) new ResizeObserver(() => { map.invalidateSize(false); scheduleLayout(); }).observe(mapEl);
     rebuild();

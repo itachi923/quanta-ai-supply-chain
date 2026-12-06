@@ -1,6 +1,6 @@
 {
  "note": "首頁產業地圖用。人工維護，排程不會覆寫。上下游關係本身不在這裡，而是即時讀 sector_stocks.json 各檔的 treeChain；本檔只負責把 treeChain 的節點名稱對到實體（aliases）與給實體點位（entities）。treeChain 裡查不到 alias 的名稱一律當成「類別」顯示、不畫線，不會被猜成某家公司。",
- "geoSource": "住址：證交所 OpenAPI t187ap03_L（上市）與櫃買中心 OpenAPI mopsfin_t187ap03_O（上櫃）公司基本資料，2026-12-07 取得。座標：以 OpenStreetMap Nominatim 對登記住址做地理編碼，取到街道層級（路段中心點，非門牌）。",
+ "geoSource": "住址：證交所 OpenAPI t187ap03_L（上市）與櫃買中心 OpenAPI mopsfin_t187ap03_O（上櫃）公司基本資料，2026-12-07 取得。座標：以 OpenStreetMap Nominatim 對登記住址做地理編碼，取到街道層級（路段中心點，非門牌）。 海外公司：總部城市取自 Wikidata「總部所在地」（P159，有多筆時取 preferred 或仍有效者），座標為該城市的 Wikidata 座標（城市層級，非門牌）；Lambda 無 Wikidata 資料，取自其官網聯絡頁。2026-12-07 取得。",
  "geocodedAt": "2026-12-07",
  "entities": {
   "2382": {
@@ -268,139 +268,221 @@
    "kind": "overseas",
    "name": "輝達",
    "en": "NVIDIA",
-   "region": "美國"
+   "region": "美國",
+   "hq": "美國加州聖塔克拉拉",
+   "lat": 37.3733,
+   "lng": -121.966,
+   "hqSource": "Wikidata Q182477 P159"
   },
   "AMD": {
    "kind": "overseas",
    "name": "超微",
    "en": "AMD",
-   "region": "美國"
+   "region": "美國",
+   "hq": "美國加州聖塔克拉拉",
+   "lat": 37.38306,
+   "lng": -121.97,
+   "hqSource": "Wikidata Q128896 P159（preferred；舊址 Sunnyvale 已結束）"
   },
   "INTC": {
    "kind": "overseas",
    "name": "英特爾",
    "en": "Intel",
-   "region": "美國"
+   "region": "美國",
+   "hq": "美國加州聖塔克拉拉",
+   "lat": 37.3881,
+   "lng": -121.964,
+   "hqSource": "Wikidata Q248 P159"
   },
   "MSFT": {
    "kind": "overseas",
    "name": "微軟",
    "en": "Microsoft",
-   "region": "美國"
+   "region": "美國",
+   "hq": "美國華盛頓州雷德蒙德",
+   "lat": 47.64,
+   "lng": -122.12806,
+   "hqSource": "Wikidata Q2283 P159"
   },
   "GOOGL": {
    "kind": "overseas",
    "name": "Google",
    "en": "Alphabet",
-   "region": "美國"
+   "region": "美國",
+   "hq": "美國加州山景城",
+   "lat": 37.42205,
+   "lng": -122.08444,
+   "hqSource": "Wikidata Q95 P159"
   },
   "AMZN": {
    "kind": "overseas",
    "name": "亞馬遜 AWS",
    "en": "Amazon",
-   "region": "美國"
+   "region": "美國",
+   "hq": "美國華盛頓州西雅圖",
+   "lat": 47.6227,
+   "lng": -122.3362,
+   "hqSource": "Wikidata Q3884 P159"
   },
   "META": {
    "kind": "overseas",
    "name": "Meta",
    "en": "Meta Platforms",
-   "region": "美國"
+   "region": "美國",
+   "hq": "美國加州門洛帕克",
+   "lat": 37.485,
+   "lng": -122.1475,
+   "hqSource": "Wikidata Q380 P159"
   },
   "AAPL": {
    "kind": "overseas",
    "name": "蘋果",
    "en": "Apple",
-   "region": "美國"
+   "region": "美國",
+   "hq": "美國加州庫比蒂諾",
+   "lat": 37.33464,
+   "lng": -122.00897,
+   "hqSource": "Wikidata Q312 P159（preferred）"
   },
   "TSLA": {
    "kind": "overseas",
    "name": "特斯拉",
    "en": "Tesla",
-   "region": "美國"
+   "region": "美國",
+   "hq": "美國德州奧斯汀",
+   "lat": 30.3,
+   "lng": -97.73333,
+   "hqSource": "Wikidata Q478214 P159（preferred；舊址 Palo Alto 已結束）"
   },
   "DELL": {
    "kind": "overseas",
    "name": "戴爾",
    "en": "Dell",
-   "region": "美國"
+   "region": "美國",
+   "hq": "美國德州朗德羅克",
+   "lat": 30.4886,
+   "lng": -97.67268,
+   "hqSource": "Wikidata Q27500963 P159"
   },
   "HPE": {
    "kind": "overseas",
    "name": "惠普企業",
    "en": "HP Enterprise",
-   "region": "美國"
+   "region": "美國",
+   "hq": "美國德州斯普林（休士頓都會區）",
+   "lat": 30.096,
+   "lng": -95.4411,
+   "hqSource": "Wikidata Q19923099 P159"
   },
   "HPQ": {
    "kind": "overseas",
    "name": "惠普",
    "en": "HP Inc.",
-   "region": "美國"
+   "region": "美國",
+   "hq": "美國加州帕洛阿爾托",
+   "lat": 37.4139,
+   "lng": -122.147,
+   "hqSource": "Wikidata Q21404084 P159"
   },
   "SMCI": {
    "kind": "overseas",
    "name": "美超微",
    "en": "Supermicro",
-   "region": "美國"
+   "region": "美國",
+   "hq": "美國加州聖荷西",
+   "lat": 37.30417,
+   "lng": -121.87278,
+   "hqSource": "Wikidata Q1817174 P159"
   },
   "CRWV": {
    "kind": "overseas",
    "name": "CoreWeave",
    "en": "CoreWeave",
-   "region": "美國"
+   "region": "美國",
+   "hq": "美國紐澤西州羅斯蘭",
+   "lat": 40.8199,
+   "lng": -74.3102,
+   "hqSource": "Wikidata Q121875386 P159"
   },
   "LAMBDA": {
    "kind": "overseas",
    "name": "Lambda",
    "en": "Lambda Labs",
-   "region": "美國"
+   "region": "美國",
+   "hq": "美國加州聖荷西",
+   "lat": 37.30417,
+   "lng": -121.87278,
+   "hqSource": "Lambda 官網聯絡頁與服務條款：2510 Zanker Rd., San Jose, CA 95131（Wikidata 無資料）；座標取聖荷西市"
   },
   "MU": {
    "kind": "overseas",
    "name": "美光",
    "en": "Micron",
-   "region": "美國"
+   "region": "美國",
+   "hq": "美國愛達荷州博伊西",
+   "lat": 43.53072,
+   "lng": -116.15041,
+   "hqSource": "Wikidata Q1197548 P159"
   },
   "SAMSUNG": {
    "kind": "overseas",
    "name": "三星",
    "en": "Samsung",
-   "region": "韓國"
+   "region": "韓國",
+   "hq": "韓國水原市",
+   "lat": 37.28583,
+   "lng": 127.01,
+   "hqSource": "Wikidata Q20718 P159（三星電子登記總部）"
   },
   "SONY": {
    "kind": "overseas",
    "name": "索尼",
    "en": "Sony",
-   "region": "日本"
+   "region": "日本",
+   "hq": "日本東京都港區",
+   "lat": 35.63119,
+   "lng": 139.74375,
+   "hqSource": "Wikidata Q41187 P159（preferred）"
   },
   "LENOVO": {
    "kind": "overseas",
    "name": "聯想",
    "en": "Lenovo",
-   "region": "中國"
-  },
-  "BENQHOSP": {
-   "kind": "overseas",
-   "name": "明基醫院",
-   "en": "南京／蘇州",
-   "region": "中國"
+   "region": "中國",
+   "hq": "中國北京市",
+   "lat": 39.90403,
+   "lng": 116.40753,
+   "hqSource": "Wikidata Q14799 P159"
   },
   "ARM": {
    "kind": "overseas",
    "name": "安謀",
    "en": "Arm",
-   "region": "英國"
+   "region": "英國",
+   "hq": "英國劍橋",
+   "lat": 52.18177,
+   "lng": 0.17824,
+   "hqSource": "Wikidata Q296782 P159"
   },
   "SIEMENS": {
    "kind": "overseas",
    "name": "西門子",
    "en": "Siemens",
-   "region": "德國"
+   "region": "德國",
+   "hq": "德國慕尼黑",
+   "lat": 48.14433,
+   "lng": 11.57506,
+   "hqSource": "Wikidata Q81230 P159（Berlin 一筆已被標為 deprecated）"
   },
   "LOGI": {
    "kind": "overseas",
    "name": "羅技",
    "en": "Logitech",
-   "region": "瑞士"
+   "region": "瑞士",
+   "hq": "瑞士洛桑",
+   "lat": 46.86833,
+   "lng": 6.93944,
+   "hqSource": "Wikidata Q223127 P159（另一筆為美國加州紐華克營運據點；取登記地瑞士）"
   },
   "NCHC": {
    "kind": "tw-unlisted",
@@ -413,6 +495,26 @@
    "name": "台智雲",
    "en": "TWS",
    "note": "華碩子公司，非上市公司，未標點"
+  },
+  "BENQ_NJ": {
+   "kind": "overseas",
+   "name": "南京明基醫院",
+   "en": "Nanjing BenQ Medical Center",
+   "region": "中國",
+   "hq": "中國南京市",
+   "lat": 32.06083,
+   "lng": 118.77889,
+   "hqSource": "treeChain 原文即指明南京；座標取南京市（Wikidata Q16666）"
+  },
+  "BENQ_SZ": {
+   "kind": "overseas",
+   "name": "蘇州明基醫院",
+   "en": "Suzhou BenQ Medical Center",
+   "region": "中國",
+   "hq": "中國蘇州市",
+   "lat": 31.3,
+   "lng": 120.61944,
+   "hqSource": "treeChain 原文即指明蘇州；座標取蘇州市（Wikidata Q42622）"
   }
  },
  "aliases": {
@@ -583,7 +685,8 @@
    "LOGI"
   ],
   "明基南京/蘇州醫院": [
-   "BENQHOSP"
+   "BENQ_NJ",
+   "BENQ_SZ"
   ],
   "國網中心 (NCHC)": [
    "NCHC"

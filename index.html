@@ -1517,8 +1517,8 @@
       box-shadow: 0 2px 6px rgba(15,44,77,0.10); white-space: nowrap;
     }
     .smap-tools button:hover { background: #e0effe; }
-    .smap-tools button[data-smap="all"] { display: none; }
-    .smap-stage.has-sel .smap-tools button[data-smap="all"] { display: inline-block; }
+    .smap-tools button[data-smap="all"], .smap-tools button[data-smap="world"] { display: none; }
+    .smap-stage.has-sel .smap-tools button[data-smap="all"], .smap-stage.has-ov .smap-tools button[data-smap="world"] { display: inline-block; }
     .smap-fail { padding: 40px 24px; color: var(--text-body); font-weight: 700; line-height: 1.7; }
 
     .smap-overlay { position: absolute; inset: 0; z-index: 450; pointer-events: none; overflow: visible; transition: opacity .15s; }
@@ -1554,19 +1554,8 @@
     .smap-edge.hl .smap-edge-under { stroke-width: 4.2; opacity: 1; }
     .smap-node.hl .smap-dot { stroke: #0f2c4d; stroke-width: 3.2; }
 
-    .smap-badges { position: absolute; inset: 0; z-index: 460; pointer-events: none; }
-    .smap-badge {
-      position: absolute; left: 0; top: 0; pointer-events: auto;
-      display: inline-flex; align-items: center; gap: 5px; white-space: nowrap;
-      background: rgba(255,255,255,0.97); border: 1px solid #b6cde3; border-radius: 999px;
-      padding: 4px 9px; font: 800 0.78rem var(--font-main); color: #0f2c4d;
-      box-shadow: 0 3px 10px rgba(15,44,77,0.14); cursor: help;
-    }
-    .smap-badge.hl { border-color: #0f2c4d; box-shadow: 0 0 0 2px rgba(15,44,77,.25); }
-    .smap-badge-region::before { content: "🌐 "; }
-    .smap-badge-n { font-family: var(--font-mono); font-size: 0.74rem; padding: 1px 6px; border-radius: 999px; color: #fff; }
-    .smap-badge-n.up { background: #0369a1; }
-    .smap-badge-n.down { background: #c2410c; }
+    /* 海外上下游公司：名牌字色加深一點，在全球淺灰底圖上比較好讀 */
+    .smap-node.isOv .smap-label.small { fill: #1e293b; }
 
     .smap-tip {
       position: absolute; left: 0; top: 0; z-index: 1000; display: none; pointer-events: none; max-width: 260px;
@@ -1748,18 +1737,19 @@
       <div class="smap-title-row">
         <div>
           <h2 class="smap-title">🗺️ 16 檔產業地圖 · 點一家公司，上下游一次連出來</h2>
-          <p class="smap-sub">每一家都照總部登記住址插在地圖上。點選後，藍線是供應商流進來、橘線是客戶流出去；台灣的上下游公司會一起標出位置，海外公司把線拉到地圖邊緣的地區標籤。</p>
+          <p class="smap-sub">每一家都照總部登記住址插在地圖上。點選後，藍線是供應商流進來、橘線是客戶流出去；台灣與海外的上下游公司都照總部位置標出來，有海外連線時地圖會拉遠到全球（美洲畫在太平洋右側，線往右越過太平洋）。</p>
         </div>
         <div class="smap-legend" aria-hidden="true">
           <span><i class="up"></i>上游供應商</span>
           <span><i class="down"></i>下游客戶</span>
-          <span><i class="dot"></i>台灣上下游公司</span>
+          <span><i class="dot"></i>上下游公司（台灣＋海外）</span>
         </div>
       </div>
       <div class="smap-layout">
         <div class="smap-stage">
           <div id="smapMap" role="region" aria-label="16 檔公司總部地圖"></div>
           <div class="smap-tools">
+            <button type="button" data-smap="world">🌏 全球</button>
             <button type="button" data-smap="taiwan">全台</button>
             <button type="button" data-smap="north">北台灣</button>
             <button type="button" data-smap="all">✕ 清除選取</button>
@@ -1772,7 +1762,7 @@
       </div>
       <p class="smap-foot">
         上下游關係取自本站各檔的產業鏈樹狀圖（人工整理，非即時），和點開個股彈窗看到的是同一份資料；只列出產業鏈圖裡有提到的對象，不是完整的供應商名冊。
-        總部點位依證交所／櫃買中心公司基本資料的登記住址，地理編碼到路段層級（非門牌）；同一條路上的公司會略為錯開。
+        總部點位依證交所／櫃買中心公司基本資料的登記住址，地理編碼到路段層級（非門牌）；同一條路上的公司會略為錯開。海外公司點在總部所在城市（依 Wikidata「總部所在地」與各公司官網，城市層級）。
         底圖 © Esri（Esri、HERE、Garmin、OpenStreetMap 貢獻者與 GIS 使用者社群）。
       </p>
     </section>
