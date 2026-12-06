@@ -86,19 +86,19 @@ log 停在「--- 三大法人買賣超 ---」就斷了 —— **機器在排程�
    腳本保留當手動工具，本機排程剩 `CloseQuotes` 與 `DailyUpdate` 兩支。
 2. **要不要讓本機主排程改成「開機後補跑」而不是固定 17:30。**
    目前 `StartWhenAvailable = True` 但實測補跑並不可靠（12-01 驗證過）。
-3. ~~`report-source-timing` 那支 Claude 排程可以考慮關掉~~ **不用動，它本來就不會再跑。**
+3. ~~`report-source-timing` 那支 Claude 排程可以考慮關掉~~ **12-06 已連同另一支一起刪除。**
 
-> **關於兩支 Claude 排程（和 Windows 工作排程器無關，是這個 app 自己的排程）：**
+> **Claude 排程（這個 app 自己的排程，和 Windows 工作排程器無關）：現在一支都沒有。**
 >
-> | taskId | 用途 | 狀態 |
-> |---|---|---|
-> | `check-index-schedules` | 12/01 早上檢查指數排程有沒有跑 | 一次性，已跑完，`enabled: false` |
-> | `report-source-timing` | 12/01 傍晚回報資料源出現時間 | 一次性，已跑完，`enabled: false` |
+> 12/01 曾建過兩支一次性任務（`fireAt`，不是 cron）：
+> `check-index-schedules`（早上檢查指數排程有沒有跑）與
+> `report-source-timing`（傍晚回報資料源出現時間）。
+> 兩支都跑完就自動停用、本來就不會再觸發，12-06 把它們從清單刪掉，
+> 各封存了 1 個執行 session。
 >
-> 兩支都是**一次性任務**（`fireAt`，不是 cron），跑完就自動停用，**不會再觸發**。
-> 它們留在清單裡只是紀錄，要清掉的話用 `delete_scheduled_task`，
-> 但那會連帶封存它們的執行 session。
-> **量測結果已經抄進上面的歷史清單 #13，刪掉不會損失資料。**
+> **量測結果在刪除前已經抄進歷史清單 #13，沒有損失。**
+> 它們的 `SKILL.md`（也就是當時給的提示詞）還留在
+> `C:\Users\User\.claude\scheduled-tasks\<taskId>\SKILL.md`，需要時可以回頭看。
 
 ### 這是什麼
 
