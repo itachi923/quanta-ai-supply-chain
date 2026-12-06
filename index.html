@@ -10,6 +10,10 @@
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;600;700;800;900&family=IBM+Plex+Mono:wght@500;600;700&display=swap" rel="stylesheet">
   <!-- Chart.js 圖表引擎 -->
   <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <!-- 首頁產業地圖：Leaflet 底圖 + 自繪上下游連線（assets/supply-map.js） -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+  <script defer src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+  <script defer src="assets/supply-map.js"></script>
 
   <style>
     :root {
@@ -1480,6 +1484,178 @@
     @media (max-width: 600px) {
       .dominance-grid { grid-template-columns: 1fr; }
     }
+
+    /* =========================================================
+       首頁產業地圖（16 檔總部插點 + 點選連出上下游）
+       ========================================================= */
+    .supply-map-section {
+      background: #ffffff;
+      border: 1px solid var(--card-border);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      margin-bottom: 24px;
+      box-shadow: var(--shadow-sm);
+    }
+    .smap-title-row { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; flex-wrap: wrap; margin-bottom: 14px; }
+    .smap-title { font-size: 1.25rem; font-weight: 900; color: var(--blue-navy); }
+    .smap-sub { font-size: 0.88rem; color: var(--text-muted); margin-top: 4px; line-height: 1.6; }
+    .smap-legend { display: flex; gap: 12px; flex-wrap: wrap; font-size: 0.8rem; font-weight: 700; color: var(--text-body); }
+    .smap-legend span { display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; }
+    .smap-legend i { display: inline-block; width: 22px; height: 0; border-top: 3px solid; border-radius: 2px; }
+    .smap-legend i.up { border-color: #0369a1; }
+    .smap-legend i.down { border-color: #c2410c; }
+    .smap-legend i.dot { width: 9px; height: 9px; border: 2px solid #c2410c; border-radius: 50%; background: #fff; }
+
+    .smap-layout { display: grid; grid-template-columns: minmax(0, 1fr) 360px; gap: 18px; align-items: start; }
+    /* isolation：Leaflet 內部 z-index 高達 400~1000，不隔離會蓋到固定頁首（375px 實測過） */
+    .smap-stage { position: relative; isolation: isolate; min-width: 0; border-radius: var(--radius-md); overflow: hidden; border: 1px solid #cfe0ef; background: #eef3f7; }
+    #smapMap { height: 640px; width: 100%; background: #eef3f7; font-family: var(--font-main); }
+    .smap-tools { position: absolute; top: 10px; left: 54px; z-index: 900; display: flex; gap: 6px; flex-wrap: wrap; }
+    .smap-tools button {
+      background: rgba(255,255,255,0.96); border: 1px solid #b6cde3; color: #0f2c4d;
+      font: 800 0.8rem var(--font-main); padding: 6px 11px; border-radius: 8px; cursor: pointer;
+      box-shadow: 0 2px 6px rgba(15,44,77,0.10); white-space: nowrap;
+    }
+    .smap-tools button:hover { background: #e0effe; }
+    .smap-tools button[data-smap="all"] { display: none; }
+    .smap-stage.has-sel .smap-tools button[data-smap="all"] { display: inline-block; }
+    .smap-fail { padding: 40px 24px; color: var(--text-body); font-weight: 700; line-height: 1.7; }
+
+    .smap-overlay { position: absolute; inset: 0; z-index: 450; pointer-events: none; overflow: visible; transition: opacity .15s; }
+    .smap-overlay.zooming { opacity: 0; }
+    .smap-node { pointer-events: auto; cursor: default; outline: none; }
+    .smap-node.is16 { cursor: pointer; }
+    .smap-node .smap-dot { transition: r .2s; filter: drop-shadow(0 1px 2px rgba(15,44,77,.35)); }
+    .smap-node.is16:hover .smap-dot, .smap-node.is16:focus-visible .smap-dot { stroke: #0f2c4d; stroke-width: 3; }
+    .smap-node:focus-visible .smap-label { text-decoration: underline; }
+    .smap-label {
+      font: 800 13px var(--font-main); fill: #0f2c4d;
+      paint-order: stroke; stroke: rgba(255,255,255,0.95); stroke-width: 3.5px; stroke-linejoin: round;
+    }
+    .smap-leader { stroke: #475569; stroke-width: 1.2; display: none; }
+    .smap-node.dim .smap-leader { display: none !important; }
+    .smap-label.small { font-size: 11.5px; font-weight: 700; fill: #334155; }
+    .smap-node.sel .smap-label { font-size: 15px; font-weight: 900; }
+    .smap-node.dim { opacity: .32; }
+    .smap-node.dim .smap-label { display: none; }
+    .smap-pulse { stroke-width: 2; animation: smapPulse 1.8s ease-out infinite; transform-box: fill-box; transform-origin: center; }
+    @keyframes smapPulse { 0% { opacity: .85; transform: scale(1); } 100% { opacity: 0; transform: scale(2.6); } }
+
+    .smap-city { font: 700 12px var(--font-main); fill: #526273; letter-spacing: 2px; paint-order: stroke; stroke: rgba(255,255,255,.8); stroke-width: 3px; }
+    .smap-edge-under, .smap-edge-flow { fill: none; stroke-linecap: round; }
+    /* 每條線兩層：底層是有顏色的實線，上層是沿著線流動的白色光點（供應商 → 公司 → 客戶） */
+    .smap-edge-under { stroke-width: 2.6; opacity: .78; }
+    .smap-edge-flow { stroke: #ffffff; stroke-width: 1.6; stroke-dasharray: 2 16; opacity: .9; animation: smapFlow 1.2s linear infinite; transition: opacity .3s; }
+    @keyframes smapFlow { to { stroke-dashoffset: -18; } }
+    .smap-overlay.still .smap-edge-flow { animation: none; opacity: 0; }
+    .smap-overlay.still .smap-pulse { animation: none; opacity: 0; }
+    .smap-overlay.has-hl .smap-edge { opacity: .15; }
+    .smap-overlay.has-hl .smap-edge.hl { opacity: 1; }
+    .smap-edge.hl .smap-edge-under { stroke-width: 4.2; opacity: 1; }
+    .smap-node.hl .smap-dot { stroke: #0f2c4d; stroke-width: 3.2; }
+
+    .smap-badges { position: absolute; inset: 0; z-index: 460; pointer-events: none; }
+    .smap-badge {
+      position: absolute; left: 0; top: 0; pointer-events: auto;
+      display: inline-flex; align-items: center; gap: 5px; white-space: nowrap;
+      background: rgba(255,255,255,0.97); border: 1px solid #b6cde3; border-radius: 999px;
+      padding: 4px 9px; font: 800 0.78rem var(--font-main); color: #0f2c4d;
+      box-shadow: 0 3px 10px rgba(15,44,77,0.14); cursor: help;
+    }
+    .smap-badge.hl { border-color: #0f2c4d; box-shadow: 0 0 0 2px rgba(15,44,77,.25); }
+    .smap-badge-region::before { content: "🌐 "; }
+    .smap-badge-n { font-family: var(--font-mono); font-size: 0.74rem; padding: 1px 6px; border-radius: 999px; color: #fff; }
+    .smap-badge-n.up { background: #0369a1; }
+    .smap-badge-n.down { background: #c2410c; }
+
+    .smap-tip {
+      position: absolute; left: 0; top: 0; z-index: 1000; display: none; pointer-events: none; max-width: 260px;
+      background: #0f2c4d; color: #fff; font-size: 0.8rem; line-height: 1.55; padding: 8px 11px; border-radius: 8px;
+      box-shadow: 0 8px 20px rgba(15,44,77,.3);
+    }
+    .smap-tip .mono { font-family: var(--font-mono); opacity: .85; }
+    .smap-tip .muted { color: #cbd5e1; }
+
+    .smap-panel { min-width: 0; display: flex; flex-direction: column; gap: 12px; }
+    .smap-chips { display: flex; flex-direction: column; gap: 7px; }
+    .smap-chip-row { display: grid; grid-template-columns: 92px minmax(0, 1fr); gap: 8px; align-items: start; }
+    .smap-chip-group { font-size: 0.74rem; font-weight: 800; color: var(--gc); padding-top: 5px; white-space: nowrap; }
+    .smap-chip-list { display: flex; flex-wrap: wrap; gap: 5px; min-width: 0; }
+    .smap-chip {
+      border: 1px solid #cfe0ef; background: #f8fbff; color: #0f2c4d; border-left: 3px solid var(--gc);
+      font: 800 0.8rem var(--font-main); padding: 4px 9px; border-radius: 7px; cursor: pointer; white-space: nowrap;
+    }
+    .smap-chip:hover { background: #e0effe; }
+    .smap-chip.on { background: var(--gc); color: #fff; border-color: var(--gc); }
+    .smap-panel-body { background: #f8fbff; border: 1px solid #dbe8f5; border-radius: var(--radius-md); padding: 14px; max-height: 470px; overflow-y: auto; }
+    .smap-empty-title { font-weight: 900; color: var(--blue-navy); font-size: 1.02rem; margin-bottom: 6px; }
+    .smap-empty p { font-size: 0.86rem; color: var(--text-body); line-height: 1.7; margin-top: 6px; }
+    .smap-empty .smap-empty-hint { color: var(--text-muted); }
+    .t-up { color: #0369a1; }
+    .t-down { color: #c2410c; }
+    .smap-sel-tag { display: inline-block; font-size: 0.72rem; font-weight: 800; color: #fff; background: var(--gc); padding: 2px 8px; border-radius: 4px; }
+    .smap-sel-name { font-size: 1.25rem; font-weight: 900; color: var(--blue-navy); margin-top: 6px; }
+    .smap-sel-name span { font-family: var(--font-mono); font-size: 0.95rem; color: var(--text-muted); }
+    .smap-sel-name em { font-style: normal; font-size: 0.78rem; color: #b45309; white-space: nowrap; }
+    .smap-sel-addr { font-size: 0.8rem; color: var(--text-muted); margin-top: 3px; line-height: 1.5; }
+    .smap-counts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin: 12px 0 6px; }
+    .smap-count { background: #fff; border: 1px solid #dbe8f5; border-top: 3px solid; border-radius: 10px; padding: 8px 10px; min-width: 0; }
+    .smap-count.up { border-top-color: #0369a1; }
+    .smap-count.down { border-top-color: #c2410c; }
+    .smap-count .lbl { font-family: var(--font-mono); font-size: 0.7rem; font-weight: 700; color: var(--text-muted); white-space: nowrap; }
+    .smap-count.up .num { color: #0369a1; }
+    .smap-count.down .num { color: #c2410c; }
+    .smap-count .num { font-size: 1.9rem; font-weight: 900; line-height: 1.15; font-family: var(--font-mono); }
+    .smap-count .num small { font-size: 0.85rem; font-family: var(--font-main); }
+    .smap-count .sub { font-size: 0.74rem; color: var(--text-body); font-weight: 700; }
+    .smap-h { font-size: 0.88rem; font-weight: 900; margin: 12px 0 6px; }
+    .smap-h.up { color: #0369a1; }
+    .smap-h.down { color: #c2410c; }
+    .smap-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 4px; }
+    .smap-item { display: grid; grid-template-columns: 10px minmax(0, 1fr) auto; gap: 8px; align-items: start; background: #fff; border: 1px solid #e2ecf6; border-radius: 8px; padding: 6px 9px; font-size: 0.82rem; }
+    .smap-item-dot { width: 8px; height: 8px; border-radius: 50%; margin-top: 6px; }
+    .smap-item.up .smap-item-dot { background: #0369a1; }
+    .smap-item.down .smap-item-dot { background: #c2410c; }
+    .smap-item.cat .smap-item-dot { background: transparent; border: 1.5px dashed #94a3b8; }
+    .smap-item.cat { background: #f8fafc; color: var(--text-muted); }
+    .smap-item.link { cursor: pointer; }
+    .smap-item.link:hover, .smap-item.link:focus-visible { border-color: #93c5fd; background: #eff6ff; outline: none; }
+    .smap-item[data-key]:hover { border-color: #93c5fd; }
+    .smap-item-main { display: flex; flex-direction: column; min-width: 0; }
+    .smap-item-name { font-weight: 800; color: var(--text-title); }
+    .smap-item-name small { font-family: var(--font-mono); font-weight: 600; color: var(--text-muted); margin-left: 5px; }
+    .smap-item.cat .smap-item-name { font-weight: 700; color: var(--text-body); }
+    .smap-role { font-size: 0.75rem; color: var(--text-body); }
+    .smap-via { font-size: 0.72rem; color: var(--text-muted); }
+    .smap-item-where { font-size: 0.72rem; font-weight: 700; color: var(--text-muted); white-space: nowrap; padding-top: 2px; }
+    .smap-note { font-size: 0.75rem; color: var(--text-muted); line-height: 1.6; margin-top: 10px; }
+    .smap-open {
+      width: 100%; margin-top: 10px; background: #0f2c4d; color: #fff; border: none; border-radius: 9px;
+      font: 800 0.86rem var(--font-main); padding: 10px 12px; cursor: pointer;
+    }
+    .smap-open:hover { background: #1e60d5; }
+    .smap-foot { font-size: 0.76rem; color: var(--text-muted); line-height: 1.7; margin-top: 12px; }
+    .leaflet-container .leaflet-control-attribution { font-size: 10px; }
+
+    @media (max-width: 1100px) {
+      .smap-layout { grid-template-columns: minmax(0, 1fr); }
+      .smap-panel { display: contents; }
+      .smap-chips { order: -1; }
+      .smap-panel-body { max-height: none; }
+      #smapMap { height: 560px; }
+    }
+    @media (max-width: 600px) {
+      .supply-map-section { padding: 16px 14px; }
+      #smapMap { height: 460px; }
+      .smap-tools { left: 50px; }
+      /* 手機：16 個按鈕攤平成一串（族群色仍在左邊框），不讓分組標題把地圖擠到下面 */
+      .smap-chips { flex-direction: row; flex-wrap: wrap; gap: 5px; }
+      .smap-chip-row, .smap-chip-list { display: contents; }
+      .smap-chip-group { display: none; }
+      .smap-chip { font-size: 0.78rem; padding: 4px 8px; }
+      .smap-item { grid-template-columns: 10px minmax(0, 1fr); }
+      .smap-item-where { grid-column: 2; padding-top: 0; }
+    }
   </style>
 </head>
 <body>
@@ -1532,6 +1708,7 @@
         <h1>🌟 電腦及週邊設備族群 · 掌握全球 AI 與雲端運算命脈</h1>
         <p>
           台灣「電腦及週邊設備類股」涵蓋全球 90% 以上的 AI 伺服器代工、高毛利專利導軌（川湖）、水冷散熱總冠軍（奇鋐/雙鴻）與工業物聯網（研華）。<br>
+          👉 <strong>先看下方的產業地圖：</strong>16 檔照總部位置插在台灣地圖上，點任一家公司，它的供應商與客戶會一次連線標出來。<br>
           👉 <strong>點選下方任一檔個股：</strong>皆會展開<strong>專屬雙向樹狀支鏈產業鏈圖</strong>、最新 60 天量價歷史線圖與財務獲利三率！<br>
           👉 <strong>若您想深入研究族群龍頭：</strong>請從上方切換列進入<strong>「🏆 龍頭個股專頁」</strong>，六檔龍頭各有代表產品 3D 模型、專屬產業鏈拓撲、量價走勢與籌碼面（廣達另附更完整的旗艦專頁）。
         </p>
@@ -1561,6 +1738,44 @@
         <span class="val" style="color:#0284c7;">🌳 16檔皆具備專屬樹狀支鏈圖</span>
       </div>
     </div>
+
+    <!-- ========================================================
+         產業地圖：16 檔照總部位置插點，點一家公司就把上下游連出來
+         關係資料即時讀 sector_stocks.json 的 treeChain（與個股彈窗同一份）；
+         點位與名稱對照在 data/supply_map.json（人工維護）；程式在 assets/supply-map.js
+         ======================================================== -->
+    <section class="supply-map-section" id="supplyMapSection">
+      <div class="smap-title-row">
+        <div>
+          <h2 class="smap-title">🗺️ 16 檔產業地圖 · 點一家公司，上下游一次連出來</h2>
+          <p class="smap-sub">每一家都照總部登記住址插在地圖上。點選後，藍線是供應商流進來、橘線是客戶流出去；台灣的上下游公司會一起標出位置，海外公司把線拉到地圖邊緣的地區標籤。</p>
+        </div>
+        <div class="smap-legend" aria-hidden="true">
+          <span><i class="up"></i>上游供應商</span>
+          <span><i class="down"></i>下游客戶</span>
+          <span><i class="dot"></i>台灣上下游公司</span>
+        </div>
+      </div>
+      <div class="smap-layout">
+        <div class="smap-stage">
+          <div id="smapMap" role="region" aria-label="16 檔公司總部地圖"></div>
+          <div class="smap-tools">
+            <button type="button" data-smap="taiwan">全台</button>
+            <button type="button" data-smap="north">北台灣</button>
+            <button type="button" data-smap="all">✕ 清除選取</button>
+          </div>
+        </div>
+        <aside class="smap-panel">
+          <div class="smap-chips"></div>
+          <div class="smap-panel-body" aria-live="polite"></div>
+        </aside>
+      </div>
+      <p class="smap-foot">
+        上下游關係取自本站各檔的產業鏈樹狀圖（人工整理，非即時），和點開個股彈窗看到的是同一份資料；只列出產業鏈圖裡有提到的對象，不是完整的供應商名冊。
+        總部點位依證交所／櫃買中心公司基本資料的登記住址，地理編碼到路段層級（非門牌）；同一條路上的公司會略為錯開。
+        底圖 © Esri（Esri、HERE、Garmin、OpenStreetMap 貢獻者與 GIS 使用者社群）。
+      </p>
+    </section>
 
     <!-- ========================================================
          深度導航 1：電腦及週邊設備類股 · 全球戰略地位與產業深度剖析
@@ -2111,6 +2326,8 @@
           renderLeaderSpotlight();
           renderComparisonTable();
           renderStockCards();
+          // 首頁產業地圖：與上面三塊共用同一份 16 檔資料（treeChain），不另抓一次
+          if (window.SupplyMap) SupplyMap.init(sectorStocksData, { openModal: openStockModal });
         }
       } catch (err) {
         console.error('Failed to load sector data:', err);

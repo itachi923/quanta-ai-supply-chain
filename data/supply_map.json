@@ -1,0 +1,595 @@
+{
+ "note": "首頁產業地圖用。人工維護，排程不會覆寫。上下游關係本身不在這裡，而是即時讀 sector_stocks.json 各檔的 treeChain；本檔只負責把 treeChain 的節點名稱對到實體（aliases）與給實體點位（entities）。treeChain 裡查不到 alias 的名稱一律當成「類別」顯示、不畫線，不會被猜成某家公司。",
+ "geoSource": "住址：證交所 OpenAPI t187ap03_L（上市）與櫃買中心 OpenAPI mopsfin_t187ap03_O（上櫃）公司基本資料，2026-12-07 取得。座標：以 OpenStreetMap Nominatim 對登記住址做地理編碼，取到街道層級（路段中心點，非門牌）。",
+ "geocodedAt": "2026-12-07",
+ "entities": {
+  "2382": {
+   "kind": "tw16",
+   "code": "2382",
+   "name": "廣達",
+   "market": "上市",
+   "address": "桃園市龜山區文化里文化二路188號",
+   "lat": 25.06108,
+   "lng": 121.3644
+  },
+  "6669": {
+   "kind": "tw16",
+   "code": "6669",
+   "name": "緯穎",
+   "market": "上市",
+   "address": "新北市汐止區新台五路一段90號8樓",
+   "lat": 25.06057,
+   "lng": 121.64568
+  },
+  "3231": {
+   "kind": "tw16",
+   "code": "3231",
+   "name": "緯創",
+   "market": "上市",
+   "address": "新竹縣竹北市智慧路1號",
+   "lat": 24.82877,
+   "lng": 121.0236
+  },
+  "2356": {
+   "kind": "tw16",
+   "code": "2356",
+   "name": "英業達",
+   "market": "上市",
+   "address": "台北市士林區後港街66號（登記為「北市後港街六十六號」）",
+   "lat": 25.08593,
+   "lng": 121.52204
+  },
+  "2376": {
+   "kind": "tw16",
+   "code": "2376",
+   "name": "技嘉",
+   "market": "上市",
+   "address": "新北市新店區寶強路六號",
+   "lat": 24.97909,
+   "lng": 121.5436
+  },
+  "2357": {
+   "kind": "tw16",
+   "code": "2357",
+   "name": "華碩",
+   "market": "上市",
+   "address": "台北市北投區立德路15號",
+   "lat": 25.12757,
+   "lng": 121.47208
+  },
+  "2377": {
+   "kind": "tw16",
+   "code": "2377",
+   "name": "微星",
+   "market": "上市",
+   "address": "新北市中和區立德街69號",
+   "lat": 25.00846,
+   "lng": 121.48643
+  },
+  "2059": {
+   "kind": "tw16",
+   "code": "2059",
+   "name": "川湖",
+   "market": "上市",
+   "address": "高雄市路竹區順安路275巷136號",
+   "lat": 22.8358,
+   "lng": 120.24221
+  },
+  "3017": {
+   "kind": "tw16",
+   "code": "3017",
+   "name": "奇鋐",
+   "market": "上市",
+   "address": "高雄市前鎮區新生路248之27號",
+   "lat": 22.57557,
+   "lng": 120.31664
+  },
+  "3324": {
+   "kind": "tw16",
+   "code": "3324",
+   "name": "雙鴻",
+   "market": "上櫃",
+   "address": "新北市五股區五權三路29號",
+   "lat": 25.06794,
+   "lng": 121.45628
+  },
+  "8210": {
+   "kind": "tw16",
+   "code": "8210",
+   "name": "勤誠",
+   "market": "上市",
+   "address": "新北市新莊區中原路558號18樓",
+   "lat": 25.05431,
+   "lng": 121.44356
+  },
+  "2395": {
+   "kind": "tw16",
+   "code": "2395",
+   "name": "研華",
+   "market": "上市",
+   "address": "台北市內湖區瑞光路26巷20弄1號",
+   "lat": 25.07661,
+   "lng": 121.57443
+  },
+  "6414": {
+   "kind": "tw16",
+   "code": "6414",
+   "name": "樺漢",
+   "market": "上市",
+   "address": "(235)新北市中和區建康路10號3至6樓",
+   "lat": 25.00023,
+   "lng": 121.4913
+  },
+  "3706": {
+   "kind": "tw16",
+   "code": "3706",
+   "name": "神達",
+   "market": "上市",
+   "address": "桃園市龜山區文化二路202號",
+   "lat": 25.06108,
+   "lng": 121.3644
+  },
+  "2352": {
+   "kind": "tw16",
+   "code": "2352",
+   "name": "佳世達",
+   "market": "上市",
+   "address": "桃園市龜山區山鶯路157號",
+   "lat": 24.98355,
+   "lng": 121.32897
+  },
+  "4915": {
+   "kind": "tw16",
+   "code": "4915",
+   "name": "致伸",
+   "market": "上市",
+   "address": "台北市內湖區瑞光路669號",
+   "lat": 25.07661,
+   "lng": 121.57443
+  },
+  "2330": {
+   "kind": "tw",
+   "code": "2330",
+   "name": "台積電",
+   "market": "上市",
+   "address": "新竹科學園區力行六路8號",
+   "lat": 24.77461,
+   "lng": 121.01625
+  },
+  "2383": {
+   "kind": "tw",
+   "code": "2383",
+   "name": "台光電",
+   "market": "上市",
+   "address": "桃園巿觀音區觀音工業區大同一路18號",
+   "lat": 25.04984,
+   "lng": 121.12765
+  },
+  "2308": {
+   "kind": "tw",
+   "code": "2308",
+   "name": "台達電",
+   "market": "上市",
+   "address": "台北市內湖區瑞光路186號",
+   "lat": 25.07661,
+   "lng": 121.57443
+  },
+  "2368": {
+   "kind": "tw",
+   "code": "2368",
+   "name": "金像電",
+   "market": "上市",
+   "address": "桃園市中壢區西園路113號",
+   "lat": 24.9747,
+   "lng": 121.23447
+  },
+  "2301": {
+   "kind": "tw",
+   "code": "2301",
+   "name": "光寶科",
+   "market": "上市",
+   "address": "台北市內湖區瑞光路392號22樓",
+   "lat": 25.07661,
+   "lng": 121.57443
+  },
+  "2409": {
+   "kind": "tw",
+   "code": "2409",
+   "name": "友達",
+   "market": "上市",
+   "address": "新竹市科學園區力行二路一號",
+   "lat": 24.77552,
+   "lng": 121.01907
+  },
+  "2454": {
+   "kind": "tw",
+   "code": "2454",
+   "name": "聯發科",
+   "market": "上市",
+   "address": "新竹科學園區篤行一路1號",
+   "lat": 24.77266,
+   "lng": 121.02367
+  },
+  "3037": {
+   "kind": "tw",
+   "code": "3037",
+   "name": "欣興",
+   "market": "上市",
+   "address": "桃園市龜山區山鶯路179號",
+   "lat": 24.98355,
+   "lng": 121.32897
+  },
+  "2317": {
+   "kind": "tw",
+   "code": "2317",
+   "name": "鴻海",
+   "market": "上市",
+   "address": "新北市土城區自由街2號",
+   "lat": 24.96747,
+   "lng": 121.42444
+  },
+  "5289": {
+   "kind": "tw",
+   "code": "5289",
+   "name": "宜鼎",
+   "market": "上櫃",
+   "address": "新北市汐止區大同路一段237號5樓",
+   "lat": 25.05388,
+   "lng": 121.62689
+  },
+  "2379": {
+   "kind": "tw",
+   "code": "2379",
+   "name": "瑞昱",
+   "market": "上市",
+   "address": "新竹科學園區創新二路2號",
+   "lat": 24.78067,
+   "lng": 120.99586
+  },
+  "3034": {
+   "kind": "tw",
+   "code": "3034",
+   "name": "聯詠",
+   "market": "上市",
+   "address": "新竹科學園區創新一路13號2樓",
+   "lat": 24.77707,
+   "lng": 120.99636
+  },
+  "3008": {
+   "kind": "tw",
+   "code": "3008",
+   "name": "大立光",
+   "market": "上市",
+   "address": "台中市南屯區精科路11號",
+   "lat": 24.14638,
+   "lng": 120.60336
+  },
+  "NVDA": {
+   "kind": "overseas",
+   "name": "輝達",
+   "en": "NVIDIA",
+   "region": "美國"
+  },
+  "AMD": {
+   "kind": "overseas",
+   "name": "超微",
+   "en": "AMD",
+   "region": "美國"
+  },
+  "INTC": {
+   "kind": "overseas",
+   "name": "英特爾",
+   "en": "Intel",
+   "region": "美國"
+  },
+  "MSFT": {
+   "kind": "overseas",
+   "name": "微軟",
+   "en": "Microsoft",
+   "region": "美國"
+  },
+  "GOOGL": {
+   "kind": "overseas",
+   "name": "Google",
+   "en": "Alphabet",
+   "region": "美國"
+  },
+  "AMZN": {
+   "kind": "overseas",
+   "name": "亞馬遜 AWS",
+   "en": "Amazon",
+   "region": "美國"
+  },
+  "META": {
+   "kind": "overseas",
+   "name": "Meta",
+   "en": "Meta Platforms",
+   "region": "美國"
+  },
+  "AAPL": {
+   "kind": "overseas",
+   "name": "蘋果",
+   "en": "Apple",
+   "region": "美國"
+  },
+  "TSLA": {
+   "kind": "overseas",
+   "name": "特斯拉",
+   "en": "Tesla",
+   "region": "美國"
+  },
+  "DELL": {
+   "kind": "overseas",
+   "name": "戴爾",
+   "en": "Dell",
+   "region": "美國"
+  },
+  "HPE": {
+   "kind": "overseas",
+   "name": "惠普企業",
+   "en": "HP Enterprise",
+   "region": "美國"
+  },
+  "HPQ": {
+   "kind": "overseas",
+   "name": "惠普",
+   "en": "HP Inc.",
+   "region": "美國"
+  },
+  "SMCI": {
+   "kind": "overseas",
+   "name": "美超微",
+   "en": "Supermicro",
+   "region": "美國"
+  },
+  "CRWV": {
+   "kind": "overseas",
+   "name": "CoreWeave",
+   "en": "CoreWeave",
+   "region": "美國"
+  },
+  "LAMBDA": {
+   "kind": "overseas",
+   "name": "Lambda",
+   "en": "Lambda Labs",
+   "region": "美國"
+  },
+  "MU": {
+   "kind": "overseas",
+   "name": "美光",
+   "en": "Micron",
+   "region": "美國"
+  },
+  "SAMSUNG": {
+   "kind": "overseas",
+   "name": "三星",
+   "en": "Samsung",
+   "region": "韓國"
+  },
+  "SONY": {
+   "kind": "overseas",
+   "name": "索尼",
+   "en": "Sony",
+   "region": "日本"
+  },
+  "LENOVO": {
+   "kind": "overseas",
+   "name": "聯想",
+   "en": "Lenovo",
+   "region": "中國"
+  },
+  "BENQHOSP": {
+   "kind": "overseas",
+   "name": "明基醫院",
+   "en": "南京／蘇州",
+   "region": "中國"
+  },
+  "ARM": {
+   "kind": "overseas",
+   "name": "安謀",
+   "en": "Arm",
+   "region": "英國"
+  },
+  "SIEMENS": {
+   "kind": "overseas",
+   "name": "西門子",
+   "en": "Siemens",
+   "region": "德國"
+  },
+  "LOGI": {
+   "kind": "overseas",
+   "name": "羅技",
+   "en": "Logitech",
+   "region": "瑞士"
+  },
+  "NCHC": {
+   "kind": "tw-unlisted",
+   "name": "國網中心",
+   "en": "NCHC",
+   "note": "國家實驗研究院所屬機構，非上市公司，未標點"
+  },
+  "TWS": {
+   "kind": "tw-unlisted",
+   "name": "台智雲",
+   "en": "TWS",
+   "note": "華碩子公司，非上市公司，未標點"
+  }
+ },
+ "aliases": {
+  "台積電 (2330)": [
+   "2330"
+  ],
+  "台積電等晶圓廠": [
+   "2330"
+  ],
+  "輝達 (NVIDIA)": [
+   "NVDA"
+  ],
+  "超微 (AMD)": [
+   "AMD"
+  ],
+  "英特爾 (Intel)": [
+   "INTC"
+  ],
+  "奇鋐 (3017)": [
+   "3017"
+  ],
+  "奇鋐科技 (3017)": [
+   "3017"
+  ],
+  "雙鴻 (3324)": [
+   "3324"
+  ],
+  "雙鴻科技 (3324)": [
+   "3324"
+  ],
+  "川湖 (2059)": [
+   "2059"
+  ],
+  "勤誠 (8210)": [
+   "8210"
+  ],
+  "台光電 (2383)": [
+   "2383"
+  ],
+  "台達電 (2308)": [
+   "2308"
+  ],
+  "金像電 (2368)": [
+   "2368"
+  ],
+  "光寶科 (2301)": [
+   "2301"
+  ],
+  "友達光電 (2409)": [
+   "2409"
+  ],
+  "聯發科 (2454)": [
+   "2454"
+  ],
+  "欣興 (3037)": [
+   "3037"
+  ],
+  "鴻海集團 (2317)": [
+   "2317"
+  ],
+  "鴻海科技 (2317)": [
+   "2317"
+  ],
+  "宜鼎國際 (5289)": [
+   "5289"
+  ],
+  "瑞昱 (2379)": [
+   "2379"
+  ],
+  "聯詠科技 (3034)": [
+   "3034"
+  ],
+  "大立光 (3008)": [
+   "3008"
+  ],
+  "廣達電腦": [
+   "2382"
+  ],
+  "廣達電腦 (2382)": [
+   "2382"
+  ],
+  "緯穎科技 (6669)": [
+   "6669"
+  ],
+  "緯創資通 (3231)": [
+   "3231"
+  ],
+  "英業達 (2356)": [
+   "2356"
+  ],
+  "華碩 / 微星": [
+   "2357",
+   "2377"
+  ],
+  "微軟 (Azure)": [
+   "MSFT"
+  ],
+  "微軟 (Microsoft)": [
+   "MSFT"
+  ],
+  "Google": [
+   "GOOGL"
+  ],
+  "Google Cloud": [
+   "GOOGL"
+  ],
+  "亞馬遜 AWS": [
+   "AMZN"
+  ],
+  "亞馬遜 (AWS)": [
+   "AMZN"
+  ],
+  "Meta (臉書)": [
+   "META"
+  ],
+  "Meta (最大客戶)": [
+   "META"
+  ],
+  "蘋果 (Apple)": [
+   "AAPL"
+  ],
+  "特斯拉 (Tesla)": [
+   "TSLA"
+  ],
+  "戴爾 (Dell)": [
+   "DELL"
+  ],
+  "惠普 (HP Enterprise)": [
+   "HPE"
+  ],
+  "惠普 (HP)": [
+   "HPQ"
+  ],
+  "聯想 (Lenovo)": [
+   "LENOVO"
+  ],
+  "三星 / 美光": [
+   "SAMSUNG",
+   "MU"
+  ],
+  "CoreWeave": [
+   "CRWV"
+  ],
+  "Lambda Labs": [
+   "LAMBDA"
+  ],
+  "美超微 (Supermicro)": [
+   "SMCI"
+  ],
+  "微軟 / Google 機架": [
+   "MSFT",
+   "GOOGL"
+  ],
+  "微軟 / AWS 機房": [
+   "MSFT",
+   "AMZN"
+  ],
+  "安謀 (ARM)": [
+   "ARM"
+  ],
+  "西門子 (Siemens)": [
+   "SIEMENS"
+  ],
+  "索尼 (SONY)": [
+   "SONY"
+  ],
+  "羅技 (Logitech)": [
+   "LOGI"
+  ],
+  "明基南京/蘇州醫院": [
+   "BENQHOSP"
+  ],
+  "國網中心 (NCHC)": [
+   "NCHC"
+  ],
+  "台智雲 (TWS)": [
+   "TWS"
+  ]
+ }
+}

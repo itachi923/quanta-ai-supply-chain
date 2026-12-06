@@ -439,6 +439,13 @@
               <td>見章節 4 的引用清單</td>
               <td>人工編輯，排程不會覆寫</td>
             </tr>
+            <tr>
+              <td><code>supply_map.json</code></td>
+              <td>首頁產業地圖：公司總部點位、產業鏈名稱對照（上下游關係本身仍讀 <code>sector_stocks.json</code> 的產業鏈）</td>
+              <td><span class="tag manual">人工維護</span>；住址取自臺灣證券交易所、證券櫃檯買賣中心；座標取自 OpenStreetMap Nominatim</td>
+              <td>證交所 OpenAPI <code>t187ap03_L</code>（上市公司基本資料）、櫃買中心 OpenAPI <code>mopsfin_t187ap03_O</code>（上櫃公司基本資料）；登記住址以 <code>nominatim.openstreetmap.org</code> 地理編碼到路段層級（2026-12-07 一次性取得）</td>
+              <td>人工編輯，排程不會覆寫</td>
+            </tr>
           </tbody>
         </table>
       </div>
@@ -448,6 +455,7 @@
         <strong>臺灣證券交易所（TWSE）</strong>是台股的官方交易所，報價與類股指數屬一手資料；
         <strong>FinMind</strong> 是台灣的開放金融資料專案，它的台股資料整理自證交所、櫃買中心與公開資訊觀測站等公開來源；
         <strong>Yahoo Finance</strong> 提供美股指數的歷史收盤。
+        首頁產業地圖的底圖由 <strong>Esri</strong> 提供（Esri、HERE、Garmin、OpenStreetMap 貢獻者與 GIS 使用者社群），以 <strong>Leaflet</strong> 呈現；地圖上的點位是公司<strong>登記住址所在路段</strong>，不是門牌位置。
         本站對後兩者的資料只做格式轉換，沒有能力驗證其與原始申報的一致性 ——
         若發現某個數字與公司公告有出入，請以<strong>公開資訊觀測站的正式公告</strong>為準。
       </div>
