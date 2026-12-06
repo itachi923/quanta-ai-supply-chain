@@ -1,9 +1,9 @@
 {
- "updated_at": "2026-12-06 22:29:09",
+ "updated_at": "2026-12-06 22:46:19",
  "updated_at_tz": "+08:00",
  "dataDate": "2026-12-04",
  "instDate": "2026-12-04",
- "newsUpdatedAt": "2026-12-06 22:28:30",
+ "newsUpdatedAt": "2026-12-06 22:46:02",
  "quoteDate": "2026-12-04",
  "quoteTime": "13:30:00",
  "weights": {
@@ -4866,6 +4866,14 @@
    },
    "events": [],
    "news": [
+    {
+     "title": "22奈米需求旺！「晶圓代工廠」Q4出貨拼季增3% 投信單月卻脫手5.43萬張、抽回英業達近5萬張",
+     "link": "https://www.ftnn.com.tw/news/602942",
+     "date": "2026-12-06 13:30:00",
+     "sources": [
+      "FTNN新聞"
+     ]
+    },
     {
      "title": "00952大換血！迎台積電、奇鋐等20檔新兵 聯電、英業達遭剔",
      "link": "https://news.tvbs.com.tw/money/4060327",
