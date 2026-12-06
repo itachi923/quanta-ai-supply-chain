@@ -1,9 +1,9 @@
 {
- "updated_at": "2026-12-05 01:57:37",
+ "updated_at": "2026-12-06 22:29:09",
  "updated_at_tz": "+08:00",
  "dataDate": "2026-12-04",
  "instDate": "2026-12-04",
- "newsUpdatedAt": "2026-12-05 01:57:17",
+ "newsUpdatedAt": "2026-12-06 22:28:30",
  "quoteDate": "2026-12-04",
  "quoteTime": "13:30:00",
  "weights": {
@@ -2681,6 +2681,14 @@
    ],
    "news": [
     {
+     "title": "6669 緯穎- 科技管理學會36周年年會陳適安、洪麗寗、蔡力行獲科技管理獎- 股市爆料同學會",
+     "link": "https://www.cmoney.tw/forum/article/190620042",
+     "date": "2026-12-06 06:33:40",
+     "sources": [
+      "CMoney"
+     ]
+    },
+    {
      "title": "6669 緯穎- 【00981A】12/04 操作日報｜趁大跌新建倉光寶科- 股市爆料同學會",
      "link": "https://www.cmoney.tw/forum/article/190587021",
      "date": "2026-12-04 12:28:42",
@@ -2711,14 +2719,6 @@
      "date": "2026-12-04 04:02:35",
      "sources": [
       "CMoney"
-     ]
-    },
-    {
-     "title": "輝達AI伺服器概念股回神！緯穎連2日重挫逾10%後反攻1600元 鴻海、廣達同步翻紅",
-     "link": "https://www.ftnn.com.tw/news/601938",
-     "date": "2026-12-03 02:01:00",
-     "sources": [
-      "FTNN新聞"
      ]
     }
    ],
@@ -3802,27 +3802,27 @@
    ],
    "news": [
     {
-     "title": "電腦及週邊設備產業鏈／勤誠前三季EPS達29.89元！2027年機櫃營收占比拚兩成",
-     "link": "https://www.technice.com.tw/project/tech-frontline/332275/",
-     "date": "2026-11-26 08:58:12",
+     "title": "勤誠10月營收月減6.8%",
+     "link": "https://news.wearn.com/c2139777.html",
+     "date": "2026-12-03 09:27:11",
      "sources": [
-      "科技島"
+      "聚財網"
      ]
     },
     {
-     "title": "盤中速報 - 勤誠(8210)股價拉至漲停，漲停價482.5元，成交649張",
-     "link": "https://www.tradingview.com/news/cnyes:cbda6c99eacdf:0/",
-     "date": "2026-11-26 04:29:00",
+     "title": "勤誠前3季營收233億元超越去年全年 馬來西亞新廠本季進入量產爬坡階段",
+     "link": "https://id.tradingview.com/news/cnyes:486e03b17acdf:0/",
+     "date": "2026-11-30 01:51:04",
      "sources": [
       "TradingView"
      ]
     },
     {
-     "title": "【12:14 即時新聞】勤誠(8210)盤中走強，AI伺服器機殼題材再受關注",
-     "link": "https://cmnews.com.tw/article/cmoneyairesearcher-ef8d56cd-e94f-11f1-8cec-3fb3b2e811d2",
-     "date": "2026-11-26 04:14:55",
+     "title": "勤誠(8210) 個股概覽 | 個股 - 股市",
+     "link": "https://www.cmoney.tw/finance/8210",
+     "date": "2026-11-27 02:39:33",
      "sources": [
-      "CMoney投資網誌"
+      "CMoney"
      ]
     }
    ],
@@ -4146,43 +4146,41 @@
    "events": [],
    "news": [
     {
-     "title": "【即時新聞】華碩列入外資鎖碼名單！近四日獲買超逾30億元，成年底作帳焦點",
-     "link": "https://cmnews.com.tw/article/newsyoudeservetoknow-cbfe4da8-efe1-11f1-9d50-2cd8634fad74",
-     "date": "2026-12-04 12:54:09",
+     "title": "華碩與仁寶6日發布重訊澄清AI伺服器營運及出貨均正常-財經焦點情報站",
+     "link": "https://cmnews.com.tw/article/forumnews-781c3810-f167-11f1-a7ac-db771233f265",
+     "date": "2026-12-06 11:23:32",
      "sources": [
       "CMoney投資網誌"
      ]
     },
     {
-     "title": "華碩攜手產官學研醫 聚焦安全算力共探醫療 AI 新未來",
-     "link": "https://money.udn.com/money/story/5612/9920087",
-     "date": "2026-12-04 05:02:09",
+     "title": "2357 華碩 - 丸子~ - 股市爆料同學會",
+     "link": "https://www.cmoney.tw/forum/article/190621942",
+     "date": "2026-12-06 11:13:01",
      "sources": [
-      "經濟日報",
-      "聚財網"
+      "CMoney"
      ]
     },
     {
-     "title": "華碩攜北榮導入臨床代理式AI平台，減輕醫護負擔- 新聞",
-     "link": "https://www.moneydj.com/kmdj/news/newsviewer.aspx?a=cbad9605-5768-49c1-be3a-4083444c79f1",
-     "date": "2026-12-03 09:12:00",
+     "title": "華碩重訊駁斥輝達停出AI伺服器傳聞 強調出貨合規正常",
+     "link": "https://tw.tradingview.com/news/cnyes:9a3fee457acdf:0/",
+     "date": "2026-12-06 07:35:42",
      "sources": [
-      "MoneyDJ"
+      "TradingView"
      ]
     },
     {
-     "title": "華碩攜手北榮導入臨床代理人AI平台 加速智慧醫療落地",
-     "link": "https://stock.ltn.com.tw/article/qtfq7nbmm9bf",
-     "date": "2026-12-03 08:22:49",
+     "title": "外媒傳輝達要求暫停人工智慧伺服器出貨，華碩與仁寶發重訊駁斥-財經焦點情報站",
+     "link": "https://cmnews.com.tw/article/forumnews-f5ce9e16-f145-11f1-82cf-d3d5a983a74e",
+     "date": "2026-12-06 07:23:40",
      "sources": [
-      "自由時報",
-      "自由財經"
+      "CMoney投資網誌"
      ]
     },
     {
-     "title": "2357 華碩 - 華碩2026醫療科技展聚焦實體AI 與代理式AI - 股市爆料同學會",
-     "link": "https://www.cmoney.tw/forum/article/190402988",
-     "date": "2026-12-03 06:47:52",
+     "title": "2357 華碩 - 華碩重訊駁斥輝達停出AI伺服器傳聞強調出貨合規正常- 股市爆料同學會",
+     "link": "https://www.cmoney.tw/forum/article/190620273",
+     "date": "2026-12-06 07:15:18",
      "sources": [
       "CMoney"
      ]
@@ -5564,26 +5562,25 @@
    "events": [],
    "news": [
     {
-     "title": "致伸榮獲台灣十大永續典範企業獎 展現永續競爭力",
-     "link": "https://money.udn.com/money/amp/story/5612/9903981",
-     "date": "2026-11-26 08:51:07",
+     "title": "4915 致伸- 今天元大第三日買超，力度加大到近五百張，之前就懷疑年度賣超近... - 股市爆料同學會",
+     "link": "https://www.cmoney.tw/forum/article/190282891",
+     "date": "2026-11-30 18:49:27",
      "sources": [
-      "經濟日報",
-      "聚財網"
+      "CMoney"
      ]
     },
     {
-     "title": "致伸榮獲台灣十大永續典範企業獎 深化綠色創新與淨零轉型",
-     "link": "https://news.google.com/rss/articles/CBMiT0FVX3lxTE82aFl5bmJZUGZrQXBuWU5rZ21IdW5VLVNDeVJ0U18waDFPUGdCSnFPV0JoRFZRRDdhSkpmYV8yWUIxRWxwc3BGUDNFRmZ0OUU?oc=5",
-     "date": "2026-11-26 08:10:02",
+     "title": "致伸(4915) 個股概覽 | 個股 - 股市",
+     "link": "https://www.cmoney.tw/finance/4915/f00025",
+     "date": "2026-11-27 06:22:58",
      "sources": [
-      "鉅亨網"
+      "CMoney"
      ]
     },
     {
-     "title": "4915 致伸 - 廢渣表示今天沒有跌，就是對你們最大的恩惠 - 股市爆料同學會",
-     "link": "https://www.cmoney.tw/forum/article/189949877",
-     "date": "2026-11-26 03:00:33",
+     "title": "4915 致伸- 獲利來看，現在是便宜股票- 股市爆料同學會",
+     "link": "https://www.cmoney.tw/forum/article/190085822",
+     "date": "2026-11-27 03:19:20",
      "sources": [
       "CMoney"
      ]
@@ -5903,6 +5900,14 @@
    "events": [],
    "news": [
     {
+     "title": "2376 技嘉 - 要跌了- 股市爆料同學會",
+     "link": "https://www.cmoney.tw/forum/article/190621310",
+     "date": "2026-12-06 09:44:43",
+     "sources": [
+      "CMoney"
+     ]
+    },
+    {
      "title": "2376 技嘉 - 技嘉說少接一些訂單不然營收跟獲利會更厲害11月再創新高- 股市爆料同學會",
      "link": "https://www.cmoney.tw/forum/article/190390168",
      "date": "2026-12-03 01:55:16",
@@ -5932,14 +5937,6 @@
      "date": "2026-12-02 12:46:47",
      "sources": [
       "CMoney投資網誌"
-     ]
-    },
-    {
-     "title": "2376 技嘉 - 連滾帶爬 - 股市爆料同學會",
-     "link": "https://www.cmoney.tw/forum/article/190394286",
-     "date": "2026-12-02 11:04:56",
-     "sources": [
-      "CMoney"
      ]
     }
    ],
