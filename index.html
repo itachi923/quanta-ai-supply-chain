@@ -1493,7 +1493,7 @@
       border: 1px solid var(--card-border);
       border-radius: var(--radius-lg);
       padding: 24px;
-      margin-bottom: 24px;
+      margin: 32px 0 24px;   /* 放在首頁最下方，和上面的個股卡片拉開距離 */
       box-shadow: var(--shadow-sm);
     }
     .smap-title-row { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; flex-wrap: wrap; margin-bottom: 14px; }
@@ -1697,9 +1697,9 @@
         <h1>🌟 電腦及週邊設備族群 · 掌握全球 AI 與雲端運算命脈</h1>
         <p>
           台灣「電腦及週邊設備類股」涵蓋全球 90% 以上的 AI 伺服器代工、高毛利專利導軌（川湖）、水冷散熱總冠軍（奇鋐/雙鴻）與工業物聯網（研華）。<br>
-          👉 <strong>先看下方的產業地圖：</strong>16 檔照總部位置插在台灣地圖上，點任一家公司，它的供應商與客戶會一次連線標出來。<br>
           👉 <strong>點選下方任一檔個股：</strong>皆會展開<strong>專屬雙向樹狀支鏈產業鏈圖</strong>、最新 60 天量價歷史線圖與財務獲利三率！<br>
-          👉 <strong>若您想深入研究族群龍頭：</strong>請從上方切換列進入<strong>「🏆 龍頭個股專頁」</strong>，六檔龍頭各有代表產品 3D 模型、專屬產業鏈拓撲、量價走勢與籌碼面（廣達另附更完整的旗艦專頁）。
+          👉 <strong>若您想深入研究族群龍頭：</strong>請從上方切換列進入<strong>「🏆 龍頭個股專頁」</strong>，六檔龍頭各有代表產品 3D 模型、專屬產業鏈拓撲、量價走勢與籌碼面（廣達另附更完整的旗艦專頁）。<br>
+          👉 <strong>捲到頁面最下方的產業地圖：</strong>16 檔照總部位置插在地圖上，點任一家公司，台灣與海外的供應商、客戶會一次連線標出來。
         </p>
       </div>
     </div>
@@ -1727,45 +1727,6 @@
         <span class="val" style="color:#0284c7;">🌳 16檔皆具備專屬樹狀支鏈圖</span>
       </div>
     </div>
-
-    <!-- ========================================================
-         產業地圖：16 檔照總部位置插點，點一家公司就把上下游連出來
-         關係資料即時讀 sector_stocks.json 的 treeChain（與個股彈窗同一份）；
-         點位與名稱對照在 data/supply_map.json（人工維護）；程式在 assets/supply-map.js
-         ======================================================== -->
-    <section class="supply-map-section" id="supplyMapSection">
-      <div class="smap-title-row">
-        <div>
-          <h2 class="smap-title">🗺️ 16 檔產業地圖 · 點一家公司，上下游一次連出來</h2>
-          <p class="smap-sub">每一家都照總部登記住址插在地圖上。點選後，藍線是供應商流進來、橘線是客戶流出去；台灣與海外的上下游公司都照總部位置標出來，有海外連線時地圖會拉遠到全球（美洲畫在太平洋右側，線往右越過太平洋）。</p>
-        </div>
-        <div class="smap-legend" aria-hidden="true">
-          <span><i class="up"></i>上游供應商</span>
-          <span><i class="down"></i>下游客戶</span>
-          <span><i class="dot"></i>上下游公司（台灣＋海外）</span>
-        </div>
-      </div>
-      <div class="smap-layout">
-        <div class="smap-stage">
-          <div id="smapMap" role="region" aria-label="16 檔公司總部地圖"></div>
-          <div class="smap-tools">
-            <button type="button" data-smap="world">🌏 全球</button>
-            <button type="button" data-smap="taiwan">全台</button>
-            <button type="button" data-smap="north">北台灣</button>
-            <button type="button" data-smap="all">✕ 清除選取</button>
-          </div>
-        </div>
-        <aside class="smap-panel">
-          <div class="smap-chips"></div>
-          <div class="smap-panel-body" aria-live="polite"></div>
-        </aside>
-      </div>
-      <p class="smap-foot">
-        上下游關係取自本站各檔的產業鏈樹狀圖（人工整理，非即時），和點開個股彈窗看到的是同一份資料；只列出產業鏈圖裡有提到的對象，不是完整的供應商名冊。
-        總部點位依證交所／櫃買中心公司基本資料的登記住址，地理編碼到路段層級（非門牌）；同一條路上的公司會略為錯開。海外公司點在總部所在城市（依 Wikidata「總部所在地」與各公司官網，城市層級）。
-        底圖 © Esri（Esri、HERE、Garmin、OpenStreetMap 貢獻者與 GIS 使用者社群）。
-      </p>
-    </section>
 
     <!-- ========================================================
          深度導航 1：電腦及週邊設備類股 · 全球戰略地位與產業深度剖析
@@ -2046,6 +2007,45 @@
     <div id="stocksContainer">
       <!-- 由 JavaScript 動態生成分門別類區塊與 16 檔個股精緻卡片 -->
     </div>
+
+    <!-- ========================================================
+         產業地圖（首頁最下方）：16 檔照總部位置插點，點一家公司就把台灣與海外的上下游連出來
+         關係資料即時讀 sector_stocks.json 的 treeChain（與個股彈窗同一份）；
+         點位與名稱對照在 data/supply_map.json（人工維護）；程式在 assets/supply-map.js
+         ======================================================== -->
+    <section class="supply-map-section" id="supplyMapSection">
+      <div class="smap-title-row">
+        <div>
+          <h2 class="smap-title">🗺️ 16 檔產業地圖 · 點一家公司，上下游一次連出來</h2>
+          <p class="smap-sub">每一家都照總部登記住址插在地圖上。點選後，藍線是供應商流進來、橘線是客戶流出去；台灣與海外的上下游公司都照總部位置標出來，有海外連線時地圖會拉遠到全球（美洲畫在太平洋右側，線往右越過太平洋）。</p>
+        </div>
+        <div class="smap-legend" aria-hidden="true">
+          <span><i class="up"></i>上游供應商</span>
+          <span><i class="down"></i>下游客戶</span>
+          <span><i class="dot"></i>上下游公司（台灣＋海外）</span>
+        </div>
+      </div>
+      <div class="smap-layout">
+        <div class="smap-stage">
+          <div id="smapMap" role="region" aria-label="16 檔公司總部地圖"></div>
+          <div class="smap-tools">
+            <button type="button" data-smap="world">🌏 全球</button>
+            <button type="button" data-smap="taiwan">全台</button>
+            <button type="button" data-smap="north">北台灣</button>
+            <button type="button" data-smap="all">✕ 清除選取</button>
+          </div>
+        </div>
+        <aside class="smap-panel">
+          <div class="smap-chips"></div>
+          <div class="smap-panel-body" aria-live="polite"></div>
+        </aside>
+      </div>
+      <p class="smap-foot">
+        上下游關係取自本站各檔的產業鏈樹狀圖（人工整理，非即時），和點開個股彈窗看到的是同一份資料；只列出產業鏈圖裡有提到的對象，不是完整的供應商名冊。
+        總部點位依證交所／櫃買中心公司基本資料的登記住址，地理編碼到路段層級（非門牌）；同一條路上的公司會略為錯開。海外公司點在總部所在城市（依 Wikidata「總部所在地」與各公司官網，城市層級）。
+        底圖 © Esri（Esri、HERE、Garmin、OpenStreetMap 貢獻者與 GIS 使用者社群）。
+      </p>
+    </section>
 
   </div>
 
