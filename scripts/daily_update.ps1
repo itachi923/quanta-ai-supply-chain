@@ -150,7 +150,10 @@ $Steps = @(
     # 評分與進出場價位，任何一份沒更新到，算出來的訊號就是舊的。
     @{ Name = '投資策略訊號';             Script = 'scripts\build_signals.py' },
     # 龍頭個股專頁的長期日線：同樣不連網，從既有 JSON 增量累積
-    @{ Name = '龍頭個股日線';             Script = 'scripts\build_leader_history.py' }
+    @{ Name = '龍頭個股日線';             Script = 'scripts\build_leader_history.py' },
+    # 股利與填權息（新聞頁）：獨立一份，不影響訊號；股利清單 7 天才重抓一次，
+    # 平常只替「還沒填回」的個股抓日線
+    @{ Name = '股利與填權息';             Script = 'scripts\build_dividends.py' }
 )
 
 $Failed = @()
@@ -175,7 +178,8 @@ $DataFiles = @(
     'data/institutional.json',
     'data/news.json',
     'data/signals.json',
-    'data/leaders_history.json'
+    'data/leaders_history.json',
+    'data/dividends.json'
 )
 
 git diff --quiet -- $DataFiles

@@ -280,6 +280,24 @@
     .ew-dn { color: #15803d; font-weight: 800; }
     .ew-flat { color: var(--text-muted); font-weight: 700; }
 
+    /* ---------------- 股利與填權息 ---------------- */
+    .dv-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
+    .dv-pend-wrap { margin: -6px 0 6px; }
+    .dv-pend-wrap summary {
+      cursor: pointer; font-weight: 800; font-size: 0.88rem; color: #78350f;
+      background: #fffbeb; border: 1px solid #fcd34d; border-radius: var(--radius-sm); padding: 8px 12px;
+    }
+    .dv-pend-wrap[open] summary { margin-bottom: 6px; }
+    .dv-pending { display: flex; flex-direction: column; gap: 6px; }
+    .dv-pend-item {
+      background: #fffbeb; border: 1px solid #fcd34d; border-radius: var(--radius-sm);
+      padding: 8px 12px; font-size: 0.84rem; line-height: 1.7; color: #78350f;
+    }
+    .dv-pend-item strong { color: #78350f; }
+    .dv-sub { display: block; font-size: 0.72rem; color: var(--text-muted); font-weight: 600; }
+    #dvTable th:nth-child(2), #dvTable td:nth-child(2) { text-align: left; }
+    #dvDetailTable th, #dvYearTable th { cursor: default; }
+
     .flow-table-wrap {
       overflow-x: auto;
       border: 1px solid #e2e8f0;
@@ -559,7 +577,65 @@
     </section>
 
     <!-- ========================================================
-         區塊 4：年報週行情比較
+         區塊 4：股利與填權息（data/dividends.json，scripts/build_dividends.py 每日排程更新）
+         ======================================================== -->
+    <section class="panel" id="dvPanel">
+      <div class="panel-head">
+        <div>
+          <h2 class="panel-title">💰 股利與填權息 · 平均配多少、多久填回來</h2>
+          <p class="panel-desc">
+            16 檔自 2016 年起的每一次除權息：近 5 年<strong>平均每年配多少現金股利、股票股利</strong>，
+            除權息之後股價<strong>有沒有漲回去（填權息）</strong>、<strong>花了幾個交易日</strong>。
+            點表頭可以排序，點個股名稱看逐次明細。
+          </p>
+        </div>
+        <span class="data-stamp" id="dvStamp"></span>
+      </div>
+
+      <div id="dvVerdict" class="ew-verdict"></div>
+      <details class="dv-pend-wrap" id="dvPendWrap">
+        <summary id="dvPendSum"></summary>
+        <div id="dvPending" class="dv-pending"></div>
+      </details>
+
+      <h3 class="ew-h3">① 16 檔總覽</h3>
+      <p class="ew-note" id="dvNote"></p>
+      <div class="flow-table-wrap">
+        <table class="flow-table" id="dvTable">
+          <thead><tr>
+            <th onclick="sortDiv('name')">個股 ↕</th>
+            <th onclick="sortDiv('subGroup')">子族群 ↕</th>
+            <th onclick="sortDiv('avgCash')">平均現金股利 ↕</th>
+            <th onclick="sortDiv('avgStock')">平均股票股利 ↕</th>
+            <th onclick="sortDiv('avgYield')">平均殖利率 ↕</th>
+            <th onclick="sortDiv('events')">除權息次數 ↕</th>
+            <th onclick="sortDiv('fillRate')">填權息率 ↕</th>
+            <th onclick="sortDiv('withinRate')" id="dvWithinHead">30 日內填權息率 ↕</th>
+            <th onclick="sortDiv('medianDays')">填回天數（中位數）↕</th>
+            <th onclick="sortDiv('lastDate')">最近一次 ↕</th>
+          </tr></thead>
+          <tbody id="dvBody"></tbody>
+        </table>
+      </div>
+
+      <h3 class="ew-h3">② 逐次明細</h3>
+      <div class="dv-chips" id="dvChips"></div>
+      <p class="ew-note" id="dvDetailNote"></p>
+      <div class="flow-table-wrap">
+        <table class="flow-table" id="dvDetailTable">
+          <thead><tr>
+            <th>除權息日</th><th>類型</th><th>現金股利</th><th>股票股利</th>
+            <th>除權息前收盤</th><th>單次殖利率</th><th>結果</th>
+          </tr></thead>
+          <tbody id="dvDetailBody"></tbody>
+        </table>
+      </div>
+
+      <div class="ew-caveat" id="dvCaveat"></div>
+    </section>
+
+    <!-- ========================================================
+         區塊 5：年報週行情比較
          ======================================================== -->
     <section class="panel" id="ewPanel">
       <div class="panel-head">
@@ -628,7 +704,7 @@
       <div>
         <div style="font-size:1.05rem; font-weight:700; color:#fff;">電腦及週邊設備類股 · 新聞與即時情報中心</div>
         <div style="font-size:0.8rem; margin-top:4px;">
-          報價來源：證交所 MIS · 法人數據：FinMind／證交所 · 新聞來源：FinMind TaiwanStockNews
+          報價來源：證交所 MIS · 法人數據：FinMind／證交所 · 新聞來源：FinMind TaiwanStockNews · 股利：FinMind
         </div>
       </div>
       <div class="footer-links">
@@ -709,7 +785,161 @@
     }
 
 
-    // ---------------- 區塊 4：年報行情比較（公布前後各兩週） ----------------
+    // ---------------- 區塊 4：股利與填權息 ----------------
+    // 所有數字都從 data/dividends.json 即時組出來（scripts/build_dividends.py，每日排程）。
+    // 定義和腳本開頭的說明是同一套，改一邊要改另一邊。
+    let dividendData = null;
+    let dvSortKey = 'fillRate';
+    let dvSortAsc = false;
+    let dvSelected = '2382';
+    const DV_GROUP = { odm: 'AI 伺服器代工', components: '零組件與散熱', ipc_iot: '工業電腦 IoT', brand_pc: '電腦品牌', peripherals: '週邊與顯示' };
+
+    function dvPct(v, dp) {
+      if (v === null || v === undefined) return '—';
+      return (v * 100).toFixed(dp === undefined ? 0 : dp) + '%';
+    }
+    function dvMoney(v) {
+      if (v === null || v === undefined) return '—';
+      if (!v) return '0';
+      return String(+v.toFixed(v >= 100 ? 1 : 2));   // 12.00 → 12、2.50 → 2.5
+    }
+    function dvLast(s) { return s.history.length ? s.history[s.history.length - 1] : null; }
+    // 還沒填回的事件：用今天的收盤價（realtime.json）判斷現在離填回還差多少
+    function dvNowPrice(id) {
+      const q = realtimeSnapshot && realtimeSnapshot.quotes && realtimeSnapshot.quotes[id];
+      return q && q.price ? q.price : null;
+    }
+    // 離填回還差多少：一律用今天的收盤價；配股的要提醒股數已經變多
+    function dvGap(e, id) {
+      const now = dvNowPrice(id);
+      const px = now || e.lastClose;
+      if (!px) return '';
+      const t = `${now ? '今日收盤' : '最新收盤'} ${px} 元，要漲 ${dvPct(e.before / px - 1, 1)} 才回到 ${e.before} 元`;
+      return e.stock ? t + `（配股後每 1 張變 ${(1 + e.stock / 10).toFixed(2)} 張，要漲回除權前的價位比單純配息難）` : t;
+    }
+    function dvResult(e, id) {
+      if (e.filled) {
+        const fast = e.fillDays <= 1 ? '除權息當天就填回' : `第 ${e.fillDays} 個交易日填回`;
+        return `<span class="ew-tag ok">已填回</span> ${fast}<span class="dv-sub">${e.fillDate}</span>`;
+      }
+      return `<span class="ew-tag warn">尚未填回</span> 已過 ${e.elapsed} 個交易日<span class="dv-sub">${dvGap(e, id)}</span>`;
+    }
+
+    function sortDiv(key) {
+      if (dvSortKey === key) dvSortAsc = !dvSortAsc;
+      else { dvSortKey = key; dvSortAsc = (key === 'name' || key === 'subGroup' || key === 'medianDays'); }
+      renderDividends();
+    }
+
+    function renderDividends() {
+      const d = dividendData;
+      const body = document.getElementById('dvBody');
+      if (!body) return;
+      if (!d || !d.stocks || !d.stocks.length) {
+        body.innerHTML = '<tr><td colspan="10" class="empty-note">股利資料暫時無法取得。</td></tr>';
+        document.getElementById('dvVerdict').style.display = 'none';
+        return;
+      }
+      const N = d.within || 30;
+      const years = (d.stocks[0].summary.avgYears || []);
+      const yr = years.length ? `${years[0]}–${years[years.length - 1]}` : '近 5 年';
+      document.getElementById('dvWithinHead').textContent = `${N} 日內填權息率 ↕`;
+
+      // 判讀：全部從資料算，不寫死
+      const sec = d.sector || {};
+      const ranked = d.stocks.filter(s => s.summary.withinRate !== null).slice().sort((a, b) => b.summary.withinRate - a.summary.withinRate);
+      const best = ranked.slice(0, 3).map(s => `${s.name} ${dvPct(s.summary.withinRate)}`).join('、');
+      const worst = ranked.slice(-3).reverse().map(s => `${s.name} ${dvPct(s.summary.withinRate)}`).join('、');
+      const pend = [];
+      d.stocks.forEach(s => s.history.forEach(e => { if (!e.filled) pend.push({ s, e }); }));
+      document.getElementById('dvVerdict').innerHTML =
+        `16 檔自 ${(d.startDate || '').slice(0, 4)} 年起共除權息 <strong>${sec.events} 次</strong>，其中 <strong>${sec.filled} 次已填回（${dvPct(sec.fillRate)}）</strong>；` +
+        `<strong>${N} 個交易日內就填回的占 ${dvPct(sec.withinRate)}</strong>，填回所需天數的中位數是 <strong>${sec.medianDays} 個交易日</strong>。<br>` +
+        `${N} 日內填權息率最高：${best}；最低：${worst}。` +
+        (pend.length ? `<br>目前<strong>還有 ${pend.length} 次沒有填回</strong>，點下面展開看每一次還差多少。` : '');
+
+      pend.sort((a, b) => b.e.date.localeCompare(a.e.date));
+      document.getElementById('dvPendWrap').style.display = pend.length ? '' : 'none';
+      document.getElementById('dvPendSum').textContent = `⏳ 目前還沒填回的 ${pend.length} 次：${pend.map(x => x.s.name).filter((v, i, a) => a.indexOf(v) === i).join('、')}`;
+      document.getElementById('dvPending').innerHTML = pend.map(({ s, e }) => {
+        const amt = [e.cash ? `現金 ${dvMoney(e.cash)} 元` : '', e.stock ? `股票 ${dvMoney(e.stock)} 元` : ''].filter(Boolean).join('＋');
+        return `<div class="dv-pend-item">⏳ <strong>${escapeHtml(s.name)} ${s.id}</strong>：${e.date} 除${e.type}（${amt}），已過 ${e.elapsed} 個交易日。${dvGap(e, s.id)}</div>`;
+      }).join('');
+
+      document.getElementById('dvNote').innerHTML =
+        `平均股利與殖利率看 <strong>${yr}</strong> 這 ${years.length} 個完整年度（依除權息日所在年份，一年配好幾次的會加總）；` +
+        `殖利率＝現金股利 ÷ 除權息前一天收盤價。填權息率與天數看 ${(d.startDate || '').slice(0, 4)} 年起的每一次。` +
+        `「${N} 日內填權息率」的分母，排除了剛除權息還不滿 ${N} 個交易日、又還沒填回的那幾次。`;
+
+      const val = (s, k) => {
+        if (k === 'name') return s.id;
+        if (k === 'subGroup') return s.subGroup || '';
+        if (k === 'lastDate') { const l = dvLast(s); return l ? l.date : ''; }
+        const v = s.summary[k];
+        return v === null || v === undefined ? -1 : v;
+      };
+      const rows = d.stocks.slice().sort((a, b) => {
+        const x = val(a, dvSortKey), y = val(b, dvSortKey);
+        const c = typeof x === 'string' ? x.localeCompare(y) : x - y;
+        return dvSortAsc ? c : -c;
+      });
+      body.innerHTML = rows.map(s => {
+        const m = s.summary, l = dvLast(s);
+        const lastTxt = l ? `${l.date}<span class="dv-sub">${l.filled ? (l.fillDays <= 1 ? '當天填回' : `第 ${l.fillDays} 天填回`) : `尚未填回（已過 ${l.elapsed} 天）`}</span>` : '—';
+        return `<tr${s.id === dvSelected ? ' class="ew-row-hi"' : ''}>
+          <td><a href="#dvChips" class="flow-stock" onclick="selectDiv('${s.id}')">${escapeHtml(s.name)}</a> <span class="dv-sub" style="display:inline;">${s.id}</span></td>
+          <td>${DV_GROUP[s.subGroup] || ''}</td>
+          <td>${dvMoney(m.avgCash)} 元</td>
+          <td>${m.avgStock ? dvMoney(m.avgStock) + ' 元' : '—'}</td>
+          <td>${dvPct(m.avgYield, 1)}</td>
+          <td>${m.events}</td>
+          <td>${dvPct(m.fillRate)}<span class="dv-sub">${m.filled}／${m.events}</span></td>
+          <td><strong>${dvPct(m.withinRate)}</strong><span class="dv-sub">${m.withinFilled}／${m.withinBase}</span></td>
+          <td>${m.medianDays === null ? '—' : m.medianDays + ' 天'}<span class="dv-sub">平均 ${m.avgDays === null ? '—' : m.avgDays + ' 天'}</span></td>
+          <td>${lastTxt}</td>
+        </tr>`;
+      }).join('');
+
+      renderDivDetail();
+
+      document.getElementById('dvStamp').textContent = `資料更新於 ${d.updated_at || ''} · 來源 FinMind`;
+      document.getElementById('dvCaveat').innerHTML =
+        `<strong>怎麼算的：</strong>填權息＝除權息當天（含）之後，某一天的<strong>收盤價</strong>回到除權息前一個交易日的收盤價以上（不看盤中最高價）；` +
+        `天數是交易日，除權息當天收盤就回到算第 1 天。配股（除權）的公司要漲回原本的價位，比單純配息難得多。<br>` +
+        `<strong>沒算進來的：</strong>現金增資也會「除權」，但那不是股利，已經排除（例如奇鋐 2023 年、樺漢 2019 與 2021 年、神達 2026 年 11 月那幾次）。<br>` +
+        `<strong>要注意：</strong>這是過去的統計，不代表下一次也會填回；填權息率高，也可能只是那幾年剛好碰上多頭。` +
+        `來源：FinMind 股利政策表、除權息結果表與<strong>未還原</strong>日線。`;
+    }
+
+    function selectDiv(id) {
+      dvSelected = id;
+      renderDividends();
+    }
+
+    function renderDivDetail() {
+      const d = dividendData;
+      const s = d.stocks.find(x => x.id === dvSelected) || d.stocks[0];
+      document.getElementById('dvChips').innerHTML = STOCK_ORDER.map(id => {
+        const x = d.stocks.find(y => y.id === id);
+        if (!x) return '';
+        return `<button class="filter-chip${x.id === s.id ? ' active' : ''}" onclick="selectDiv('${x.id}')">${escapeHtml(x.name)}</button>`;
+      }).join('');
+      const yrs = (s.years || []).map(y => `${y.year} 年 ${dvMoney(y.cash)} 元${y.stock ? `＋股票 ${dvMoney(y.stock)} 元` : ''}`).reverse();
+      document.getElementById('dvDetailNote').innerHTML =
+        `<strong>${escapeHtml(s.name)} ${s.id}</strong> 每年合計（依除權息日年份）：${yrs.join('、')}` +
+        (s.upcoming && s.upcoming.length ? `<br>📌 已公告、尚未除權息：${s.upcoming.map(u => `${u.date}（${u.cash ? '現金 ' + dvMoney(u.cash) + ' 元' : ''}${u.stock ? ' 股票 ' + dvMoney(u.stock) + ' 元' : ''}）`).join('、')}` : '');
+      document.getElementById('dvDetailBody').innerHTML = s.history.slice().reverse().map(e => `<tr>
+        <td>${e.date}</td>
+        <td>除${e.type}</td>
+        <td>${e.cash ? dvMoney(e.cash) + ' 元' : '—'}</td>
+        <td>${e.stock ? dvMoney(e.stock) + ' 元' : '—'}</td>
+        <td>${e.before} 元</td>
+        <td>${e.cash && e.before ? dvPct(e.cash / e.before, 2) : '—'}</td>
+        <td style="text-align:left;">${dvResult(e, s.id)}</td>
+      </tr>`).join('') || '<tr><td colspan="7" class="empty-note">沒有除權息紀錄。</td></tr>';
+    }
+
+    // ---------------- 區塊 5：年報行情比較（公布前後各兩週） ----------------
     // 所有數字與判讀句子都從 data/earnings_week.json 即時組出來，頁面不寫死任何結論：
     // 重跑 scripts/build_earnings_week.py 之後，下面的說法會跟著改變。
     let earningsWeek = null;
@@ -1050,22 +1280,25 @@
 
     // ---------------- 初始化 ----------------
     async function initIntel() {
-      const [snap, inst, news, ew] = await Promise.all([
+      const [snap, inst, news, ew, dv] = await Promise.all([
         loadCloseQuotes(),
         loadJson('data/institutional.json'),
         loadJson('data/news.json'),
-        loadJson('data/earnings_week.json')
+        loadJson('data/earnings_week.json'),
+        loadJson('data/dividends.json')
       ]);
 
       realtimeSnapshot = snap;
       institutionalData = inst;
       newsData = news;
       earningsWeek = ew;
+      dividendData = dv;
 
       renderQuotes();
       renderFlowTable();
       renderNewsFilters();
       renderNewsList();
+      renderDividends();
       renderEarningsWeek();
 
       const parts = [];

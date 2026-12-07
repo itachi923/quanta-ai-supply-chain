@@ -1,0 +1,4021 @@
+{
+ "updated_at": "2026-12-07 14:27:58",
+ "source": "FinMind TaiwanStockDividend / TaiwanStockDividendResult / TaiwanStockPrice（未還原）",
+ "startDate": "2016-01-01",
+ "within": 30,
+ "avgYearsN": 5,
+ "definition": "填權息＝除權息日（含）之後收盤價 ≥ 除權息前一交易日收盤價；天數為交易日，除權息當天＝第 1 天",
+ "sector": {
+  "events": 174,
+  "filled": 166,
+  "fillRate": 0.954,
+  "withinRate": 0.6034,
+  "withinBase": 174,
+  "withinFilled": 105,
+  "medianDays": 16.0
+ },
+ "stocks": [
+  {
+   "id": "2382",
+   "name": "廣達",
+   "subGroup": "odm",
+   "listFetchedAt": "2026-12-07",
+   "summary": {
+    "events": 11,
+    "filled": 10,
+    "pending": 1,
+    "fillRate": 0.9091,
+    "within": 30,
+    "withinBase": 11,
+    "withinFilled": 4,
+    "withinRate": 0.3636,
+    "avgDays": 128.1,
+    "medianDays": 52.0,
+    "avgYears": [
+     2021,
+     2022,
+     2023,
+     2024,
+     2025
+    ],
+    "avgCash": 7.96,
+    "avgStock": 0.0,
+    "avgYield": 0.0561
+   },
+   "years": [
+    {
+     "year": 2016,
+     "cash": 3.8,
+     "stock": 0.0,
+     "n": 1
+    },
+    {
+     "year": 2017,
+     "cash": 3.5,
+     "stock": 0.0,
+     "n": 1
+    },
+    {
+     "year": 2018,
+     "cash": 3.4,
+     "stock": 0.0,
+     "n": 1
+    },
+    {
+     "year": 2019,
+     "cash": 3.55,
+     "stock": 0.0,
+     "n": 1
+    },
+    {
+     "year": 2020,
+     "cash": 3.7,
+     "stock": 0.0,
+     "n": 1
+    },
+    {
+     "year": 2021,
+     "cash": 5.2,
+     "stock": 0.0,
+     "n": 1
+    },
+    {
+     "year": 2022,
+     "cash": 6.6,
+     "stock": 0.0,
+     "n": 1
+    },
+    {
+     "year": 2023,
+     "cash": 6.0,
+     "stock": 0.0,
+     "n": 1
+    },
+    {
+     "year": 2024,
+     "cash": 9.0,
+     "stock": 0.0,
+     "n": 1
+    },
+    {
+     "year": 2025,
+     "cash": 13.0,
+     "stock": 0.0,
+     "n": 1
+    },
+    {
+     "year": 2026,
+     "cash": 15.6,
+     "stock": 0.0,
+     "n": 1
+    }
+   ],
+   "upcoming": [],
+   "history": [
+    {
+     "date": "2016-08-01",
+     "type": "息",
+     "cash": 3.8,
+     "stock": 0.0,
+     "before": 64.9,
+     "ref": 61.1,
+     "payDate": "2016-08-26",
+     "elapsed": 2523,
+     "filled": true,
+     "fillDate": "2016-09-21",
+     "fillDays": 37,
+     "lastClose": 270.0
+    },
+    {
+     "date": "2017-07-31",
+     "type": "息",
+     "cash": 3.5,
+     "stock": 0.0,
+     "before": 77.3,
+     "ref": 73.8,
+     "payDate": "2017-08-25",
+     "elapsed": 2279,
+     "filled": true,
+     "fillDate": "2020-07-13",
+     "fillDays": 722,
+     "lastClose": 270.0
+    },
+    {
+     "date": "2018-07-30",
+     "type": "息",
+     "cash": 3.4,
+     "stock": 0.0,
+     "before": 55.6,
+     "ref": 52.2,
+     "payDate": "2018-08-24",
+     "elapsed": 2033,
+     "filled": true,
+     "fillDate": "2019-01-25",
+     "fillDays": 127,
+     "lastClose": 270.0
+    },
+    {
+     "date": "2019-07-29",
+     "type": "息",
+     "cash": 3.55,
+     "stock": 0.0,
+     "before": 61.5,
+     "ref": 57.95,
+     "payDate": "2019-08-23",
+     "elapsed": 1789,
+     "filled": true,
+     "fillDate": "2019-11-05",
+     "fillDays": 67,
+     "lastClose": 270.0
+    },
+    {
+     "date": "2020-08-03",
+     "type": "息",
+     "cash": 3.7,
+     "stock": 0.0,
+     "before": 81.8,
+     "ref": 78.1,
+     "payDate": "2020-08-27",
+     "elapsed": 1543,
+     "filled": true,
+     "fillDate": "2020-08-17",
+     "fillDays": 11,
+     "lastClose": 270.0
+    },
+    {
+     "date": "2021-07-26",
+     "type": "息",
+     "cash": 5.2,
+     "stock": 0.0,
+     "before": 89.4,
+     "ref": 84.2,
+     "payDate": "2021-08-19",
+     "elapsed": 1304,
+     "filled": true,
+     "fillDate": "2021-12-16",
+     "fillDays": 101,
+     "lastClose": 270.0
+    },
+    {
+     "date": "2022-08-01",
+     "type": "息",
+     "cash": 6.6,
+     "stock": 0.0,
+     "before": 84.6,
+     "ref": 78.0,
+     "payDate": "2022-08-25",
+     "elapsed": 1055,
+     "filled": true,
+     "fillDate": "2023-03-22",
+     "fillDays": 155,
+     "lastClose": 270.0
+    },
+    {
+     "date": "2023-04-14",
+     "type": "息",
+     "cash": 6.0,
+     "stock": 0.0,
+     "before": 89.3,
+     "ref": 83.3,
+     "payDate": "2023-05-19",
+     "elapsed": 887,
+     "filled": true,
+     "fillDate": "2023-05-02",
+     "fillDays": 12,
+     "lastClose": 270.0
+    },
+    {
+     "date": "2024-04-12",
+     "type": "息",
+     "cash": 9.0,
+     "stock": 0.0,
+     "before": 284.5,
+     "ref": 275.5,
+     "payDate": "2024-05-17",
+     "elapsed": 645,
+     "filled": true,
+     "fillDate": "2024-05-14",
+     "fillDays": 22,
+     "lastClose": 270.0
+    },
+    {
+     "date": "2025-06-30",
+     "type": "息",
+     "cash": 13.0,
+     "stock": 0.0,
+     "before": 285.5,
+     "ref": 272.5,
+     "payDate": "2025-07-24",
+     "elapsed": 351,
+     "filled": true,
+     "fillDate": "2025-08-05",
+     "fillDays": 27,
+     "lastClose": 270.0
+    },
+    {
+     "date": "2026-07-16",
+     "type": "息",
+     "cash": 15.6,
+     "stock": 0.0,
+     "before": 381.0,
+     "ref": 365.4,
+     "payDate": "2026-08-28",
+     "elapsed": 97,
+     "filled": false,
+     "fillDate": null,
+     "fillDays": null,
+     "lastClose": 270.0
+    }
+   ]
+  },
+  {
+   "id": "6669",
+   "name": "緯穎",
+   "subGroup": "odm",
+   "listFetchedAt": "2026-12-07",
+   "summary": {
+    "events": 9,
+    "filled": 8,
+    "pending": 1,
+    "fillRate": 0.8889,
+    "within": 30,
+    "withinBase": 9,
+    "withinFilled": 6,
+    "withinRate": 0.6667,
+    "avgDays": 32.8,
+    "medianDays": 6.5,
+    "avgYears": [
+     2021,
+     2022,
+     2023,
+     2024,
+     2025
+    ],
+    "avgCash": 44.6,
+    "avgStock": 0.0,
+    "avgYield": 0.0303
+   },
+   "years": [
+    {
+     "year": 2019,
+     "cash": 16.0,
+     "stock": 0.0,
+     "n": 1
+    },
+    {
+     "year": 2020,
+     "cash": 22.9988,
+     "stock": 0.0,
+     "n": 1
+    },
+    {
+     "year": 2021,
+     "cash": 32.0,
+     "stock": 0.0,
+     "n": 1
+    },
+    {
+     "year": 2022,
+     "cash": 25.0,
+     "stock": 0.0,
+     "n": 1
+    },
+    {
+     "year": 2023,
+     "cash": 50.0,
+     "stock": 0.0,
+     "n": 1
+    },
+    {
+     "year": 2024,
+     "cash": 42.0,
+     "stock": 0.0,
+     "n": 1
+    },
+    {
+     "year": 2025,
+     "cash": 74.0,
+     "stock": 0.0,
+     "n": 1
+    },
+    {
+     "year": 2026,
+     "cash": 144.3915,
+     "stock": 19.8279,
+     "n": 2
+    }
+   ],
+   "upcoming": [],
+   "history": [
+    {
+     "date": "2019-07-11",
+     "type": "息",
+     "cash": 16.0,
+     "stock": 0.0,
+     "before": 356.5,
+     "ref": 340.5,
+     "payDate": "2019-08-13",
+     "elapsed": 1801,
+     "filled": true,
+     "fillDate": "2019-07-16",
+     "fillDays": 4,
+     "lastClose": 1550.0
+    },
+    {
+     "date": "2020-07-03",
+     "type": "息",
+     "cash": 22.9988,
+     "stock": 0.0,
+     "before": 844.0,
+     "ref": 821.0,
+     "payDate": "2020-07-31",
+     "elapsed": 1564,
+     "filled": true,
+     "fillDate": "2021-01-21",
+     "fillDays": 141,
+     "lastClose": 1550.0
+    },
+    {
+     "date": "2021-07-23",
+     "type": "息",
+     "cash": 32.0,
+     "stock": 0.0,
+     "before": 976.0,
+     "ref": 944.0,
+     "payDate": "2021-08-10",
+     "elapsed": 1305,
+     "filled": true,
+     "fillDate": "2021-08-30",
+     "fillDays": 27,
+     "lastClose": 1550.0
+    },
+    {
+     "date": "2022-06-17",
+     "type": "息",
+     "cash": 25.0,
+     "stock": 0.0,
+     "before": 806.0,
+     "ref": 781.0,
+     "payDate": "2022-07-15",
+     "elapsed": 1086,
+     "filled": true,
+     "fillDate": "2022-09-30",
+     "fillDays": 75,
+     "lastClose": 1550.0
+    },
+    {
+     "date": "2023-06-14",
+     "type": "息",
+     "cash": 50.0,
+     "stock": 0.0,
+     "before": 1170.0,
+     "ref": 1120.0,
+     "payDate": "2023-07-07",
+     "elapsed": 845,
+     "filled": true,
+     "fillDate": "2023-06-14",
+     "fillDays": 1,
+     "lastClose": 1550.0
+    },
+    {
+     "date": "2024-06-11",
+     "type": "息",
+     "cash": 42.0,
+     "stock": 0.0,
+     "before": 2630.0,
+     "ref": 2588.0,
+     "payDate": "2024-07-10",
+     "elapsed": 605,
+     "filled": true,
+     "fillDate": "2024-06-13",
+     "fillDays": 3,
+     "lastClose": 1550.0
+    },
+    {
+     "date": "2025-06-24",
+     "type": "息",
+     "cash": 74.0,
+     "stock": 0.0,
+     "before": 2550.0,
+     "ref": 2476.0,
+     "payDate": "2025-07-17",
+     "elapsed": 355,
+     "filled": true,
+     "fillDate": "2025-06-25",
+     "fillDays": 2,
+     "lastClose": 1550.0
+    },
+    {
+     "date": "2026-06-22",
+     "type": "息",
+     "cash": 144.3915,
+     "stock": 0.0,
+     "before": 5130.0,
+     "ref": 4985.6,
+     "payDate": "2026-07-17",
+     "elapsed": 114,
+     "filled": true,
+     "fillDate": "2026-07-02",
+     "fillDays": 9,
+     "lastClose": 1550.0
+    },
+    {
+     "date": "2026-09-02",
+     "type": "權",
+     "cash": 0.0,
+     "stock": 19.8279,
+     "before": 7800.0,
+     "ref": 2614.99,
+     "payDate": "",
+     "elapsed": 63,
+     "filled": false,
+     "fillDate": null,
+     "fillDays": null,
+     "lastClose": 1550.0
+    }
+   ]
+  },
+  {
+   "id": "3231",
+   "name": "緯創",
+   "subGroup": "odm",
+   "listFetchedAt": "2026-12-07",
+   "summary": {
+    "events": 11,
+    "filled": 11,
+    "pending": 0,
+    "fillRate": 1.0,
+    "within": 30,
+    "withinBase": 11,
+    "withinFilled": 5,
+    "withinRate": 0.4545,
+    "avgDays": 160.7,
+    "medianDays": 35,
+    "avgYears": [
+     2021,
+     2022,
+     2023,
+     2024,
+     2025
+    ],
+    "avgCash": 2.679,
+    "avgStock": 0.0,
+    "avgYield": 0.0471
+   },
+   "years": [
+    {
+     "year": 2016,
+     "cash": 1.1965,
+     "stock": 0.2991,
+     "n": 1
+    },
+    {
+     "year": 2017,
+     "cash": 1.1843,
+     "stock": 0.2961,
+     "n": 1
+    },
+    {
+     "year": 2018,
+     "cash": 1.1692,
+     "stock": 0.2923,
+     "n": 1
+    },
+    {
+     "year": 2019,
+     "cash": 1.4879,
+     "stock": 0.0,
+     "n": 1
+    },
+    {
+     "year": 2020,
+     "cash": 2.0423,
+     "stock": 0.0,
+     "n": 1
+    },
+    {
+     "year": 2021,
+     "cash": 2.2,
+     "stock": 0.0,
+     "n": 1
+    },
+    {
+     "year": 2022,
+     "cash": 2.2001,
+     "stock": 0.0,
+     "n": 1
+    },
+    {
+     "year": 2023,
+     "cash": 2.5987,
+     "stock": 0.0,
+     "n": 1
+    },
+    {
+     "year": 2024,
+     "cash": 2.5991,
+     "stock": 0.0,
+     "n": 1
+    },
+    {
+     "year": 2025,
+     "cash": 3.7993,
+     "stock": 0.0,
+     "n": 1
+    },
+    {
+     "year": 2026,
+     "cash": 5.5006,
+     "stock": 0.0,
+     "n": 1
+    }
+   ],
+   "upcoming": [],
+   "history": [
+    {
+     "date": "2016-08-09",
+     "type": "權息",
+     "cash": 1.1965,
+     "stock": 0.2991,
+     "before": 23.8,
+     "ref": 21.94,
+     "payDate": "2016-08-31",
+     "elapsed": 2517,
+     "filled": true,
+     "fillDate": "2016-09-29",
+     "fillDays": 35,
+     "lastClose": 164.0
+    },
+    {
+     "date": "2017-08-02",
+     "type": "權息",
+     "cash": 1.1843,
+     "stock": 0.2961,
+     "before": 30.35,
+     "ref": 28.32,
+     "payDate": "2017-08-25",
+     "elapsed": 2277,
+     "filled": true,
+     "fillDate": "2020-06-08",
+     "fillDays": 697,
+     "lastClose": 164.0
+    },
+    {
+     "date": "2018-08-01",
+     "type": "權息",
+     "cash": 1.1692,
+     "stock": 0.2923,
+     "before": 23.65,
+     "ref": 21.84,
+     "payDate": "2018-08-24",
+     "elapsed": 2031,
+     "filled": true,
+     "fillDate": "2019-03-27",
+     "fillDays": 159,
+     "lastClose": 164.0
+    },
+    {
+     "date": "2019-07-22",
+     "type": "息",
+     "cash": 1.4879,
+     "stock": 0.0,
+     "before": 25.3,
+     "ref": 23.81,
+     "payDate": "2019-08-14",
+     "elapsed": 1794,
+     "filled": true,
+     "fillDate": "2019-09-23",
+     "fillDays": 44,
+     "lastClose": 164.0
+    },
+    {
+     "date": "2020-07-07",
+     "type": "息",
+     "cash": 2.0423,
+     "stock": 0.0,
+     "before": 38.65,
+     "ref": 36.6,
+     "payDate": "2020-07-31",
+     "elapsed": 1562,
+     "filled": true,
+     "fillDate": "2023-03-23",
+     "fillDays": 663,
+     "lastClose": 164.0
+    },
+    {
+     "date": "2021-07-21",
+     "type": "息",
+     "cash": 2.2,
+     "stock": 0.0,
+     "before": 31.2,
+     "ref": 29.0,
+     "payDate": "2021-08-11",
+     "elapsed": 1307,
+     "filled": true,
+     "fillDate": "2022-01-20",
+     "fillDays": 128,
+     "lastClose": 164.0
+    },
+    {
+     "date": "2022-07-06",
+     "type": "息",
+     "cash": 2.2001,
+     "stock": 0.0,
+     "before": 26.25,
+     "ref": 24.04,
+     "payDate": "2022-07-29",
+     "elapsed": 1073,
+     "filled": true,
+     "fillDate": "2022-07-28",
+     "fillDays": 17,
+     "lastClose": 164.0
+    },
+    {
+     "date": "2023-07-05",
+     "type": "息",
+     "cash": 2.5987,
+     "stock": 0.0,
+     "before": 105.0,
+     "ref": 102.4,
+     "payDate": "2023-07-28",
+     "elapsed": 832,
+     "filled": true,
+     "fillDate": "2023-07-06",
+     "fillDays": 2,
+     "lastClose": 164.0
+    },
+    {
+     "date": "2024-06-25",
+     "type": "息",
+     "cash": 2.5991,
+     "stock": 0.0,
+     "before": 110.0,
+     "ref": 107.4,
+     "payDate": "2024-07-19",
+     "elapsed": 595,
+     "filled": true,
+     "fillDate": "2024-07-08",
+     "fillDays": 10,
+     "lastClose": 164.0
+    },
+    {
+     "date": "2025-06-03",
+     "type": "息",
+     "cash": 3.7993,
+     "stock": 0.0,
+     "before": 115.0,
+     "ref": 111.2,
+     "payDate": "2025-06-27",
+     "elapsed": 370,
+     "filled": true,
+     "fillDate": "2025-06-05",
+     "fillDays": 3,
+     "lastClose": 164.0
+    },
+    {
+     "date": "2026-07-08",
+     "type": "息",
+     "cash": 5.5006,
+     "stock": 0.0,
+     "before": 155.5,
+     "ref": 149.99,
+     "payDate": "2026-08-06",
+     "elapsed": 102,
+     "filled": true,
+     "fillDate": "2026-07-22",
+     "fillDays": 10,
+     "lastClose": 164.0
+    }
+   ]
+  },
+  {
+   "id": "2356",
+   "name": "英業達",
+   "subGroup": "odm",
+   "listFetchedAt": "2026-12-07",
+   "summary": {
+    "events": 11,
+    "filled": 11,
+    "pending": 0,
+    "fillRate": 1.0,
+    "within": 30,
+    "withinBase": 11,
+    "withinFilled": 6,
+    "withinRate": 0.5455,
+    "avgDays": 150.3,
+    "medianDays": 15,
+    "avgYears": [
+     2021,
+     2022,
+     2023,
+     2024,
+     2025
+    ],
+    "avgCash": 1.59,
+    "avgStock": 0.0,
+    "avgYield": 0.0446
+   },
+   "years": [
+    {
+     "year": 2016,
+     "cash": 1.4,
+     "stock": 0.0,
+     "n": 1
+    },
+    {
+     "year": 2017,
+     "cash": 1.45,
+     "stock": 0.0,
+     "n": 1
+    },
+    {
+     "year": 2018,
+     "cash": 1.65,
+     "stock": 0.0,
+     "n": 1
+    },
+    {
+     "year": 2019,
+     "cash": 1.5,
+     "stock": 0.0,
+     "n": 1
+    },
+    {
+     "year": 2020,
+     "cash": 1.3,
+     "stock": 0.0,
+     "n": 1
+    },
+    {
+     "year": 2021,
+     "cash": 1.85,
+     "stock": 0.0,
+     "n": 1
+    },
+    {
+     "year": 2022,
+     "cash": 1.4,
+     "stock": 0.0,
+     "n": 1
+    },
+    {
+     "year": 2023,
+     "cash": 1.5,
+     "stock": 0.0,
+     "n": 1
+    },
+    {
+     "year": 2024,
+     "cash": 1.5,
+     "stock": 0.0,
+     "n": 1
+    },
+    {
+     "year": 2025,
+     "cash": 1.7,
+     "stock": 0.0,
+     "n": 1
+    },
+    {
+     "year": 2026,
+     "cash": 2.0,
+     "stock": 0.0,
+     "n": 1
+    }
+   ],
+   "upcoming": [],
+   "history": [
+    {
+     "date": "2016-07-14",
+     "type": "息",
+     "cash": 1.4,
+     "stock": 0.0,
+     "before": 25.25,
+     "ref": 23.85,
+     "payDate": "2016-08-12",
+     "elapsed": 2535,
+     "filled": true,
+     "fillDate": "2016-09-29",
+     "fillDays": 53,
+     "lastClose": 41.85
+    },
+    {
+     "date": "2017-07-13",
+     "type": "息",
+     "cash": 1.45,
+     "stock": 0.0,
+     "before": 27.0,
+     "ref": 25.55,
+     "payDate": "2017-08-10",
+     "elapsed": 2291,
+     "filled": true,
+     "fillDate": "2018-08-24",
+     "fillDays": 278,
+     "lastClose": 41.85
+    },
+    {
+     "date": "2018-07-12",
+     "type": "息",
+     "cash": 1.65,
+     "stock": 0.0,
+     "before": 24.3,
+     "ref": 22.65,
+     "payDate": "2018-08-10",
+     "elapsed": 2045,
+     "filled": true,
+     "fillDate": "2018-07-26",
+     "fillDays": 11,
+     "lastClose": 41.85
+    },
+    {
+     "date": "2019-07-11",
+     "type": "息",
+     "cash": 1.5,
+     "stock": 0.0,
+     "before": 25.5,
+     "ref": 24.0,
+     "payDate": "2019-08-08",
+     "elapsed": 1801,
+     "filled": true,
+     "fillDate": "2020-06-05",
+     "fillDays": 220,
+     "lastClose": 41.85
+    },
+    {
+     "date": "2020-07-15",
+     "type": "息",
+     "cash": 1.3,
+     "stock": 0.0,
+     "before": 27.7,
+     "ref": 26.4,
+     "payDate": "2020-08-11",
+     "elapsed": 1556,
+     "filled": true,
+     "fillDate": "2023-03-16",
+     "fillDays": 652,
+     "lastClose": 41.85
+    },
+    {
+     "date": "2021-07-15",
+     "type": "息",
+     "cash": 1.85,
+     "stock": 0.0,
+     "before": 27.15,
+     "ref": 25.3,
+     "payDate": "2021-08-11",
+     "elapsed": 1311,
+     "filled": true,
+     "fillDate": "2023-03-06",
+     "fillDays": 399,
+     "lastClose": 41.85
+    },
+    {
+     "date": "2022-07-14",
+     "type": "息",
+     "cash": 1.4,
+     "stock": 0.0,
+     "before": 24.0,
+     "ref": 22.6,
+     "payDate": "2022-08-11",
+     "elapsed": 1067,
+     "filled": true,
+     "fillDate": "2022-08-03",
+     "fillDays": 15,
+     "lastClose": 41.85
+    },
+    {
+     "date": "2023-07-12",
+     "type": "息",
+     "cash": 1.5,
+     "stock": 0.0,
+     "before": 47.25,
+     "ref": 45.75,
+     "payDate": "2023-08-11",
+     "elapsed": 827,
+     "filled": true,
+     "fillDate": "2023-07-12",
+     "fillDays": 1,
+     "lastClose": 41.85
+    },
+    {
+     "date": "2024-07-11",
+     "type": "息",
+     "cash": 1.5,
+     "stock": 0.0,
+     "before": 57.0,
+     "ref": 55.5,
+     "payDate": "2024-08-13",
+     "elapsed": 583,
+     "filled": true,
+     "fillDate": "2024-07-11",
+     "fillDays": 1,
+     "lastClose": 41.85
+    },
+    {
+     "date": "2025-07-10",
+     "type": "息",
+     "cash": 1.7,
+     "stock": 0.0,
+     "before": 44.0,
+     "ref": 42.3,
+     "payDate": "2025-08-01",
+     "elapsed": 343,
+     "filled": true,
+     "fillDate": "2025-07-30",
+     "fillDays": 15,
+     "lastClose": 41.85
+    },
+    {
+     "date": "2026-07-15",
+     "type": "息",
+     "cash": 2.0,
+     "stock": 0.0,
+     "before": 63.7,
+     "ref": 61.7,
+     "payDate": "2026-08-05",
+     "elapsed": 98,
+     "filled": true,
+     "fillDate": "2026-07-24",
+     "fillDays": 8,
+     "lastClose": 41.85
+    }
+   ]
+  },
+  {
+   "id": "2376",
+   "name": "技嘉",
+   "subGroup": "odm",
+   "listFetchedAt": "2026-12-07",
+   "summary": {
+    "events": 11,
+    "filled": 11,
+    "pending": 0,
+    "fillRate": 1.0,
+    "within": 30,
+    "withinBase": 11,
+    "withinFilled": 8,
+    "withinRate": 0.7273,
+    "avgDays": 21.4,
+    "medianDays": 7,
+    "avgYears": [
+     2021,
+     2022,
+     2023,
+     2024,
+     2025
+    ],
+    "avgCash": 7.912,
+    "avgStock": 0.0,
+    "avgYield": 0.051
+   },
+   "years": [
+    {
+     "year": 2016,
+     "cash": 2.5,
+     "stock": 0.0,
+     "n": 1
+    },
+    {
+     "year": 2017,
+     "cash": 2.5996,
+     "stock": 0.0,
+     "n": 1
+    },
+    {
+     "year": 2018,
+     "cash": 4.0,
+     "stock": 0.0,
+     "n": 1
+    },
+    {
+     "year": 2019,
+     "cash": 3.0,
+     "stock": 0.0,
+     "n": 1
+    },
+    {
+     "year": 2020,
+     "cash": 2.2,
+     "stock": 0.0,
+     "n": 1
+    },
+    {
+     "year": 2021,
+     "cash": 5.0,
+     "stock": 0.0,
+     "n": 1
+    },
+    {
+     "year": 2022,
+     "cash": 12.0,
+     "stock": 0.0,
+     "n": 1
+    },
+    {
+     "year": 2023,
+     "cash": 6.2,
+     "stock": 0.0,
+     "n": 1
+    },
+    {
+     "year": 2024,
+     "cash": 6.3579,
+     "stock": 0.0,
+     "n": 1
+    },
+    {
+     "year": 2025,
+     "cash": 10.0,
+     "stock": 0.0,
+     "n": 1
+    },
+    {
+     "year": 2026,
+     "cash": 12.0,
+     "stock": 0.0,
+     "n": 1
+    }
+   ],
+   "upcoming": [],
+   "history": [
+    {
+     "date": "2016-07-11",
+     "type": "息",
+     "cash": 2.5,
+     "stock": 0.0,
+     "before": 39.2,
+     "ref": 36.7,
+     "payDate": "2016-08-05",
+     "elapsed": 2538,
+     "filled": true,
+     "fillDate": "2016-07-18",
+     "fillDays": 6,
+     "lastClose": 258.5
+    },
+    {
+     "date": "2017-07-06",
+     "type": "息",
+     "cash": 2.5996,
+     "stock": 0.0,
+     "before": 41.0,
+     "ref": 38.4,
+     "payDate": "2017-08-08",
+     "elapsed": 2296,
+     "filled": true,
+     "fillDate": "2017-08-31",
+     "fillDays": 41,
+     "lastClose": 258.5
+    },
+    {
+     "date": "2018-07-12",
+     "type": "息",
+     "cash": 4.0,
+     "stock": 0.0,
+     "before": 62.6,
+     "ref": 58.6,
+     "payDate": "2018-08-08",
+     "elapsed": 2045,
+     "filled": true,
+     "fillDate": "2018-07-18",
+     "fillDays": 5,
+     "lastClose": 258.5
+    },
+    {
+     "date": "2019-07-15",
+     "type": "息",
+     "cash": 3.0,
+     "stock": 0.0,
+     "before": 53.5,
+     "ref": 50.5,
+     "payDate": "2019-08-12",
+     "elapsed": 1799,
+     "filled": true,
+     "fillDate": "2019-09-24",
+     "fillDays": 50,
+     "lastClose": 258.5
+    },
+    {
+     "date": "2020-07-15",
+     "type": "息",
+     "cash": 2.2,
+     "stock": 0.0,
+     "before": 73.7,
+     "ref": 71.5,
+     "payDate": "2020-08-12",
+     "elapsed": 1556,
+     "filled": true,
+     "fillDate": "2020-07-20",
+     "fillDays": 4,
+     "lastClose": 258.5
+    },
+    {
+     "date": "2021-07-08",
+     "type": "息",
+     "cash": 5.0,
+     "stock": 0.0,
+     "before": 113.0,
+     "ref": 108.0,
+     "payDate": "2021-08-06",
+     "elapsed": 1316,
+     "filled": true,
+     "fillDate": "2021-11-01",
+     "fillDays": 80,
+     "lastClose": 258.5
+    },
+    {
+     "date": "2022-08-04",
+     "type": "息",
+     "cash": 12.0,
+     "stock": 0.0,
+     "before": 92.3,
+     "ref": 80.3,
+     "payDate": "2022-08-31",
+     "elapsed": 1052,
+     "filled": true,
+     "fillDate": "2022-09-13",
+     "fillDays": 28,
+     "lastClose": 258.5
+    },
+    {
+     "date": "2023-08-03",
+     "type": "息",
+     "cash": 6.2,
+     "stock": 0.0,
+     "before": 297.0,
+     "ref": 290.8,
+     "payDate": "2023-08-31",
+     "elapsed": 811,
+     "filled": true,
+     "fillDate": "2023-08-04",
+     "fillDays": 1,
+     "lastClose": 258.5
+    },
+    {
+     "date": "2024-08-05",
+     "type": "息",
+     "cash": 6.3579,
+     "stock": 0.0,
+     "before": 262.5,
+     "ref": 256.14,
+     "payDate": "2024-08-30",
+     "elapsed": 568,
+     "filled": true,
+     "fillDate": "2024-08-16",
+     "fillDays": 10,
+     "lastClose": 258.5
+    },
+    {
+     "date": "2025-07-30",
+     "type": "息",
+     "cash": 10.0,
+     "stock": 0.0,
+     "before": 282.5,
+     "ref": 272.5,
+     "payDate": "2025-08-28",
+     "elapsed": 329,
+     "filled": true,
+     "fillDate": "2025-08-07",
+     "fillDays": 7,
+     "lastClose": 258.5
+    },
+    {
+     "date": "2026-08-03",
+     "type": "息",
+     "cash": 12.0,
+     "stock": 0.0,
+     "before": 336.5,
+     "ref": 324.5,
+     "payDate": "2026-08-28",
+     "elapsed": 85,
+     "filled": true,
+     "fillDate": "2026-08-05",
+     "fillDays": 3,
+     "lastClose": 258.5
+    }
+   ]
+  },
+  {
+   "id": "2357",
+   "name": "華碩",
+   "subGroup": "brand_pc",
+   "listFetchedAt": "2026-12-07",
+   "summary": {
+    "events": 11,
+    "filled": 11,
+    "pending": 0,
+    "fillRate": 1.0,
+    "within": 30,
+    "withinBase": 11,
+    "withinFilled": 3,
+    "withinRate": 0.2727,
+    "avgDays": 114,
+    "medianDays": 57,
+    "avgYears": [
+     2021,
+     2022,
+     2023,
+     2024,
+     2025
+    ],
+    "avgCash": 26.8,
+    "avgStock": 0.0,
+    "avgYield": 0.0674
+   },
+   "years": [
+    {
+     "year": 2016,
+     "cash": 15.0,
+     "stock": 0.0,
+     "n": 1
+    },
+    {
+     "year": 2017,
+     "cash": 17.0,
+     "stock": 0.0,
+     "n": 1
+    },
+    {
+     "year": 2018,
+     "cash": 15.0,
+     "stock": 0.0,
+     "n": 1
+    },
+    {
+     "year": 2019,
+     "cash": 15.0,
+     "stock": 0.0,
+     "n": 1
+    },
+    {
+     "year": 2020,
+     "cash": 14.0,
+     "stock": 0.0,
+     "n": 1
+    },
+    {
+     "year": 2021,
+     "cash": 26.0,
+     "stock": 0.0,
+     "n": 1
+    },
+    {
+     "year": 2022,
+     "cash": 42.0,
+     "stock": 0.0,
+     "n": 1
+    },
+    {
+     "year": 2023,
+     "cash": 15.0,
+     "stock": 0.0,
+     "n": 1
+    },
+    {
+     "year": 2024,
+     "cash": 17.0,
+     "stock": 0.0,
+     "n": 1
+    },
+    {
+     "year": 2025,
+     "cash": 34.0,
+     "stock": 0.0,
+     "n": 1
+    },
+    {
+     "year": 2026,
+     "cash": 42.0,
+     "stock": 0.0,
+     "n": 1
+    }
+   ],
+   "upcoming": [],
+   "history": [
+    {
+     "date": "2016-08-05",
+     "type": "息",
+     "cash": 15.0,
+     "stock": 0.0,
+     "before": 282.5,
+     "ref": 267.5,
+     "payDate": "2016-08-31",
+     "elapsed": 2519,
+     "filled": true,
+     "fillDate": "2016-09-29",
+     "fillDays": 37,
+     "lastClose": 798.0
+    },
+    {
+     "date": "2017-08-08",
+     "type": "息",
+     "cash": 17.0,
+     "stock": 0.0,
+     "before": 280.5,
+     "ref": 263.5,
+     "payDate": "2017-09-05",
+     "elapsed": 2273,
+     "filled": true,
+     "fillDate": "2018-01-19",
+     "fillDays": 116,
+     "lastClose": 798.0
+    },
+    {
+     "date": "2018-07-03",
+     "type": "息",
+     "cash": 15.0,
+     "stock": 0.0,
+     "before": 273.0,
+     "ref": 258.0,
+     "payDate": "2018-07-31",
+     "elapsed": 2052,
+     "filled": true,
+     "fillDate": "2021-01-08",
+     "fillDays": 620,
+     "lastClose": 798.0
+    },
+    {
+     "date": "2019-07-08",
+     "type": "息",
+     "cash": 15.0,
+     "stock": 0.0,
+     "before": 232.0,
+     "ref": 217.0,
+     "payDate": "2019-07-31",
+     "elapsed": 1804,
+     "filled": true,
+     "fillDate": "2019-11-19",
+     "fillDays": 92,
+     "lastClose": 798.0
+    },
+    {
+     "date": "2020-06-24",
+     "type": "息",
+     "cash": 14.0,
+     "stock": 0.0,
+     "before": 246.5,
+     "ref": 232.5,
+     "payDate": "2020-07-23",
+     "elapsed": 1569,
+     "filled": true,
+     "fillDate": "2020-08-17",
+     "fillDays": 37,
+     "lastClose": 798.0
+    },
+    {
+     "date": "2021-08-02",
+     "type": "息",
+     "cash": 26.0,
+     "stock": 0.0,
+     "before": 351.0,
+     "ref": 325.0,
+     "payDate": "2021-08-26",
+     "elapsed": 1299,
+     "filled": true,
+     "fillDate": "2021-10-22",
+     "fillDays": 57,
+     "lastClose": 798.0
+    },
+    {
+     "date": "2022-07-29",
+     "type": "息",
+     "cash": 42.0,
+     "stock": 0.0,
+     "before": 319.0,
+     "ref": 277.0,
+     "payDate": "2022-08-25",
+     "elapsed": 1056,
+     "filled": true,
+     "fillDate": "2023-06-12",
+     "fillDays": 210,
+     "lastClose": 798.0
+    },
+    {
+     "date": "2023-07-04",
+     "type": "息",
+     "cash": 15.0,
+     "stock": 0.0,
+     "before": 312.5,
+     "ref": 297.5,
+     "payDate": "2023-07-27",
+     "elapsed": 833,
+     "filled": true,
+     "fillDate": "2023-07-21",
+     "fillDays": 14,
+     "lastClose": 798.0
+    },
+    {
+     "date": "2024-07-03",
+     "type": "息",
+     "cash": 17.0,
+     "stock": 0.0,
+     "before": 490.0,
+     "ref": 473.0,
+     "payDate": "2024-07-29",
+     "elapsed": 589,
+     "filled": true,
+     "fillDate": "2024-07-10",
+     "fillDays": 6,
+     "lastClose": 798.0
+    },
+    {
+     "date": "2025-06-26",
+     "type": "息",
+     "cash": 34.0,
+     "stock": 0.0,
+     "before": 700.0,
+     "ref": 666.0,
+     "payDate": "2025-07-17",
+     "elapsed": 353,
+     "filled": true,
+     "fillDate": "2025-09-12",
+     "fillDays": 57,
+     "lastClose": 798.0
+    },
+    {
+     "date": "2026-07-01",
+     "type": "息",
+     "cash": 42.0,
+     "stock": 0.0,
+     "before": 700.0,
+     "ref": 658.0,
+     "payDate": "2026-07-22",
+     "elapsed": 107,
+     "filled": true,
+     "fillDate": "2026-07-13",
+     "fillDays": 8,
+     "lastClose": 798.0
+    }
+   ]
+  },
+  {
+   "id": "2377",
+   "name": "微星",
+   "subGroup": "brand_pc",
+   "listFetchedAt": "2026-12-07",
+   "summary": {
+    "events": 11,
+    "filled": 11,
+    "pending": 0,
+    "fillRate": 1.0,
+    "within": 30,
+    "withinBase": 11,
+    "withinFilled": 8,
+    "withinRate": 0.7273,
+    "avgDays": 33.1,
+    "medianDays": 9,
+    "avgYears": [
+     2021,
+     2022,
+     2023,
+     2024,
+     2025
+    ],
+    "avgCash": 6.72,
+    "avgStock": 0.0,
+    "avgYield": 0.0475
+   },
+   "years": [
+    {
+     "year": 2016,
+     "cash": 3.5,
+     "stock": 0.0,
+     "n": 1
+    },
+    {
+     "year": 2017,
+     "cash": 4.5,
+     "stock": 0.0,
+     "n": 1
+    },
+    {
+     "year": 2018,
+     "cash": 4.5,
+     "stock": 0.0,
+     "n": 1
+    },
+    {
+     "year": 2019,
+     "cash": 5.0,
+     "stock": 0.0,
+     "n": 1
+    },
+    {
+     "year": 2020,
+     "cash": 4.2,
+     "stock": 0.0,
+     "n": 1
+    },
+    {
+     "year": 2021,
+     "cash": 6.1,
+     "stock": 0.0,
+     "n": 1
+    },
+    {
+     "year": 2022,
+     "cash": 10.5,
+     "stock": 0.0,
+     "n": 1
+    },
+    {
+     "year": 2023,
+     "cash": 6.6,
+     "stock": 0.0,
+     "n": 1
+    },
+    {
+     "year": 2024,
+     "cash": 5.4,
+     "stock": 0.0,
+     "n": 1
+    },
+    {
+     "year": 2025,
+     "cash": 5.0,
+     "stock": 0.0,
+     "n": 1
+    },
+    {
+     "year": 2026,
+     "cash": 4.2,
+     "stock": 0.0,
+     "n": 1
+    }
+   ],
+   "upcoming": [],
+   "history": [
+    {
+     "date": "2016-08-16",
+     "type": "息",
+     "cash": 3.5,
+     "stock": 0.0,
+     "before": 69.0,
+     "ref": 65.5,
+     "payDate": "2016-09-14",
+     "elapsed": 2512,
+     "filled": true,
+     "fillDate": "2016-08-18",
+     "fillDays": 3,
+     "lastClose": 125.5
+    },
+    {
+     "date": "2017-08-16",
+     "type": "息",
+     "cash": 4.5,
+     "stock": 0.0,
+     "before": 74.9,
+     "ref": 70.4,
+     "payDate": "2017-09-15",
+     "elapsed": 2267,
+     "filled": true,
+     "fillDate": "2017-11-08",
+     "fillDays": 59,
+     "lastClose": 125.5
+    },
+    {
+     "date": "2018-08-22",
+     "type": "息",
+     "cash": 4.5,
+     "stock": 0.0,
+     "before": 99.9,
+     "ref": 95.4,
+     "payDate": "2018-09-20",
+     "elapsed": 2016,
+     "filled": true,
+     "fillDate": "2018-08-23",
+     "fillDays": 2,
+     "lastClose": 125.5
+    },
+    {
+     "date": "2019-08-26",
+     "type": "息",
+     "cash": 5.0,
+     "stock": 0.0,
+     "before": 88.8,
+     "ref": 83.8,
+     "payDate": "2019-09-20",
+     "elapsed": 1770,
+     "filled": true,
+     "fillDate": "2019-09-17",
+     "fillDays": 16,
+     "lastClose": 125.5
+    },
+    {
+     "date": "2020-08-24",
+     "type": "息",
+     "cash": 4.2,
+     "stock": 0.0,
+     "before": 149.0,
+     "ref": 144.8,
+     "payDate": "2020-09-18",
+     "elapsed": 1528,
+     "filled": true,
+     "fillDate": "2020-09-03",
+     "fillDays": 9,
+     "lastClose": 125.5
+    },
+    {
+     "date": "2021-08-23",
+     "type": "息",
+     "cash": 6.1,
+     "stock": 0.0,
+     "before": 122.5,
+     "ref": 116.4,
+     "payDate": "2021-09-16",
+     "elapsed": 1284,
+     "filled": true,
+     "fillDate": "2021-08-24",
+     "fillDays": 2,
+     "lastClose": 125.5
+    },
+    {
+     "date": "2022-08-17",
+     "type": "息",
+     "cash": 10.5,
+     "stock": 0.0,
+     "before": 127.5,
+     "ref": 117.0,
+     "payDate": "2022-09-16",
+     "elapsed": 1043,
+     "filled": true,
+     "fillDate": "2022-11-17",
+     "fillDays": 65,
+     "lastClose": 125.5
+    },
+    {
+     "date": "2023-08-28",
+     "type": "息",
+     "cash": 6.6,
+     "stock": 0.0,
+     "before": 171.5,
+     "ref": 164.9,
+     "payDate": "2023-09-22",
+     "elapsed": 795,
+     "filled": true,
+     "fillDate": "2023-09-15",
+     "fillDays": 15,
+     "lastClose": 125.5
+    },
+    {
+     "date": "2024-08-26",
+     "type": "息",
+     "cash": 5.4,
+     "stock": 0.0,
+     "before": 175.0,
+     "ref": 169.6,
+     "payDate": "2024-09-20",
+     "elapsed": 553,
+     "filled": true,
+     "fillDate": "2024-08-26",
+     "fillDays": 1,
+     "lastClose": 125.5
+    },
+    {
+     "date": "2025-08-25",
+     "type": "息",
+     "cash": 5.0,
+     "stock": 0.0,
+     "before": 139.0,
+     "ref": 134.0,
+     "payDate": "2025-09-18",
+     "elapsed": 311,
+     "filled": true,
+     "fillDate": "2026-06-01",
+     "fillDays": 184,
+     "lastClose": 125.5
+    },
+    {
+     "date": "2026-08-20",
+     "type": "息",
+     "cash": 4.2,
+     "stock": 0.0,
+     "before": 146.5,
+     "ref": 142.3,
+     "payDate": "2026-09-17",
+     "elapsed": 72,
+     "filled": true,
+     "fillDate": "2026-08-31",
+     "fillDays": 8,
+     "lastClose": 125.5
+    }
+   ]
+  },
+  {
+   "id": "2059",
+   "name": "川湖",
+   "subGroup": "components",
+   "listFetchedAt": "2026-12-07",
+   "summary": {
+    "events": 11,
+    "filled": 10,
+    "pending": 1,
+    "fillRate": 0.9091,
+    "within": 30,
+    "withinBase": 11,
+    "withinFilled": 8,
+    "withinRate": 0.7273,
+    "avgDays": 83.5,
+    "medianDays": 2.5,
+    "avgYears": [
+     2021,
+     2022,
+     2023,
+     2024,
+     2025
+    ],
+    "avgCash": 16.678,
+    "avgStock": 0.0,
+    "avgYield": 0.017
+   },
+   "years": [
+    {
+     "year": 2016,
+     "cash": 10.1,
+     "stock": 0.0,
+     "n": 1
+    },
+    {
+     "year": 2017,
+     "cash": 8.25,
+     "stock": 0.0,
+     "n": 1
+    },
+    {
+     "year": 2018,
+     "cash": 5.0,
+     "stock": 0.0,
+     "n": 1
+    },
+    {
+     "year": 2019,
+     "cash": 9.5,
+     "stock": 0.0,
+     "n": 1
+    },
+    {
+     "year": 2020,
+     "cash": 8.0,
+     "stock": 0.0,
+     "n": 1
+    },
+    {
+     "year": 2021,
+     "cash": 6.12,
+     "stock": 0.0,
+     "n": 1
+    },
+    {
+     "year": 2022,
+     "cash": 10.88,
+     "stock": 0.0,
+     "n": 1
+    },
+    {
+     "year": 2023,
+     "cash": 20.0,
+     "stock": 0.0,
+     "n": 1
+    },
+    {
+     "year": 2024,
+     "cash": 14.19,
+     "stock": 0.0,
+     "n": 1
+    },
+    {
+     "year": 2025,
+     "cash": 32.2,
+     "stock": 0.0,
+     "n": 1
+    },
+    {
+     "year": 2026,
+     "cash": 51.0,
+     "stock": 0.0,
+     "n": 1
+    }
+   ],
+   "upcoming": [],
+   "history": [
+    {
+     "date": "2016-08-29",
+     "type": "息",
+     "cash": 10.1,
+     "stock": 0.0,
+     "before": 387.0,
+     "ref": 376.9,
+     "payDate": "2016-09-30",
+     "elapsed": 2503,
+     "filled": true,
+     "fillDate": "2016-08-30",
+     "fillDays": 2,
+     "lastClose": 7210.0
+    },
+    {
+     "date": "2017-08-29",
+     "type": "息",
+     "cash": 8.25,
+     "stock": 0.0,
+     "before": 406.0,
+     "ref": 397.75,
+     "payDate": "2017-09-30",
+     "elapsed": 2258,
+     "filled": true,
+     "fillDate": "2017-08-31",
+     "fillDays": 3,
+     "lastClose": 7210.0
+    },
+    {
+     "date": "2018-08-29",
+     "type": "息",
+     "cash": 5.0,
+     "stock": 0.0,
+     "before": 406.0,
+     "ref": 401.0,
+     "payDate": "2018-10-03",
+     "elapsed": 2011,
+     "filled": true,
+     "fillDate": "2021-06-16",
+     "fillDays": 680,
+     "lastClose": 7210.0
+    },
+    {
+     "date": "2019-08-27",
+     "type": "息",
+     "cash": 9.5,
+     "stock": 0.0,
+     "before": 340.0,
+     "ref": 330.5,
+     "payDate": "2019-10-01",
+     "elapsed": 1769,
+     "filled": true,
+     "fillDate": "2019-09-18",
+     "fillDays": 16,
+     "lastClose": 7210.0
+    },
+    {
+     "date": "2020-08-27",
+     "type": "息",
+     "cash": 8.0,
+     "stock": 0.0,
+     "before": 322.5,
+     "ref": 314.5,
+     "payDate": "2020-09-30",
+     "elapsed": 1525,
+     "filled": true,
+     "fillDate": "2021-02-19",
+     "fillDays": 116,
+     "lastClose": 7210.0
+    },
+    {
+     "date": "2021-08-26",
+     "type": "息",
+     "cash": 6.12,
+     "stock": 0.0,
+     "before": 365.0,
+     "ref": 358.88,
+     "payDate": "2021-09-30",
+     "elapsed": 1281,
+     "filled": true,
+     "fillDate": "2021-08-26",
+     "fillDays": 1,
+     "lastClose": 7210.0
+    },
+    {
+     "date": "2022-08-30",
+     "type": "息",
+     "cash": 10.88,
+     "stock": 0.0,
+     "before": 463.0,
+     "ref": 452.12,
+     "payDate": "2022-09-30",
+     "elapsed": 1034,
+     "filled": true,
+     "fillDate": "2022-09-15",
+     "fillDays": 12,
+     "lastClose": 7210.0
+    },
+    {
+     "date": "2023-08-29",
+     "type": "息",
+     "cash": 20.0,
+     "stock": 0.0,
+     "before": 892.0,
+     "ref": 872.0,
+     "payDate": "2023-09-28",
+     "elapsed": 794,
+     "filled": true,
+     "fillDate": "2023-08-30",
+     "fillDays": 2,
+     "lastClose": 7210.0
+    },
+    {
+     "date": "2024-08-29",
+     "type": "息",
+     "cash": 14.19,
+     "stock": 0.0,
+     "before": 1260.0,
+     "ref": 1245.81,
+     "payDate": "2024-09-27",
+     "elapsed": 550,
+     "filled": true,
+     "fillDate": "2024-08-29",
+     "fillDays": 1,
+     "lastClose": 7210.0
+    },
+    {
+     "date": "2025-08-28",
+     "type": "息",
+     "cash": 32.2,
+     "stock": 0.0,
+     "before": 2940.0,
+     "ref": 2907.8,
+     "payDate": "2025-09-30",
+     "elapsed": 308,
+     "filled": true,
+     "fillDate": "2025-08-29",
+     "fillDays": 2,
+     "lastClose": 7210.0
+    },
+    {
+     "date": "2026-08-27",
+     "type": "息",
+     "cash": 51.0,
+     "stock": 0.0,
+     "before": 14510.0,
+     "ref": 14459.0,
+     "payDate": "2026-10-01",
+     "elapsed": 67,
+     "filled": false,
+     "fillDate": null,
+     "fillDays": null,
+     "lastClose": 7210.0
+    }
+   ]
+  },
+  {
+   "id": "3017",
+   "name": "奇鋐",
+   "subGroup": "components",
+   "listFetchedAt": "2026-12-07",
+   "summary": {
+    "events": 11,
+    "filled": 11,
+    "pending": 0,
+    "fillRate": 1.0,
+    "within": 30,
+    "withinBase": 11,
+    "withinFilled": 8,
+    "withinRate": 0.7273,
+    "avgDays": 21.5,
+    "medianDays": 7,
+    "avgYears": [
+     2021,
+     2022,
+     2023,
+     2024,
+     2025
+    ],
+    "avgCash": 5.797,
+    "avgStock": 0.0,
+    "avgYield": 0.0217
+   },
+   "years": [
+    {
+     "year": 2016,
+     "cash": 1.0,
+     "stock": 0.0,
+     "n": 1
+    },
+    {
+     "year": 2017,
+     "cash": 1.2,
+     "stock": 0.0,
+     "n": 1
+    },
+    {
+     "year": 2018,
+     "cash": 1.3,
+     "stock": 0.0,
+     "n": 1
+    },
+    {
+     "year": 2019,
+     "cash": 1.0,
+     "stock": 0.0,
+     "n": 1
+    },
+    {
+     "year": 2020,
+     "cash": 1.3,
+     "stock": 0.0,
+     "n": 1
+    },
+    {
+     "year": 2021,
+     "cash": 2.8,
+     "stock": 0.0,
+     "n": 1
+    },
+    {
+     "year": 2022,
+     "cash": 4.3,
+     "stock": 0.0,
+     "n": 1
+    },
+    {
+     "year": 2023,
+     "cash": 4.9958,
+     "stock": 0.0,
+     "n": 1
+    },
+    {
+     "year": 2024,
+     "cash": 6.9573,
+     "stock": 0.0,
+     "n": 1
+    },
+    {
+     "year": 2025,
+     "cash": 9.9304,
+     "stock": 0.0,
+     "n": 1
+    },
+    {
+     "year": 2026,
+     "cash": 20.8816,
+     "stock": 0.0,
+     "n": 1
+    }
+   ],
+   "upcoming": [],
+   "history": [
+    {
+     "date": "2016-09-26",
+     "type": "息",
+     "cash": 1.0,
+     "stock": 0.0,
+     "before": 25.45,
+     "ref": 24.45,
+     "payDate": "2016-10-25",
+     "elapsed": 2484,
+     "filled": true,
+     "fillDate": "2016-12-13",
+     "fillDays": 54,
+     "lastClose": 2855.0
+    },
+    {
+     "date": "2017-09-28",
+     "type": "息",
+     "cash": 1.2,
+     "stock": 0.0,
+     "before": 27.15,
+     "ref": 25.95,
+     "payDate": "2017-10-25",
+     "elapsed": 2236,
+     "filled": true,
+     "fillDate": "2017-10-11",
+     "fillDays": 8,
+     "lastClose": 2855.0
+    },
+    {
+     "date": "2018-09-27",
+     "type": "息",
+     "cash": 1.3,
+     "stock": 0.0,
+     "before": 27.95,
+     "ref": 26.65,
+     "payDate": "2018-10-25",
+     "elapsed": 1991,
+     "filled": true,
+     "fillDate": "2018-10-01",
+     "fillDays": 3,
+     "lastClose": 2855.0
+    },
+    {
+     "date": "2019-09-26",
+     "type": "息",
+     "cash": 1.0,
+     "stock": 0.0,
+     "before": 40.55,
+     "ref": 39.55,
+     "payDate": "2019-10-25",
+     "elapsed": 1748,
+     "filled": true,
+     "fillDate": "2019-10-02",
+     "fillDays": 4,
+     "lastClose": 2855.0
+    },
+    {
+     "date": "2020-09-23",
+     "type": "息",
+     "cash": 1.3,
+     "stock": 0.0,
+     "before": 68.7,
+     "ref": 67.4,
+     "payDate": "2020-10-23",
+     "elapsed": 1506,
+     "filled": true,
+     "fillDate": "2020-09-23",
+     "fillDays": 1,
+     "lastClose": 2855.0
+    },
+    {
+     "date": "2021-08-24",
+     "type": "息",
+     "cash": 2.8,
+     "stock": 0.0,
+     "before": 72.4,
+     "ref": 69.6,
+     "payDate": "2021-09-24",
+     "elapsed": 1283,
+     "filled": true,
+     "fillDate": "2021-09-01",
+     "fillDays": 7,
+     "lastClose": 2855.0
+    },
+    {
+     "date": "2022-08-25",
+     "type": "息",
+     "cash": 4.3,
+     "stock": 0.0,
+     "before": 117.0,
+     "ref": 112.7,
+     "payDate": "2022-09-20",
+     "elapsed": 1037,
+     "filled": true,
+     "fillDate": "2022-09-20",
+     "fillDays": 18,
+     "lastClose": 2855.0
+    },
+    {
+     "date": "2023-08-25",
+     "type": "息",
+     "cash": 4.9958,
+     "stock": 0.0,
+     "before": 387.0,
+     "ref": 382.0,
+     "payDate": "2023-09-20",
+     "elapsed": 796,
+     "filled": true,
+     "fillDate": "2024-01-24",
+     "fillDays": 105,
+     "lastClose": 2855.0
+    },
+    {
+     "date": "2024-08-15",
+     "type": "息",
+     "cash": 6.9573,
+     "stock": 0.0,
+     "before": 597.0,
+     "ref": 590.04,
+     "payDate": "2024-09-20",
+     "elapsed": 560,
+     "filled": true,
+     "fillDate": "2024-08-16",
+     "fillDays": 2,
+     "lastClose": 2855.0
+    },
+    {
+     "date": "2025-08-19",
+     "type": "息",
+     "cash": 9.9304,
+     "stock": 0.0,
+     "before": 1145.0,
+     "ref": 1135.06,
+     "payDate": "2025-09-22",
+     "elapsed": 315,
+     "filled": true,
+     "fillDate": "2025-10-03",
+     "fillDays": 33,
+     "lastClose": 2855.0
+    },
+    {
+     "date": "2026-08-19",
+     "type": "息",
+     "cash": 20.8816,
+     "stock": 0.0,
+     "before": 3035.0,
+     "ref": 3014.11,
+     "payDate": "2026-09-23",
+     "elapsed": 73,
+     "filled": true,
+     "fillDate": "2026-08-19",
+     "fillDays": 1,
+     "lastClose": 2855.0
+    }
+   ]
+  },
+  {
+   "id": "3324",
+   "name": "雙鴻",
+   "subGroup": "components",
+   "listFetchedAt": "2026-12-07",
+   "summary": {
+    "events": 11,
+    "filled": 11,
+    "pending": 0,
+    "fillRate": 1.0,
+    "within": 30,
+    "withinBase": 11,
+    "withinFilled": 9,
+    "withinRate": 0.8182,
+    "avgDays": 9.1,
+    "medianDays": 2,
+    "avgYears": [
+     2021,
+     2022,
+     2023,
+     2024,
+     2025
+    ],
+    "avgCash": 6.889,
+    "avgStock": 0.0,
+    "avgYield": 0.0236
+   },
+   "years": [
+    {
+     "year": 2016,
+     "cash": 0.9164,
+     "stock": 0.0,
+     "n": 1
+    },
+    {
+     "year": 2017,
+     "cash": 3.5511,
+     "stock": 0.0,
+     "n": 1
+    },
+    {
+     "year": 2018,
+     "cash": 2.026,
+     "stock": 0.0,
+     "n": 1
+    },
+    {
+     "year": 2019,
+     "cash": 1.5245,
+     "stock": 0.0,
+     "n": 1
+    },
+    {
+     "year": 2020,
+     "cash": 5.0428,
+     "stock": 0.0,
+     "n": 1
+    },
+    {
+     "year": 2021,
+     "cash": 5.6,
+     "stock": 0.0,
+     "n": 1
+    },
+    {
+     "year": 2022,
+     "cash": 6.0,
+     "stock": 0.0,
+     "n": 1
+    },
+    {
+     "year": 2023,
+     "cash": 6.5,
+     "stock": 0.0,
+     "n": 1
+    },
+    {
+     "year": 2024,
+     "cash": 6.348,
+     "stock": 0.0,
+     "n": 1
+    },
+    {
+     "year": 2025,
+     "cash": 9.9987,
+     "stock": 0.0,
+     "n": 1
+    },
+    {
+     "year": 2026,
+     "cash": 11.9033,
+     "stock": 0.0,
+     "n": 1
+    }
+   ],
+   "upcoming": [],
+   "history": [
+    {
+     "date": "2016-09-23",
+     "type": "息",
+     "cash": 0.9164,
+     "stock": 0.0,
+     "before": 105.5,
+     "ref": 104.58,
+     "payDate": "2016-10-14",
+     "elapsed": 2485,
+     "filled": true,
+     "fillDate": "2016-09-30",
+     "fillDays": 4,
+     "lastClose": 920.0
+    },
+    {
+     "date": "2017-07-07",
+     "type": "息",
+     "cash": 3.5511,
+     "stock": 0.0,
+     "before": 86.8,
+     "ref": 83.25,
+     "payDate": "2017-08-03",
+     "elapsed": 2295,
+     "filled": true,
+     "fillDate": "2017-08-23",
+     "fillDays": 34,
+     "lastClose": 920.0
+    },
+    {
+     "date": "2018-07-24",
+     "type": "息",
+     "cash": 2.026,
+     "stock": 0.0,
+     "before": 70.6,
+     "ref": 68.57,
+     "payDate": "2018-08-13",
+     "elapsed": 2037,
+     "filled": true,
+     "fillDate": "2018-07-25",
+     "fillDays": 2,
+     "lastClose": 920.0
+    },
+    {
+     "date": "2019-07-04",
+     "type": "息",
+     "cash": 1.5245,
+     "stock": 0.0,
+     "before": 150.0,
+     "ref": 148.48,
+     "payDate": "2019-07-31",
+     "elapsed": 1806,
+     "filled": true,
+     "fillDate": "2019-07-04",
+     "fillDays": 1,
+     "lastClose": 920.0
+    },
+    {
+     "date": "2020-07-13",
+     "type": "息",
+     "cash": 5.0428,
+     "stock": 0.0,
+     "before": 179.5,
+     "ref": 174.46,
+     "payDate": "2020-08-14",
+     "elapsed": 1558,
+     "filled": true,
+     "fillDate": "2020-07-13",
+     "fillDays": 1,
+     "lastClose": 920.0
+    },
+    {
+     "date": "2021-08-17",
+     "type": "息",
+     "cash": 5.6,
+     "stock": 0.0,
+     "before": 152.0,
+     "ref": 146.4,
+     "payDate": "2021-09-13",
+     "elapsed": 1288,
+     "filled": true,
+     "fillDate": "2021-08-18",
+     "fillDays": 2,
+     "lastClose": 920.0
+    },
+    {
+     "date": "2022-06-30",
+     "type": "息",
+     "cash": 6.0,
+     "stock": 0.0,
+     "before": 168.5,
+     "ref": 162.5,
+     "payDate": "2022-07-28",
+     "elapsed": 1077,
+     "filled": true,
+     "fillDate": "2022-07-18",
+     "fillDays": 13,
+     "lastClose": 920.0
+    },
+    {
+     "date": "2023-07-03",
+     "type": "息",
+     "cash": 6.5,
+     "stock": 0.0,
+     "before": 297.0,
+     "ref": 290.5,
+     "payDate": "2023-07-27",
+     "elapsed": 834,
+     "filled": true,
+     "fillDate": "2023-07-03",
+     "fillDays": 1,
+     "lastClose": 920.0
+    },
+    {
+     "date": "2024-07-30",
+     "type": "息",
+     "cash": 6.348,
+     "stock": 0.0,
+     "before": 657.0,
+     "ref": 650.65,
+     "payDate": "2024-08-26",
+     "elapsed": 572,
+     "filled": true,
+     "fillDate": "2024-07-30",
+     "fillDays": 1,
+     "lastClose": 920.0
+    },
+    {
+     "date": "2025-06-16",
+     "type": "息",
+     "cash": 9.9987,
+     "stock": 0.0,
+     "before": 705.0,
+     "ref": 695.0,
+     "payDate": "2025-07-10",
+     "elapsed": 361,
+     "filled": true,
+     "fillDate": "2025-08-08",
+     "fillDays": 40,
+     "lastClose": 920.0
+    },
+    {
+     "date": "2026-06-17",
+     "type": "息",
+     "cash": 11.9033,
+     "stock": 0.0,
+     "before": 1050.0,
+     "ref": 1038.1,
+     "payDate": "2026-07-16",
+     "elapsed": 116,
+     "filled": true,
+     "fillDate": "2026-06-17",
+     "fillDays": 1,
+     "lastClose": 920.0
+    }
+   ]
+  },
+  {
+   "id": "8210",
+   "name": "勤誠",
+   "subGroup": "components",
+   "listFetchedAt": "2026-12-07",
+   "summary": {
+    "events": 11,
+    "filled": 10,
+    "pending": 1,
+    "fillRate": 0.9091,
+    "within": 30,
+    "withinBase": 11,
+    "withinFilled": 8,
+    "withinRate": 0.7273,
+    "avgDays": 121.5,
+    "medianDays": 18.0,
+    "avgYears": [
+     2021,
+     2022,
+     2023,
+     2024,
+     2025
+    ],
+    "avgCash": 4.7,
+    "avgStock": 0.0,
+    "avgYield": 0.031
+   },
+   "years": [
+    {
+     "year": 2016,
+     "cash": 2.6,
+     "stock": 0.0,
+     "n": 1
+    },
+    {
+     "year": 2017,
+     "cash": 3.0,
+     "stock": 0.0,
+     "n": 1
+    },
+    {
+     "year": 2018,
+     "cash": 3.0,
+     "stock": 0.0,
+     "n": 1
+    },
+    {
+     "year": 2019,
+     "cash": 4.0,
+     "stock": 0.0,
+     "n": 1
+    },
+    {
+     "year": 2020,
+     "cash": 4.6,
+     "stock": 0.0,
+     "n": 1
+    },
+    {
+     "year": 2021,
+     "cash": 4.0017,
+     "stock": 0.0,
+     "n": 1
+    },
+    {
+     "year": 2022,
+     "cash": 3.001,
+     "stock": 0.0,
+     "n": 1
+    },
+    {
+     "year": 2023,
+     "cash": 4.0008,
+     "stock": 0.0,
+     "n": 1
+    },
+    {
+     "year": 2024,
+     "cash": 5.0,
+     "stock": 0.0,
+     "n": 1
+    },
+    {
+     "year": 2025,
+     "cash": 7.4944,
+     "stock": 0.0,
+     "n": 1
+    },
+    {
+     "year": 2026,
+     "cash": 14.0,
+     "stock": 0.0,
+     "n": 1
+    }
+   ],
+   "upcoming": [],
+   "history": [
+    {
+     "date": "2016-07-08",
+     "type": "息",
+     "cash": 2.6,
+     "stock": 0.0,
+     "before": 59.2,
+     "ref": 56.6,
+     "payDate": "2016-07-29",
+     "elapsed": 2538,
+     "filled": true,
+     "fillDate": "2016-07-26",
+     "fillDays": 12,
+     "lastClose": 494.0
+    },
+    {
+     "date": "2017-07-10",
+     "type": "息",
+     "cash": 3.0,
+     "stock": 0.0,
+     "before": 53.2,
+     "ref": 50.2,
+     "payDate": "2017-07-31",
+     "elapsed": 2294,
+     "filled": true,
+     "fillDate": "2019-03-04",
+     "fillDays": 405,
+     "lastClose": 494.0
+    },
+    {
+     "date": "2018-07-06",
+     "type": "息",
+     "cash": 3.0,
+     "stock": 0.0,
+     "before": 40.5,
+     "ref": 37.5,
+     "payDate": "2018-07-27",
+     "elapsed": 2049,
+     "filled": true,
+     "fillDate": "2018-08-08",
+     "fillDays": 24,
+     "lastClose": 494.0
+    },
+    {
+     "date": "2019-07-11",
+     "type": "息",
+     "cash": 4.0,
+     "stock": 0.0,
+     "before": 68.2,
+     "ref": 64.2,
+     "payDate": "2019-07-31",
+     "elapsed": 1801,
+     "filled": true,
+     "fillDate": "2019-08-15",
+     "fillDays": 25,
+     "lastClose": 494.0
+    },
+    {
+     "date": "2020-07-13",
+     "type": "息",
+     "cash": 4.6,
+     "stock": 0.0,
+     "before": 96.9,
+     "ref": 92.3,
+     "payDate": "2020-07-31",
+     "elapsed": 1558,
+     "filled": true,
+     "fillDate": "2023-05-29",
+     "fillDays": 702,
+     "lastClose": 494.0
+    },
+    {
+     "date": "2021-05-31",
+     "type": "息",
+     "cash": 4.0017,
+     "stock": 0.0,
+     "before": 78.7,
+     "ref": 74.69,
+     "payDate": "2021-06-18",
+     "elapsed": 1343,
+     "filled": true,
+     "fillDate": "2021-07-07",
+     "fillDays": 27,
+     "lastClose": 494.0
+    },
+    {
+     "date": "2022-06-23",
+     "type": "息",
+     "cash": 3.001,
+     "stock": 0.0,
+     "before": 65.5,
+     "ref": 62.49,
+     "payDate": "2022-07-29",
+     "elapsed": 1082,
+     "filled": true,
+     "fillDate": "2022-06-28",
+     "fillDays": 4,
+     "lastClose": 494.0
+    },
+    {
+     "date": "2023-06-21",
+     "type": "息",
+     "cash": 4.0008,
+     "stock": 0.0,
+     "before": 151.5,
+     "ref": 147.49,
+     "payDate": "2023-07-31",
+     "elapsed": 840,
+     "filled": true,
+     "fillDate": "2023-06-29",
+     "fillDays": 5,
+     "lastClose": 494.0
+    },
+    {
+     "date": "2024-06-25",
+     "type": "息",
+     "cash": 5.0,
+     "stock": 0.0,
+     "before": 292.0,
+     "ref": 287.0,
+     "payDate": "2024-07-31",
+     "elapsed": 595,
+     "filled": true,
+     "fillDate": "2024-06-26",
+     "fillDays": 2,
+     "lastClose": 494.0
+    },
+    {
+     "date": "2025-06-26",
+     "type": "息",
+     "cash": 7.4944,
+     "stock": 0.0,
+     "before": 505.0,
+     "ref": 497.5,
+     "payDate": "2025-07-31",
+     "elapsed": 353,
+     "filled": true,
+     "fillDate": "2025-07-08",
+     "fillDays": 9,
+     "lastClose": 494.0
+    },
+    {
+     "date": "2026-06-25",
+     "type": "息",
+     "cash": 14.0,
+     "stock": 0.0,
+     "before": 1325.0,
+     "ref": 1311.0,
+     "payDate": "2026-07-31",
+     "elapsed": 111,
+     "filled": false,
+     "fillDate": null,
+     "fillDays": null,
+     "lastClose": 494.0
+    }
+   ]
+  },
+  {
+   "id": "2395",
+   "name": "研華",
+   "subGroup": "ipc_iot",
+   "listFetchedAt": "2026-12-07",
+   "summary": {
+    "events": 11,
+    "filled": 11,
+    "pending": 0,
+    "fillRate": 1.0,
+    "within": 30,
+    "withinBase": 11,
+    "withinFilled": 7,
+    "withinRate": 0.6364,
+    "avgDays": 122.4,
+    "medianDays": 3,
+    "avgYears": [
+     2021,
+     2022,
+     2023,
+     2024,
+     2025
+    ],
+    "avgCash": 8.58,
+    "avgStock": 0.2,
+    "avgYield": 0.0236
+   },
+   "years": [
+    {
+     "year": 2016,
+     "cash": 6.0,
+     "stock": 0.0,
+     "n": 1
+    },
+    {
+     "year": 2017,
+     "cash": 6.2977,
+     "stock": 0.9996,
+     "n": 1
+    },
+    {
+     "year": 2018,
+     "cash": 6.5952,
+     "stock": 0.0,
+     "n": 1
+    },
+    {
+     "year": 2019,
+     "cash": 6.7957,
+     "stock": 0.0,
+     "n": 1
+    },
+    {
+     "year": 2020,
+     "cash": 7.7893,
+     "stock": 0.9986,
+     "n": 1
+    },
+    {
+     "year": 2021,
+     "cash": 7.0928,
+     "stock": 0.0,
+     "n": 1
+    },
+    {
+     "year": 2022,
+     "cash": 7.9804,
+     "stock": 0.0,
+     "n": 1
+    },
+    {
+     "year": 2023,
+     "cash": 9.9877,
+     "stock": 0.9988,
+     "n": 1
+    },
+    {
+     "year": 2024,
+     "cash": 9.4481,
+     "stock": 0.0,
+     "n": 1
+    },
+    {
+     "year": 2025,
+     "cash": 8.3924,
+     "stock": 0.0,
+     "n": 1
+    },
+    {
+     "year": 2026,
+     "cash": 11.1586,
+     "stock": 0.0,
+     "n": 1
+    }
+   ],
+   "upcoming": [],
+   "history": [
+    {
+     "date": "2016-06-30",
+     "type": "息",
+     "cash": 6.0,
+     "stock": 0.0,
+     "before": 238.5,
+     "ref": 232.5,
+     "payDate": "2016-08-05",
+     "elapsed": 2544,
+     "filled": true,
+     "fillDate": "2016-06-30",
+     "fillDays": 1,
+     "lastClose": 616.0
+    },
+    {
+     "date": "2017-06-30",
+     "type": "權息",
+     "cash": 6.2977,
+     "stock": 0.9996,
+     "before": 243.0,
+     "ref": 215.19,
+     "payDate": "2017-08-16",
+     "elapsed": 2300,
+     "filled": true,
+     "fillDate": "2019-03-13",
+     "fillDays": 418,
+     "lastClose": 616.0
+    },
+    {
+     "date": "2018-07-09",
+     "type": "息",
+     "cash": 6.5952,
+     "stock": 0.0,
+     "before": 193.0,
+     "ref": 186.4,
+     "payDate": "2018-08-08",
+     "elapsed": 2048,
+     "filled": true,
+     "fillDate": "2018-07-10",
+     "fillDays": 2,
+     "lastClose": 616.0
+    },
+    {
+     "date": "2019-07-09",
+     "type": "息",
+     "cash": 6.7957,
+     "stock": 0.0,
+     "before": 264.0,
+     "ref": 257.2,
+     "payDate": "2019-08-08",
+     "elapsed": 1803,
+     "filled": true,
+     "fillDate": "2019-07-23",
+     "fillDays": 11,
+     "lastClose": 616.0
+    },
+    {
+     "date": "2020-07-31",
+     "type": "權息",
+     "cash": 7.7893,
+     "stock": 0.9986,
+     "before": 345.5,
+     "ref": 307.04,
+     "payDate": "2020-08-19",
+     "elapsed": 1544,
+     "filled": true,
+     "fillDate": "2020-12-18",
+     "fillDays": 98,
+     "lastClose": 616.0
+    },
+    {
+     "date": "2021-07-08",
+     "type": "息",
+     "cash": 7.0928,
+     "stock": 0.0,
+     "before": 347.0,
+     "ref": 339.9,
+     "payDate": "2021-08-06",
+     "elapsed": 1316,
+     "filled": true,
+     "fillDate": "2021-07-09",
+     "fillDays": 2,
+     "lastClose": 616.0
+    },
+    {
+     "date": "2022-07-07",
+     "type": "息",
+     "cash": 7.9804,
+     "stock": 0.0,
+     "before": 328.5,
+     "ref": 320.51,
+     "payDate": "2022-08-08",
+     "elapsed": 1072,
+     "filled": true,
+     "fillDate": "2022-07-08",
+     "fillDays": 2,
+     "lastClose": 616.0
+    },
+    {
+     "date": "2023-07-04",
+     "type": "權息",
+     "cash": 9.9877,
+     "stock": 0.9988,
+     "before": 430.0,
+     "ref": 381.87,
+     "payDate": "2023-08-08",
+     "elapsed": 833,
+     "filled": true,
+     "fillDate": "2026-05-07",
+     "fillDays": 689,
+     "lastClose": 616.0
+    },
+    {
+     "date": "2024-07-18",
+     "type": "息",
+     "cash": 9.4481,
+     "stock": 0.0,
+     "before": 374.5,
+     "ref": 365.05,
+     "payDate": "2024-08-08",
+     "elapsed": 578,
+     "filled": true,
+     "fillDate": "2025-01-08",
+     "fillDays": 117,
+     "lastClose": 616.0
+    },
+    {
+     "date": "2025-07-17",
+     "type": "息",
+     "cash": 8.3924,
+     "stock": 0.0,
+     "before": 337.5,
+     "ref": 329.1,
+     "payDate": "2025-08-08",
+     "elapsed": 338,
+     "filled": true,
+     "fillDate": "2025-07-21",
+     "fillDays": 3,
+     "lastClose": 616.0
+    },
+    {
+     "date": "2026-07-17",
+     "type": "息",
+     "cash": 11.1586,
+     "stock": 0.0,
+     "before": 530.0,
+     "ref": 518.84,
+     "payDate": "2026-08-07",
+     "elapsed": 96,
+     "filled": true,
+     "fillDate": "2026-07-21",
+     "fillDays": 3,
+     "lastClose": 616.0
+    }
+   ]
+  },
+  {
+   "id": "6414",
+   "name": "樺漢",
+   "subGroup": "ipc_iot",
+   "listFetchedAt": "2026-12-07",
+   "summary": {
+    "events": 11,
+    "filled": 11,
+    "pending": 0,
+    "fillRate": 1.0,
+    "within": 30,
+    "withinBase": 11,
+    "withinFilled": 9,
+    "withinRate": 0.8182,
+    "avgDays": 82.1,
+    "medianDays": 14,
+    "avgYears": [
+     2021,
+     2022,
+     2023,
+     2024,
+     2025
+    ],
+    "avgCash": 9.659,
+    "avgStock": 0.0,
+    "avgYield": 0.0359
+   },
+   "years": [
+    {
+     "year": 2016,
+     "cash": 8.8248,
+     "stock": 0.0,
+     "n": 1
+    },
+    {
+     "year": 2017,
+     "cash": 10.1199,
+     "stock": 0.0,
+     "n": 1
+    },
+    {
+     "year": 2018,
+     "cash": 8.8777,
+     "stock": 0.0,
+     "n": 1
+    },
+    {
+     "year": 2019,
+     "cash": 7.0,
+     "stock": 0.0,
+     "n": 1
+    },
+    {
+     "year": 2020,
+     "cash": 3.9333,
+     "stock": 0.9833,
+     "n": 1
+    },
+    {
+     "year": 2021,
+     "cash": 5.0,
+     "stock": 0.0,
+     "n": 1
+    },
+    {
+     "year": 2022,
+     "cash": 7.0,
+     "stock": 0.0,
+     "n": 1
+    },
+    {
+     "year": 2023,
+     "cash": 12.7403,
+     "stock": 0.0,
+     "n": 1
+    },
+    {
+     "year": 2024,
+     "cash": 11.3523,
+     "stock": 0.0,
+     "n": 1
+    },
+    {
+     "year": 2025,
+     "cash": 12.2,
+     "stock": 0.0,
+     "n": 1
+    },
+    {
+     "year": 2026,
+     "cash": 13.7842,
+     "stock": 0.0,
+     "n": 1
+    }
+   ],
+   "upcoming": [],
+   "history": [
+    {
+     "date": "2016-06-20",
+     "type": "息",
+     "cash": 8.8248,
+     "stock": 0.0,
+     "before": 456.5,
+     "ref": 447.67,
+     "payDate": "2016-07-19",
+     "elapsed": 2550,
+     "filled": true,
+     "fillDate": "2016-07-12",
+     "fillDays": 16,
+     "lastClose": 320.5
+    },
+    {
+     "date": "2017-06-14",
+     "type": "息",
+     "cash": 10.1199,
+     "stock": 0.0,
+     "before": 391.0,
+     "ref": 380.88,
+     "payDate": "2017-07-10",
+     "elapsed": 2311,
+     "filled": true,
+     "fillDate": "2017-07-06",
+     "fillDays": 17,
+     "lastClose": 320.5
+    },
+    {
+     "date": "2018-07-31",
+     "type": "息",
+     "cash": 8.8777,
+     "stock": 0.0,
+     "before": 383.0,
+     "ref": 374.12,
+     "payDate": "2018-09-03",
+     "elapsed": 2032,
+     "filled": true,
+     "fillDate": "2018-08-03",
+     "fillDays": 4,
+     "lastClose": 320.5
+    },
+    {
+     "date": "2019-07-26",
+     "type": "息",
+     "cash": 7.0,
+     "stock": 0.0,
+     "before": 234.0,
+     "ref": 227.0,
+     "payDate": "2019-09-02",
+     "elapsed": 1790,
+     "filled": true,
+     "fillDate": "2019-08-21",
+     "fillDays": 18,
+     "lastClose": 320.5
+    },
+    {
+     "date": "2020-09-09",
+     "type": "權息",
+     "cash": 3.9333,
+     "stock": 0.9833,
+     "before": 288.0,
+     "ref": 258.63,
+     "payDate": "2020-10-07",
+     "elapsed": 1516,
+     "filled": true,
+     "fillDate": "2023-06-26",
+     "fillDays": 678,
+     "lastClose": 320.5
+    },
+    {
+     "date": "2021-10-04",
+     "type": "息",
+     "cash": 5.0,
+     "stock": 0.0,
+     "before": 185.5,
+     "ref": 180.5,
+     "payDate": "2021-10-29",
+     "elapsed": 1256,
+     "filled": true,
+     "fillDate": "2021-10-15",
+     "fillDays": 9,
+     "lastClose": 320.5
+    },
+    {
+     "date": "2022-07-29",
+     "type": "息",
+     "cash": 7.0,
+     "stock": 0.0,
+     "before": 218.5,
+     "ref": 211.5,
+     "payDate": "2022-08-25",
+     "elapsed": 1056,
+     "filled": true,
+     "fillDate": "2022-08-04",
+     "fillDays": 5,
+     "lastClose": 320.5
+    },
+    {
+     "date": "2023-08-03",
+     "type": "息",
+     "cash": 12.7403,
+     "stock": 0.0,
+     "before": 294.0,
+     "ref": 281.25,
+     "payDate": "2023-08-28",
+     "elapsed": 811,
+     "filled": true,
+     "fillDate": "2024-02-27",
+     "fillDays": 137,
+     "lastClose": 320.5
+    },
+    {
+     "date": "2024-07-31",
+     "type": "息",
+     "cash": 11.3523,
+     "stock": 0.0,
+     "before": 306.5,
+     "ref": 295.14,
+     "payDate": "2024-08-28",
+     "elapsed": 571,
+     "filled": true,
+     "fillDate": "2024-08-01",
+     "fillDays": 2,
+     "lastClose": 320.5
+    },
+    {
+     "date": "2025-06-27",
+     "type": "息",
+     "cash": 12.2,
+     "stock": 0.0,
+     "before": 304.5,
+     "ref": 292.3,
+     "payDate": "2025-07-25",
+     "elapsed": 352,
+     "filled": true,
+     "fillDate": "2025-07-16",
+     "fillDays": 14,
+     "lastClose": 320.5
+    },
+    {
+     "date": "2026-06-16",
+     "type": "息",
+     "cash": 13.7842,
+     "stock": 0.0,
+     "before": 381.5,
+     "ref": 367.71,
+     "payDate": "2026-07-15",
+     "elapsed": 117,
+     "filled": true,
+     "fillDate": "2026-06-18",
+     "fillDays": 3,
+     "lastClose": 320.5
+    }
+   ]
+  },
+  {
+   "id": "3706",
+   "name": "神達",
+   "subGroup": "odm",
+   "listFetchedAt": "2026-12-07",
+   "summary": {
+    "events": 11,
+    "filled": 10,
+    "pending": 1,
+    "fillRate": 0.9091,
+    "within": 30,
+    "withinBase": 11,
+    "withinFilled": 3,
+    "withinRate": 0.2727,
+    "avgDays": 351.8,
+    "medianDays": 132.5,
+    "avgYears": [
+     2021,
+     2022,
+     2023,
+     2024,
+     2025
+    ],
+    "avgCash": 1.32,
+    "avgStock": 0.2,
+    "avgYield": 0.0351
+   },
+   "years": [
+    {
+     "year": 2016,
+     "cash": 1.5924,
+     "stock": 0.3981,
+     "n": 1
+    },
+    {
+     "year": 2017,
+     "cash": 2.4971,
+     "stock": 0.0,
+     "n": 1
+    },
+    {
+     "year": 2018,
+     "cash": 1.2978,
+     "stock": 1.4975,
+     "n": 1
+    },
+    {
+     "year": 2019,
+     "cash": 1.5,
+     "stock": 1.5,
+     "n": 1
+    },
+    {
+     "year": 2020,
+     "cash": 1.0,
+     "stock": 1.2,
+     "n": 1
+    },
+    {
+     "year": 2021,
+     "cash": 1.0,
+     "stock": 0.0,
+     "n": 1
+    },
+    {
+     "year": 2022,
+     "cash": 2.0,
+     "stock": 0.0,
+     "n": 1
+    },
+    {
+     "year": 2023,
+     "cash": 1.3,
+     "stock": 0.0,
+     "n": 1
+    },
+    {
+     "year": 2024,
+     "cash": 1.3,
+     "stock": 0.0,
+     "n": 1
+    },
+    {
+     "year": 2025,
+     "cash": 1.0,
+     "stock": 1.0,
+     "n": 1
+    },
+    {
+     "year": 2026,
+     "cash": 3.0,
+     "stock": 1.0,
+     "n": 1
+    }
+   ],
+   "upcoming": [],
+   "history": [
+    {
+     "date": "2016-09-02",
+     "type": "權息",
+     "cash": 1.5924,
+     "stock": 0.3981,
+     "before": 32.6,
+     "ref": 29.82,
+     "payDate": "2016-10-05",
+     "elapsed": 2499,
+     "filled": true,
+     "fillDate": "2016-09-20",
+     "fillDays": 12,
+     "lastClose": 59.4
+    },
+    {
+     "date": "2017-07-07",
+     "type": "息",
+     "cash": 2.4971,
+     "stock": 0.0,
+     "before": 38.4,
+     "ref": 35.9,
+     "payDate": "2017-08-04",
+     "elapsed": 2295,
+     "filled": true,
+     "fillDate": "2023-07-12",
+     "fillDays": 1469,
+     "lastClose": 59.4
+    },
+    {
+     "date": "2018-09-05",
+     "type": "權息",
+     "cash": 1.2978,
+     "stock": 1.4975,
+     "before": 35.4,
+     "ref": 29.66,
+     "payDate": "2018-10-03",
+     "elapsed": 2006,
+     "filled": true,
+     "fillDate": "2023-06-15",
+     "fillDays": 1163,
+     "lastClose": 59.4
+    },
+    {
+     "date": "2019-08-28",
+     "type": "權息",
+     "cash": 1.5,
+     "stock": 1.5,
+     "before": 31.55,
+     "ref": 26.13,
+     "payDate": "2019-09-25",
+     "elapsed": 1768,
+     "filled": true,
+     "fillDate": "2020-02-18",
+     "fillDays": 113,
+     "lastClose": 59.4
+    },
+    {
+     "date": "2020-07-14",
+     "type": "權息",
+     "cash": 1.0,
+     "stock": 1.2,
+     "before": 34.2,
+     "ref": 29.64,
+     "payDate": "2020-08-12",
+     "elapsed": 1557,
+     "filled": true,
+     "fillDate": "2021-11-19",
+     "fillDays": 335,
+     "lastClose": 59.4
+    },
+    {
+     "date": "2021-03-25",
+     "type": "息",
+     "cash": 1.0,
+     "stock": 0.0,
+     "before": 29.3,
+     "ref": 28.3,
+     "payDate": "2021-04-29",
+     "elapsed": 1387,
+     "filled": true,
+     "fillDate": "2021-04-09",
+     "fillDays": 10,
+     "lastClose": 59.4
+    },
+    {
+     "date": "2022-03-31",
+     "type": "息",
+     "cash": 2.0,
+     "stock": 0.0,
+     "before": 31.75,
+     "ref": 29.75,
+     "payDate": "2022-04-29",
+     "elapsed": 1138,
+     "filled": true,
+     "fillDate": "2023-02-07",
+     "fillDays": 209,
+     "lastClose": 59.4
+    },
+    {
+     "date": "2023-03-29",
+     "type": "息",
+     "cash": 1.3,
+     "stock": 0.0,
+     "before": 28.5,
+     "ref": 27.2,
+     "payDate": "2023-04-27",
+     "elapsed": 896,
+     "filled": true,
+     "fillDate": "2023-04-17",
+     "fillDays": 11,
+     "lastClose": 59.4
+    },
+    {
+     "date": "2024-03-28",
+     "type": "息",
+     "cash": 1.3,
+     "stock": 0.0,
+     "before": 56.7,
+     "ref": 55.4,
+     "payDate": "2024-04-30",
+     "elapsed": 654,
+     "filled": true,
+     "fillDate": "2024-11-11",
+     "fillDays": 152,
+     "lastClose": 59.4
+    },
+    {
+     "date": "2025-08-28",
+     "type": "權息",
+     "cash": 1.0,
+     "stock": 1.0,
+     "before": 100.5,
+     "ref": 90.45,
+     "payDate": "2025-09-24",
+     "elapsed": 308,
+     "filled": true,
+     "fillDate": "2025-11-03",
+     "fillDays": 44,
+     "lastClose": 59.4
+    },
+    {
+     "date": "2026-09-09",
+     "type": "權息",
+     "cash": 3.0,
+     "stock": 1.0,
+     "before": 91.3,
+     "ref": 80.27,
+     "payDate": "2026-10-08",
+     "elapsed": 58,
+     "filled": false,
+     "fillDate": null,
+     "fillDays": null,
+     "lastClose": 59.4
+    }
+   ]
+  },
+  {
+   "id": "2352",
+   "name": "佳世達",
+   "subGroup": "peripherals",
+   "listFetchedAt": "2026-12-07",
+   "summary": {
+    "events": 11,
+    "filled": 10,
+    "pending": 1,
+    "fillRate": 0.9091,
+    "within": 30,
+    "withinBase": 11,
+    "withinFilled": 6,
+    "withinRate": 0.5455,
+    "avgDays": 93,
+    "medianDays": 25.0,
+    "avgYears": [
+     2021,
+     2022,
+     2023,
+     2024,
+     2025
+    ],
+    "avgCash": 1.662,
+    "avgStock": 0.0,
+    "avgYield": 0.0476
+   },
+   "years": [
+    {
+     "year": 2016,
+     "cash": 0.55,
+     "stock": 0.0,
+     "n": 1
+    },
+    {
+     "year": 2017,
+     "cash": 1.32,
+     "stock": 0.0,
+     "n": 1
+    },
+    {
+     "year": 2018,
+     "cash": 1.35,
+     "stock": 0.0,
+     "n": 1
+    },
+    {
+     "year": 2019,
+     "cash": 0.85,
+     "stock": 0.0,
+     "n": 1
+    },
+    {
+     "year": 2020,
+     "cash": 0.75,
+     "stock": 0.0,
+     "n": 1
+    },
+    {
+     "year": 2021,
+     "cash": 1.5,
+     "stock": 0.0,
+     "n": 1
+    },
+    {
+     "year": 2022,
+     "cash": 2.5,
+     "stock": 0.0,
+     "n": 1
+    },
+    {
+     "year": 2023,
+     "cash": 2.0,
+     "stock": 0.0,
+     "n": 1
+    },
+    {
+     "year": 2024,
+     "cash": 1.2,
+     "stock": 0.0,
+     "n": 1
+    },
+    {
+     "year": 2025,
+     "cash": 1.11,
+     "stock": 0.0,
+     "n": 1
+    },
+    {
+     "year": 2026,
+     "cash": 1.0,
+     "stock": 0.0,
+     "n": 1
+    }
+   ],
+   "upcoming": [],
+   "history": [
+    {
+     "date": "2016-07-20",
+     "type": "息",
+     "cash": 0.55,
+     "stock": 0.0,
+     "before": 12.35,
+     "ref": 11.8,
+     "payDate": "2016-08-12",
+     "elapsed": 2525,
+     "filled": true,
+     "fillDate": "2016-08-18",
+     "fillDays": 22,
+     "lastClose": 26.4
+    },
+    {
+     "date": "2017-07-20",
+     "type": "息",
+     "cash": 1.32,
+     "stock": 0.0,
+     "before": 24.15,
+     "ref": 22.83,
+     "payDate": "2017-08-16",
+     "elapsed": 2280,
+     "filled": true,
+     "fillDate": "2017-08-01",
+     "fillDays": 9,
+     "lastClose": 26.4
+    },
+    {
+     "date": "2018-08-02",
+     "type": "息",
+     "cash": 1.35,
+     "stock": 0.0,
+     "before": 23.3,
+     "ref": 21.95,
+     "payDate": "2018-08-30",
+     "elapsed": 2024,
+     "filled": true,
+     "fillDate": "2020-11-30",
+     "fillDays": 570,
+     "lastClose": 26.4
+    },
+    {
+     "date": "2019-07-24",
+     "type": "息",
+     "cash": 0.85,
+     "stock": 0.0,
+     "before": 20.25,
+     "ref": 19.4,
+     "payDate": "2019-08-20",
+     "elapsed": 1786,
+     "filled": true,
+     "fillDate": "2019-09-02",
+     "fillDays": 28,
+     "lastClose": 26.4
+    },
+    {
+     "date": "2020-07-23",
+     "type": "息",
+     "cash": 0.75,
+     "stock": 0.0,
+     "before": 18.55,
+     "ref": 17.8,
+     "payDate": "2020-08-20",
+     "elapsed": 1544,
+     "filled": true,
+     "fillDate": "2020-08-17",
+     "fillDays": 18,
+     "lastClose": 26.4
+    },
+    {
+     "date": "2021-07-22",
+     "type": "息",
+     "cash": 1.5,
+     "stock": 0.0,
+     "before": 30.35,
+     "ref": 28.85,
+     "payDate": "2021-08-20",
+     "elapsed": 1300,
+     "filled": true,
+     "fillDate": "2021-08-12",
+     "fillDays": 16,
+     "lastClose": 26.4
+    },
+    {
+     "date": "2022-07-28",
+     "type": "息",
+     "cash": 2.5,
+     "stock": 0.0,
+     "before": 30.6,
+     "ref": 28.1,
+     "payDate": "2022-08-25",
+     "elapsed": 1051,
+     "filled": true,
+     "fillDate": "2023-03-08",
+     "fillDays": 147,
+     "lastClose": 26.4
+    },
+    {
+     "date": "2023-07-20",
+     "type": "息",
+     "cash": 2.0,
+     "stock": 0.0,
+     "before": 59.7,
+     "ref": 57.7,
+     "payDate": "2023-08-18",
+     "elapsed": 815,
+     "filled": false,
+     "fillDate": null,
+     "fillDays": null,
+     "lastClose": 26.4
+    },
+    {
+     "date": "2024-07-25",
+     "type": "息",
+     "cash": 1.2,
+     "stock": 0.0,
+     "before": 37.8,
+     "ref": 36.6,
+     "payDate": "2024-08-23",
+     "elapsed": 568,
+     "filled": true,
+     "fillDate": "2024-09-27",
+     "fillDays": 45,
+     "lastClose": 26.4
+    },
+    {
+     "date": "2025-07-24",
+     "type": "息",
+     "cash": 1.11,
+     "stock": 0.0,
+     "before": 26.7,
+     "ref": 25.59,
+     "payDate": "2025-08-22",
+     "elapsed": 327,
+     "filled": true,
+     "fillDate": "2025-08-05",
+     "fillDays": 9,
+     "lastClose": 26.4
+    },
+    {
+     "date": "2026-07-23",
+     "type": "息",
+     "cash": 1.0,
+     "stock": 0.0,
+     "before": 30.4,
+     "ref": 29.4,
+     "payDate": "2026-08-21",
+     "elapsed": 92,
+     "filled": true,
+     "fillDate": "2026-10-29",
+     "fillDays": 66,
+     "lastClose": 26.4
+    }
+   ]
+  },
+  {
+   "id": "4915",
+   "name": "致伸",
+   "subGroup": "peripherals",
+   "listFetchedAt": "2026-12-07",
+   "summary": {
+    "events": 11,
+    "filled": 9,
+    "pending": 2,
+    "fillRate": 0.8182,
+    "within": 30,
+    "withinBase": 11,
+    "withinFilled": 7,
+    "withinRate": 0.6364,
+    "avgDays": 39.3,
+    "medianDays": 24,
+    "avgYears": [
+     2021,
+     2022,
+     2023,
+     2024,
+     2025
+    ],
+    "avgCash": 3.641,
+    "avgStock": 0.0,
+    "avgYield": 0.0504
+   },
+   "years": [
+    {
+     "year": 2016,
+     "cash": 2.1006,
+     "stock": 0.0,
+     "n": 1
+    },
+    {
+     "year": 2017,
+     "cash": 2.5003,
+     "stock": 0.0,
+     "n": 1
+    },
+    {
+     "year": 2018,
+     "cash": 3.2013,
+     "stock": 0.0,
+     "n": 1
+    },
+    {
+     "year": 2019,
+     "cash": 2.4003,
+     "stock": 0.0,
+     "n": 1
+    },
+    {
+     "year": 2020,
+     "cash": 2.4003,
+     "stock": 0.0,
+     "n": 1
+    },
+    {
+     "year": 2021,
+     "cash": 3.0008,
+     "stock": 0.0,
+     "n": 1
+    },
+    {
+     "year": 2022,
+     "cash": 3.1017,
+     "stock": 0.0,
+     "n": 1
+    },
+    {
+     "year": 2023,
+     "cash": 3.9006,
+     "stock": 0.0,
+     "n": 1
+    },
+    {
+     "year": 2024,
+     "cash": 4.0,
+     "stock": 0.0,
+     "n": 1
+    },
+    {
+     "year": 2025,
+     "cash": 4.2014,
+     "stock": 0.0,
+     "n": 1
+    },
+    {
+     "year": 2026,
+     "cash": 4.5692,
+     "stock": 0.0,
+     "n": 1
+    }
+   ],
+   "upcoming": [],
+   "history": [
+    {
+     "date": "2016-07-19",
+     "type": "息",
+     "cash": 2.1006,
+     "stock": 0.0,
+     "before": 44.75,
+     "ref": 42.64,
+     "payDate": "2016-08-24",
+     "elapsed": 2532,
+     "filled": true,
+     "fillDate": "2016-08-10",
+     "fillDays": 17,
+     "lastClose": 43.15
+    },
+    {
+     "date": "2017-06-26",
+     "type": "息",
+     "cash": 2.5003,
+     "stock": 0.0,
+     "before": 66.7,
+     "ref": 64.19,
+     "payDate": "2017-07-28",
+     "elapsed": 2304,
+     "filled": true,
+     "fillDate": "2017-08-01",
+     "fillDays": 27,
+     "lastClose": 43.15
+    },
+    {
+     "date": "2018-07-05",
+     "type": "息",
+     "cash": 3.2013,
+     "stock": 0.0,
+     "before": 59.0,
+     "ref": 55.79,
+     "payDate": "2018-08-08",
+     "elapsed": 2050,
+     "filled": true,
+     "fillDate": "2018-08-07",
+     "fillDays": 24,
+     "lastClose": 43.15
+    },
+    {
+     "date": "2019-07-22",
+     "type": "息",
+     "cash": 2.4003,
+     "stock": 0.0,
+     "before": 53.5,
+     "ref": 51.09,
+     "payDate": "2019-08-23",
+     "elapsed": 1794,
+     "filled": true,
+     "fillDate": "2019-07-25",
+     "fillDays": 4,
+     "lastClose": 43.15
+    },
+    {
+     "date": "2020-07-20",
+     "type": "息",
+     "cash": 2.4003,
+     "stock": 0.0,
+     "before": 46.3,
+     "ref": 43.89,
+     "payDate": "2020-08-21",
+     "elapsed": 1553,
+     "filled": true,
+     "fillDate": "2020-08-26",
+     "fillDays": 28,
+     "lastClose": 43.15
+    },
+    {
+     "date": "2021-08-09",
+     "type": "息",
+     "cash": 3.0008,
+     "stock": 0.0,
+     "before": 59.2,
+     "ref": 56.19,
+     "payDate": "2021-09-10",
+     "elapsed": 1294,
+     "filled": true,
+     "fillDate": "2022-05-20",
+     "fillDays": 190,
+     "lastClose": 43.15
+    },
+    {
+     "date": "2022-06-23",
+     "type": "息",
+     "cash": 3.1017,
+     "stock": 0.0,
+     "before": 58.8,
+     "ref": 55.69,
+     "payDate": "2022-07-21",
+     "elapsed": 1082,
+     "filled": true,
+     "fillDate": "2022-06-27",
+     "fillDays": 3,
+     "lastClose": 43.15
+    },
+    {
+     "date": "2023-07-04",
+     "type": "息",
+     "cash": 3.9006,
+     "stock": 0.0,
+     "before": 65.9,
+     "ref": 61.99,
+     "payDate": "2023-07-28",
+     "elapsed": 833,
+     "filled": true,
+     "fillDate": "2023-07-28",
+     "fillDays": 19,
+     "lastClose": 43.15
+    },
+    {
+     "date": "2024-06-20",
+     "type": "息",
+     "cash": 4.0,
+     "stock": 0.0,
+     "before": 110.0,
+     "ref": 106.0,
+     "payDate": "2024-07-18",
+     "elapsed": 598,
+     "filled": false,
+     "fillDate": null,
+     "fillDays": null,
+     "lastClose": 43.15
+    },
+    {
+     "date": "2025-06-19",
+     "type": "息",
+     "cash": 4.2014,
+     "stock": 0.0,
+     "before": 79.0,
+     "ref": 74.79,
+     "payDate": "2025-07-18",
+     "elapsed": 358,
+     "filled": true,
+     "fillDate": "2025-08-15",
+     "fillDays": 42,
+     "lastClose": 43.15
+    },
+    {
+     "date": "2026-06-29",
+     "type": "息",
+     "cash": 4.5692,
+     "stock": 0.0,
+     "before": 73.5,
+     "ref": 68.93,
+     "payDate": "2026-07-21",
+     "elapsed": 109,
+     "filled": false,
+     "fillDate": null,
+     "fillDays": null,
+     "lastClose": 43.15
+    }
+   ]
+  }
+ ]
+}

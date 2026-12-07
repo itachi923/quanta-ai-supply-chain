@@ -1,7 +1,7 @@
 # 台灣電腦及週邊設備類股與廣達 AI 產業鏈中樞 —— 專案全景交接記憶檔 (Project Memory & Handover)
 
 > **產生時間**：2026-11-26  
-> **最後更新**：2026-12-07（產業地圖改成全球版並移到首頁最下方，見第 16 章 16-1、16-7）  
+> **最後更新**：2026-12-07（新聞頁新增「股利與填權息」，見第 17 章；產業地圖全球版並移到首頁最下方，見第 16 章）  
 > **前一次**：2026-12-06 深夜（產業鏈圖立體化＋3D 浮島；年報行情比較；排程整頓完成：MorningIndex 停用、改用開機補跑、Claude 排程清空。接手請先讀 0-0）  
 > **專案狀態**：七頁全部完成並部署上線。資料由兩套排程更新（本機工作排程器 ＋ GitHub Actions）。  
 > **實證四天後的結論：真正撐住更新的是 Actions，本機排程會被關機打斷，不要依賴它**，見 0-0  
@@ -55,7 +55,7 @@
 | 類型 | 項目 | 狀態 | 說明 |
 |---|---|---|---|
 | Windows 工作排程器 | `QuantaSectorSite-CloseQuotes` | ✅ 每日 13:35 | 只更新 `realtime.json` |
-| Windows 工作排程器 | `QuantaSectorSite-DailyUpdate` | ✅ 每日 17:30 | 9 支腳本全跑 |
+| Windows 工作排程器 | `QuantaSectorSite-DailyUpdate` | ✅ 每日 17:30 | 10 支腳本全跑（12-07 加了 `build_dividends.py`） |
 | 使用者啟動資料夾 | `QuantaSectorSite 開機補跑.lnk` | ✅ 登入後 3 分 | 跑同一支 `daily_update.ps1`，腳本自帶兩道守衛（見本節最後「開機後補跑是怎麼做的」） |
 | Windows 工作排程器 | `QuantaSectorSite-MorningIndex` | ⛔ 12-06 停用 | 腳本保留為手動工具 |
 | Windows 工作排程器 | `QuantaSectorSite-ProbeTiming` | 一次性，已跑完 | 診斷用，量資料源出爐時間 |
@@ -217,7 +217,7 @@ log 停在「--- 三大法人買賣超 ---」就斷了 —— **機器在排程�
 powershell -ExecutionPolicy Bypass -File scripts\daily_update.ps1
 ```
 
-依相依順序跑完 9 支腳本、只在有變動時提交推送，紀錄寫在 `logs/`（已 gitignore）。
+依相依順序跑完 10 支腳本、只在有變動時提交推送，紀錄寫在 `logs/`（已 gitignore）。
 
 ### 資料檔與產生它的腳本
 
@@ -232,6 +232,7 @@ powershell -ExecutionPolicy Bypass -File scripts\daily_update.ps1
 | `news.json` | `build_news.py` | ✅ | 近 10 天新聞，兩層去重 |
 | `signals.json` | `build_signals.py` | ❌ | 規則評分與進出場（純運算） |
 | `leaders_history.json` | `build_leader_history.py` | ❌ | 6 檔龍頭 300 日線（增量累積） |
+| `dividends.json` | `build_dividends.py` | ✅ | 股利與填權息（新聞頁），排在最後一步；內容沒變不改檔（見第 17 章） |
 | `supply_map.json` | **人工維護** | — | 首頁產業地圖的公司點位與名稱對照，**排程不會覆寫**；上下游關係本身仍讀 `sector_stocks.json` 的 `treeChain`（見第 16 章） |
 | `company_profiles.json` | **人工維護** | — | 16 檔的投資催化劑與風險（`thesis`）＋ 6 檔龍頭的沿革與龍頭論據（`leaderCase`），**排程不會覆寫** |
 | `backtest.json` | `backtest_signals.py` | ❌ | 回測統計，**手動執行、不在排程** |
@@ -473,6 +474,7 @@ c:\Users\User\Desktop\0923\quanta-ai-supply-chain\
 │   ├── backtest.json               # 回測統計結果（約 28 KB；完整明細與長期日線已 gitignore）
 │   ├── leaders_history.json        # 6 檔龍頭各 300 根還原日線（約 166 KB，供個股專頁繪圖）
 │   ├── financials_history.json     # 16 檔季度財報與股利（約 59 KB；回寫主檔 financials）
+│   ├── dividends.json              # 16 檔 2016 起每次除權息與填權息結果（新聞頁股利區塊，每日排程）
 │   ├── company_profiles.json       # 5 檔龍頭的公司沿革與出處（人工維護，排程不覆寫）
 │   └── supply_map.json             # 產業地圖：總部點位 + treeChain 名稱對照（人工維護，排程不覆寫）
 └── scripts/
@@ -486,6 +488,7 @@ c:\Users\User\Desktop\0923\quanta-ai-supply-chain\
     ├── fetch_long_history.py       # 【回測】抓 2023 年起長期日線與籌碼 -> history_long.json
     ├── backtest_signals.py         # 【回測】回放歷史訊號 -> backtest.json（手動執行，不在排程）
     ├── build_leader_history.py     # 龍頭 300 根日線（不連網、增量累積，排在訊號之後）
+    ├── build_dividends.py          # 股利與填權息 → dividends.json（每日排程最後一步，見第 17 章）
     ├── build_financials_history.py # 季度財報與股利，回寫 financials（必須緊接 build_sector_data 之後）
     ├── adjust_prices.py            # 還原股價：除權息（精確）+ 股票分割（啟發式後備）
     ├── enrich_tree_chains.py       # 為 16 檔個股注入精緻專屬產業鏈拓撲資料
@@ -1018,10 +1021,10 @@ currentTradingPeriod.regular.end   = 2026-12-01 21:00 UTC   (16:00 ET 收盤)
 **這同時廢掉了一條靠人記住的規矩**（原本是「台北 22:30~05:00 不要手動跑這支」）。
 那種規矩本來就是遲早要還的債：排程不會記得，Actions 延遲 9~13 小時更不會。
 
-**覆蓋範圍確認過**：workflow 跑的是同一批 9 支腳本
+**覆蓋範圍確認過**：workflow 跑的是同一批腳本（12-07 起 10 支）
 （`fetch_realtime_quotes` → `update_stock` → `build_sector_data` →
 `build_financials_history` → `build_index_compare` → `build_institutional_data` →
-`build_news` → `build_signals` → `build_leader_history`），
+`build_news` → `build_signals` → `build_leader_history` → `build_dividends`），
 與 `scripts/daily_update.ps1` 完全相同，順序也一樣。
 
 **兩套怎麼共存**：本機是快速路徑（開著機時更早拿到資料），Actions 是保底。
@@ -1296,6 +1299,12 @@ Actions 會發現沒變、不提交，不會產生重複的 commit。
     `margin` 改成上 32px 拉開和個股卡片的距離；頂部橫幅的「先看下方的產業地圖」改成最後一條「捲到頁面最下方的產業地圖」。
     地圖程式不用改（`SupplyMap.init` 照舊在 `loadSectorData()` 後呼叫）。講稿 4-1 跟著改順序：
     開場改成「首頁一開頭，先把全球地位講清楚」，地圖那六段搬到 4-1 最後（個股彈窗之後），操作改成「關掉彈窗，一路捲到首頁最下方」。
+22. **新聞頁「💰 股利與填權息」**（12-07）：使用者要「平均發多少股息股利、填權填息機率和幾天內填權息」。
+    新腳本 `build_dividends.py` → `data/dividends.json`，**加進兩套每日排程**（本機 `daily_update.ps1` 與 Actions 都是最後一步、
+    兩邊的提交清單都加了這個檔）。新聞頁區塊放在新聞牆之後、年報行情比較之前（年報那塊因此從區塊 4 變區塊 5）。見第 17 章。
+    講稿同步更新：4-4 加一小節「股利與填權息」（三段＋兩個【操作】）、4-4 時間 3→4.5 分、第四節 18.5→20 分、
+    合計 31.5→33 分（正文約 8,400 字）；「九支腳本」改「十支」（技術架構與附錄 A 維護那題）；
+    分頁總覽表的新聞頁補上股利與年報；附錄 A 加一題「填權息機率高的是不是比較值得在除息前買」。
 
 ---
 
@@ -2540,3 +2549,28 @@ Harvey-Liu-Zhu 2016、McLean-Pontiff 2016），它們的結論是
 * 拿掉的東西：`REGION_GROUP`、`REGION_ANCHOR`、`.smap-badge*` 地區標籤與其 CSS。
 * 類別（「北美頂級 CSP」「全球電競玩家」之類）仍然不畫線——沒有來源說是哪幾家，不猜。
 
+## 17. 新聞頁「💰 股利與填權息」（2026-12-07）
+
+### 17-1) 畫面
+`news.html` 的 `#dvPanel`，在新聞牆之後、年報行情比較之前。由上到下：
+判讀框（全部從資料算：共幾次、填回率、30 日內填回率、中位天數、最高／最低三檔）→
+「目前還沒填回的 N 次」摺疊清單（用**今天的收盤價** `realtime.json` 算還要漲多少；配股的會註明每張變幾張）→
+① 16 檔總覽表（可排序）→ ② 逐次明細（上方 16 顆按鈕切換個股，含每年合計與已公告未除權息）→ 注意事項。
+
+### 17-2) 定義（腳本開頭與頁面注意事項是同一套，改一邊要改另一邊）
+* **填權息**：除權息日（含）之後某天的**收盤價** ≥ 除權息前一交易日收盤價（FinMind 結果表的 `before_price`）。不看盤中最高。
+* **天數**：交易日序號，除權息當天收盤就回到 = 第 1 天。用 FinMind **未還原**日線（`TaiwanStockPrice`），不能用 `history_long.json`（那是還原價）。
+* **填權息率** = 已填回 ÷ 全部次數（2016 起）。**30 日內填權息率**的分母排除「還不滿 30 個交易日又還沒填回」的。
+* **平均股利**：近 5 個完整年度（目前 2021–2025），依除權息日所在年份加總，一年配多次的會加起來。殖利率 = 現金股利 ÷ 除權息前收盤。
+* 實測 12-07：16 檔共 174 次、166 次填回（95%）、30 日內 60%、中位 16 個交易日；技嘉 2026-08-03 第 3 天填回，已用原始日線手算核對過。
+
+### 17-3) 踩到的坑
+1. **`TaiwanStockDividendResult` 也收「現金增資除權」**，不是股利。第一版用結果表的合計金額硬歸類成股票股利，
+   奇鋐的「平均股票股利」因此變成 0.35 元。查股利政策表才發現那幾筆是 `CashIncreaseSubscriptionRate` > 0、配股配息都是 0。
+   現在規則：**股利政策表對不到同一天的事件一律略過**（奇鋐 2023-02-17、雙鴻 2016-06-27、樺漢 2019-02-21／2021-12-02、神達 2026-11-27）。
+2. 現金與股票**分開除權息**（日期不同）的，股利政策表是同一列；要拆成兩天各記各的，否則股票股利會算兩次。
+3. 只因 `updated_at` 變了就改檔，會讓排程每天（包括假日）多一筆提交。現在內容沒變就不寫檔。
+
+### 17-4) 省 FinMind 流量
+已填回的事件結果固定，下次沿用、不再抓日線；股利清單 7 天內抓過就沿用；只有「還沒填回」的個股每天抓一次日線
+（目前 7 檔）。抓不到就沿用上一版那一檔；算出來不到 3/4 檔就整份不覆寫。`python scripts/build_dividends.py --full` 全部重抓。

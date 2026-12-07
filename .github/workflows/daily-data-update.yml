@@ -132,11 +132,15 @@ jobs:
         continue-on-error: true
         run: python scripts/build_leader_history.py
 
+      - name: 更新股利與填權息
+        continue-on-error: true
+        run: python scripts/build_dividends.py
+
       - name: 提交更新
         run: |
           set -euo pipefail
 
-          FILES="data/realtime.json data/quanta_latest.json data/sector_stocks.json data/financials_history.json data/index_compare.json data/institutional.json data/news.json data/signals.json data/leaders_history.json"
+          FILES="data/realtime.json data/quanta_latest.json data/sector_stocks.json data/financials_history.json data/index_compare.json data/institutional.json data/news.json data/signals.json data/leaders_history.json data/dividends.json"
 
           if git diff --quiet -- $FILES; then
             echo "資料無變動（可能非交易日或尚未收盤），略過提交"
