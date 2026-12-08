@@ -1,9 +1,9 @@
 {
- "updated_at": "2026-12-08 06:48:57",
+ "updated_at": "2026-12-08 11:25:30",
  "updated_at_tz": "+08:00",
  "dataDate": "2026-12-07",
  "instDate": "2026-12-07",
- "newsUpdatedAt": "2026-12-08 06:48:36",
+ "newsUpdatedAt": "2026-12-08 11:25:11",
  "quoteDate": "2026-12-07",
  "quoteTime": "13:30:00",
  "weights": {
@@ -482,6 +482,22 @@
    ],
    "news": [
     {
+     "title": "【10:22 即時新聞】研華(2395)股價走強，聚焦營收連創新高題材",
+     "link": "https://cmnews.com.tw/article/cmoneyairesearcher-33a8d2ca-f2ae-11f1-a146-bdd61836245b",
+     "date": "2026-12-08 02:22:23",
+     "sources": [
+      "CMoney投資網誌"
+     ]
+    },
+    {
+     "title": "《熱門族群》工業電腦11月營收報捷 研華、新漢領軍強攻",
+     "link": "https://ww2.money-link.com.tw/realtimenews/NewsContent.aspx?SN=6383799001&PU=1002",
+     "date": "2026-12-08 02:19:00",
+     "sources": [
+      "富聯網"
+     ]
+    },
+    {
      "title": "【即時新聞】研華11月營收116.94億元創新高，年增逾97%財報表現亮眼",
      "link": "https://cmnews.com.tw/article/newsyoudeservetoknow-68d997d5-f21c-11f1-99f3-904d2b7ca27c",
      "date": "2026-12-07 08:58:45",
@@ -504,23 +520,6 @@
      "date": "2026-12-07 06:43:23",
      "sources": [
       "自由財經"
-     ]
-    },
-    {
-     "title": "研華11月營收116.94億元續創單月高 累計營收破千億大關",
-     "link": "https://news.cnyes.com/news/id/6682751",
-     "date": "2026-12-07 06:31:13",
-     "sources": [
-      "鉅亨網",
-      "TradingView"
-     ]
-    },
-    {
-     "title": "研華營收／11月116億元、年增97% 再創新高紀錄",
-     "link": "https://udn.com/news/story/7252/9925002",
-     "date": "2026-12-07 06:18:01",
-     "sources": [
-      "UDN"
      ]
     }
    ],
@@ -4362,6 +4361,14 @@
    ],
    "news": [
     {
+     "title": "《電零組》川湖11月營收持平 外資看脫離谷底、目標價11000元",
+     "link": "https://ww2.money-link.com.tw/realtimenews/NewsContent.aspx?SN=6383769001&PU=1002",
+     "date": "2026-12-08 02:00:00",
+     "sources": [
+      "富聯網"
+     ]
+    },
+    {
      "title": "營收速報 - 川湖(2059)11月營收45.56億元年增率高達174.58％",
      "link": "https://m.cnyes.com/news/id/6683165",
      "date": "2026-12-07 10:50:47",
@@ -4392,14 +4399,6 @@
      "sources": [
       "UDN",
       "經濟日報"
-     ]
-    },
-    {
-     "title": "川湖11月營收45.56 億元",
-     "link": "https://finance.technews.tw/2026/12/07/king-slide-2059-202611-financial-report/",
-     "date": "2026-12-07 07:42:12",
-     "sources": [
-      "TechNews 科技新報"
      ]
     }
    ],
@@ -4778,6 +4777,30 @@
    ],
    "news": [
     {
+     "title": "《電週邊》最旺11月營收 英業達勁揚",
+     "link": "https://ww2.money-link.com.tw/realtimenews/NewsContent.aspx?SN=6383805001&PU=1002",
+     "date": "2026-12-08 02:24:00",
+     "sources": [
+      "富聯網"
+     ]
+    },
+    {
+     "title": "拉抬AI股12日台股平盤下震盪拉鋸 英業達止跌反彈上漲3%以上",
+     "link": "https://www.taiwanhot.net/news/1156419/%E6%8B%89%E6%8A%ACAI%E8%82%A112%E6%97%A5%E5%8F%B0%E8%82%A1%E5%B9%B3%E7%9B%A4%E4%B8%8B%E9%9C%87%E7%9B%AA%E6%8B%89%E9%8B%B8++%E8%8B%B1%E6%A5%AD%E9%81%94%E6%AD%A2%E8%B7%8C%E5%8F%8D%E5%BD%88%E4%B8%8A%E6%BC%B23%25%E4%BB%A5%E4%B8%8A",
+     "date": "2026-12-08 02:00:18",
+     "sources": [
+      "台灣好新聞"
+     ]
+    },
+    {
+     "title": "2356 英業達- 12/8盤前近100條+經濟+工商新聞+投信當天買賣超股, - 股市爆料同學會",
+     "link": "https://www.cmoney.tw/forum/article/190757493",
+     "date": "2026-12-08 00:10:40",
+     "sources": [
+      "CMoney"
+     ]
+    },
+    {
      "title": "【即時新聞】英業達11月營收達851億元年增逾63%創下同期新高展現強勁動能",
      "link": "https://cmnews.com.tw/article/newsyoudeservetoknow-45e95204-f23d-11f1-b504-addc9c9cee41",
      "date": "2026-12-07 12:54:00",
@@ -4792,33 +4815,6 @@
      "date": "2026-12-07 10:46:27",
      "sources": [
       "鉅亨網"
-     ]
-    },
-    {
-     "title": "英業達11月營收創同期新高 Q4伺服器出貨估續增",
-     "link": "https://stock.ltn.com.tw/article/ne3bbu3h8udz",
-     "date": "2026-12-07 10:39:10",
-     "sources": [
-      "自由時報",
-      "自由財經",
-      "聚財網"
-     ]
-    },
-    {
-     "title": "英業達11月營收851億元年月雙增 輝達收緊合規審查「沒什麼影響」",
-     "link": "https://tw.stock.yahoo.com/news/%E8%8B%B1%E6%A5%AD%E9%81%9411%E6%9C%88%E7%87%9F%E6%94%B6851%E5%84%84%E5%85%83%E5%B9%B4%E6%9C%88%E9%9B%99%E5%A2%9E-%E8%BC%9D%E9%81%94%E6%94%B6%E7%B7%8A%E5%90%88%E8%A6%8F%E5%AF%A9%E6%9F%A5%E3%80%8C%E6%B2%92%E4%BB%80%E9%BA%BC%E5%BD%B1%E9%9F%BF%E3%80%8D-103821132.html",
-     "date": "2026-12-07 10:38:21",
-     "sources": [
-      "Yahoo股市"
-     ]
-    },
-    {
-     "title": "英業達營收／11月851億元、年增63.23% 創同期新高",
-     "link": "https://udn.com/news/story/7252/9925569",
-     "date": "2026-12-07 10:33:52",
-     "sources": [
-      "UDN",
-      "CMoney"
      ]
     }
    ],
