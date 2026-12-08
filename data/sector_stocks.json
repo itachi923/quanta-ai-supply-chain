@@ -1630,20 +1630,20 @@
       {
         "date": "2026-12-08",
         "stock_id": "6669",
-        "Trading_Volume": 3572533,
-        "Trading_money": 5304717385,
+        "Trading_Volume": 3618533,
+        "Trading_money": 5370957385,
         "open": 1435.0,
         "max": 1525.0,
         "min": 1405.0,
         "close": 1505.0,
         "spread": 65.0,
-        "Trading_turnover": 9321
+        "Trading_turnover": 9322
       }
     ],
     "price": 1505.0,
     "spread": 65.0,
     "pct": 4.51,
-    "volume": 3573,
+    "volume": 3619,
     "date": "2026-12-08",
     "treeChain": {
       "title": "緯穎 (6669) 純白牌雲端伺服器直供產業鏈",
@@ -7614,20 +7614,20 @@
       {
         "date": "2026-12-08",
         "stock_id": "3017",
-        "Trading_Volume": 3371974,
-        "Trading_money": 8704917085,
+        "Trading_Volume": 3408974,
+        "Trading_money": 8800007085,
         "open": 2450.0,
         "max": 2650.0,
         "min": 2440.0,
         "close": 2615.0,
         "spread": 45.0,
-        "Trading_turnover": 8639
+        "Trading_turnover": 8640
       }
     ],
     "price": 2615.0,
     "spread": 45.0,
     "pct": 1.75,
-    "volume": 3372,
+    "volume": 3409,
     "date": "2026-12-08",
     "treeChain": {
       "title": "奇鋐 (3017) 伺服器水冷散熱產業鏈",
@@ -10147,20 +10147,20 @@
       {
         "date": "2026-12-08",
         "stock_id": "2395",
-        "Trading_Volume": 3680618,
-        "Trading_money": 2378443709,
+        "Trading_Volume": 3751618,
+        "Trading_money": 2424318939,
         "open": 610.0,
         "max": 665.0,
         "min": 598.0,
         "close": 654.0,
         "spread": 49.0,
-        "Trading_turnover": 8714
+        "Trading_turnover": 8715
       }
     ],
     "price": 654.0,
     "spread": 49.0,
     "pct": 8.1,
-    "volume": 3681,
+    "volume": 3752,
     "date": "2026-12-08",
     "treeChain": {
       "title": "研華 (2395) 全球工業電腦與物聯網產業鏈",
