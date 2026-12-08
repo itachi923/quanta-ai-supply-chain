@@ -926,9 +926,10 @@
       h += '<div class="section-note">這檔尚未建立專屬產業鏈資料。</div></section>';
       return h;
     }
-    h += '<div class="section-note">向左串接上游供應，向右延展至下游客戶。點擊任一節點可高亮它與核心的關聯路徑。</div>';
+    h += '<div class="section-note">向左串接上游供應，向右延展至下游客戶。點擊任一節點可高亮它與核心的關聯路徑；再點一次同一個節點、點空白處或按「取消高亮」就恢復全圖。</div>';
     h += '<div class="tree-toolbar">';
-    h += '<button class="cbtn" onclick="resetTree()">↺ 復原高亮</button>';
+    // 只有在高亮狀態才出現：沒有高亮時按它不會有任何變化，使用者會以為按鈕壞了（12-09 使用者回報）
+    h += '<button class="cbtn" id="treeResetBtn" onclick="resetTree()" style="display:none;">✕ 取消高亮</button>';
     h += '<span id="tree-tip" style="font-size:0.84rem; color:var(--text-muted);">點擊節點查看關聯</span>';
     h += '</div>';
     h += '<div class="tree-scroll"><svg id="treeSvg"></svg></div>';
@@ -945,6 +946,7 @@
     var svg = document.getElementById('treeSvg');
     if (!tc || !svg) return;
     svg.innerHTML = '';
+    treeHlKey = null;   // 換股重畫：舊的高亮狀態作廢
 
     var ub = tc.upstreamBranches || [], ul = tc.upstreamLeaves || [];
     var db = tc.downstreamBranches || [], dl = tc.downstreamLeaves || [];
@@ -1065,16 +1067,23 @@
     db.forEach(function (b) { link('core', b.id, '#f59e0b'); });
     dl.forEach(function (l, i) { link(l.branch, 'dl' + i, '#f59e0b'); });
 
-    // 點擊高亮關聯路徑
+    // 點擊高亮關聯路徑；點空白處恢復全圖
     nodeLayer.querySelectorAll('.tnode').forEach(function (g) {
-      g.addEventListener('click', function () { highlight(g.getAttribute('data-key')); });
+      g.addEventListener('click', function (ev) { ev.stopPropagation(); highlight(g.getAttribute('data-key')); });
     });
+    svg.onclick = function () { if (treeHlKey) resetTree(); };
   }
+
+  var treeHlKey = null;   // 目前高亮的節點；null 代表全圖
 
   function highlight(key) {
     var svg = document.getElementById('treeSvg');
     if (!svg) return;
-    if (key === 'core') { resetTree(); return; }
+    // 點核心、或再點一次同一個節點 → 恢復全圖
+    if (key === 'core' || key === treeHlKey) { resetTree(); return; }
+    treeHlKey = key;
+    var btn = document.getElementById('treeResetBtn');
+    if (btn) btn.style.display = '';
     var tc = STOCK.treeChain;
     var chain = new Set(['core', key]);
     var label = key;
@@ -1116,6 +1125,9 @@
     });
     var tip = document.getElementById('tree-tip');
     if (tip) tip.textContent = '點擊節點查看關聯';
+    treeHlKey = null;
+    var btn = document.getElementById('treeResetBtn');
+    if (btn) btn.style.display = 'none';
   }
 
   /* ---------------------------------------------------- 章節 5：上下游供應鏈結構
