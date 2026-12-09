@@ -1,9 +1,9 @@
 {
- "updated_at": "2026-12-09 05:20:52",
+ "updated_at": "2026-12-09 09:08:07",
  "updated_at_tz": "+08:00",
  "dataDate": "2026-12-08",
  "instDate": "2026-12-08",
- "newsUpdatedAt": "2026-12-09 05:20:34",
+ "newsUpdatedAt": "2026-12-09 09:07:49",
  "quoteDate": "2026-12-08",
  "quoteTime": "13:30:00",
  "weights": {
@@ -2750,6 +2750,14 @@
    ],
    "news": [
     {
+     "title": "個股：AI系統大廠11月業績強，緯創破5千億寫大驚奇，緯穎、神達均創歷史次高",
+     "link": "https://ww2.money-link.com.tw/realtimenews/NewsContent.aspx?SN=2455430002&PU=1002",
+     "date": "2026-12-09 00:17:00",
+     "sources": [
+      "富聯網"
+     ]
+    },
+    {
      "title": "緯創營收／11月營收5,608億元創新高 AI 持續成長、CPO 有望接棒",
      "link": "https://money.udn.com/money/story/5710/9927528",
      "date": "2026-12-08 08:03:45",
@@ -2781,14 +2789,6 @@
      "date": "2026-12-08 07:20:00",
      "sources": [
       "富聯網"
-     ]
-    },
-    {
-     "title": "3231 緯創- 緯創11月營收5,608.67 億元- 股市爆料同學會",
-     "link": "https://www.cmoney.tw/forum/article/190812012",
-     "date": "2026-12-08 07:04:46",
-     "sources": [
-      "CMoney"
      ]
     }
    ],
@@ -3125,6 +3125,14 @@
    ],
    "news": [
     {
+     "title": "個股：AI系統大廠11月業績強，緯創破5千億寫大驚奇，緯穎、神達均創歷史次高",
+     "link": "https://ww2.money-link.com.tw/realtimenews/NewsContent.aspx?SN=2455430002&PU=1002",
+     "date": "2026-12-09 00:17:00",
+     "sources": [
+      "富聯網"
+     ]
+    },
+    {
      "title": "6669 緯穎 - 營收：緯穎(6669)11月營收1715億6568萬元，月增... - 股市爆料同學會",
      "link": "https://www.cmoney.tw/forum/article/190808107",
      "date": "2026-12-08 06:36:22",
@@ -3154,14 +3162,6 @@
      "date": "2026-12-08 06:09:00",
      "sources": [
       "富聯網"
-     ]
-    },
-    {
-     "title": "亞馬遜 Trainium 年營收上看千億！供應鏈一次看，緯穎、台達電先卡位",
-     "link": "https://abmedia.io/amazon-trainium-taiwan-supply-chain",
-     "date": "2026-12-08 04:47:38",
-     "sources": [
-      "鏈新聞 ABMedia"
      ]
     }
    ],
@@ -3853,6 +3853,14 @@
    ],
    "news": [
     {
+     "title": "《電零組》注意股：川湖 近5日跌16.57%",
+     "link": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxNcEFfSGdaOEUtRmhqSVZLd1V2dVBnc203d29aLTBYOERIQjYwM2RDQmdDZm5Ddk5Da0N4cUVoclA4OHB1X2NjVkhONVZRbEVqRHlhOVdhbE9fd0dCbEc1RGhEN2g1cjRfZ3l2VlVXcTlrYkV0c1ZTQndpQ0c1T0RJSlJULXZ3TEFD?oc=5",
+     "date": "2026-12-09 00:12:00",
+     "sources": [
+      "富聯網"
+     ]
+    },
+    {
      "title": "《電零組》川湖11月營收持平 外資看脫離谷底、目標價11000元",
      "link": "https://ww2.money-link.com.tw/realtimenews/NewsContent.aspx?SN=6383769001&PU=1002",
      "date": "2026-12-08 02:00:00",
@@ -3882,15 +3890,6 @@
      "date": "2026-12-07 07:53:52",
      "sources": [
       "CMoney投資網誌"
-     ]
-    },
-    {
-     "title": "川湖營收／11月45.56億元、年增174.58% 創同期新高",
-     "link": "https://udn.com/news/story/7252/9925186",
-     "date": "2026-12-07 07:46:27",
-     "sources": [
-      "UDN",
-      "經濟日報"
      ]
     }
    ],
