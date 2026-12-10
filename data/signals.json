@@ -1,9 +1,9 @@
 {
- "updated_at": "2026-12-10 17:32:57",
+ "updated_at": "2026-12-11 00:29:46",
  "updated_at_tz": "+08:00",
  "dataDate": "2026-12-10",
  "instDate": "2026-12-10",
- "newsUpdatedAt": "2026-12-10 17:32:40",
+ "newsUpdatedAt": "2026-12-11 00:29:29",
  "quoteDate": "2026-12-10",
  "quoteTime": "13:30:00",
  "weights": {
@@ -196,14 +196,14 @@
     "total1": 85,
     "total5": -180,
     "total20": 907,
-    "foreignRatio": 35.86,
+    "foreignRatio": 35.84,
     "foreignRatioChg20": -0.4,
     "foreignStreak": 1,
     "trustStreak": 7,
     "foreignAbsAvg20": 324.6,
     "shareholdingLast": {
-     "date": "2026-12-09",
-     "foreignRatio": 35.86
+     "date": "2026-12-10",
+     "foreignRatio": 35.84
     }
    },
    "score": {
@@ -570,14 +570,14 @@
     "total1": 4015,
     "total5": 4904,
     "total20": 10384,
-    "foreignRatio": 7.08,
-    "foreignRatioChg20": 0.07,
+    "foreignRatio": 7.33,
+    "foreignRatioChg20": 0.45,
     "foreignStreak": 3,
     "trustStreak": -6,
     "foreignAbsAvg20": 936.0,
     "shareholdingLast": {
-     "date": "2026-12-09",
-     "foreignRatio": 7.08
+     "date": "2026-12-10",
+     "foreignRatio": 7.33
     }
    },
    "score": {
@@ -671,7 +671,7 @@
     },
     {
      "tone": "bull",
-     "text": "外資持股比 20 日增加 +0.07 個百分點",
+     "text": "外資持股比 20 日增加 +0.45 個百分點",
      "weight": 15,
      "facet": "籌碼"
     },
@@ -944,14 +944,14 @@
     "total1": 406,
     "total5": 1941,
     "total20": 19717,
-    "foreignRatio": 10.74,
-    "foreignRatioChg20": 1.46,
+    "foreignRatio": 10.79,
+    "foreignRatioChg20": 1.55,
     "foreignStreak": 3,
     "trustStreak": -1,
     "foreignAbsAvg20": 2389.8,
     "shareholdingLast": {
-     "date": "2026-12-09",
-     "foreignRatio": 10.74
+     "date": "2026-12-10",
+     "foreignRatio": 10.79
     }
    },
    "score": {
@@ -1045,7 +1045,7 @@
     },
     {
      "tone": "bull",
-     "text": "外資持股比 20 日增加 +1.46 個百分點",
+     "text": "外資持股比 20 日增加 +1.55 個百分點",
      "weight": 15,
      "facet": "籌碼"
     },
@@ -1305,14 +1305,14 @@
     "total1": 39,
     "total5": 34,
     "total20": 295,
-    "foreignRatio": 44.89,
-    "foreignRatioChg20": 0.21,
+    "foreignRatio": 44.92,
+    "foreignRatioChg20": 0.33,
     "foreignStreak": 1,
     "trustStreak": 0,
     "foreignAbsAvg20": 111.7,
     "shareholdingLast": {
-     "date": "2026-12-09",
-     "foreignRatio": 44.89
+     "date": "2026-12-10",
+     "foreignRatio": 44.92
     }
    },
    "score": {
@@ -1400,7 +1400,7 @@
     },
     {
      "tone": "bull",
-     "text": "外資持股比 20 日增加 +0.21 個百分點",
+     "text": "外資持股比 20 日增加 +0.33 個百分點",
      "weight": 15,
      "facet": "籌碼"
     },
@@ -1666,14 +1666,14 @@
     "total1": -33,
     "total5": -287,
     "total20": 1718,
-    "foreignRatio": 44.64,
-    "foreignRatioChg20": 3.59,
+    "foreignRatio": 44.62,
+    "foreignRatioChg20": 4.78,
     "foreignStreak": -1,
     "trustStreak": 1,
     "foreignAbsAvg20": 374.1,
     "shareholdingLast": {
-     "date": "2026-12-09",
-     "foreignRatio": 44.64
+     "date": "2026-12-10",
+     "foreignRatio": 44.62
     }
    },
    "score": {
@@ -1761,7 +1761,7 @@
     },
     {
      "tone": "bull",
-     "text": "外資持股比 20 日增加 +3.59 個百分點",
+     "text": "外資持股比 20 日增加 +4.78 個百分點",
      "weight": 15,
      "facet": "籌碼"
     },
@@ -2023,12 +2023,12 @@
     "total5": 3412,
     "total20": 4945,
     "foreignRatio": 21.96,
-    "foreignRatioChg20": -0.53,
+    "foreignRatioChg20": -0.24,
     "foreignStreak": 4,
     "trustStreak": 3,
     "foreignAbsAvg20": 2218.9,
     "shareholdingLast": {
-     "date": "2026-12-09",
+     "date": "2026-12-10",
      "foreignRatio": 21.96
     }
    },
@@ -2117,7 +2117,7 @@
     },
     {
      "tone": "bear",
-     "text": "外資持股比 20 日減少 -0.53 個百分點",
+     "text": "外資持股比 20 日減少 -0.24 個百分點",
      "weight": 15,
      "facet": "籌碼"
     },
@@ -2392,14 +2392,14 @@
     "total1": 14,
     "total5": -141,
     "total20": 1226,
-    "foreignRatio": 6.84,
-    "foreignRatioChg20": 0.43,
+    "foreignRatio": 6.98,
+    "foreignRatioChg20": 0.97,
     "foreignStreak": 2,
     "trustStreak": -1,
     "foreignAbsAvg20": 199.2,
     "shareholdingLast": {
-     "date": "2026-12-09",
-     "foreignRatio": 6.84
+     "date": "2026-12-10",
+     "foreignRatio": 6.98
     }
    },
    "score": {
@@ -2487,7 +2487,7 @@
     },
     {
      "tone": "bull",
-     "text": "外資持股比 20 日增加 +0.43 個百分點",
+     "text": "外資持股比 20 日增加 +0.97 個百分點",
      "weight": 15,
      "facet": "籌碼"
     },
@@ -2703,7 +2703,7 @@
    "date": "2026-12-10",
    "close": 1480.0,
    "pct": -0.34,
-   "volume": 2646135,
+   "volume": 2686135,
    "financials": {
     "trailingEPS": 272.05,
     "q3Revenue": "4,346 億元",
@@ -2719,7 +2719,7 @@
     "close": 1480.0,
     "prevClose": 1485.0,
     "pct": -0.34,
-    "volume": 2646135.0,
+    "volume": 2686135.0,
     "ma5": 1492.0,
     "ma10": 1572.0,
     "ma20": 1520.75,
@@ -2735,8 +2735,8 @@
     "atr14": 127.14,
     "atrPct": 8.59,
     "bias20": -2.68,
-    "volRatio": 0.58,
-    "avgVol20": 4577471,
+    "volRatio": 0.59,
+    "avgVol20": 4579471,
     "high60": 2315.0,
     "low60": 1325.0,
     "low10": 1440.0,
@@ -2760,14 +2760,14 @@
     "total1": -322,
     "total5": 1966,
     "total20": 4748,
-    "foreignRatio": 27.72,
-    "foreignRatioChg20": 1.09,
+    "foreignRatio": 27.68,
+    "foreignRatioChg20": 0.83,
     "foreignStreak": -1,
     "trustStreak": -2,
     "foreignAbsAvg20": 658.5,
     "shareholdingLast": {
-     "date": "2026-12-09",
-     "foreignRatio": 27.72
+     "date": "2026-12-10",
+     "foreignRatio": 27.68
     }
    },
    "score": {
@@ -2855,7 +2855,7 @@
     },
     {
      "tone": "bull",
-     "text": "外資持股比 20 日增加 +1.09 個百分點",
+     "text": "外資持股比 20 日增加 +0.83 個百分點",
      "weight": 15,
      "facet": "籌碼"
     },
@@ -2879,7 +2879,7 @@
     },
     {
      "tone": "watch",
-     "text": "成交量僅 20 日均量 0.58 倍（量能偏縮）",
+     "text": "成交量僅 20 日均量 0.59 倍（量能偏縮）",
      "weight": 10,
      "facet": "相對強度"
     }
@@ -3128,14 +3128,14 @@
     "total1": -283,
     "total5": 1364,
     "total20": 582,
-    "foreignRatio": 21.74,
-    "foreignRatioChg20": -0.46,
+    "foreignRatio": 21.75,
+    "foreignRatioChg20": -0.5,
     "foreignStreak": -2,
     "trustStreak": -2,
     "foreignAbsAvg20": 838.8,
     "shareholdingLast": {
-     "date": "2026-12-09",
-     "foreignRatio": 21.74
+     "date": "2026-12-10",
+     "foreignRatio": 21.75
     }
    },
    "score": {
@@ -3223,7 +3223,7 @@
     },
     {
      "tone": "bear",
-     "text": "外資持股比 20 日減少 -0.46 個百分點",
+     "text": "外資持股比 20 日減少 -0.50 個百分點",
      "weight": 15,
      "facet": "籌碼"
     },
@@ -3402,7 +3402,7 @@
    "date": "2026-12-10",
    "close": 156.5,
    "pct": 0.64,
-   "volume": 16893090,
+   "volume": 17143090,
    "financials": {
     "trailingEPS": 16.13,
     "q3Revenue": "1.15 兆元",
@@ -3418,7 +3418,7 @@
     "close": 156.5,
     "prevClose": 155.5,
     "pct": 0.64,
-    "volume": 16893090.0,
+    "volume": 17143090.0,
     "ma5": 158.4,
     "ma10": 162.0,
     "ma20": 160.12,
@@ -3434,8 +3434,8 @@
     "atr14": 8.61,
     "atrPct": 5.5,
     "bias20": -2.26,
-    "volRatio": 0.64,
-    "avgVol20": 26497539,
+    "volRatio": 0.65,
+    "avgVol20": 26510039,
     "high60": 195.0,
     "low60": 147.0,
     "low10": 155.5,
@@ -3459,14 +3459,14 @@
     "total1": 336,
     "total5": -1475,
     "total20": 5016,
-    "foreignRatio": 33.56,
-    "foreignRatioChg20": -0.48,
+    "foreignRatio": 33.63,
+    "foreignRatioChg20": -0.35,
     "foreignStreak": 1,
     "trustStreak": 1,
     "foreignAbsAvg20": 3205.3,
     "shareholdingLast": {
-     "date": "2026-12-09",
-     "foreignRatio": 33.56
+     "date": "2026-12-10",
+     "foreignRatio": 33.63
     }
    },
    "score": {
@@ -3554,7 +3554,7 @@
     },
     {
      "tone": "bear",
-     "text": "外資持股比 20 日減少 -0.48 個百分點",
+     "text": "外資持股比 20 日減少 -0.35 個百分點",
      "weight": 15,
      "facet": "籌碼"
     },
@@ -3584,7 +3584,7 @@
     },
     {
      "tone": "watch",
-     "text": "成交量僅 20 日均量 0.64 倍（量能偏縮）",
+     "text": "成交量僅 20 日均量 0.65 倍（量能偏縮）",
      "weight": 10,
      "facet": "相對強度"
     }
@@ -3764,7 +3764,7 @@
    "date": "2026-12-10",
    "close": 41.2,
    "pct": 2.11,
-   "volume": 6523919,
+   "volume": 7562919,
    "financials": {
     "trailingEPS": 3.05,
     "q3Revenue": "2,721 億元",
@@ -3780,7 +3780,7 @@
     "close": 41.2,
     "prevClose": 40.35,
     "pct": 2.11,
-    "volume": 6523919.0,
+    "volume": 7562919.0,
     "ma5": 40.79,
     "ma10": 41.54,
     "ma20": 41.57,
@@ -3796,8 +3796,8 @@
     "atr14": 2.09,
     "atrPct": 5.07,
     "bias20": -0.9,
-    "volRatio": 0.3,
-    "avgVol20": 21444251,
+    "volRatio": 0.35,
+    "avgVol20": 21496201,
     "high60": 63.8,
     "low60": 38.75,
     "low10": 39.45,
@@ -3821,14 +3821,14 @@
     "total1": 791,
     "total5": -1462,
     "total20": -31556,
-    "foreignRatio": 18.25,
-    "foreignRatioChg20": -0.47,
+    "foreignRatio": 18.15,
+    "foreignRatioChg20": -0.2,
     "foreignStreak": 1,
     "trustStreak": 1,
     "foreignAbsAvg20": 3426.6,
     "shareholdingLast": {
-     "date": "2026-12-09",
-     "foreignRatio": 18.25
+     "date": "2026-12-10",
+     "foreignRatio": 18.15
     }
    },
    "score": {
@@ -3916,7 +3916,7 @@
     },
     {
      "tone": "bear",
-     "text": "外資持股比 20 日減少 -0.47 個百分點",
+     "text": "外資持股比 20 日減少 -0.20 個百分點",
      "weight": 15,
      "facet": "籌碼"
     },
@@ -3946,7 +3946,7 @@
     },
     {
      "tone": "watch",
-     "text": "成交量僅 20 日均量 0.30 倍（量能偏縮）",
+     "text": "成交量僅 20 日均量 0.35 倍（量能偏縮）",
      "weight": 10,
      "facet": "相對強度"
     }
@@ -4176,14 +4176,14 @@
     "total1": -53,
     "total5": 313,
     "total20": -4,
-    "foreignRatio": 39.97,
-    "foreignRatioChg20": 0.62,
+    "foreignRatio": 39.96,
+    "foreignRatioChg20": 0.65,
     "foreignStreak": -2,
     "trustStreak": 2,
     "foreignAbsAvg20": 660.5,
     "shareholdingLast": {
-     "date": "2026-12-09",
-     "foreignRatio": 39.97
+     "date": "2026-12-10",
+     "foreignRatio": 39.96
     }
    },
    "score": {
@@ -4271,7 +4271,7 @@
     },
     {
      "tone": "bull",
-     "text": "外資持股比 20 日增加 +0.62 個百分點",
+     "text": "外資持股比 20 日增加 +0.65 個百分點",
      "weight": 15,
      "facet": "籌碼"
     },
@@ -4524,14 +4524,14 @@
     "total1": -897,
     "total5": -1534,
     "total20": -3624,
-    "foreignRatio": 27.25,
-    "foreignRatioChg20": 1.8,
+    "foreignRatio": 27.2,
+    "foreignRatioChg20": 1.76,
     "foreignStreak": 1,
     "trustStreak": -7,
     "foreignAbsAvg20": 735.6,
     "shareholdingLast": {
-     "date": "2026-12-09",
-     "foreignRatio": 27.25
+     "date": "2026-12-10",
+     "foreignRatio": 27.2
     }
    },
    "score": {
@@ -4619,7 +4619,7 @@
     },
     {
      "tone": "bull",
-     "text": "外資持股比 20 日增加 +1.80 個百分點",
+     "text": "外資持股比 20 日增加 +1.76 個百分點",
      "weight": 15,
      "facet": "籌碼"
     },
@@ -4884,14 +4884,14 @@
     "total1": -11,
     "total5": 114,
     "total20": -247,
-    "foreignRatio": 21.76,
-    "foreignRatioChg20": -0.71,
+    "foreignRatio": 21.74,
+    "foreignRatioChg20": -0.6,
     "foreignStreak": -1,
     "trustStreak": 1,
     "foreignAbsAvg20": 132.3,
     "shareholdingLast": {
-     "date": "2026-12-09",
-     "foreignRatio": 21.76
+     "date": "2026-12-10",
+     "foreignRatio": 21.74
     }
    },
    "score": {
@@ -4979,7 +4979,7 @@
     },
     {
      "tone": "bear",
-     "text": "外資持股比 20 日減少 -0.71 個百分點",
+     "text": "外資持股比 20 日減少 -0.60 個百分點",
      "weight": 15,
      "facet": "籌碼"
     },
@@ -5232,14 +5232,14 @@
     "total1": -169,
     "total5": -341,
     "total20": 1415,
-    "foreignRatio": 50.21,
-    "foreignRatioChg20": -1.2,
+    "foreignRatio": 50.17,
+    "foreignRatioChg20": -1.07,
     "foreignStreak": -3,
     "trustStreak": 0,
     "foreignAbsAvg20": 381.4,
     "shareholdingLast": {
-     "date": "2026-12-09",
-     "foreignRatio": 50.21
+     "date": "2026-12-10",
+     "foreignRatio": 50.17
     }
    },
    "score": {
@@ -5327,7 +5327,7 @@
     },
     {
      "tone": "bear",
-     "text": "外資持股比 20 日減少 -1.20 個百分點",
+     "text": "外資持股比 20 日減少 -1.07 個百分點",
      "weight": 15,
      "facet": "籌碼"
     },
@@ -5587,14 +5587,14 @@
     "total1": -40,
     "total5": 1357,
     "total20": -2238,
-    "foreignRatio": 26.34,
-    "foreignRatioChg20": -0.73,
+    "foreignRatio": 26.36,
+    "foreignRatioChg20": -0.4,
     "foreignStreak": 4,
     "trustStreak": -17,
     "foreignAbsAvg20": 986.3,
     "shareholdingLast": {
-     "date": "2026-12-09",
-     "foreignRatio": 26.34
+     "date": "2026-12-10",
+     "foreignRatio": 26.36
     }
    },
    "score": {
@@ -5682,7 +5682,7 @@
     },
     {
      "tone": "bear",
-     "text": "外資持股比 20 日減少 -0.73 個百分點",
+     "text": "外資持股比 20 日減少 -0.40 個百分點",
      "weight": 15,
      "facet": "籌碼"
     },

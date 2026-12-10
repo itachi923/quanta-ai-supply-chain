@@ -1630,20 +1630,20 @@
       {
         "date": "2026-12-10",
         "stock_id": "6669",
-        "Trading_Volume": 2646135,
-        "Trading_money": 3968867130,
+        "Trading_Volume": 2686135,
+        "Trading_money": 4028267130,
         "open": 1530.0,
         "max": 1540.0,
         "min": 1465.0,
         "close": 1480.0,
         "spread": -5.0,
-        "Trading_turnover": 8832
+        "Trading_turnover": 8833
       }
     ],
     "price": 1480.0,
     "spread": -5.0,
     "pct": -0.34,
-    "volume": 2646,
+    "volume": 2686,
     "date": "2026-12-10",
     "treeChain": {
       "title": "緯穎 (6669) 純白牌雲端伺服器直供產業鏈",
@@ -2499,20 +2499,20 @@
       {
         "date": "2026-12-10",
         "stock_id": "3231",
-        "Trading_Volume": 16893090,
-        "Trading_money": 2666550432,
+        "Trading_Volume": 17143090,
+        "Trading_money": 2705425432,
         "open": 159.0,
         "max": 160.0,
         "min": 156.5,
         "close": 156.5,
         "spread": 1.0,
-        "Trading_turnover": 11642
+        "Trading_turnover": 11643
       }
     ],
     "price": 156.5,
     "spread": 1.0,
     "pct": 0.64,
-    "volume": 16893,
+    "volume": 17143,
     "date": "2026-12-10",
     "treeChain": {
       "title": "緯創 (3231) GPU 運算基板與代工產業鏈",
@@ -3352,20 +3352,20 @@
       {
         "date": "2026-12-10",
         "stock_id": "2356",
-        "Trading_Volume": 6523919,
-        "Trading_money": 269351659,
+        "Trading_Volume": 7562919,
+        "Trading_money": 312248959,
         "open": 41.45,
         "max": 41.8,
         "min": 40.85,
         "close": 41.2,
         "spread": 0.85,
-        "Trading_turnover": 3868
+        "Trading_turnover": 3870
       }
     ],
     "price": 41.2,
     "spread": 0.85,
     "pct": 2.11,
-    "volume": 6524,
+    "volume": 7563,
     "date": "2026-12-10",
     "treeChain": {
       "title": "英業達 (2356) 伺服器主機板與筆電產業鏈",
