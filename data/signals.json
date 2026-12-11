@@ -1,9 +1,9 @@
 {
- "updated_at": "2026-12-11 06:36:27",
+ "updated_at": "2026-12-11 10:36:15",
  "updated_at_tz": "+08:00",
  "dataDate": "2026-12-10",
  "instDate": "2026-12-10",
- "newsUpdatedAt": "2026-12-11 06:36:09",
+ "newsUpdatedAt": "2026-12-11 10:35:54",
  "quoteDate": "2026-12-10",
  "quoteTime": "13:30:00",
  "weights": {
@@ -1910,6 +1910,14 @@
    ],
    "news": [
     {
+     "title": "3324 雙鴻- 【12/11 產業即時新聞】電子中游-散熱零組件盤中慘遭重挫，AI高價指標股集體殺跌敲響警鐘- 股市爆料同學會",
+     "link": "https://news.google.com/rss/articles/CBMiWEFVX3lxTE40UlZUT29BeGNWVWR3SFBkOER5U3F6M3BGeDQzcGNxQWRfOFZRb2FNYjVxelpib3pnVEx3WktScWt3TDN3MzgxdEY2UUJ4bnQ5dUwxb2lxY1U?oc=5",
+     "date": "2026-12-11 01:30:18",
+     "sources": [
+      "CMoney"
+     ]
+    },
+    {
      "title": "雙鴻月營收首破40億，前11月年增近七成",
      "link": "https://www.ttv.com.tw/finance/view/122026070901F05C3B643A264FA68710D4223C60962C48C8/587",
      "date": "2026-12-07 03:02:28",
@@ -1940,14 +1948,6 @@
      "date": "2026-12-04 10:37:26",
      "sources": [
       "自由財經"
-     ]
-    },
-    {
-     "title": "雙鴻11月營收41.86 億元",
-     "link": "https://finance.technews.tw/2026/12/04/auras-3324-202611-financial-report/",
-     "date": "2026-12-04 10:28:15",
-     "sources": [
-      "TechNews 科技新報"
      ]
     }
    ],
