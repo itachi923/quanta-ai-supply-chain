@@ -1,9 +1,9 @@
 {
- "updated_at": "2026-12-13 23:52:09",
+ "updated_at": "2026-12-14 13:32:46",
  "updated_at_tz": "+08:00",
  "dataDate": "2026-12-11",
  "instDate": "2026-12-11",
- "newsUpdatedAt": "2026-12-13 23:51:36",
+ "newsUpdatedAt": "2026-12-14 13:32:28",
  "quoteDate": "2026-12-11",
  "quoteTime": "13:30:00",
  "weights": {
@@ -458,6 +458,14 @@
    ],
    "news": [
     {
+     "title": "【09:56 即時新聞】研華(2395) 股價走強攻上700元，市場聚焦營收續創高動能",
+     "link": "https://cmnews.com.tw/article/cmoneyairesearcher-a6afdfae-f761-11f1-a667-716da2c42b82",
+     "date": "2026-12-14 01:57:00",
+     "sources": [
+      "CMoney投資網誌"
+     ]
+    },
+    {
      "title": "研華（2395）累計營收首破千億－熱門話題｜股市爆料同學會",
      "link": "https://www.cmoney.tw/forum/stock/2395?trending=3",
      "date": "2026-12-12 00:50:56",
@@ -488,14 +496,6 @@
      "sources": [
       "自由財經",
       "自由時報"
-     ]
-    },
-    {
-     "title": "2395 研華 - 研華 11 月營收116.94 億創高！大摩看好第四季淡季不淡喊目標價上720 元 - 股市爆料同學會",
-     "link": "https://www.cmoney.tw/forum/article/190789527",
-     "date": "2026-12-08 04:02:42",
-     "sources": [
-      "CMoney"
      ]
     }
    ],
@@ -1187,31 +1187,6 @@
      "sources": [
       "CMoney"
      ]
-    },
-    {
-     "title": "佳世達集團凱圖引進雷射汽化新技術 從血液醫療延伸健康監測 深化多元健康照護布局",
-     "link": "https://n.yam.com/Article/20261204994825",
-     "date": "2026-12-04 13:54:28",
-     "sources": [
-      "蕃新聞"
-     ]
-    },
-    {
-     "title": "佳世達推IP聯名拓展健康版圖！三麗鷗系列新品搶先曝光",
-     "link": "https://news.videoland.com.tw/article/3ca685a1-fc6a-4b80-92e1-2be1955ce191.html",
-     "date": "2026-12-04 05:43:00",
-     "sources": [
-      "緯來新聞網",
-      "Yahoo新聞"
-     ]
-    },
-    {
-     "title": "佳世達集團明基健康生活拓展健康生活商機- 產業",
-     "link": "https://www.ctee.com.tw/news/20261204700955-430502",
-     "date": "2026-12-04 04:54:00",
-     "sources": [
-      "工商時報"
-     ]
     }
    ],
    "rs20": 4.19
@@ -1534,6 +1509,14 @@
    "events": [],
    "news": [
     {
+     "title": "台積電、鴻海、廣達帶頭衝！「AI股漲多跌少」研華攻上700元、健策狂飆8% 技嘉逆勢大崩7%",
+     "link": "https://www.ftnn.com.tw/news/604944",
+     "date": "2026-12-14 02:50:00",
+     "sources": [
+      "FTNN 新聞網"
+     ]
+    },
+    {
      "title": "鴻海、廣達、緯創AI戰局1表看！它11月產出估增近9成大摩為何反手下修明年預估？ - 上市櫃",
      "link": "https://wantrich.chinatimes.com/news/20261213900005-420101",
      "date": "2026-12-12 23:08:08",
@@ -1563,14 +1546,6 @@
      "date": "2026-12-10 03:55:00",
      "sources": [
       "今周刊"
-     ]
-    },
-    {
-     "title": "AI伺服器旺到年底！廣達、緯創11月營收創高年增逾9成 仁寶也有21%成長",
-     "link": "https://www.taisounds.com/news/content/76/314158",
-     "date": "2026-12-08 08:38:03",
-     "sources": [
-      "太報 TaiSounds"
      ]
     }
    ],
@@ -2262,6 +2237,22 @@
    ],
    "news": [
     {
+     "title": "6669 緯穎- 輝達針對區域型雲端業者改採「只租不賣」的新制的利弊- 股市爆料同學會",
+     "link": "https://www.cmoney.tw/forum/article/191291720",
+     "date": "2026-12-14 00:29:23",
+     "sources": [
+      "CMoney"
+     ]
+    },
+    {
+     "title": "鉅亨速報 - Factset 最新調查：緯穎(6669-TW)EPS預估上修至137.78元，預估目標價為2600元",
+     "link": "https://www.tradingview.com/news/cnyes:08ac697cdacdf:0/",
+     "date": "2026-12-14 00:10:00",
+     "sources": [
+      "TradingView"
+     ]
+    },
+    {
      "title": "6669 緯穎- 緯穎營收最大的雲端服務商客戶占比- 股市爆料同學會",
      "link": "https://www.cmoney.tw/forum/article/191285294",
      "date": "2026-12-13 02:14:26",
@@ -2283,23 +2274,6 @@
      "date": "2026-12-12 03:18:52",
      "sources": [
       "三立新聞"
-     ]
-    },
-    {
-     "title": "【即時新聞】緯穎(6669)營收創歷史次高，這「3檔概念股」盤中賣壓同步湧現！",
-     "link": "https://cmnews.com.tw/article/newsyoudeservetoknow-c8719dab-f449-11f1-b32c-768ebc768ddd",
-     "date": "2026-12-10 03:28:35",
-     "sources": [
-      "CMoney投資網誌",
-      "CMoney"
-     ]
-    },
-    {
-     "title": "【即時新聞】緯穎科技最新預估營收暴增98％，外資轉向卡位還能追？",
-     "link": "https://www.cmoney.tw/notes/note-detail.aspx?nid=1307196",
-     "date": "2026-12-10 02:36:13",
-     "sources": [
-      "CMoney"
      ]
     }
    ],
@@ -2653,15 +2627,6 @@
      "date": "2026-12-07 03:02:28",
      "sources": [
       "台視全球資訊網"
-     ]
-    },
-    {
-     "title": "【即時新聞】雙鴻11月營收首破40億大關創新高！液冷散熱發威助攻財報表現亮眼",
-     "link": "https://cmnews.com.tw/article/newsyoudeservetoknow-f37bb68a-efe1-11f1-8e6a-d239d147f1c4",
-     "date": "2026-12-04 12:55:15",
-     "sources": [
-      "CMoney投資網誌",
-      "CMoney"
      ]
     }
    ],
@@ -4058,6 +4023,23 @@
    ],
    "news": [
     {
+     "title": "緯創攜輝達奪智慧製造首獎 重塑AI伺服器製造模式",
+     "link": "https://news.videoland.com.tw/article/244069fa-8630-44f6-944e-b21efbac81e6.html",
+     "date": "2026-12-14 02:27:00",
+     "sources": [
+      "緯來新聞網"
+     ]
+    },
+    {
+     "title": "林憲銘喊AI沒有泡沫！緯創營收破5千億、台灣擴廠加碼",
+     "link": "https://news.videoland.com.tw/article/009769f8-edef-4401-abba-00bc64436e87.html",
+     "date": "2026-12-14 00:54:00",
+     "sources": [
+      "緯來新聞網",
+      "Yahoo新聞"
+     ]
+    },
+    {
      "title": "緯創（3231）150附近撐不住－熱門話題｜股市爆料同學會",
      "link": "https://mobile.cmoney.tw/forum/stock/3231?s=cash-flow&trending=2",
      "date": "2026-12-12 23:11:12",
@@ -4079,31 +4061,6 @@
      "date": "2026-12-12 07:08:11",
      "sources": [
       "LINE TODAY"
-     ]
-    },
-    {
-     "title": "台股狂瀉4100點！國家隊、投信逆勢掃貨16檔 PCB五強吸金2.65萬張、兩大外資獨寵緯創",
-     "link": "https://www.ftnn.com.tw/news/604518",
-     "date": "2026-12-12 03:10:00",
-     "sources": [
-      "FTNN 新聞網"
-     ]
-    },
-    {
-     "title": "3231 緯創- 周末早安，再次提醒定錨效應。 - 股市爆料同學會",
-     "link": "https://www.cmoney.tw/forum/article/191278119",
-     "date": "2026-12-12 02:29:57",
-     "sources": [
-      "經濟日報"
-     ]
-    },
-    {
-     "title": "緯創營收／11月5,608億元創新高 累計3.85兆元、年增99.57%",
-     "link": "https://money.udn.com/money/story/5710/9927477",
-     "date": "2026-12-08 07:41:28",
-     "sources": [
-      "經濟日報",
-      "優分析 UAnalyze"
      ]
     }
    ],
@@ -4788,6 +4745,14 @@
    ],
    "news": [
     {
+     "title": "川湖營運穩守基本盤，明年Q1~Q2可望重拾動能- 新聞",
+     "link": "https://www.moneydj.com/z/DJA/News/DJANewsDetail_7EA3DCBA-A486-4330-A8A5-7A857BE99323.djhtm",
+     "date": "2026-12-14 04:22:00",
+     "sources": [
+      "MoneyDJ"
+     ]
+    },
+    {
      "title": "《電零組》注意股：川湖 近5日跌16.57%",
      "link": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxNcEFfSGdaOEUtRmhqSVZLd1V2dVBnc203d29aLTBYOERIQjYwM2RDQmdDZm5Ddk5Da0N4cUVoclA4OHB1X2NjVkhONVZRbEVqRHlhOVdhbE9fd0dCbEc1RGhEN2g1cjRfZ3l2VlVXcTlrYkV0c1ZTQndpQ0c1T0RJSlJULXZ3TEFD?oc=5",
      "date": "2026-12-09 00:12:00",
@@ -4817,14 +4782,6 @@
      "date": "2026-12-07 07:53:56",
      "sources": [
       "CMoney"
-     ]
-    },
-    {
-     "title": "【即時新聞】川湖受大盤重挫拖累，盤中股價隨權值科技股大幅下挫逾5%",
-     "link": "https://cmnews.com.tw/article/newsyoudeservetoknow-5822588b-f213-11f1-8771-999b0ec733bf",
-     "date": "2026-12-07 07:53:52",
-     "sources": [
-      "CMoney投資網誌"
      ]
     }
    ],
@@ -5155,43 +5112,43 @@
    ],
    "news": [
     {
-     "title": "2376 技嘉 - 股市最新爆料，掌握股友們對眾個股股價、技術分析、新聞的第一手... - 股市爆料同學會",
-     "link": "https://www.cmoney.tw/forum/article/191287813",
-     "date": "2026-12-13 09:55:17",
+     "title": "2376 技嘉 - 技嘉遭本土金控系砍到258｜今日4份研報- 股市爆料同學會",
+     "link": "https://www.cmoney.tw/forum/article/191323693",
+     "date": "2026-12-14 04:00:37",
      "sources": [
       "CMoney"
      ]
     },
     {
-     "title": "2376 技嘉 - 輝達加強自主審查！技嘉葉培城稱「審過才排產」，肯定黃仁勳貢獻- 股市爆料同學會",
-     "link": "https://www.cmoney.tw/forum/article/191280586",
-     "date": "2026-12-12 07:06:19",
+     "title": "【即時新聞】技嘉(2376)遭降評重挫近8％，這「4檔板卡概念股」賣壓全面出籠！",
+     "link": "https://www.cmoney.tw/notes/note-detail.aspx?nid=1309056",
+     "date": "2026-12-14 03:11:33",
      "sources": [
       "CMoney"
      ]
     },
     {
-     "title": "2376 技嘉 - 《技嘉》收盤創20 日新低- 股市爆料同學會",
-     "link": "https://www.cmoney.tw/forum/article/191279299",
-     "date": "2026-12-12 04:14:35",
-     "sources": [
-      "CMoney"
-     ]
-    },
-    {
-     "title": "《電週邊》技嘉旗下技鋼首座算力中心啟用 進車算力租賃市場",
-     "link": "https://ww2.money-link.com.tw/realtimenews/NewsContent.aspx?SN=6387670001&PU=1002",
-     "date": "2026-12-10 07:37:00",
-     "sources": [
-      "富聯網"
-     ]
-    },
-    {
-     "title": "技嘉啟用土城GAIFA算力中心，商用出租率已近80%提前下週擴建-財經焦點情報站",
-     "link": "https://cmnews.com.tw/article/forumnews-6ca29f08-f46b-11f1-ab84-dedee401b8e8",
-     "date": "2026-12-10 07:29:24",
+     "title": "【即時新聞】技嘉(2376)遭降評重挫近8%，這「4檔板卡概念股」賣壓全面出籠！",
+     "link": "https://cmnews.com.tw/article/newsyoudeservetoknow-0fee74c5-f76c-11f1-96ab-511953b76ad8",
+     "date": "2026-12-14 03:11:32",
      "sources": [
       "CMoney投資網誌"
+     ]
+    },
+    {
+     "title": "董座喊話也沒用？技嘉遭外資降評...重挫8%寫9個月低點 分析師：先別接刀",
+     "link": "https://tw.stock.yahoo.com/news/%E8%91%A3%E5%BA%A7%E5%96%8A%E8%A9%B1%E4%B9%9F%E6%B2%92%E7%94%A8%EF%BC%9F%E6%8A%80%E5%98%89%E9%81%AD%E5%A4%96%E8%B3%87%E9%99%8D%E8%A9%95%E9%87%8D%E6%8C%AB8%E5%AF%AB9%E5%80%8B%E6%9C%88%E4%BD%8E%E9%BB%9E-%E5%88%86%E6%9E%90%E5%B8%AB%EF%BC%9A%E5%85%88%E5%88%A5%E6%8E%A5%E5%88%80-025523082.html",
+     "date": "2026-12-14 02:57:59",
+     "sources": [
+      "Yahoo股市"
+     ]
+    },
+    {
+     "title": "2376 技嘉 - 【即時新聞】技嘉受最新出口管制衝擊跌逾7%，法人降評後能逢低卡位？ - 股市爆料同學會",
+     "link": "https://www.cmoney.tw/forum/article/191307438",
+     "date": "2026-12-14 02:25:00",
+     "sources": [
+      "CMoney"
      ]
     }
    ],
