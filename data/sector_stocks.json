@@ -12,7 +12,7 @@
     "leaderWhy": "單季合併營收衝破 1.1 兆元，NVIDIA GB200 NVL72 首發戰略代工廠，微軟、Google、AWS、Meta 四大 CSP 白牌直供市占全球第一。",
     "leaderRole": "全球AI伺服器代工龍頭 · 兆元權值旗艦",
     "description": "創立於1988年，全球最大筆記型電腦研發製造廠，亦為全球最大雲端資料中心與AI伺服器ODM直供商。深度攜手NVIDIA首發GB200 NVL72整機櫃，直供微軟、Google、AWS、Meta。",
-    "mainProducts": "AI伺服器整機櫃(55%)、筆記型電腦(32%)、車用電子ECU(9%)、智慧醫療與邊緣運算(4%)",
+    "mainProducts": "AI伺服器與整機櫃(60%)、通用伺服器(20%)、筆記型電腦與其他(20%)",
     "upstream": "半導體晶圓(台積電)、運算晶片(NVIDIA/AMD)、水冷模組(奇鋐/雙鴻)、重型導軌(川湖)、電源(台達電/光寶科)、PCB(台光電/金像電)",
     "downstream": "超大規模雲端服務商(微軟Azure、Google Cloud、AWS、Meta)、筆電品牌(Apple MacBook)、電動車廠(Tesla)",
     "financials": {

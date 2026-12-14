@@ -18,7 +18,7 @@
 
    各公司的代表產品依 data/sector_stocks.json 的 mainProducts 取營收占比
    最高的那一項，不是憑印象挑的：
-     2382 廣達  AI 伺服器整機櫃 (55%)
+     2382 廣達  AI 伺服器與整機櫃 (約 60%，2026-11 法說會推算)
      2357 華碩  電腦系統／筆電／電競 (60%)
      2059 川湖  伺服器重型滑軌 (75%)
      3017 奇鋐  伺服器水冷板與 CDU (50%)
@@ -257,7 +257,7 @@
   }
 
   var BUILDERS = {
-    '2382': { build: buildRack, label: 'AI 伺服器整機櫃（GB200 NVL72 概念）', share: '營收占比 55%', dist: 7.4, tilt: 0.0 },
+    '2382': { build: buildRack, label: 'AI 伺服器整機櫃（GB200 NVL72 概念）', share: '營收占比約六成', dist: 7.4, tilt: 0.0 },
     '2357': { build: buildLaptop, label: '電競筆電（ROG 系列概念）', share: '電腦系統營收占比 60%', dist: 6.4, tilt: 0.18 },
     '2059': { build: buildRail, label: '伺服器重型滾珠滑軌（三節伸縮）', share: '營收占比 75%', dist: 7.2, tilt: 0.25 },
     '3017': { build: buildCooling, label: '伺服器水冷板與 CDU 分歧管', share: '營收占比 50%', dist: 6.8, tilt: 0.1 },
