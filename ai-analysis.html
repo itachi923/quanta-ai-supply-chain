@@ -210,6 +210,11 @@
     .btn.main:hover { background: #174ea6; }
     .btn.small { font-size: 0.76rem; padding: 4px 10px; }
 
+    .step-run { margin-top: 14px; }
+    .step-run b { font-size: 0.9rem; color: var(--text-title); }
+    .step-run .btns { margin: 6px 0 0; }
+    .step-run + .sub { margin-top: 18px; }
+
     .tabs { display: flex; gap: 4px; flex-wrap: wrap; border-bottom: 2px solid #e2effb; margin-bottom: 14px; }
     .tabs button {
       font-family: inherit; font-size: 0.84rem; font-weight: 700; cursor: pointer;
@@ -491,7 +496,18 @@
   <script>
   (function () {
     var $ = function (id) { return document.getElementById(id); };
-    var AI = { claude: ['Claude', 'https://claude.ai/new'], chatgpt: ['ChatGPT', 'https://chatgpt.com/'] };
+    var AI = {
+      claude: ['Claude', 'https://claude.ai/new'],
+      chatgpt: ['ChatGPT', 'https://chatgpt.com/'],
+      project: ['Claude 專案', 'https://claude.ai/projects']
+    };
+    // 步驟的操作提示。步驟二要先建專案、上傳檔案，所以 Claude 按鈕開的是專案頁
+    var STEP_TIP = {
+      s1: '兩種問法要<strong>各開一個新對話</strong>，才看得出差別。放在同一個對話，AI 會參考前一次的內容。',
+      s2: '先建一個專案，上傳年報、財報和法說會簡報（清單在下面第一段），再把指令貼到專案的<strong>自訂指令</strong>欄，不是貼在對話框。存好後，用下面的抽查題提問。',
+      s3: '貼上送出就能跑。看完先自己決定哪些質疑是致命的，再對照下面的清單。',
+      s4: 'AI 會一次問一題，<strong>請先自己回答</strong>，再看下面的紀錄。'
+    };
     var D = null;
 
     function esc(s) {
@@ -518,11 +534,11 @@
       }
       return Promise.resolve(legacy());
     }
-    function run(text, target) {
+    function run(text, target, msg) {
       copyText(text).then(function (ok) {
         if (!ok) { toast('瀏覽器不允許複製，請到「指令全文」手動選取'); return; }
         if (!target) { toast('已複製（' + text.length.toLocaleString() + ' 字）'); return; }
-        toast('已複製，到 ' + AI[target][0] + ' 貼上（Ctrl＋V）就能跑');
+        toast(msg || '已複製，到 ' + AI[target][0] + ' 貼上（Ctrl＋V）就能跑');
         window.open(AI[target][1], '_blank', 'noopener');
       });
     }
@@ -581,14 +597,18 @@
     function fillStep(el, s) {
       var body = el.querySelector('.acc-body');
       if (body.firstChild) return;
-      body.innerHTML = '<div class="btns">' + s.copies.map(function (c, i) {
-        return '<button type="button" class="btn" data-c="' + i + '">' + esc(c.label) + '</button>';
-      }).join('') + '</div>' + s.blocks.map(function (b) {
+      var claude = s.id === 's2' ? 'project' : 'claude';
+      body.innerHTML = (STEP_TIP[s.id] ? '<div class="highlight-box">' + STEP_TIP[s.id] + '</div>' : '') + s.copies.map(function (c, i) {
+        return '<div class="step-run"><b>' + esc(c.label.replace(/^複製/, '')) + '</b><div class="btns">' +
+          '<button type="button" class="btn main" data-c="' + i + '" data-run="' + claude + '">複製並開啟 ' + AI[claude][0] + '</button>' +
+          '<button type="button" class="btn" data-c="' + i + '" data-run="chatgpt">複製並開啟 ChatGPT</button>' +
+          '<button type="button" class="btn" data-c="' + i + '" data-run="">只複製</button></div></div>';
+      }).join('') + s.blocks.map(function (b) {
         return '<details class="sub"><summary>' + esc(b.title) + '</summary><div class="md">' + b.html + '</div></details>';
       }).join('');
       body.addEventListener('click', function (e) {
         var b = e.target.closest('[data-c]');
-        if (b) run(s.copies[+b.dataset.c].text, '');
+        if (b) run(s.copies[+b.dataset.c].text, b.dataset.run, s.id === 's2' ? '已複製，建好專案後貼到「自訂指令」' : '');
       });
     }
 
