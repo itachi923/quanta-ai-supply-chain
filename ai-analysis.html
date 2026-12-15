@@ -1,0 +1,583 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>廣達 AI 分析實作 · 電腦及週邊設備類股</title>
+  <meta name="description" content="課堂實作：用 12 個固定指令讓 AI 只根據財報分析廣達（2382），含每題的指令、資料、AI 回答，並可一鍵複製到 Claude 或 ChatGPT 自己重跑。">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=IBM+Plex+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-gradient: linear-gradient(135deg, #d5e6f6 0%, #c2daf2 50%, #e1eefb 100%);
+      --card-bg: rgba(255, 255, 255, 0.98);
+      --card-border: #cfe5f8;
+      --text-title: #0a2540;
+      --text-body: #2d4156;
+      --text-muted: #47596c;
+      --blue-quanta: #0284c7;
+      --blue-navy: #0f2c4d;
+      --blue-soft: #e0effe;
+      --blue-primary: #1e60d5;
+      --font-main: "Noto Sans TC", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      --font-mono: "IBM Plex Mono", Consolas, monospace;
+      --shadow-sm: 0 2px 8px rgba(15, 44, 77, 0.05);
+      --radius-sm: 8px;
+      --radius-md: 14px;
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: var(--font-main);
+      background: var(--bg-gradient);
+      background-attachment: fixed;
+      color: var(--text-body);
+      line-height: 1.7;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* ---------------- 導航（八頁共用，改動必須同步到全部 HTML） ---------------- */
+    header {
+      position: sticky; top: 0; z-index: 100;
+      background: rgba(240, 246, 252, 0.96);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid rgba(195, 222, 245, 0.85);
+      box-shadow: 0 2px 10px rgba(15, 44, 77, 0.04);
+    }
+    .nav-container {
+      max-width: 1400px; margin: 0 auto; padding: 11px 24px;
+      display: flex; align-items: center; justify-content: space-between; gap: 16px;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; }
+    .brand-icon {
+      width: 30px; height: 30px; border-radius: 8px;
+      background: linear-gradient(135deg, var(--blue-primary), var(--blue-quanta));
+      display: flex; align-items: center; justify-content: center; font-size: 1rem;
+    }
+    .brand span:first-of-type { font-size: 1rem; font-weight: 900; color: var(--text-title); }
+    .brand-badge {
+      font-family: var(--font-mono); font-size: 0.68rem; font-weight: 700;
+      background: var(--blue-soft); color: var(--blue-primary);
+      padding: 2px 8px; border-radius: 5px; letter-spacing: 0.04em;
+    }
+    .page-tabs-bar {
+      border-top: 1px solid rgba(195, 222, 245, 0.85);
+      background: rgba(255, 255, 255, 0.55);
+    }
+    .page-tabs {
+      max-width: 1400px; margin: 0 auto; padding: 0 24px;
+      display: flex; gap: 4px;
+      /* 窄螢幕改為橫向捲動，避免撐出整頁的水平捲軸 */
+      overflow-x: auto; scrollbar-width: none;
+    }
+    .page-tabs::-webkit-scrollbar { display: none; }
+    .page-tab {
+      padding: 10px 15px; font-size: 0.88rem; font-weight: 700;
+      color: var(--text-muted); text-decoration: none; white-space: nowrap;
+      border-bottom: 3px solid transparent; transition: all 0.18s;
+    }
+    .page-tab:hover { color: var(--blue-primary); }
+    .page-tab.active { color: var(--blue-primary); border-bottom-color: var(--blue-primary); }
+
+    /* ---------------- 版面 ---------------- */
+    .container { max-width: 1180px; margin: 0 auto; padding: 24px 24px 80px; }
+    .page-head {
+      background: linear-gradient(135deg, #0f2c4d 0%, #14416f 55%, #1e60d5 100%);
+      border-radius: var(--radius-md); padding: 26px 28px; color: #fff; margin-bottom: 20px;
+    }
+    .page-head h1 { font-size: 1.5rem; font-weight: 900; margin-bottom: 8px; }
+    .page-head p { font-size: 0.92rem; line-height: 1.85; color: #d7e7fb; }
+    .head-stats {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 10px; margin-top: 16px;
+    }
+    .head-stat {
+      background: rgba(255, 255, 255, 0.12); border: 1px solid rgba(255, 255, 255, 0.22);
+      border-radius: var(--radius-sm); padding: 10px 13px; min-width: 0;
+    }
+    .head-stat .hs-l { font-size: 0.73rem; color: #bcd7f5; font-weight: 700; }
+    .head-stat .hs-v {
+      font-size: 1.22rem; font-weight: 900; color: #fff;
+      font-family: var(--font-mono); white-space: nowrap;
+    }
+
+    .section-card {
+      background: var(--card-bg); border: 1px solid var(--card-border);
+      border-radius: var(--radius-md); box-shadow: var(--shadow-sm);
+      padding: 22px 24px; margin-bottom: 20px;
+    }
+    .section-title {
+      font-size: 1.18rem; font-weight: 900; color: var(--text-title);
+      display: flex; align-items: center; gap: 9px; flex-wrap: wrap; margin-bottom: 6px;
+    }
+    .chapter-tag {
+      font-family: var(--font-mono); font-size: 0.7rem; font-weight: 700;
+      background: var(--blue-soft); color: var(--blue-primary);
+      padding: 2px 9px; border-radius: 5px;
+    }
+    .section-note { font-size: 0.85rem; color: var(--text-muted); margin-bottom: 16px; line-height: 1.8; }
+    .prose { font-size: 0.92rem; line-height: 1.9; }
+    .prose strong { color: var(--blue-navy); }
+    .prose + .prose { margin-top: 12px; }
+
+    .table-wrap { overflow-x: auto; border: 1px solid var(--card-border); border-radius: var(--radius-sm); }
+    table.t { width: 100%; border-collapse: collapse; font-size: 0.85rem; min-width: 680px; }
+    table.t th {
+      background: #0f2c4d; color: #fff; font-weight: 700; font-size: 0.78rem;
+      padding: 10px 11px; text-align: left; white-space: nowrap;
+    }
+    table.t td {
+      padding: 9px 11px; text-align: left; vertical-align: top;
+      border-bottom: 1px solid #eef4fa; line-height: 1.7;
+    }
+    table.t tr:hover { background: #f8fbff; }
+    table.t code, .prose code, .src-chip code {
+      font-family: var(--font-mono); font-size: 0.82em;
+      background: #eef4fa; padding: 1px 5px; border-radius: 4px; color: var(--blue-navy);
+      word-break: break-all;
+    }
+    .tag {
+      display: inline-block; font-size: 0.72rem; font-weight: 800;
+      border-radius: 999px; padding: 1px 9px; white-space: nowrap;
+    }
+    .tag.auto { background: #e8f1fd; color: #1c5cab; border: 1px solid #bfd9f7; }
+    .tag.manual { background: #fffbeb; color: #92400e; border: 1px solid #fcd34d; }
+    .tag.calc { background: #f0fdf4; color: #15803d; border: 1px solid #bbf7d0; }
+
+    .highlight-box {
+      background: #f8fbff; border: 1px solid #e2effb; border-left: 4px solid var(--blue-quanta);
+      border-radius: var(--radius-sm); padding: 14px 16px; margin-top: 14px;
+      font-size: 0.89rem; line-height: 1.85;
+    }
+    .warn-box {
+      background: #fffbeb; border: 1px solid #fcd34d; border-left: 5px solid #f59e0b;
+      border-radius: var(--radius-sm); padding: 14px 16px; margin-top: 14px;
+      font-size: 0.89rem; line-height: 1.85; color: #78350f;
+    }
+    .disclaimer {
+      background: #fef2f2; border: 1px solid #fecaca; border-left: 5px solid #dc2626;
+      border-radius: var(--radius-sm); padding: 15px 17px;
+      font-size: 0.88rem; color: #7f1d1d; line-height: 1.9;
+    }
+
+
+    /* ---------------- 本頁專用 ---------------- */
+    .badge {
+      display: inline-block; font-size: 0.78rem; font-weight: 800; line-height: 1.5;
+      border-radius: 999px; padding: 2px 11px; border: 1px solid;
+    }
+    .badge.ok   { background: #f0fdf4; color: #15803d; border-color: #bbf7d0; }
+    .badge.warn { background: #fffbeb; color: #92400e; border-color: #fcd34d; }
+    .badge.bad  { background: #fef2f2; color: #b91c1c; border-color: #fecaca; }
+    .badge.info { background: #e8f1fd; color: #1c5cab; border-color: #bfd9f7; }
+
+    .board { display: grid; grid-template-columns: repeat(auto-fill, minmax(255px, 1fr)); gap: 10px; }
+    .board a {
+      display: flex; flex-direction: column; gap: 5px; align-items: flex-start; min-width: 0;
+      text-decoration: none; color: inherit; background: #fbfdff;
+      border: 1px solid #e2effb; border-radius: var(--radius-sm); padding: 12px 14px; transition: border-color 0.15s;
+    }
+    .board a:hover, .board a:focus-visible { border-color: var(--blue-quanta); }
+    .board .b-key { font-weight: 900; color: var(--text-title); font-size: 0.95rem; }
+    .board .b-ask { font-size: 0.8rem; color: var(--text-muted); }
+
+    .how { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 12px; }
+    .how div { background: #f8fbff; border: 1px solid #e2effb; border-radius: var(--radius-sm); padding: 13px 15px; font-size: 0.87rem; line-height: 1.8; }
+    .how b { display: block; color: var(--text-title); font-size: 0.93rem; margin-bottom: 3px; }
+
+    .acc { border: 1px solid var(--card-border); border-radius: var(--radius-sm); margin-bottom: 10px; background: #fff; scroll-margin-top: 110px; }
+    .acc > summary {
+      list-style: none; cursor: pointer; padding: 13px 16px; display: flex; align-items: center; gap: 10px; flex-wrap: wrap;
+    }
+    .acc > summary::-webkit-details-marker { display: none; }
+    .acc > summary::before { content: "▸"; color: var(--blue-primary); font-weight: 900; transition: transform 0.15s; }
+    .acc[open] > summary::before { transform: rotate(90deg); }
+    .acc > summary:hover { background: #f8fbff; }
+    .acc-no { font-weight: 900; color: var(--blue-primary); white-space: nowrap; }
+    .acc-key { font-weight: 900; color: var(--text-title); }
+    .acc-ask { font-size: 0.82rem; color: var(--text-muted); flex: 1 1 180px; min-width: 0; }
+    .acc-body { padding: 4px 16px 18px; border-top: 1px solid #eef4fa; }
+
+    .btns { display: flex; gap: 8px; flex-wrap: wrap; margin: 12px 0; }
+    .btn {
+      font-family: inherit; font-size: 0.85rem; font-weight: 800; cursor: pointer; line-height: 1.5;
+      border-radius: var(--radius-sm); padding: 8px 14px; border: 1px solid var(--blue-primary);
+      background: #fff; color: var(--blue-primary);
+    }
+    .btn:hover { background: var(--blue-soft); }
+    .btn.main { background: var(--blue-primary); color: #fff; }
+    .btn.main:hover { background: #174ea6; }
+    .btn.small { font-size: 0.76rem; padding: 4px 10px; }
+
+    .tabs { display: flex; gap: 4px; flex-wrap: wrap; border-bottom: 2px solid #e2effb; margin-bottom: 14px; }
+    .tabs button {
+      font-family: inherit; font-size: 0.84rem; font-weight: 700; cursor: pointer;
+      background: none; border: 0; border-bottom: 3px solid transparent; margin-bottom: -2px;
+      padding: 8px 12px; color: var(--text-muted);
+    }
+    .tabs button[aria-selected="true"] { color: var(--blue-primary); border-bottom-color: var(--blue-primary); }
+
+    /* 由 Markdown 轉來的內文 */
+    .md { font-size: 0.9rem; line-height: 1.85; min-width: 0; overflow-wrap: anywhere; }
+    .md > * + * { margin-top: 10px; }
+    .md h3 { font-size: 1.03rem; font-weight: 900; color: var(--text-title); margin-top: 22px; padding-bottom: 5px; border-bottom: 2px solid #e2effb; }
+    .md h4, .md h5 { font-size: 0.95rem; font-weight: 900; color: var(--blue-navy); margin-top: 16px; }
+    .md > h3:first-child, .md > h4:first-child { margin-top: 0; }
+    .md ul, .md ol { padding-left: 1.5em; }
+    .md li + li { margin-top: 4px; }
+    .md li > ul, .md li > ol { margin-top: 4px; }
+    .md strong { color: var(--blue-navy); }
+    .md del { color: #8a99a8; }
+    .md a { color: var(--blue-primary); }
+    .md code { font-family: var(--font-mono); font-size: 0.85em; background: #eef4fa; padding: 1px 5px; border-radius: 4px; }
+    .md blockquote { background: #f8fbff; border-left: 4px solid #bfd9f7; border-radius: 0 var(--radius-sm) var(--radius-sm) 0; padding: 10px 14px; font-size: 0.86rem; }
+    .md blockquote > * + * { margin-top: 6px; }
+    .md table.t { min-width: 520px; overflow-wrap: normal; }
+    .md table.t td { min-width: 74px; }
+    .md table.t .r { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+    .md pre, pre.full {
+      font-family: var(--font-mono), "Noto Sans TC", monospace; font-size: 0.8rem; line-height: 1.75;
+      background: #0f2c4d; color: #e4effb; border-radius: var(--radius-sm); padding: 14px 16px;
+      white-space: pre-wrap; overflow-wrap: anywhere; max-height: 460px; overflow-y: auto;
+    }
+    .sub { border: 1px solid #e2effb; border-radius: var(--radius-sm); margin-top: 8px; }
+    .sub > summary { cursor: pointer; padding: 10px 14px; font-weight: 800; font-size: 0.9rem; color: var(--text-title); }
+    .sub > summary:hover { background: #f8fbff; }
+    .sub > .md { padding: 4px 14px 14px; }
+    textarea.cmp {
+      width: 100%; min-height: 190px; font-family: inherit; font-size: 0.88rem; line-height: 1.75;
+      border: 1px solid var(--card-border); border-radius: var(--radius-sm); padding: 11px 13px; color: var(--text-body); resize: vertical;
+    }
+    :focus-visible { outline: 3px solid #93c5fd; outline-offset: 2px; }
+    .toast {
+      position: fixed; left: 50%; bottom: 26px; transform: translate(-50%, 20px); opacity: 0; pointer-events: none;
+      background: var(--blue-navy); color: #fff; font-size: 0.88rem; font-weight: 700; text-align: center;
+      border-radius: 999px; padding: 10px 20px; transition: all 0.2s; z-index: 200; max-width: calc(100vw - 32px);
+    }
+    .toast.on { opacity: 1; transform: translate(-50%, 0); }
+    @media (prefers-reduced-motion: reduce) { * { transition: none !important; scroll-behavior: auto !important; } }
+
+    footer {
+      background: var(--blue-navy); color: #a8c6e5; padding: 26px 24px; margin-top: 10px;
+    }
+    .footer-content {
+      max-width: 1180px; margin: 0 auto;
+      display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap;
+      font-size: 0.85rem;
+    }
+    .footer-links { display: flex; gap: 14px; flex-wrap: wrap; }
+    .footer-links a { color: #bcd7f5; text-decoration: none; font-size: 0.84rem; }
+    .footer-links a:hover { color: #fff; }
+
+    @media (max-width: 640px) {
+      .container { padding: 16px 14px 70px; }
+      .page-tabs { padding: 0 12px; }
+      .page-tab { padding: 9px 13px; font-size: 0.85rem; }
+      .section-card { padding: 16px 14px; }
+      .page-head { padding: 20px 17px; }
+      .page-head h1 { font-size: 1.22rem; }
+      .section-title { font-size: 1.04rem; }
+      .acc { scroll-margin-top: 165px; }
+      .acc > summary { padding: 12px; }
+      .acc-body { padding: 4px 12px 16px; }
+      .btns .btn:not(.small) { flex: 1 1 100%; }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="nav-container">
+      <a href="index.html" class="brand">
+        <div class="brand-icon">🤖</div>
+        <div>
+          <span>電腦及週邊設備類股 · 投資導航與個股產業鏈中樞</span>
+          <span class="brand-badge">AI LAB</span>
+        </div>
+      </a>
+    </div>
+    <div class="page-tabs-bar">
+      <nav class="page-tabs">
+        <a href="index.html" class="page-tab">📊 類股中樞</a>
+        <a href="stock.html" class="page-tab">🏆 龍頭個股專頁</a>
+        <a href="news.html" class="page-tab">📰 新聞與市場情報</a>
+        <a href="strategy.html" class="page-tab">🎯 投資策略與訊號</a>
+        <a href="plan.html" class="page-tab">🧮 投資方案規劃</a>
+        <a href="ai-analysis.html" class="page-tab active">🤖 AI 分析實作</a>
+        <a href="sources.html" class="page-tab">📚 資料來源與引用</a>
+      </nav>
+    </div>
+  </header>
+
+  <div class="container">
+
+    <div class="page-head">
+      <h1>🤖 廣達（2382）AI 分析實作</h1>
+      <p>
+        「廣達會漲嗎？」AI 答不出來，但「獲利體質好不好」可以用財報檢查。
+        這一頁用 12 個固定指令，讓 AI <strong style="color:#fff;">只根據提供的財報與新聞</strong>回答，
+        每題都附指令、資料和實際的回答，你也可以一鍵複製，拿去自己的 AI 重跑一次。
+      </p>
+      <div class="head-stats" id="headStats"></div>
+    </div>
+
+    <div class="disclaimer" style="margin-bottom:20px;">
+      <strong>這是課堂作業的實作紀錄，不是投資建議。</strong>
+      內容是 <span id="snap">—</span> 的快照，不會跟著每日資料更新；其中的進場價、停損價與 10 萬元預算，
+      是依作業自訂的規則算出來的練習題，不適用於任何人的實際投資。
+      整理資料、出題與作答用的是<strong>同一個 AI（Claude）</strong>，所以答案一致不代表經過獨立驗證 —— 歡迎拿去別的 AI 對照。
+    </div>
+
+    <section class="section-card">
+      <div class="section-title"><span class="chapter-tag">總覽</span>🧾 12 個指令的結論</div>
+      <div class="section-note">點任一格會跳到該題，看完整的指令、資料和 AI 回答。</div>
+      <div class="board" id="board"></div>
+      <div class="highlight-box" id="live" hidden></div>
+    </section>
+
+    <section class="section-card">
+      <div class="section-title"><span class="chapter-tag">自己跑</span>▶️ 怎麼用你自己的 AI 重跑</div>
+      <div class="how">
+        <div><b>1. 複製</b>打開一題，按「複製並開啟 Claude」。指令和資料表會一起放進剪貼簿。</div>
+        <div><b>2. 貼上送出</b>在新開的 Claude 或 ChatGPT 對話框貼上（Ctrl＋V）就能跑，用的是你自己的帳號。</div>
+        <div><b>3. 貼回來對照</b>把回答貼到該題的「對照」分頁，跟這裡的回答比一比，看 AI 漏了什麼。</div>
+      </div>
+      <div class="highlight-box">
+        複製的資料<strong>刻意不含答案</strong>：判定、情緒、象限和燈號結果都先拿掉了。
+        第⑫題還混進兩則網友論壇貼文，用來測 AI 會不會把它當成新聞。
+      </div>
+    </section>
+
+    <section class="section-card">
+      <div class="section-title"><span class="chapter-tag">步驟一、二</span>🧭 先問對問題，再建知識庫</div>
+      <div class="section-note">動手分析之前的兩個準備：把問題改成能檢查的，並規定 AI 只能看你給的資料。</div>
+      <div id="stepsA"></div>
+    </section>
+
+    <section class="section-card">
+      <div class="section-title"><span class="chapter-tag">指令①～⑫</span>📋 逐題分析</div>
+      <div class="section-note">依序是體質（①～④）、競爭力（⑤⑥）、價格與風險（⑦⑧）、紀律（⑨⑩）、公司與新聞（⑪⑫）。</div>
+      <div id="items"></div>
+      <details class="acc" id="check"><summary><span class="acc-key">✅ 對照檢查：12 題回答跟預先判斷是否一致</span></summary><div class="acc-body"><div class="md" id="checkBody"></div></div></details>
+    </section>
+
+    <section class="section-card">
+      <div class="section-title"><span class="chapter-tag">步驟三、四</span>🥊 壓力測試與質詢</div>
+      <div class="section-note">讓 AI 反過來攻擊這份計畫。最後有四條交易規則因此被修改。</div>
+      <div id="stepsB"></div>
+    </section>
+
+    <section class="section-card">
+      <div class="section-title"><span class="chapter-tag">成果</span>📦 投資方法 skill</div>
+      <div class="section-note">整套流程寫成一份給 AI 的標準作業程序。換一檔股票，只要換資料，就能用同一套標準分析。</div>
+      <div class="btns">
+        <button type="button" class="btn main" id="skillCopy">複製 skill 全文</button>
+        <button type="button" class="btn" id="skillDown">下載 SKILL.md</button>
+      </div>
+      <details class="sub"><summary>展開看全文</summary><pre class="full" id="skillText" style="margin:0 14px 14px;"></pre></details>
+    </section>
+
+  </div>
+
+  <footer>
+    <div class="footer-content">
+      <div>
+        <div style="font-size:1.05rem; font-weight:700; color:#fff;">電腦及週邊設備類股 · AI 分析實作</div>
+        <div style="font-size:0.8rem; margin-top:4px;">財報：公開資訊觀測站（經 FinMind 整理）· 新聞：各題內附原文連結 · 課堂練習，不構成投資建議</div>
+      </div>
+      <div class="footer-links">
+        <a href="index.html">📊 類股中樞</a>
+        <a href="quanta.html">🏆 廣達旗艦專頁</a>
+        <a href="plan.html">🧮 投資方案規劃</a>
+        <a href="sources.html">📚 資料來源與引用</a>
+      </div>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+  (function () {
+    var $ = function (id) { return document.getElementById(id); };
+    var AI = { claude: ['Claude', 'https://claude.ai/new'], chatgpt: ['ChatGPT', 'https://chatgpt.com/'] };
+    var D = null;
+
+    function esc(s) {
+      return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+    }
+    var toastTimer;
+    function toast(msg) {
+      $('toast').textContent = msg; $('toast').classList.add('on');
+      clearTimeout(toastTimer); toastTimer = setTimeout(function () { $('toast').classList.remove('on'); }, 2600);
+    }
+    // 剪貼簿 API 在非 https 或被拒絕時會失敗，退回舊的 execCommand 寫法
+    function copyText(text) {
+      function legacy() {
+        var ta = document.createElement('textarea');
+        ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
+        document.body.appendChild(ta); ta.select();
+        var ok = false;
+        try { ok = document.execCommand('copy'); } catch (e) {}
+        ta.remove();
+        return ok;
+      }
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        return navigator.clipboard.writeText(text).then(function () { return true; }, legacy);
+      }
+      return Promise.resolve(legacy());
+    }
+    function run(text, target) {
+      copyText(text).then(function (ok) {
+        if (!ok) { toast('瀏覽器不允許複製，請到「指令全文」手動選取'); return; }
+        if (!target) { toast('已複製（' + text.length.toLocaleString() + ' 字）'); return; }
+        toast('已複製，到 ' + AI[target][0] + ' 貼上（Ctrl＋V）就能跑');
+        window.open(AI[target][1], '_blank', 'noopener');
+      });
+    }
+    function store(k, v) {
+      try { if (v === undefined) return localStorage.getItem(k) || ''; localStorage.setItem(k, v); } catch (e) {}
+      return '';
+    }
+
+    var TABS = [['answer', 'AI 回答'], ['data', '資料與計算'], ['copy', '指令全文'], ['notes', '重點與補充'], ['cmp', '對照其他 AI']];
+
+    function itemHtml(it) {
+      return '<details class="acc" id="' + it.id + '"><summary>' +
+        '<span class="acc-no">指令' + it.no + '</span><span class="acc-key">' + esc(it.key) + '</span>' +
+        '<span class="acc-ask">' + esc(it.ask) + '</span>' +
+        '<span class="badge ' + it.level + '">' + esc(it.verdict) + '</span></summary><div class="acc-body"></div></details>';
+    }
+    // 內容在第一次展開時才放進 DOM：12 題全部先畫好會讓手機變慢
+    function fillItem(el, it) {
+      var body = el.querySelector('.acc-body');
+      if (body.firstChild) return;
+      body.innerHTML = (it.attach ? '<div class="warn-box">' + esc(it.attach) + '</div>' : '') +
+        '<div class="btns"><button type="button" class="btn main" data-run="claude">複製並開啟 Claude</button>' +
+        '<button type="button" class="btn" data-run="chatgpt">複製並開啟 ChatGPT</button>' +
+        '<button type="button" class="btn" data-run="">只複製指令' + (it.attach ? '' : '＋資料') + '</button></div>' +
+        '<div class="tabs" role="tablist">' + TABS.map(function (t, i) {
+          return '<button type="button" role="tab" data-tab="' + t[0] + '" aria-selected="' + (i === 0) + '">' + t[1] + '</button>';
+        }).join('') + '</div><div class="pane md"></div>';
+      var pane = body.querySelector('.pane');
+      function show(tab) {
+        body.querySelectorAll('[data-tab]').forEach(function (b) { b.setAttribute('aria-selected', b.dataset.tab === tab); });
+        if (tab === 'copy') {
+          pane.innerHTML = '<pre></pre>'; pane.firstChild.textContent = it.copy;
+        } else if (tab === 'cmp') {
+          pane.innerHTML = '<p>這裡的結論：<span class="badge ' + it.level + '">' + esc(it.verdict) + '</span></p>' +
+            '<textarea class="cmp" aria-label="貼上其他 AI 的回答" placeholder="把 Claude、ChatGPT 或其他 AI 的回答貼在這裡對照"></textarea>' +
+            '<p style="font-size:0.8rem;color:var(--text-muted);">只存在你這台裝置的瀏覽器裡，不會上傳。</p>';
+          var ta = pane.querySelector('textarea');
+          ta.value = store('aiCmp-' + it.id);
+          ta.addEventListener('input', function () { store('aiCmp-' + it.id, ta.value); });
+        } else {
+          pane.innerHTML = it[tab];
+        }
+      }
+      body.addEventListener('click', function (e) {
+        var t = e.target.closest('[data-tab]'), r = e.target.closest('[data-run]');
+        if (t) show(t.dataset.tab);
+        if (r) run(it.copy, r.dataset.run);
+      });
+      show('answer');
+    }
+
+    function stepHtml(s) {
+      return '<details class="acc" id="' + s.id + '"><summary><span class="acc-no">' + s.no + '</span><span class="acc-key">' +
+        esc(s.key) + '</span><span class="acc-ask">' + esc(s.lead) + '</span></summary><div class="acc-body"></div></details>';
+    }
+    function fillStep(el, s) {
+      var body = el.querySelector('.acc-body');
+      if (body.firstChild) return;
+      body.innerHTML = '<div class="btns">' + s.copies.map(function (c, i) {
+        return '<button type="button" class="btn" data-c="' + i + '">' + esc(c.label) + '</button>';
+      }).join('') + '</div>' + s.blocks.map(function (b) {
+        return '<details class="sub"><summary>' + esc(b.title) + '</summary><div class="md">' + b.html + '</div></details>';
+      }).join('');
+      body.addEventListener('click', function (e) {
+        var b = e.target.closest('[data-c]');
+        if (b) run(s.copies[+b.dataset.c].text, '');
+      });
+    }
+
+    function wire(list, fill) {
+      list.forEach(function (x) {
+        var el = $(x.id);
+        el.addEventListener('toggle', function () { if (el.open) fill(el, x); });
+      });
+    }
+    function openHash() {
+      var id = location.hash.slice(1), el = id && $(id);
+      if (!el || el.tagName !== 'DETAILS') return;
+      el.open = true;
+      setTimeout(function () { el.scrollIntoView({ block: 'start' }); }, 60);
+    }
+
+    function stats(live) {
+      var s = [
+        ['分析指令', '12 題'],
+        ['資料快照', D.snapshot],
+        ['快照股價', D.price.toFixed(1) + ' 元'],
+        ['最新收盤' + (live ? '（' + live.date.slice(5) + '）' : ''), live ? live.price.toFixed(1) + ' 元' : '—']
+      ];
+      $('headStats').innerHTML = s.map(function (x) {
+        return '<div class="head-stat"><div class="hs-l">' + x[0] + '</div><div class="hs-v">' + x[1] + '</div></div>';
+      }).join('');
+    }
+    // 快照會過期，所以另外拿每日更新的收盤價，對照計畫裡的價位（只比價格，其他條件不在這裡判斷）
+    function liveBox(q) {
+      var p = D.plan, b = p.batches, msg;
+      if (q.price <= p.stop) msg = '已到停損價 ' + p.stop + ' 元以下';
+      else if (q.price > b[0]) msg = '高於第一批的 ' + b[0] + ' 元，還差 ' + ((q.price - b[0]) / q.price * 100).toFixed(1) + '%，價格條件未成立';
+      else msg = '已到第 ' + (q.price <= b[2] ? 3 : q.price <= b[1] ? 2 : 1) + ' 批的價位，價格條件成立';
+      $('live').innerHTML = '<strong>用最新收盤價重新比對：</strong>' + q.date + ' 收盤 ' + q.price.toFixed(1) + ' 元，' + msg +
+        '。這裡只比對價格；體質門、止跌門要看指令⑨、⑩，且該規則用的是<strong>週收盤價</strong>。';
+      $('live').hidden = false;
+    }
+
+    fetch('data/ai_analysis.json').then(function (r) {
+      if (!r.ok) throw new Error('HTTP ' + r.status);
+      return r.json();
+    }).then(function (d) {
+      D = d;
+      $('snap').textContent = d.snapshot;
+      stats(null);
+      $('board').innerHTML = d.items.map(function (it) {
+        return '<a href="#' + it.id + '"><span class="b-key">' + it.no + ' ' + esc(it.key) + '</span><span class="b-ask">' + esc(it.ask) +
+          '</span><span class="badge ' + it.level + '">' + esc(it.verdict) + '</span></a>';
+      }).join('');
+      $('items').innerHTML = d.items.map(itemHtml).join('');
+      $('stepsA').innerHTML = d.steps.slice(0, 2).map(stepHtml).join('');
+      $('stepsB').innerHTML = d.steps.slice(2).map(stepHtml).join('');
+      $('checkBody').innerHTML = d.check;
+      $('skillText').textContent = d.skill;
+      wire(d.items, fillItem); wire(d.steps, fillStep);
+      $('skillCopy').addEventListener('click', function () { run(d.skill, ''); });
+      $('skillDown').addEventListener('click', function () {
+        var a = document.createElement('a');
+        a.href = URL.createObjectURL(new Blob([d.skill], { type: 'text/markdown;charset=utf-8' }));
+        a.download = 'SKILL.md'; a.click();
+        setTimeout(function () { URL.revokeObjectURL(a.href); }, 1000);
+      });
+      // 點同一格第二次時 hash 不會變，hashchange 不觸發，所以直接聽點擊
+      $('board').addEventListener('click', function (e) {
+        var a = e.target.closest('a');
+        if (a && a.hash === location.hash) openHash();
+      });
+      window.addEventListener('hashchange', openHash);
+      openHash();
+
+      fetch('data/realtime.json?t=' + Date.now()).then(function (r) { return r.json(); }).then(function (rt) {
+        var q = rt.quotes && rt.quotes['2382'];
+        if (!q || !(q.price > 0)) return;
+        var live = { price: q.price, date: rt.marketDate };
+        stats(live); liveBox(live);
+      }).catch(function () {});
+    }).catch(function (e) {
+      $('board').innerHTML = '<div class="warn-box">分析內容載入失敗：' + esc(e.message) + '，請重新整理頁面。</div>';
+    });
+  })();
+  </script>
+</body>
+</html>

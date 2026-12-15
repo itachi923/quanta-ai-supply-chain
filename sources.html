@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>資料來源與引用文獻 · 電腦及週邊設備類股</title>
-  <meta name="description" content="本站全部六頁所使用的資料來源、API 端點、更新機制、人工整理的引用文獻清單、前端函式庫，以及各項計算方法的定義與資料限制。">
+  <meta name="description" content="本站各頁所使用的資料來源、API 端點、更新機制、人工整理的引用文獻清單、前端函式庫，以及各項計算方法的定義與資料限制。">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=IBM+Plex+Mono:wght@400;600;700&display=swap" rel="stylesheet">
@@ -37,7 +37,7 @@
       overflow-x: hidden;
     }
 
-    /* ---------------- 導航（六頁共用，改動必須同步到全部 HTML） ---------------- */
+    /* ---------------- 導航（八頁共用，改動必須同步到全部 HTML） ---------------- */
     header {
       position: sticky; top: 0; z-index: 100;
       background: rgba(240, 246, 252, 0.96);
@@ -277,6 +277,7 @@
         <a href="news.html" class="page-tab">📰 新聞與市場情報</a>
         <a href="strategy.html" class="page-tab">🎯 投資策略與訊號</a>
         <a href="plan.html" class="page-tab">🧮 投資方案規劃</a>
+        <a href="ai-analysis.html" class="page-tab">🤖 AI 分析實作</a>
         <a href="sources.html" class="page-tab active">📚 資料來源與引用</a>
       </nav>
     </div>
@@ -287,7 +288,7 @@
     <div class="page-head">
       <h1>📚 資料來源與引用文獻</h1>
       <p>
-        本站六個頁面上的每一個數字，不是由程式每日從公開來源抓回來，就是人工整理並附上出處。
+        本站各頁面上的每一個數字，不是由程式每日從公開來源抓回來，就是人工整理並附上出處。
         這一頁把兩者完整列出來，讓任何一個數字都能被追到源頭、自行查核。
         <strong style="color:#fff;">凡是查不到可靠來源的事項，本站一律留白，不以推估填空。</strong>
       </p>
@@ -424,6 +425,13 @@
               <td>FinMind</td>
               <td><code>TaiwanStockDividend</code>（股利政策）、<code>TaiwanStockDividendResult</code>（除權息結果）、<code>TaiwanStockPrice</code>（<strong>未還原</strong>日線）；股利清單 7 天重抓一次，平常只替尚未填回的個股抓日線</td>
               <td><code>build_dividends.py</code></td>
+            </tr>
+            <tr>
+              <td><code>ai_analysis.json</code></td>
+              <td>廣達 AI 分析實作頁：12 個指令、資料表與 AI 回答（<strong>快照，不隨每日更新</strong>）</td>
+              <td><span class="tag manual">人工整理</span></td>
+              <td>廣達年報、合併財報與法說會簡報（公開資訊觀測站），季報數字經 FinMind 整理；新聞逐則附原文連結</td>
+              <td><code>build_ai_analysis.py</code>（手動執行）</td>
             </tr>
             <tr>
               <td><code>backtest.json</code></td>
