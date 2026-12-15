@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-14 21:37:50",
+ "updated_at": "2026-12-15 23:26:53",
  "source": "FinMind TaiwanStockDividend / TaiwanStockDividendResult / TaiwanStockPrice（未還原）",
  "startDate": "2016-01-01",
  "within": 30,
@@ -260,11 +260,11 @@
      "before": 381.0,
      "ref": 365.4,
      "payDate": "2026-08-28",
-     "elapsed": 103,
+     "elapsed": 104,
      "filled": false,
      "fillDate": null,
      "fillDays": null,
-     "lastClose": 265.0
+     "lastClose": 258.5
     }
    ]
   },
@@ -467,11 +467,11 @@
      "before": 7800.0,
      "ref": 2614.99,
      "payDate": "",
-     "elapsed": 69,
+     "elapsed": 70,
      "filled": false,
      "fillDate": null,
      "fillDays": null,
-     "lastClose": 1395.0
+     "lastClose": 1370.0
     }
    ]
   },
@@ -1985,11 +1985,11 @@
      "before": 14510.0,
      "ref": 14459.0,
      "payDate": "2026-10-01",
-     "elapsed": 73,
+     "elapsed": 74,
      "filled": false,
      "fillDate": null,
      "fillDays": null,
-     "lastClose": 5830.0
+     "lastClose": 5540.0
     }
    ]
   },
@@ -2744,11 +2744,11 @@
      "before": 1325.0,
      "ref": 1311.0,
      "payDate": "2026-07-31",
-     "elapsed": 117,
+     "elapsed": 118,
      "filled": false,
      "fillDate": null,
      "fillDays": null,
-     "lastClose": 399.5
+     "lastClose": 395.5
     }
    ]
   },
@@ -3503,11 +3503,11 @@
      "before": 91.3,
      "ref": 80.27,
      "payDate": "2026-10-08",
-     "elapsed": 64,
+     "elapsed": 65,
      "filled": false,
      "fillDate": null,
      "fillDays": null,
-     "lastClose": 60.0
+     "lastClose": 59.2
     }
    ]
   },
@@ -3714,11 +3714,11 @@
      "before": 59.7,
      "ref": 57.7,
      "payDate": "2023-08-18",
-     "elapsed": 821,
+     "elapsed": 822,
      "filled": false,
      "fillDate": null,
      "fillDays": null,
-     "lastClose": 24.9
+     "lastClose": 24.5
     },
     {
      "date": "2024-07-25",
@@ -3981,11 +3981,11 @@
      "before": 110.0,
      "ref": 106.0,
      "payDate": "2024-07-18",
-     "elapsed": 604,
+     "elapsed": 605,
      "filled": false,
      "fillDate": null,
      "fillDays": null,
-     "lastClose": 41.25
+     "lastClose": 40.5
     },
     {
      "date": "2025-06-19",
@@ -4009,11 +4009,11 @@
      "before": 73.5,
      "ref": 68.93,
      "payDate": "2026-07-21",
-     "elapsed": 115,
+     "elapsed": 116,
      "filled": false,
      "fillDate": null,
      "fillDays": null,
-     "lastClose": 41.25
+     "lastClose": 40.5
     }
    ]
   }
