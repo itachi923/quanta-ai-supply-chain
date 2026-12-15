@@ -245,6 +245,31 @@
     .sub > summary { cursor: pointer; padding: 10px 14px; font-weight: 800; font-size: 0.9rem; color: var(--text-title); }
     .sub > summary:hover { background: #f8fbff; }
     .sub > .md { padding: 4px 14px 14px; }
+    /* 總結 */
+    #summary { scroll-margin-top: 110px; }
+    .sum-verdict { background: linear-gradient(135deg, #0f2c4d 0%, #14416f 60%, #1e60d5 100%); color: #d7e7fb; border-radius: var(--radius-sm); padding: 18px 20px; font-size: 0.92rem; line-height: 1.85; }
+    .sum-verdict b { display: block; color: #fff; font-size: 1.22rem; font-weight: 900; line-height: 1.5; margin-bottom: 4px; }
+    .sum-h { font-size: 1.02rem; font-weight: 900; color: var(--text-title); margin: 24px 0 8px; }
+    .sum-two { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 12px; }
+    .sum-two > div { border: 1px solid #e2effb; border-top: 4px solid #16a34a; background: #fbfdff; border-radius: var(--radius-sm); padding: 13px 16px; font-size: 0.89rem; line-height: 1.8; }
+    .sum-two > div.con { border-top-color: #f59e0b; }
+    .sum-two b { color: var(--text-title); }
+    .sum-two ul, .sum-list { padding-left: 1.3em; }
+    .sum-two li + li, .sum-list li + li { margin-top: 5px; }
+    .sum-list { font-size: 0.9rem; line-height: 1.8; }
+    .band { position: relative; margin: 44px 0 30px; }
+    .band-bar { display: flex; height: 30px; border-radius: 6px; overflow: hidden; gap: 2px; }
+    .band-bar i { display: block; height: 100%; }
+    .band-tick { position: absolute; top: 34px; transform: translateX(-50%); font-family: var(--font-mono); font-size: 0.76rem; font-weight: 700; color: var(--text-muted); }
+    .band-now { position: absolute; top: -8px; height: 44px; width: 3px; margin-left: -1.5px; background: #0a2540; border-radius: 2px; }
+    .band-now span { position: absolute; bottom: 46px; left: 0; white-space: nowrap; font-size: 0.78rem; font-weight: 800; color: #0a2540; transform: translateX(-30%); }
+    .band-key { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 6px 16px; font-size: 0.84rem; line-height: 1.65; }
+    .band-key div { display: flex; gap: 8px; align-items: baseline; }
+    .band-key i { flex: 0 0 11px; height: 11px; border-radius: 3px; }
+    .z-stop { background: #dc2626; } .z-buy { background: #16a34a; } .z-fair { background: #60a5fa; } .z-half { background: #fbbf24; } .z-all { background: #f97316; }
+    .chain { display: flex; flex-wrap: wrap; gap: 6px 8px; align-items: center; font-size: 0.9rem; font-weight: 800; color: #7f1d1d; margin-bottom: 10px; }
+    .chain span { background: #fef2f2; border: 1px solid #fecaca; border-radius: 6px; padding: 5px 11px; }
+
     textarea.cmp {
       width: 100%; min-height: 190px; font-family: inherit; font-size: 0.88rem; line-height: 1.75;
       border: 1px solid var(--card-border); border-radius: var(--radius-sm); padding: 11px 13px; color: var(--text-body); resize: vertical;
@@ -278,7 +303,7 @@
       .page-head { padding: 20px 17px; }
       .page-head h1 { font-size: 1.22rem; }
       .section-title { font-size: 1.04rem; }
-      .acc { scroll-margin-top: 165px; }
+      .acc, #summary { scroll-margin-top: 165px; }
       .acc > summary { padding: 12px; }
       .acc-body { padding: 4px 12px 16px; }
       .btns .btn:not(.small) { flex: 1 1 100%; }
@@ -376,6 +401,72 @@
         <button type="button" class="btn" id="skillDown">下載 SKILL.md</button>
       </div>
       <details class="sub"><summary>展開看全文</summary><pre class="full" id="skillText" style="margin:0 14px 14px;"></pre></details>
+    </section>
+
+    <!-- 總結是手寫的，不從 JSON 產生：改了指令⑦⑧⑩或步驟三、四的結論，這裡要一起改（PROJECT_MEMORY 18-5） -->
+    <section class="section-card" id="summary">
+      <div class="section-title"><span class="chapter-tag">總結</span>🏁 廣達值不值得投資？</div>
+      <div class="section-note">把 12 個指令和四個步驟收成三個答案。依 2026-12-15 的資料與本頁自訂的規則得出。</div>
+
+      <div class="sum-verdict">
+        <b>值得追蹤，但要等到 250 元以下才分批買。</b>
+        公司會賺錢，問題是賺到的錢大多卡在存貨和應收帳款。股價已經不貴，但還沒便宜到足以補償這個風險。
+      </div>
+
+      <h3 class="sum-h">1. 值不值得投資</h3>
+      <div class="sum-two">
+        <div><b>支持的理由</b>
+          <ul>
+            <li>本業一直成長：營業利益 435 → 616 → 874 億元（2023～2025 年），2026 前三季 895 億元，已超過 2025 全年。</li>
+            <li>資金運用有效率：2025 年 ROIC 20.2%，高於 10% 的健康門檻。</li>
+            <li>本益比 10.8 倍（股價 265 元時），接近自己近五年的低檔，中位數是 15.9 倍。</li>
+          </ul>
+        </div>
+        <div class="con"><b>讓我不急著買的理由</b>
+          <ul>
+            <li>現金沒有跟上獲利：近四季自由現金流 −550 億元。</li>
+            <li>毛利率連四季比去年同季低，2026 前三季只剩 4.86%。</li>
+            <li>負債比升到 84.5%；雖然過半是不付利息的應付帳款，但週轉很依賴供應商。</li>
+            <li>同業比較是緯穎贏三項，廣達在中段，護城河評為「普通」。</li>
+          </ul>
+        </div>
+      </div>
+
+      <h3 class="sum-h">2. 合理價帶：250～410 元</h3>
+      <div class="prose">
+        下緣 250 元來自自由現金流估值（零成長、要求報酬 8%，算出 247 元）；上緣 410 元來自近五年本益比中位數（15.86 倍 × 近四季 EPS 25.76 元 ＝ 409 元）。
+        我只在價帶下緣以下買，留一點算錯的空間。
+      </div>
+      <div class="band" id="band" role="img" aria-label="價位區間：180 元以下停損，250 元以下分批買，250 到 410 元為合理價帶，410 元賣一半，564 元全賣"></div>
+      <div class="band-key">
+        <div><i class="z-stop"></i><span><b>180 元以下</b>：停損，全部賣出</span></div>
+        <div><i class="z-buy"></i><span><b>180～250 元</b>：250／225／200 元分三批買</span></div>
+        <div><i class="z-fair"></i><span><b>250～410 元</b>：合理價帶，不新買</span></div>
+        <div><i class="z-half"></i><span><b>410～564 元</b>：先賣一半</span></div>
+        <div><i class="z-all"></i><span><b>564 元以上</b>：全部賣出</span></div>
+      </div>
+      <div class="highlight-box">
+        價格到了還不能直接買：每季體檢不能是「建議退出」，當週收盤也要止跌。
+        目前體檢亮 2 燈（利潤率下滑、現金流為負），所以就算進場，<strong>每批也只能買一半</strong>。
+      </div>
+
+      <h3 class="sum-h">3. 最大雷點：大客戶砍單，存貨卡住</h3>
+      <div class="chain"><span>大客戶砍單</span>→<span>存貨賣不掉</span>→<span>跌價損失、現金流轉負</span>→<span>供應商的帳還是要付</span></div>
+      <ul class="sum-list">
+        <li><strong>為什麼是它</strong>：前三大客戶占營收 64.67%；存貨九個月內從 5,129 億增加到 8,561 億元。</li>
+        <li><strong>爆了會怎樣</strong>：假設營收少兩成、存貨又賣不掉，而且借不到新錢，以 2025 年底的現金大約只能撐 17.5 個月。</li>
+        <li><strong>先看哪個數字</strong>：單季存貨跌價損失占營業利益的比例。2026 第三季是 15.3%，超過 20% 就亮燈。</li>
+      </ul>
+
+      <h3 class="sum-h">什麼情況我會改變看法</h3>
+      <div class="sum-two">
+        <div><b>變得更有信心</b><br>近四季自由現金流由負轉正，而且存貨跌價比例沒有超過 20%。</div>
+        <div class="con"><b>放棄這個計畫</b><br>每季體檢亮到 3 燈以上（目前 2 燈），已持有的部分全部賣出。</div>
+      </div>
+      <div class="warn-box">
+        <strong>這個結論最弱的地方：</strong>250 元是假設存貨和應收帳款不再增加算出來的，但最大雷點正是存貨。
+        如果雷真的爆了，250 元就不再是合理價；股價也可能直接跳空跌破 180 元，實際虧損會比預期多。
+      </div>
     </section>
 
   </div>
@@ -536,13 +627,26 @@
       $('live').hidden = false;
     }
 
+    // 價帶圖：最新收盤會動，其他價位來自計畫。超出範圍就貼齊邊緣
+    function band(live) {
+      var p = D.plan, lo = 140, hi = 620, cuts = [p.stop, p.batches[0], p.take[0], p.take[1]];
+      var pos = function (v) { return Math.max(0, Math.min(100, (v - lo) / (hi - lo) * 100)); };
+      var edge = [lo].concat(cuts, hi), cls = ['z-stop', 'z-buy', 'z-fair', 'z-half', 'z-all'];
+      var price = live ? live.price : D.price, label = live ? live.date.slice(5) + ' 收盤 ' : '快照股價 ';
+      $('band').innerHTML = '<div class="band-bar">' + cls.map(function (c, i) {
+        return '<i class="' + c + '" style="flex:' + (edge[i + 1] - edge[i]) + ' 1 0"></i>';
+      }).join('') + '</div>' + cuts.map(function (v) {
+        return '<span class="band-tick" style="left:' + pos(v) + '%">' + v + '</span>';
+      }).join('') + '<div class="band-now" style="left:' + pos(price) + '%"><span>' + label + price.toFixed(1) + ' 元</span></div>';
+    }
+
     fetch('data/ai_analysis.json').then(function (r) {
       if (!r.ok) throw new Error('HTTP ' + r.status);
       return r.json();
     }).then(function (d) {
       D = d;
       $('snap').textContent = d.snapshot;
-      stats(null);
+      stats(null); band(null);
       $('board').innerHTML = d.items.map(function (it) {
         return '<a href="#' + it.id + '"><span class="b-key">' + it.no + ' ' + esc(it.key) + '</span><span class="b-ask">' + esc(it.ask) +
           '</span><span class="badge ' + it.level + '">' + esc(it.verdict) + '</span></a>';
@@ -572,7 +676,7 @@
         var q = rt.quotes && rt.quotes['2382'];
         if (!q || !(q.price > 0)) return;
         var live = { price: q.price, date: rt.marketDate };
-        stats(live); liveBox(live);
+        stats(live); liveBox(live); band(live);
       }).catch(function () {});
     }).catch(function (e) {
       $('board').innerHTML = '<div class="warn-box">分析內容載入失敗：' + esc(e.message) + '，請重新整理頁面。</div>';
