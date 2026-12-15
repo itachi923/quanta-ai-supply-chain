@@ -32,7 +32,7 @@ PRICE = 265.0
 # dropcols：表格要拿掉的欄位（欄名完全相符）
 INSTRUCTIONS = [
     dict(no='①', key='獲利體質', file='指令①_廣達獲利體質.md', ask='會不會賺？賺的是本業還是業外？',
-         verdict='穩定，毛利率是警訊', level='ok',
+         verdict='警戒：獲利成長，但利潤率下滑', level='warn',
          data=['一、', '二、', '二之一、'], cut=['**看出來的']),
     dict(no='②', key='現金流健康檢查', file='指令②_廣達現金流.md', ask='錢有沒有真的進來？',
          verdict='警戒', level='warn', data=['一、']),
