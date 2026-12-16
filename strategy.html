@@ -189,7 +189,7 @@
     .status-bar .sb-dates span { white-space: nowrap; }
 
     /* ---------------- 通用卡片與區塊標題 ---------------- */
-    .section { margin-bottom: 26px; }
+    .section { margin-bottom: 26px; scroll-margin-top: 120px; }
     .section-head {
       display: flex; align-items: baseline; gap: 12px;
       flex-wrap: wrap; margin-bottom: 12px;
@@ -376,7 +376,7 @@
     .facet { display: flex; align-items: center; gap: 9px; font-size: 0.78rem; }
     .facet-label { width: 76px; color: var(--text-muted); font-weight: 700; flex-shrink: 0; }
     .facet-track { flex: 1; height: 7px; background: #eef2f7; border-radius: 999px; overflow: hidden; min-width: 40px; }
-    .facet-fill { height: 100%; border-radius: 999px; }
+    .facet-fill { display: block; height: 100%; border-radius: 999px; }
     .facet-val { width: 34px; text-align: right; font-family: var(--font-mono); font-weight: 700; flex-shrink: 0; }
 
     .plan-block { padding: 13px 16px; border-bottom: 1px solid #e8f2fb; }
@@ -456,6 +456,28 @@
     }
     .empty-note strong { font-weight: 900; }
 
+    .rule-formula {
+      background: #f1f7ff; border: 1px solid #cfe3fb; border-radius: var(--radius-sm);
+      padding: 12px 14px; font-size: 0.95rem; line-height: 1.8; color: var(--text-title); font-weight: 700;
+      margin-bottom: 14px;
+    }
+    .rule-sub { font-size: 0.95rem; font-weight: 900; color: var(--text-title); margin: 18px 0 9px; }
+    .rule-grades { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 9px; }
+    .rule-grade { border: 1px solid #e2effb; border-radius: var(--radius-sm); padding: 10px 12px; background: #fff; }
+    .rule-grade .rg-range { font-weight: 900; color: var(--text-title); margin: 7px 0 2px; font-size: 0.92rem; }
+    .rule-grade .rg-act { font-size: 0.78rem; color: var(--text-muted); }
+    .rule-facets { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+    .rule-facet { border: 1px solid #e2effb; border-radius: var(--radius-sm); padding: 12px 14px; background: #f8fbff; }
+    .rule-facet h4 { font-size: 0.92rem; font-weight: 900; color: var(--blue-navy); margin-bottom: 6px; }
+    .rule-facet ul { list-style: none; }
+    .rule-facet li {
+      display: flex; justify-content: space-between; gap: 12px; font-size: 0.84rem; line-height: 1.6;
+      padding: 5px 0; border-top: 1px dashed #dbe9f8; color: var(--text-body);
+    }
+    .rule-facet li b { font-family: var(--font-mono); white-space: nowrap; color: var(--text-title); }
+    .rule-note { font-size: 0.84rem; line-height: 1.8; color: var(--text-body); margin-top: 14px; }
+    .score-max { font-size: 0.85rem; color: var(--text-muted); font-weight: 700; }
+    @media (max-width: 760px) { .rule-facets { grid-template-columns: 1fr; } }
     .method-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 12px; }
     .method-item {
       background: #f8fbff; border: 1px solid #e2effb; border-radius: var(--radius-sm); padding: 12px 14px;
@@ -875,6 +897,85 @@
     if (el) el.scrollIntoView({ block: 'start' });
   }
 
+  /* ---------------------------------------------------- 評分標準
+     逐項配分要跟 scripts/signal_rules.py 的 score_trend / score_momentum /
+     score_chips / score_strength 完全一致，改一邊要改另一邊。
+     權重、等級分界、入選門檻不寫在這裡，直接讀 signals.json。 */
+  var SCORE_RULES = [
+    { key: 'trend', name: '趨勢面', ask: '股價在均線之上還是之下', items: [
+      ['收盤價高於月線（MA20）', 25], ['5 日線高於月線', 20], ['月線近 5 日往上', 20],
+      ['收盤價高於季線（MA60）', 20], ['5 日線高於 10 日線', 15]] },
+    { key: 'momentum', name: '動能面', ask: '短期的漲勢強不強', items: [
+      ['MACD 柱狀體為正', 25], ['MACD 柱狀體比前一天大', 15],
+      ['RSI 在 50～70（70～80 或 40～50 得 12 分；低於 30 得 10 分；30～40 得 6 分；超過 80 得 0 分）', 25],
+      ['KD 的 K 值高於 D 值', 20], ['近 5 日股價上漲', 15]] },
+    { key: 'chips', name: '籌碼面', ask: '法人在買還是在賣', items: [
+      ['外資近 5 日買超', 25], ['投信近 5 日買超', 20], ['三大法人近 20 日合計買超', 20],
+      ['外資持股比例 20 日增加', 15], ['外資最新一天買超', 10], ['投信連續買超 3 天以上', 10]] },
+    { key: 'strength', name: '相對強度', ask: '有沒有贏過整個類股', items: [
+      ['近 20 日報酬贏過類股指數', 40],
+      ['股價在近 60 日高低區間的前三成（中上得 20 分；中下得 10 分；最低三成得 0 分）', 30],
+      ['近 20 日股價上漲', 20], ['成交量達到 20 日均量', 10]] }
+  ];
+
+  function weightPct(k) { return Math.round(((DATA.weights || {})[k] || 0) * 100); }
+
+  function renderRules() {
+    var list = DATA.stocks.slice().sort(function (a, b) { return b.score.total - a.score.total; });
+    var top = list[0], low = list[list.length - 1];
+    var h = '<div class="section" id="sec-rules">';
+    h += '<div class="section-head"><h2>📝 評分標準：最高 100 分，最低 0 分</h2>';
+    h += '<span class="sh-note">16 檔都用同一套規則，由程式計算，沒有人為加減分</span></div>';
+    h += '<div class="card">';
+
+    h += '<div class="rule-formula">總分 ＝ ' + SCORE_RULES.map(function (f) {
+      return esc(f.name) + ' × ' + weightPct(f.key) + '%';
+    }).join(' ＋ ') + '<br><span style="font-weight:500; font-size:0.86rem;">每個面向先各自算出 0～100 分，再乘上權重加起來。' +
+      '條件成立就拿到那一項的分數，不成立就是 0 分，不會倒扣。</span></div>';
+
+    h += '<div class="sector-metrics metrics-4">';
+    h += metric('最高分', '100', '全部條件都成立');
+    h += metric('最低分', '0', '全部條件都不成立');
+    h += metric('這次最高', numf(top.score.total, 1), esc(top.name) + '（' + esc(DATA.dataDate) + '）');
+    h += metric('這次最低', numf(low.score.total, 1), esc(low.name) + '（' + esc(DATA.dataDate) + '）');
+    h += '</div>';
+
+    h += '<div class="rule-sub">幾分算好？</div><div class="rule-grades">';
+    (DATA.grades || []).forEach(function (g, i) {
+      var range = i === 0 ? g.min + '～100 分' : g.min + ' 分以上，未滿 ' + DATA.grades[i - 1].min + ' 分';
+      if (g.min === 0) range = '未滿 ' + DATA.grades[i - 1].min + ' 分';
+      h += '<div class="rule-grade"><span class="grade-tag grade-' + esc(g.key) + '">' + esc(g.label) + '</span>' +
+           '<div class="rg-range">' + range + '</div><div class="rg-act">' + esc(g.action) + '</div></div>';
+    });
+    h += '</div>';
+    h += '<p class="rule-note"><strong>要幾分才會列入下方第三步的名單：</strong>' + (DATA.profileOrder || []).map(function (k) {
+      var p = DATA.profiles[k]; return esc(p.name) + ' ' + p.minScore + ' 分';
+    }).join('、') + '。另外趨勢面至少要 40 分，而且股價不能高出月線太多。</p>';
+
+    h += '<div class="rule-sub">每一分怎麼來？（每個面向滿分 100 分）</div><div class="rule-facets">';
+    SCORE_RULES.forEach(function (f) {
+      h += '<div class="rule-facet"><h4>' + esc(f.name) + '（占 ' + weightPct(f.key) + '%）：' + esc(f.ask) + '</h4><ul>';
+      f.items.forEach(function (it) { h += '<li><span>' + esc(it[0]) + '</span><b>' + it[1] + ' 分</b></li>'; });
+      h += '</ul></div>';
+    });
+    h += '</div>';
+
+    var q = DATA.stocks.filter(function (s) { return s.id === '2382'; })[0] || top;
+    h += '<p class="rule-note"><strong>用' + esc(q.name) + '算一次（' + esc(DATA.dataDate) + '）：</strong>' +
+         SCORE_RULES.map(function (f) {
+           return esc(f.name) + ' ' + numf(q.score[f.key], 0) + ' × ' + weightPct(f.key) + '%';
+         }).join(' ＋ ') + ' ＝ <strong>' + numf(q.score.total, 1) + ' 分</strong>，等級是「' + esc(q.score.label) + '」。</p>';
+
+    h += '<p class="rule-note"><strong>真的會出現 100 分或 0 分嗎？</strong>用 2023 年 6 月到 2026 年 11 月的資料，16 檔每天算一次，' +
+         '共 13,546 個分數：100 分出現過 41 次，最低是 1.5 分，沒有出現過 0 分。' +
+         '因為股價很弱的時候，RSI 那一項通常還是有 6～10 分。</p>';
+    h += '<p class="rule-note"><strong>這個分數不代表什麼：</strong>分數高只代表成立的條件比較多，不代表一定會漲。' +
+         '各項配分和四個權重是我依經驗訂的，沒有文獻依據，也還沒測試換一組權重結果會差多少；' +
+         '它也沒有看公司的獲利、估值和現金流。過去的表現請看<a href="#sec-backtest">歷史回測</a>。</p>';
+    h += '</div></div>';
+    return h;
+  }
+
   /* ---------------------------------------------------- 建議名單 */
   function renderPicks() {
     var prof = DATA.profiles[PROFILE];
@@ -966,7 +1067,7 @@
     var gradeCls = 'grade-' + sc.key;
     h += '<div class="score-row">';
     h += '<div class="score-total">';
-    h += '<span class="score-num ' + dirClass(sc.total - 50) + '">' + numf(sc.total, 1) + '</span>';
+    h += '<span class="score-num ' + dirClass(sc.total - 50) + '">' + numf(sc.total, 1) + '<a class="score-max" href="#sec-rules" title="看評分標準" style="text-decoration:none;"> / 100</a></span>';
     h += '<div><span class="grade-tag ' + gradeCls + '">' + esc(sc.label) + '</span>';
     h += '<div style="font-size:0.8rem; color:var(--text-muted); font-weight:700; margin-top:3px;">規則判定：' + esc(sc.action) + '</div></div>';
     h += '</div>';
@@ -1074,7 +1175,7 @@
   function renderTable() {
     var h = '<div class="section" id="sec-table">';
     h += '<div class="section-head"><h2>📋 全 16 檔評分總表</h2>';
-    h += '<span class="sh-note">依總分排序 · 低分不代表「該空」，只代表目前多方條件不成立</span></div>';
+    h += '<span class="sh-note">依總分排序，滿分 100 分（<a href="#sec-rules">評分標準</a>）· 低分不代表「該空」，只代表目前多方條件不成立</span></div>';
     h += '<div class="table-wrap"><table class="rank"><thead><tr>';
     ['個股', '判定', '總分', '趨勢', '動能', '籌碼', '強度', '收盤', '漲跌', 'MA20 乖離', '外資 5 日', '投信 5 日', '相對類股'].forEach(function (t) {
       h += '<th>' + t + '</th>';
@@ -1301,6 +1402,7 @@
     var h = '';
     h += renderSector();
     h += renderAlerts();
+    h += renderRules();
     h += renderPicks();
     h += renderTable();
     h += renderBacktest();
@@ -1891,7 +1993,8 @@
   function ansMethod() {
     var m = DATA.methodology || {};
     var h = '<h4>📐 這些分數怎麼算出來的</h4>';
-    h += '<p>' + esc(m.weights || '') + '</p>';
+    h += '<p><strong>最高 100 分，最低 0 分。</strong>' + esc(m.weights || '') +
+         '條件成立才得分，不會倒扣；逐項配分在本頁的<a href="#sec-rules">評分標準</a>。</p>';
     h += '<p><strong>資料基礎：</strong>' + esc(m.dataBasis || '') + '</p>';
     h += '<p><strong>進場區：</strong>' + esc(m.entry || '') + '</p>';
     h += '<p><strong>停損停利：</strong>' + esc(m.exit || '') + '</p>';

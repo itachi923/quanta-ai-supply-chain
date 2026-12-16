@@ -169,6 +169,7 @@ PROFILE_ORDER = ['steady', 'balanced', 'aggressive']
 # reasons 的格式統一為 (tone, text, weight, facet)
 #   tone  : bull / bear / watch   前端用來上色
 #   weight: 該條規則在所屬面向裡的配分，讓使用者知道這條有多重要
+# 每個面向的配分加總固定為 100。改配分時，strategy.html 的 SCORE_RULES（頁面上的評分標準）要一起改。
 
 def score_trend(ind):
     """趨勢面：價格與均線的相對位置、均線自身方向。權重 35%。"""
