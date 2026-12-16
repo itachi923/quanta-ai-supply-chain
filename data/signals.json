@@ -1,9 +1,9 @@
 {
- "updated_at": "2026-12-16 10:19:25",
+ "updated_at": "2026-12-16 12:19:52",
  "updated_at_tz": "+08:00",
  "dataDate": "2026-12-15",
  "instDate": "2026-12-15",
- "newsUpdatedAt": "2026-12-16 10:19:07",
+ "newsUpdatedAt": "2026-12-16 12:19:34",
  "quoteDate": "2026-12-15",
  "quoteTime": "13:30:00",
  "weights": {
@@ -3023,6 +3023,30 @@
    ],
    "news": [
     {
+     "title": "美律、致伸換股結盟 [經濟日報]",
+     "link": "https://ww2.money-link.com.tw/RealtimeNews/NewsContent.aspx?sn=76210900&pu=News_0013",
+     "date": "2026-12-16 02:05:39",
+     "sources": [
+      "富聯網"
+     ]
+    },
+    {
+     "title": "《電零組》聲學大廠齊拚AI 致伸、美律結盟",
+     "link": "https://ww2.money-link.com.tw/realtimenews/NewsContent.aspx?SN=6392934001&PU=1002",
+     "date": "2026-12-16 00:01:00",
+     "sources": [
+      "富聯網"
+     ]
+    },
+    {
+     "title": "《個股重大訊息》個股動態：裕隆、致伸、騰雲",
+     "link": "https://ww2.money-link.com.tw/realtimenews/NewsContent.aspx?SN=6392930001&PU=1002",
+     "date": "2026-12-16 00:01:00",
+     "sources": [
+      "富聯網"
+     ]
+    },
+    {
      "title": "美律、致伸擬透過股份交換成為策略合作夥伴 - 台股 - 新聞",
      "link": "https://m.moneydj.com/f1a.aspx?a=d80b8215-2a11-4c97-aef3-6f4cdf7516e6&c=MB06",
      "date": "2026-12-15 13:59:00",
@@ -3038,32 +3062,6 @@
       "自由時報",
       "自由財經",
       "聚財網"
-     ]
-    },
-    {
-     "title": "美律、致伸換股結盟 強化聲學業務競爭力",
-     "link": "https://udn.com/news/amp/story/7241/9942127",
-     "date": "2026-12-15 12:37:40",
-     "sources": [
-      "UDN",
-      "聚財網"
-     ]
-    },
-    {
-     "title": "致伸與美律董事會通過股份交換深化聲學合作 換股比例1比1.35明年1月底前完成交易",
-     "link": "https://news.cnyes.com/news/id/6694677",
-     "date": "2026-12-15 12:20:57",
-     "sources": [
-      "鉅亨網"
-     ]
-    },
-    {
-     "title": "【即時新聞】美律與致伸於19時30分召開重訊記者會，高層親自說明董事會重大決議！",
-     "link": "https://cmnews.com.tw/article/newsyoudeservetoknow-128bafff-f87f-11f1-93c7-6093cf5f375c",
-     "date": "2026-12-15 12:00:08",
-     "sources": [
-      "CMoney投資網誌",
-      "CMoney"
      ]
     }
    ],
@@ -5940,6 +5938,14 @@
    ],
    "news": [
     {
+     "title": "川湖提前擴產，AI伺服器出貨仍受供應鏈牽動",
+     "link": "https://www.ttv.com.tw/finance/view/122026160815627E181654FB41CB970005F0AB83932B6C3D/587",
+     "date": "2026-12-16 02:03:45",
+     "sources": [
+      "台視全球資訊網"
+     ]
+    },
+    {
      "title": "2059 川湖- 【00403A】12/15 操作日報｜績效承壓大換血！砍光南電光聖，試單嘉澤- 股市爆料同學會",
      "link": "https://www.cmoney.tw/forum/article/191520777",
      "date": "2026-12-15 11:01:00",
@@ -5969,14 +5975,6 @@
      "date": "2026-12-15 01:40:53",
      "sources": [
       "CMoney投資網誌",
-      "CMoney"
-     ]
-    },
-    {
-     "title": "2059 川湖 - 废了 - 股市爆料同學會",
-     "link": "https://www.cmoney.tw/forum/article/191427438",
-     "date": "2026-12-15 01:29:05",
-     "sources": [
       "CMoney"
      ]
     }
