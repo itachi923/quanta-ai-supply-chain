@@ -360,7 +360,7 @@ STOCKS_CONFIG = [
         "id": "2352",
         "name": "佳世達",
         "fullName": "佳世達科技股份有限公司",
-        "category": "brand_pc",
+        "category": "peripherals",
         "categoryName": "顯示器/智慧醫療",
         "subGroup": "peripherals",
         "subGroupName": "週邊設備與智慧顯示",

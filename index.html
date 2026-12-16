@@ -2460,7 +2460,7 @@
       let list = [...sectorStocksData];
 
       if (currentTableGroup !== 'all') {
-        list = list.filter(s => (s.subGroup === currentTableGroup || s.category === currentTableGroup));
+        list = list.filter(s => (s.subGroup || s.category) === currentTableGroup);
       }
 
       // 排序處理
@@ -2668,7 +2668,7 @@
         const order = ['odm', 'components', 'ipc_iot', 'brand_pc', 'peripherals'];
 
         order.forEach(groupKey => {
-          const groupStocks = sectorStocksData.filter(s => (s.subGroup === groupKey || s.category === groupKey));
+          const groupStocks = sectorStocksData.filter(s => (s.subGroup || s.category) === groupKey);
           if (groupStocks.length === 0) return;
 
           const groupInfo = SUBGROUPS_INFO[groupKey] || { name: groupKey, icon: '📦', desc: '', badge: '' };
@@ -2701,7 +2701,7 @@
       } else {
         // 特定類別篩選或搜尋結果
         const filtered = sectorStocksData.filter(stock => {
-          const matchCat = (currentCategory === 'all') || (stock.subGroup === currentCategory) || (stock.category === currentCategory);
+          const matchCat = (currentCategory === 'all') || ((stock.subGroup || stock.category) === currentCategory);
           const matchQuery = !query || 
             stock.id.includes(query) || 
             stock.name.toLowerCase().includes(query) || 
