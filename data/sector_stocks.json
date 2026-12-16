@@ -1630,20 +1630,20 @@
       {
         "date": "2026-12-16",
         "stock_id": "6669",
-        "Trading_Volume": 6524746,
-        "Trading_money": 9416149345,
+        "Trading_Volume": 6525746,
+        "Trading_money": 9417654345,
         "open": 1380.0,
         "max": 1505.0,
         "min": 1320.0,
         "close": 1505.0,
         "spread": 135.0,
-        "Trading_turnover": 14559
+        "Trading_turnover": 14560
       }
     ],
     "price": 1505.0,
     "spread": 135.0,
     "pct": 9.85,
-    "volume": 6525,
+    "volume": 6526,
     "date": "2026-12-16",
     "treeChain": {
       "title": "緯穎 (6669) 純白牌雲端伺服器直供產業鏈",
@@ -3352,20 +3352,20 @@
       {
         "date": "2026-12-16",
         "stock_id": "2356",
-        "Trading_Volume": 9080408,
-        "Trading_money": 352574537,
+        "Trading_Volume": 9194408,
+        "Trading_money": 356589617,
         "open": 38.1,
         "max": 40.1,
         "min": 37.4,
         "close": 39.85,
         "spread": 1.15,
-        "Trading_turnover": 6040
+        "Trading_turnover": 6041
       }
     ],
     "price": 39.85,
     "spread": 1.15,
     "pct": 2.97,
-    "volume": 9080,
+    "volume": 9194,
     "date": "2026-12-16",
     "treeChain": {
       "title": "英業達 (2356) 伺服器主機板與筆電產業鏈",
