@@ -1,9 +1,9 @@
 {
- "updated_at": "2026-12-16 09:28:31",
+ "updated_at": "2026-12-16 10:19:25",
  "updated_at_tz": "+08:00",
  "dataDate": "2026-12-15",
  "instDate": "2026-12-15",
- "newsUpdatedAt": "2026-12-16 09:28:11",
+ "newsUpdatedAt": "2026-12-16 10:19:07",
  "quoteDate": "2026-12-15",
  "quoteTime": "13:30:00",
  "weights": {
@@ -1219,11 +1219,13 @@
    "volume": 7814699,
    "financials": {
     "trailingEPS": 25.76,
-    "q3Revenue": "1.11 兆元",
-    "grossMargin": "8.7%",
-    "operatingMargin": "5.2%",
-    "roe": "27.6%",
-    "dividendYield": "3.8%"
+    "q3Revenue": "1.12 兆元",
+    "grossMargin": "4.75%",
+    "operatingMargin": "2.89%",
+    "netMargin": "2.57%",
+    "roe": "29.4%",
+    "dividendYield": "6.0%",
+    "reportQuarter": "26Q3"
    },
    "ind": {
     "date": "2026-12-15",
@@ -1952,12 +1954,14 @@
    "pct": -1.79,
    "volume": 2602111,
    "financials": {
-    "trailingEPS": 118.5,
-    "q3Revenue": "970 億元",
-    "grossMargin": "10.8%",
-    "operatingMargin": "7.9%",
-    "roe": "34.2%",
-    "dividendYield": "3.2%"
+    "trailingEPS": 272.05,
+    "q3Revenue": "4,346 億元",
+    "grossMargin": "8.87%",
+    "operatingMargin": "7.47%",
+    "netMargin": "5.38%",
+    "roe": "35.2%",
+    "dividendYield": "10.5%",
+    "reportQuarter": "26Q3"
    },
    "ind": {
     "date": "2026-12-15",
@@ -3079,12 +3083,14 @@
    "pct": -3.75,
    "volume": 24158861,
    "financials": {
-    "trailingEPS": 6.85,
-    "q3Revenue": "2,725 億元",
-    "grossMargin": "8.3%",
-    "operatingMargin": "4.4%",
-    "roe": "18.5%",
-    "dividendYield": "3.5%"
+    "trailingEPS": 16.13,
+    "q3Revenue": "1.15 兆元",
+    "grossMargin": "5.9%",
+    "operatingMargin": "4.24%",
+    "netMargin": "2.83%",
+    "roe": "34.0%",
+    "dividendYield": "3.9%",
+    "reportQuarter": "26Q3"
    },
    "ind": {
     "date": "2026-12-15",
@@ -3439,12 +3445,14 @@
    "pct": -2.39,
    "volume": 7521227,
    "financials": {
-    "trailingEPS": 15.2,
-    "q3Revenue": "704 億元",
-    "grossMargin": "11.1%",
-    "operatingMargin": "5.1%",
-    "roe": "23.4%",
-    "dividendYield": "3.3%"
+    "trailingEPS": 34.95,
+    "q3Revenue": "1,547 億元",
+    "grossMargin": "14.0%",
+    "operatingMargin": "8.3%",
+    "netMargin": "6.3%",
+    "roe": "35.4%",
+    "dividendYield": "5.9%",
+    "reportQuarter": "26Q3"
    },
    "ind": {
     "date": "2026-12-15",
@@ -3811,12 +3819,14 @@
    "pct": -5.32,
    "volume": 3160595,
    "financials": {
-    "trailingEPS": 20.8,
-    "q3Revenue": "43.2 億元",
-    "grossMargin": "26.8%",
-    "operatingMargin": "12.5%",
-    "roe": "24.1%",
-    "dividendYield": "2.4%"
+    "trailingEPS": 44.74,
+    "q3Revenue": "98 億元",
+    "grossMargin": "25.65%",
+    "operatingMargin": "13.92%",
+    "netMargin": "11.13%",
+    "roe": "29.2%",
+    "dividendYield": "1.6%",
+    "reportQuarter": "26Q3"
    },
    "ind": {
     "date": "2026-12-15",
@@ -4171,12 +4181,14 @@
    "pct": -3.91,
    "volume": 2627062,
    "financials": {
-    "trailingEPS": 42.5,
-    "q3Revenue": "1,665 億元",
-    "grossMargin": "17.2%",
-    "operatingMargin": "7.8%",
-    "roe": "16.8%",
-    "dividendYield": "3.6%"
+    "trailingEPS": 83.32,
+    "q3Revenue": "2,763 億元",
+    "grossMargin": "16.46%",
+    "operatingMargin": "8.42%",
+    "netMargin": "8.41%",
+    "roe": "19.1%",
+    "dividendYield": "5.9%",
+    "reportQuarter": "26Q3"
    },
    "ind": {
     "date": "2026-12-15",
@@ -4536,12 +4548,14 @@
    "pct": -5.57,
    "volume": 3092493,
    "financials": {
-    "trailingEPS": 22.4,
-    "q3Revenue": "191 億元",
-    "grossMargin": "24.2%",
-    "operatingMargin": "13.8%",
-    "roe": "26.5%",
-    "dividendYield": "2.5%"
+    "trailingEPS": 90.78,
+    "q3Revenue": "591 億元",
+    "grossMargin": "33.86%",
+    "operatingMargin": "28.53%",
+    "netMargin": "21.3%",
+    "roe": "57.7%",
+    "dividendYield": "0.8%",
+    "reportQuarter": "26Q3"
    },
    "ind": {
     "date": "2026-12-15",
@@ -4908,12 +4922,14 @@
    "pct": -2.15,
    "volume": 3290059,
    "financials": {
-    "trailingEPS": 12.3,
-    "q3Revenue": "520 億元",
-    "grossMargin": "12.5%",
-    "operatingMargin": "4.2%",
-    "roe": "14.5%",
-    "dividendYield": "4.1%"
+    "trailingEPS": 14.3,
+    "q3Revenue": "569 億元",
+    "grossMargin": "17.04%",
+    "operatingMargin": "8.25%",
+    "netMargin": "7.08%",
+    "roe": "19.4%",
+    "dividendYield": "3.7%",
+    "reportQuarter": "26Q3"
    },
    "ind": {
     "date": "2026-12-15",
@@ -5251,12 +5267,14 @@
    "pct": -1.9,
    "volume": 8503596,
    "financials": {
-    "trailingEPS": 2.15,
-    "q3Revenue": "1,638 億元",
-    "grossMargin": "5.3%",
-    "operatingMargin": "1.7%",
-    "roe": "11.2%",
-    "dividendYield": "4.0%"
+    "trailingEPS": 3.05,
+    "q3Revenue": "2,721 億元",
+    "grossMargin": "4.17%",
+    "operatingMargin": "1.61%",
+    "netMargin": "0.94%",
+    "roe": "13.6%",
+    "dividendYield": "5.2%",
+    "reportQuarter": "26Q3"
    },
    "ind": {
     "date": "2026-12-15",
@@ -5605,12 +5623,14 @@
    "pct": -4.97,
    "volume": 726261,
    "financials": {
-    "trailingEPS": 62.8,
-    "q3Revenue": "28.5 億元",
-    "grossMargin": "68.2%",
-    "operatingMargin": "57.1%",
-    "roe": "29.8%",
-    "dividendYield": "2.8%"
+    "trailingEPS": 270.63,
+    "q3Revenue": "173 億元",
+    "grossMargin": "88.2%",
+    "operatingMargin": "82.86%",
+    "netMargin": "67.48%",
+    "roe": "56.7%",
+    "dividendYield": "0.9%",
+    "reportQuarter": "26Q3"
    },
    "ind": {
     "date": "2026-12-15",
