@@ -1,9 +1,9 @@
 {
- "updated_at": "2026-12-17 20:59:33",
+ "updated_at": "2026-12-17 23:49:12",
  "updated_at_tz": "+08:00",
  "dataDate": "2026-12-17",
  "instDate": "2026-12-17",
- "newsUpdatedAt": "2026-12-17 20:59:14",
+ "newsUpdatedAt": "2026-12-17 23:48:51",
  "quoteDate": "2026-12-17",
  "quoteTime": "13:30:00",
  "weights": {
@@ -1309,14 +1309,14 @@
     "total1": 104,
     "total5": 210,
     "total20": 441,
-    "foreignRatio": 44.98,
-    "foreignRatioChg20": 0.46,
+    "foreignRatio": 45.03,
+    "foreignRatioChg20": 0.51,
     "foreignStreak": 2,
     "trustStreak": 1,
     "foreignAbsAvg20": 132.8,
     "shareholdingLast": {
-     "date": "2026-12-16",
-     "foreignRatio": 44.98
+     "date": "2026-12-17",
+     "foreignRatio": 45.03
     }
    },
    "score": {
@@ -1404,7 +1404,7 @@
     },
     {
      "tone": "bull",
-     "text": "外資持股比 20 日增加 +0.46 個百分點",
+     "text": "外資持股比 20 日增加 +0.51 個百分點",
      "weight": 15,
      "facet": "籌碼"
     },
@@ -2004,12 +2004,12 @@
     "total5": 2714,
     "total20": 6461,
     "foreignRatio": 21.52,
-    "foreignRatioChg20": -0.54,
+    "foreignRatioChg20": -0.39,
     "foreignStreak": 2,
     "trustStreak": 5,
     "foreignAbsAvg20": 751.5,
     "shareholdingLast": {
-     "date": "2026-12-16",
+     "date": "2026-12-17",
      "foreignRatio": 21.52
     }
    },
@@ -2098,7 +2098,7 @@
     },
     {
      "tone": "bear",
-     "text": "外資持股比 20 日減少 -0.54 個百分點",
+     "text": "外資持股比 20 日減少 -0.39 個百分點",
      "weight": 15,
      "facet": "籌碼"
     },
@@ -2734,14 +2734,14 @@
     "total1": 817,
     "total5": 98,
     "total20": 803,
-    "foreignRatio": 44.37,
-    "foreignRatioChg20": 1.86,
+    "foreignRatio": 45.15,
+    "foreignRatioChg20": 2.8,
     "foreignStreak": 1,
     "trustStreak": 0,
     "foreignAbsAvg20": 304.3,
     "shareholdingLast": {
-     "date": "2026-12-16",
-     "foreignRatio": 44.37
+     "date": "2026-12-17",
+     "foreignRatio": 45.15
     }
    },
    "score": {
@@ -2829,7 +2829,7 @@
     },
     {
      "tone": "bull",
-     "text": "外資持股比 20 日增加 +1.86 個百分點",
+     "text": "外資持股比 20 日增加 +2.80 個百分點",
      "weight": 15,
      "facet": "籌碼"
     },
@@ -3109,14 +3109,14 @@
     "total1": -110,
     "total5": 266,
     "total20": 578,
-    "foreignRatio": 50.44,
-    "foreignRatioChg20": -0.57,
+    "foreignRatio": 50.28,
+    "foreignRatioChg20": -0.81,
     "foreignStreak": -2,
     "trustStreak": 2,
     "foreignAbsAvg20": 358.4,
     "shareholdingLast": {
-     "date": "2026-12-16",
-     "foreignRatio": 50.44
+     "date": "2026-12-17",
+     "foreignRatio": 50.28
     }
    },
    "score": {
@@ -3204,7 +3204,7 @@
     },
     {
      "tone": "bear",
-     "text": "外資持股比 20 日減少 -0.57 個百分點",
+     "text": "外資持股比 20 日減少 -0.81 個百分點",
      "weight": 15,
      "facet": "籌碼"
     },
@@ -4192,14 +4192,14 @@
     "total1": -256,
     "total5": -1798,
     "total20": -5685,
-    "foreignRatio": 28.87,
-    "foreignRatioChg20": 2.47,
+    "foreignRatio": 29.46,
+    "foreignRatioChg20": 2.83,
     "foreignStreak": 6,
     "trustStreak": -12,
     "foreignAbsAvg20": 1005.1,
     "shareholdingLast": {
-     "date": "2026-12-16",
-     "foreignRatio": 28.87
+     "date": "2026-12-17",
+     "foreignRatio": 29.46
     }
    },
    "score": {
@@ -4287,7 +4287,7 @@
     },
     {
      "tone": "bull",
-     "text": "外資持股比 20 日增加 +2.47 個百分點",
+     "text": "外資持股比 20 日增加 +2.83 個百分點",
      "weight": 15,
      "facet": "籌碼"
     },
@@ -4566,14 +4566,14 @@
     "total1": 2163,
     "total5": 6654,
     "total20": 8364,
-    "foreignRatio": 25.56,
-    "foreignRatioChg20": 0.36,
+    "foreignRatio": 25.9,
+    "foreignRatioChg20": 0.84,
     "foreignStreak": -2,
     "trustStreak": 4,
     "foreignAbsAvg20": 1099.8,
     "shareholdingLast": {
-     "date": "2026-12-16",
-     "foreignRatio": 25.56
+     "date": "2026-12-17",
+     "foreignRatio": 25.9
     }
    },
    "score": {
@@ -4661,7 +4661,7 @@
     },
     {
      "tone": "bull",
-     "text": "外資持股比 20 日增加 +0.36 個百分點",
+     "text": "外資持股比 20 日增加 +0.84 個百分點",
      "weight": 15,
      "facet": "籌碼"
     },
@@ -4945,14 +4945,14 @@
     "total1": -9740,
     "total5": -3038,
     "total20": 9474,
-    "foreignRatio": 34.26,
-    "foreignRatioChg20": 0.52,
+    "foreignRatio": 33.93,
+    "foreignRatioChg20": 0.25,
     "foreignStreak": -1,
     "trustStreak": 1,
     "foreignAbsAvg20": 3567.6,
     "shareholdingLast": {
-     "date": "2026-12-16",
-     "foreignRatio": 34.26
+     "date": "2026-12-17",
+     "foreignRatio": 33.93
     }
    },
    "score": {
@@ -5040,7 +5040,7 @@
     },
     {
      "tone": "bull",
-     "text": "外資持股比 20 日增加 +0.52 個百分點",
+     "text": "外資持股比 20 日增加 +0.25 個百分點",
      "weight": 15,
      "facet": "籌碼"
     },
@@ -5194,6 +5194,12 @@
     },
     {
      "severity": "medium",
+     "direction": "neutral",
+     "title": "今日重要事件消息",
+     "detail": "從宏碁分家到營收破2兆！緯創林憲銘談AI震盪：2028年前影響不大"
+    },
+    {
+     "severity": "medium",
      "direction": "bullish",
      "title": "今日正面消息",
      "detail": "鉅亨速報 - Factset 最新調查：緯創(3231-TW)目標價調降至275元，幅度約4.35%"
@@ -5242,6 +5248,14 @@
      ]
     },
     {
+     "title": "緯創、台積電相繼落腳德州！美版竹科能成形？林憲銘揭關鍵難題",
+     "link": "https://news.nextapple.com/finance/20261217/0A36676A64C057145B5D9F8A448CA81B",
+     "date": "2026-12-17 10:30:00",
+     "sources": [
+      "壹蘋新聞網"
+     ]
+    },
+    {
      "title": "緯創今明2年在台投資達千億元級別，臻鼎-KY維持載板擴產計畫-財經焦點情報站",
      "link": "https://cmnews.com.tw/article/forumnews-85395352-fa03-11f1-9dac-2b82ae607123",
      "date": "2026-12-17 10:20:45",
@@ -5255,14 +5269,6 @@
      "date": "2026-12-17 09:38:00",
      "sources": [
       "今周刊"
-     ]
-    },
-    {
-     "title": "台積電前進德州掀設廠潮！緯創林憲銘：台灣投資仍逾千億",
-     "link": "https://news.videoland.com.tw/article/07cbd541-0abd-421e-8f57-9ebc21c5d771.html",
-     "date": "2026-12-17 09:17:00",
-     "sources": [
-      "緯來新聞網"
      ]
     }
    ],
@@ -6132,6 +6138,14 @@
   },
   {
    "severity": "medium",
+   "direction": "neutral",
+   "title": "今日重要事件消息",
+   "detail": "從宏碁分家到營收破2兆！緯創林憲銘談AI震盪：2028年前影響不大",
+   "stockId": "3231",
+   "stockName": "緯創"
+  },
+  {
+   "severity": "medium",
    "direction": "bullish",
    "title": "今日正面消息",
    "detail": "鉅亨速報 - Factset 最新調查：緯創(3231-TW)目標價調降至275元，幅度約4.35%",
@@ -6269,7 +6283,7 @@
  ],
  "alertCounts": {
   "high": 7,
-  "medium": 24,
+  "medium": 25,
   "low": 4
  },
  "glossary": {
