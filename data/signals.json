@@ -1,9 +1,9 @@
 {
- "updated_at": "2026-12-21 23:07:57",
+ "updated_at": "2026-12-22 00:08:26",
  "updated_at_tz": "+08:00",
  "dataDate": "2026-12-21",
  "instDate": "2026-12-21",
- "newsUpdatedAt": "2026-12-21 23:07:37",
+ "newsUpdatedAt": "2026-12-22 00:08:08",
  "quoteDate": "2026-12-21",
  "quoteTime": "13:30:00",
  "weights": {
@@ -448,31 +448,9 @@
      "direction": "bullish",
      "title": "外資異常大買超 3,762 張",
      "detail": "為近 20 日平均進出量的 2.9 倍，屬於明顯的籌碼異動，通常對應特定消息或法人調整部位。"
-    },
-    {
-     "severity": "medium",
-     "direction": "bullish",
-     "title": "今日正面消息",
-     "detail": "【即時新聞】佳世達集團發揮AI技術整合優勢，旗下伺服器量產動能強勁"
     }
    ],
    "news": [
-    {
-     "title": "2352 佳世達- 16檔工業電腦概念股一次看- 股市爆料同學會",
-     "link": "https://www.cmoney.tw/forum/article/192099107",
-     "date": "2026-12-21 13:14:20",
-     "sources": [
-      "CMoney"
-     ]
-    },
-    {
-     "title": "【即時新聞】佳世達集團發揮AI技術整合優勢，旗下伺服器量產動能強勁",
-     "link": "https://cmnews.com.tw/article/newsyoudeservetoknow-32d38ecc-fd3a-11f1-a15b-8f0fc8ea43a5",
-     "date": "2026-12-21 12:29:42",
-     "sources": [
-      "CMoney投資網誌"
-     ]
-    },
     {
      "title": "2352 佳世達 - 佳逝達股價要突破30，看陳騎宏，黃汗洲 往生後有沒有機會 - 股市爆料同學會",
      "link": "https://www.cmoney.tw/forum/article/191977944",
@@ -496,6 +474,14 @@
      "date": "2026-12-18 00:54:00",
      "sources": [
       "工商時報"
+     ]
+    },
+    {
+     "title": "活化資產！佳世達旗下仲琦4352萬美元賣越南子公司 光寶科接手",
+     "link": "https://tw.news.yahoo.com/%E6%B4%BB%E5%8C%96%E8%B3%87%E7%94%A2-%E4%BD%B3%E4%B8%96%E9%81%94%E6%97%97%E4%B8%8B%E4%BB%B2%E7%90%A64352%E8%90%AC%E7%BE%8E%E5%85%83%E8%B3%A3%E8%B6%8A%E5%8D%97%E5%AD%90%E5%85%AC%E5%8F%B8-%E5%85%89%E5%AF%B6%E7%A7%91%E6%8E%A5%E6%89%8B-120054058.html",
+     "date": "2026-12-14 12:00:54",
+     "sources": [
+      "Yahoo新聞"
      ]
     }
    ],
@@ -843,39 +829,9 @@
     },
     {
      "severity": "medium",
-     "direction": "neutral",
-     "title": "今日重要事件消息",
-     "detail": "【即時新聞】研華飆漲停創853元天價！全年營收首破千億，帶動IPC族群齊步亮燈"
-    },
-    {
-     "severity": "medium",
-     "direction": "bullish",
-     "title": "今日正面消息",
-     "detail": "研華強攻漲停！股價衝853元創歷史新高"
-    },
-    {
-     "severity": "medium",
-     "direction": "neutral",
-     "title": "今日重要事件消息",
-     "detail": "營收速報 - 研華(2395)9月營收107.49億元年增率高達73.14％"
-    },
-    {
-     "severity": "medium",
-     "direction": "bullish",
-     "title": "今日正面消息",
-     "detail": "機器人點火！研華攻漲停、營收創高 上銀訂單看至明年"
-    },
-    {
-     "severity": "medium",
      "direction": "bullish",
      "title": "今日正面消息",
      "detail": "【10:19 即時新聞】研華(2395)亮燈漲停，邊緣AI與工業電腦題材受關注"
-    },
-    {
-     "severity": "medium",
-     "direction": "bullish",
-     "title": "今日正面消息",
-     "detail": "盤中速報／研華早盤一度漲逾8% 交班前法說聚焦毛利率"
     },
     {
      "severity": "low",
@@ -922,7 +878,23 @@
      "link": "https://cmnews.com.tw/article/cmoney-1d93e044-fd0e-11f1-a9b0-1fc5d0777d67",
      "date": "2026-12-21 07:14:09",
      "sources": [
-      "CMoney投資網誌"
+      "CMoney"
+     ]
+    },
+    {
+     "title": "研華（2395）ETF加碼遇上出貨疑雲－熱門話題｜股市爆料同學會",
+     "link": "https://mobile.cmoney.tw/forum/stock/2395?s=revenue-source&trending=3",
+     "date": "2026-12-19 11:51:16",
+     "sources": [
+      "CMoney"
+     ]
+    },
+    {
+     "title": "〈熱門股〉研華營運看旺 法人買盤力挺 周漲近2成改寫新高價",
+     "link": "https://www.tradingview.com/news/cnyes:8a7baf14cacdf:0/",
+     "date": "2026-12-19 06:56:00",
+     "sources": [
+      "TradingView"
      ]
     }
    ],
@@ -1261,12 +1233,6 @@
      "direction": "bearish",
      "title": "外資異常大賣超 788 張",
      "detail": "為近 20 日平均進出量的 4.8 倍，屬於明顯的籌碼異動，通常對應特定消息或法人調整部位。"
-    },
-    {
-     "severity": "medium",
-     "direction": "bullish",
-     "title": "今日正面消息",
-     "detail": "【個股實戰】工業電腦與AI邊緣運算升溫，樺漢在手訂單逾2,800億元，市場看上它什麼？-起漲K線"
     }
    ],
    "news": [
@@ -1690,6 +1656,385 @@
      ]
     }
    ],
+   "rs20": 11.41
+  },
+  {
+   "id": "3706",
+   "name": "神達",
+   "fullName": "神達控股股份有限公司",
+   "subGroup": "odm",
+   "subGroupName": "AI伺服器整機與系統代工",
+   "isLeader": false,
+   "leaderRole": "承接英特爾DSG伺服器業務 · 智慧移動",
+   "description": "聯華神通集團成員，旗下神雲科技(MiTAC)於2023年承接Intel資料中心解決方案群(DSG)伺服器業務，在企業伺服器與AI運算大幅成長；神達數位則深耕行車紀錄器與車用導航。",
+   "date": "2026-12-21",
+   "close": 69.7,
+   "pct": 6.74,
+   "volume": 24495572,
+   "financials": {
+    "trailingEPS": 5.47,
+    "q3Revenue": "453 億元",
+    "grossMargin": "9.56%",
+    "operatingMargin": "3.98%",
+    "netMargin": "4.8%",
+    "roe": "9.9%",
+    "dividendYield": "4.3%",
+    "reportQuarter": "26Q3"
+   },
+   "ind": {
+    "date": "2026-12-21",
+    "close": 69.7,
+    "prevClose": 65.3,
+    "pct": 6.74,
+    "volume": 24495572.0,
+    "ma5": 63.8,
+    "ma10": 62.31,
+    "ma20": 60.73,
+    "ma60": 70.05,
+    "ma20Slope": 1.67,
+    "rsi14": 68.4,
+    "macd": -0.36,
+    "macdSignal": -1.89,
+    "macdHist": 1.53,
+    "macdHistPrev": 1.18,
+    "kdK": 81.1,
+    "kdD": 68.57,
+    "atr14": 3.0,
+    "atrPct": 4.3,
+    "bias20": 14.76,
+    "volRatio": 2.66,
+    "avgVol20": 9223573,
+    "high60": 84.2,
+    "low60": 53.0,
+    "low10": 59.2,
+    "pricePos60": 0.54,
+    "ret5": 16.17,
+    "ret20": 30.04,
+    "ret60": -12.11,
+    "bars": 60
+   },
+   "chips": {
+    "date": "2026-12-21",
+    "foreign1": -9773,
+    "foreign5": -17294,
+    "foreign20": -15287,
+    "trust1": 14527,
+    "trust5": 30794,
+    "trust20": 30711,
+    "dealer1": 239,
+    "dealer5": 1227,
+    "dealer20": 1186,
+    "total1": 4993,
+    "total5": 14727,
+    "total20": 16610,
+    "foreignRatio": 10.16,
+    "foreignRatioChg20": -0.75,
+    "foreignStreak": -2,
+    "trustStreak": 4,
+    "foreignAbsAvg20": 2372.8,
+    "shareholdingLast": {
+     "date": "2026-12-21",
+     "foreignRatio": 10.16
+    }
+   },
+   "score": {
+    "total": 79.0,
+    "trend": 80,
+    "momentum": 100,
+    "chips": 50,
+    "strength": 90,
+    "key": "strong",
+    "label": "強勢偏多",
+    "action": "優先觀察進場"
+   },
+   "reasons": [
+    {
+     "tone": "bull",
+     "text": "收盤站上 MA20 月線",
+     "weight": 25,
+     "facet": "趨勢"
+    },
+    {
+     "tone": "bull",
+     "text": "MA5 在 MA20 之上（短多排列）",
+     "weight": 20,
+     "facet": "趨勢"
+    },
+    {
+     "tone": "bull",
+     "text": "MA20 近 5 日向上（月線翻揚）",
+     "weight": 20,
+     "facet": "趨勢"
+    },
+    {
+     "tone": "bear",
+     "text": "收盤跌破 MA60 季線",
+     "weight": 20,
+     "facet": "趨勢"
+    },
+    {
+     "tone": "bull",
+     "text": "MA5 在 MA10 之上",
+     "weight": 15,
+     "facet": "趨勢"
+    },
+    {
+     "tone": "bull",
+     "text": "MACD 柱狀體為正（多方動能）",
+     "weight": 25,
+     "facet": "動能"
+    },
+    {
+     "tone": "bull",
+     "text": "MACD 柱狀體放大（動能增強）",
+     "weight": 15,
+     "facet": "動能"
+    },
+    {
+     "tone": "bull",
+     "text": "RSI 68 位於 50~70 健康多方區",
+     "weight": 25,
+     "facet": "動能"
+    },
+    {
+     "tone": "bull",
+     "text": "KD 多方交叉（K 81 / D 69）",
+     "weight": 20,
+     "facet": "動能"
+    },
+    {
+     "tone": "bull",
+     "text": "近 5 日報酬 +16.2%",
+     "weight": 15,
+     "facet": "動能"
+    },
+    {
+     "tone": "bear",
+     "text": "外資近 5 日賣超 17,294 張",
+     "weight": 25,
+     "facet": "籌碼"
+    },
+    {
+     "tone": "bull",
+     "text": "投信近 5 日買超 30,794 張",
+     "weight": 20,
+     "facet": "籌碼"
+    },
+    {
+     "tone": "bull",
+     "text": "三大法人近 20 日合計買超 16,610 張",
+     "weight": 20,
+     "facet": "籌碼"
+    },
+    {
+     "tone": "bear",
+     "text": "外資持股比 20 日減少 -0.75 個百分點",
+     "weight": 15,
+     "facet": "籌碼"
+    },
+    {
+     "tone": "bull",
+     "text": "投信連 4 日買超",
+     "weight": 10,
+     "facet": "籌碼"
+    },
+    {
+     "tone": "bull",
+     "text": "近 20 日贏類股指數 +15.8 個百分點",
+     "weight": 40,
+     "facet": "相對強度"
+    },
+    {
+     "tone": "watch",
+     "text": "股價位於 60 日區間 54% 中上",
+     "weight": 30,
+     "facet": "相對強度"
+    },
+    {
+     "tone": "bull",
+     "text": "近 20 日報酬 +30.0%",
+     "weight": 20,
+     "facet": "相對強度"
+    },
+    {
+     "tone": "bull",
+     "text": "成交量為 20 日均量 2.66 倍（量能有承接）",
+     "weight": 10,
+     "facet": "相對強度"
+    }
+   ],
+   "plans": {
+    "steady": {
+     "profile": "steady",
+     "entryLow": 60.7,
+     "entryHigh": 63.1,
+     "entryMid": 61.9,
+     "trigger": "股價回測 NT$ 60.7~63.1 區間、且回測當日成交量縮小至 20 日均量以下時分批進場；若直接跳空向上不回測，則不追價。",
+     "stop": 54.7,
+     "stopPct": -11.6,
+     "target1": 67.9,
+     "target1Pct": 9.7,
+     "target1Basis": "進場中值加 2.0 倍 ATR（上方 60 日內無明顯壓力可參考）",
+     "target2": 86.7,
+     "target2Pct": 40.0,
+     "rr": 0.83,
+     "rrWarning": true,
+     "tightResistance": null,
+     "atr": 3.0,
+     "atrPct": 4.84,
+     "volatile": false,
+     "holdDaysMin": 5,
+     "holdDaysMax": 11,
+     "reviewBy": "2027-01-05",
+     "needsConfirm": false,
+     "exitRules": [
+      "收盤跌破停損價 NT$ 54.7 → 當日或隔日開盤無條件出場，不等反彈。",
+      "觸及第一目標 NT$ 67.9 → 先減碼一半，剩餘改用 MA20 當移動停利（跌破就走）。",
+      "觸及第二目標 NT$ 86.7 → 全部了結，不留倉過高位階。",
+      "連續 2 個交易日收盤跌破 MA20（目前 NT$ 60.7）→ 趨勢條件已失效，減碼。",
+      "MACD 柱狀體由正翻負 → 動能轉空，減碼。",
+      "外資連 3 個交易日賣超 → 籌碼條件失效，減碼。",
+      "持有超過 11 個交易日（約至 2027-01-05）仍未觸及第一目標 → 資金效率不佳，換股處理。"
+     ]
+    },
+    "balanced": {
+     "profile": "balanced",
+     "entryLow": 60.7,
+     "entryHigh": 63.1,
+     "entryMid": 61.9,
+     "trigger": "股價回測 NT$ 60.7~63.1 區間、且回測當日成交量縮小至 20 日均量以下時分批進場；若直接跳空向上不回測，則不追價。",
+     "stop": 55.9,
+     "stopPct": -9.7,
+     "target1": 68.5,
+     "target1Pct": 10.7,
+     "target1Basis": "進場中值加 2.2 倍 ATR（上方 60 日內無明顯壓力可參考）",
+     "target2": 86.7,
+     "target2Pct": 40.0,
+     "rr": 1.1,
+     "rrWarning": true,
+     "tightResistance": null,
+     "atr": 3.0,
+     "atrPct": 4.84,
+     "volatile": false,
+     "holdDaysMin": 6,
+     "holdDaysMax": 13,
+     "reviewBy": "2027-01-08",
+     "needsConfirm": false,
+     "exitRules": [
+      "收盤跌破停損價 NT$ 55.9 → 當日或隔日開盤無條件出場，不等反彈。",
+      "觸及第一目標 NT$ 68.5 → 先減碼一半，剩餘改用 MA20 當移動停利（跌破就走）。",
+      "觸及第二目標 NT$ 86.7 → 全部了結，不留倉過高位階。",
+      "連續 2 個交易日收盤跌破 MA20（目前 NT$ 60.7）→ 趨勢條件已失效，減碼。",
+      "MACD 柱狀體由正翻負 → 動能轉空，減碼。",
+      "外資連 3 個交易日賣超 → 籌碼條件失效，減碼。",
+      "持有超過 13 個交易日（約至 2027-01-08）仍未觸及第一目標 → 資金效率不佳，換股處理。"
+     ]
+    },
+    "aggressive": {
+     "profile": "aggressive",
+     "entryLow": 60.7,
+     "entryHigh": 63.1,
+     "entryMid": 61.9,
+     "trigger": "股價回測 NT$ 60.7~63.1 區間、且回測當日成交量縮小至 20 日均量以下時分批進場；若直接跳空向上不回測，則不追價。",
+     "stop": 56.8,
+     "stopPct": -8.2,
+     "target1": 69.4,
+     "target1Pct": 12.1,
+     "target1Basis": "進場中值加 2.5 倍 ATR（上方 60 日內無明顯壓力可參考）",
+     "target2": 86.7,
+     "target2Pct": 40.0,
+     "rr": 1.47,
+     "rrWarning": true,
+     "tightResistance": null,
+     "atr": 3.0,
+     "atrPct": 4.84,
+     "volatile": false,
+     "holdDaysMin": 7,
+     "holdDaysMax": 15,
+     "reviewBy": "2027-01-11",
+     "needsConfirm": false,
+     "exitRules": [
+      "收盤跌破停損價 NT$ 56.8 → 當日或隔日開盤無條件出場，不等反彈。",
+      "觸及第一目標 NT$ 69.4 → 先減碼一半，剩餘改用 MA20 當移動停利（跌破就走）。",
+      "觸及第二目標 NT$ 86.7 → 全部了結，不留倉過高位階。",
+      "連續 2 個交易日收盤跌破 MA20（目前 NT$ 60.7）→ 趨勢條件已失效，減碼。",
+      "MACD 柱狀體由正翻負 → 動能轉空，減碼。",
+      "外資連 3 個交易日賣超 → 籌碼條件失效，減碼。",
+      "持有超過 15 個交易日（約至 2027-01-11）仍未觸及第一目標 → 資金效率不佳，換股處理。"
+     ]
+    }
+   },
+   "forecast": {
+    "sigmaDaily": 3.65,
+    "sigma20": 16.34,
+    "band68Low": 58.3,
+    "band68High": 81.1,
+    "band90Low": 51.0,
+    "band90High": 88.4,
+    "note": "以近 20 日實際日波動度年化推算的統計區間（68% / 90% 信賴區間），代表「若波動型態不變」的合理震盪範圍，不是方向預測，也不保證不會超出。"
+   },
+   "events": [
+    {
+     "severity": "high",
+     "direction": "bullish",
+     "title": "單日大漲 +6.74%",
+     "detail": "出現明顯買盤。需確認是否伴隨放量與法人買超，若只有價漲量縮，追高容易套在短線高點。"
+    },
+    {
+     "severity": "medium",
+     "direction": "bullish",
+     "title": "爆量 2.7 倍",
+     "detail": "成交量達 20 日均量的 2.7 倍。放量上漲通常代表資金進場，放量下跌則常是出貨訊號，方向要搭配當日漲跌幅一起看。"
+    },
+    {
+     "severity": "medium",
+     "direction": "bearish",
+     "title": "外資異常大賣超 9,773 張",
+     "detail": "為近 20 日平均進出量的 4.1 倍，屬於明顯的籌碼異動，通常對應特定消息或法人調整部位。"
+    }
+   ],
+   "news": [
+    {
+     "title": "4檔抽籤股接力登場！饗賓潛在價差5.45萬元居冠 金益鼎、神達還能申購報酬率均逾20%",
+     "link": "https://tw.stock.yahoo.com/news/4%E6%AA%94%E6%8A%BD%E7%B1%A4%E8%82%A1%E6%8E%A5%E5%8A%9B%E7%99%BB%E5%A0%B4-%E9%A5%97%E8%B3%93%E6%BD%9B%E5%9C%A8%E5%83%B9%E5%B7%AE5-45%E8%90%AC%E5%85%83%E5%B1%85%E5%86%A0-%E9%87%91%E7%9B%8A%E9%BC%8E-%E7%A5%9E%E9%81%94%E9%82%84%E8%83%BD%E7%94%B3%E8%B3%BC%E5%A0%B1%E9%85%AC%E7%8E%87%E5%9D%87%E9%80%BE20-071200873.html",
+     "date": "2026-12-19 07:17:03",
+     "sources": [
+      "Yahoo股市"
+     ]
+    },
+    {
+     "title": "最新3檔股票抽籤出爐！吃到飽龍頭饗賓（7883）抽中價差達5.4萬，AI伺服器神達(3706)、貴金屬回收金益鼎(8390)申購時程與基本面報你知｜股市話題｜豐雲學堂2026 年 12 月",
+     "link": "https://www.sinotrade.com.tw/richclub/hotstock/%E6%9C%80%E6%96%B03%E6%AA%94%E8%82%A1%E7%A5%A8%E6%8A%BD%E7%B1%A4%E5%87%BA%E7%88%90-%E5%90%83%E5%88%B0%E9%A3%BD%E9%BE%8D%E9%A0%AD%E9%A5%97%E8%B3%93-7883-%E6%8A%BD%E4%B8%AD%E5%83%B9%E5%B7%AE%E9%81%945-4%E8%90%AC-AI%E4%BC%BA%E6%9C%8D%E5%99%A8%E7%A5%9E%E9%81%94-3706--%E8%B2%B4%E9%87%91%E5%B1%AC%E5%9B%9E%E6%94%B6%E9%87%91%E7%9B%8A%E9%BC%8E-8390-%E7%94%B3%E8%B3%BC%E6%99%82%E7%A8%8B%E8%88%87%E5%9F%BA%E6%9C%AC%E9%9D%A2%E5%A0%B1%E4%BD%A0%E7%9F%A5-%E8%82%A1%E5%B8%82%E8%A9%B1%E9%A1%8C-68ad2d7465ece25e7bf87c14",
+     "date": "2026-12-18 09:32:07",
+     "sources": [
+      "永豐金證券"
+     ]
+    },
+    {
+     "title": "3706 神達 - 你各位就繼續懷疑下去 繼續看戲唷😎 - 股市爆料同學會",
+     "link": "https://www.cmoney.tw/forum/article/191902941",
+     "date": "2026-12-18 07:16:24",
+     "sources": [
+      "CMoney"
+     ]
+    },
+    {
+     "title": "3706 神達- 真的不要被騙進去認股，被騙一次不夠還想被騙兩次？ - 股市爆料同學會",
+     "link": "https://www.cmoney.tw/forum/article/191877170",
+     "date": "2026-12-18 04:10:05",
+     "sources": [
+      "CMoney"
+     ]
+    },
+    {
+     "title": "3706 神達 - 大哥加油…. 「卯」上去‼️ - 股市爆料同學會",
+     "link": "https://www.cmoney.tw/forum/article/191588169",
+     "date": "2026-12-16 03:09:45",
+     "sources": [
+      "CMoney"
+     ]
+    }
+   ],
    "rs20": 15.8
   },
   {
@@ -2023,41 +2368,41 @@
    ],
    "news": [
     {
-     "title": "00981A加碼長榮航與緯穎，這波持股調整會延續嗎？-孔明投資長",
-     "link": "https://cmnews.com.tw/article/heyurui-44b05074-fd3e-11f1-86b7-1e193f0d2eab",
-     "date": "2026-12-21 12:58:50",
-     "sources": [
-      "CMoney投資網誌"
-     ]
-    },
-    {
-     "title": "6669 緯穎- 緯穎漲4.69%，投信買4,896張｜12/21夜盤- 股市爆料同學會",
-     "link": "https://www.cmoney.tw/forum/article/192092532",
-     "date": "2026-12-21 12:32:13",
-     "sources": [
-      "CMoney"
-     ]
-    },
-    {
-     "title": "6669 緯穎- 0056,金母繼續加持- 股市爆料同學會",
-     "link": "https://www.cmoney.tw/forum/article/192085680",
-     "date": "2026-12-21 11:48:16",
-     "sources": [
-      "CMoney"
-     ]
-    },
-    {
-     "title": "三大法人買賣超 – 外資買超(2330)台積電、(2454)聯發科，投信買超(6669)緯穎、(2382)廣達，法人合計買超602.88億元",
-     "link": "https://www.sinotrade.com.tw/richclub/MarketTrends/%E4%B8%89%E5%A4%A7%E6%B3%95%E4%BA%BA%E8%B2%B7%E8%B3%A3%E8%B6%85-%E2%80%93-%E5%A4%96%E8%B3%87%E8%B2%B7%E8%B6%85-2330-%E5%8F%B0%E7%A9%8D%E9%9B%BB--2454-%E8%81%AF%E7%99%BC%E7%A7%91-%E6%8A%95%E4%BF%A1%E8%B2%B7%E8%B6%85-6669-%E7%B7%AF%E7%A9%8E--2382-%E5%BB%A3%E9%81%94-%E6%B3%95%E4%BA%BA%E5%90%88%E8%A8%88%E8%B2%B7%E8%B6%85602-88%E5%84%84%E5%85%83--1221--6b28e5091c8f1c227c56249e",
-     "date": "2026-12-21 08:50:07",
-     "sources": [
-      "永豐金證券"
-     ]
-    },
-    {
      "title": "6669 緯穎- 緯穎為什麼不怕鴻海和廣達搶單? - 股市爆料同學會",
      "link": "https://www.cmoney.tw/forum/article/191980642",
      "date": "2026-12-20 09:18:34",
+     "sources": [
+      "CMoney"
+     ]
+    },
+    {
+     "title": "6669 緯穎 - 真正的熊市中最危險的階段在於...一開始時讓散戶不知不覺地.... - 股市爆料同學會",
+     "link": "https://www.cmoney.tw/forum/article/191978532",
+     "date": "2026-12-20 03:50:44",
+     "sources": [
+      "CMoney"
+     ]
+    },
+    {
+     "title": "緯穎 短多氣勢轉強",
+     "link": "https://www.chinatimes.com/newspapers/20261220000291-260206",
+     "date": "2026-12-19 20:10:00",
+     "sources": [
+      "中時新聞網"
+     ]
+    },
+    {
+     "title": "6669 緯穎- 《緯穎》12/18 誰在大買？【元大】買超3,102 張居冠 - 股市爆料同學會",
+     "link": "https://www.cmoney.tw/forum/article/191974470",
+     "date": "2026-12-19 10:45:03",
+     "sources": [
+      "CMoney"
+     ]
+    },
+    {
+     "title": "6669 緯穎- 如何看待2027年的緯穎的營收成果- 股市爆料同學會",
+     "link": "https://www.cmoney.tw/forum/article/191977929",
+     "date": "2026-12-19 10:14:12",
      "sources": [
       "CMoney"
      ]
@@ -2388,12 +2733,6 @@
      "detail": "為近 20 日平均進出量的 4.2 倍，屬於明顯的籌碼異動，通常對應特定消息或法人調整部位。"
     },
     {
-     "severity": "medium",
-     "direction": "bullish",
-     "title": "今日正面消息",
-     "detail": "廣達轉投資Vuzix國防接單告捷 在手訂單近1.2億元"
-    },
-    {
      "severity": "low",
      "direction": "bullish",
      "title": "投信連 10 日買超",
@@ -2402,45 +2741,27 @@
    ],
    "news": [
     {
-     "title": "廣達AI大將楊麒令拋震撼彈 明年1月4日卸職退休",
-     "link": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE9jQUpkYnVFU0FQR1F4RWtJMTNpSDFmaVdJV0JaWnA4WXRzN1RJSi1XeTZEU3JsOWZvYTJ0NHZLclhJS1U2THJ1ZWdtdTNTTHZVdkhjNzdST2V6eFcyTTNv0gFkQVVfeXFMUF9wbFpqczhaYWgwTVk3elZ3ejU0aWtYTTBKcjRVeFk5ZXk2SGx2dTVsdnNSOS1VQlVzQ0M2eVlVaDhCek4xbVRDTGdySmlVWGRsVTRWSE1ENWRIUmlQRXB0aEc1ZQ?oc=5",
-     "date": "2026-12-21 13:18:31",
+     "title": "2377 微星 - 微星智慧能源布局報捷Hyper 80 Dual快充樁奪第35屆台灣精品銀質獎- 股市爆料同學會",
+     "link": "https://www.cmoney.tw/forum/article/191869122",
+     "date": "2026-12-18 03:30:34",
      "sources": [
-      "自由財經",
-      "聚財網"
+      "CMoney"
      ]
     },
     {
-     "title": "廣達 AI 伺服器大將楊麒令宣布退休 結束近28年公司職涯",
-     "link": "https://money.udn.com/money/story/5612/9953986",
-     "date": "2026-12-21 12:53:17",
+     "title": "微星(2377) 今日股價與討論 - 股市爆料同學會",
+     "link": "https://mobile.cmoney.tw/forum/stock/2377?s=stockfindetail&trending=1",
+     "date": "2026-12-18 02:12:56",
      "sources": [
-      "經濟日報",
-      "聚財網"
+      "CMoney"
      ]
     },
     {
-     "title": "廣達轉投資Vuzix國防接單告捷 在手訂單近1.2億元",
-     "link": "https://ec.ltn.com.tw/article/breakingnews/5679737",
-     "date": "2026-12-21 12:38:56",
+     "title": "微星(2377) 個股概覽 | 個股 - 股市",
+     "link": "https://www.cmoney.tw/finance/2377/f00025",
+     "date": "2026-12-12 11:00:13",
      "sources": [
-      "自由財經"
-     ]
-    },
-    {
-     "title": "三大法人買賣超 – 外資買超(2330)台積電、(2454)聯發科，投信買超(6669)緯穎、(2382)廣達，法人合計買超602.88億元",
-     "link": "https://www.sinotrade.com.tw/richclub/MarketTrends/%E4%B8%89%E5%A4%A7%E6%B3%95%E4%BA%BA%E8%B2%B7%E8%B3%A3%E8%B6%85-%E2%80%93-%E5%A4%96%E8%B3%87%E8%B2%B7%E8%B6%85-2330-%E5%8F%B0%E7%A9%8D%E9%9B%BB--2454-%E8%81%AF%E7%99%BC%E7%A7%91-%E6%8A%95%E4%BF%A1%E8%B2%B7%E8%B6%85-6669-%E7%B7%AF%E7%A9%8E--2382-%E5%BB%A3%E9%81%94-%E6%B3%95%E4%BA%BA%E5%90%88%E8%A8%88%E8%B2%B7%E8%B6%85602-88%E5%84%84%E5%85%83--1221--6b28e5091c8f1c227c56249e",
-     "date": "2026-12-21 08:50:07",
-     "sources": [
-      "永豐金證券"
-     ]
-    },
-    {
-     "title": "《台北股市》投信21日買超前十大 7檔電子 聯電、廣達、鴻海吸金",
-     "link": "https://ww2.money-link.com.tw/realtimenews/NewsContent.aspx?SN=6398006001&PU=1002",
-     "date": "2026-12-21 08:20:00",
-     "sources": [
-      "富聯網"
+      "CMoney"
      ]
     }
    ],
@@ -2791,14 +3112,6 @@
      "sources": [
       "CMoney"
      ]
-    },
-    {
-     "title": "微星(2377) 個股概覽 | 個股 - 股市",
-     "link": "https://www.cmoney.tw/finance/2377/f00025",
-     "date": "2026-12-12 11:00:13",
-     "sources": [
-      "CMoney"
-     ]
     }
    ],
    "rs20": -4.77
@@ -3124,83 +3437,47 @@
      "direction": "bullish",
      "title": "今日站回 MA20 月線",
      "detail": "重新站上月線，短線轉強的第一步。須連續 2 個交易日守住才算確立，單日假突破很常見。"
-    },
-    {
-     "severity": "medium",
-     "direction": "bullish",
-     "title": "今日正面消息",
-     "detail": "華碩暫停東南亞出貨？ 新目標價曝"
-    },
-    {
-     "severity": "medium",
-     "direction": "bullish",
-     "title": "今日正面消息",
-     "detail": "AI訂單滿手！華碩伺服器營收看增3位數 明年挑戰6000億"
-    },
-    {
-     "severity": "medium",
-     "direction": "bullish",
-     "title": "今日正面消息",
-     "detail": "施崇棠為黃仁勳抱屈，肯定2大貢獻！主動暫停東南亞AI伺服器出貨…華碩尾牙每人發2萬加碼2個月年終"
-    },
-    {
-     "severity": "medium",
-     "direction": "bullish",
-     "title": "今日正面消息",
-     "detail": "2357 華碩 - AI伺服器成長目標不變！ - 股市爆料同學會"
-    },
-    {
-     "severity": "medium",
-     "direction": "bullish",
-     "title": "今日正面消息",
-     "detail": "焦點股》華碩：AI伺服器訂單強勁 站回800元關卡"
-    },
-    {
-     "severity": "medium",
-     "direction": "bullish",
-     "title": "今日正面消息",
-     "detail": "《電週邊》施崇棠公開為黃仁勳抱屈華碩AI訂單持續成長- 上市櫃"
     }
    ],
    "news": [
     {
-     "title": "認了存貨飆高戰戰兢兢！施崇棠認同馬斯克 揭華碩「這祕密武器」將登場",
-     "link": "https://inews.setn.com/news/1958903",
-     "date": "2026-12-21 13:01:53",
+     "title": "【即時新聞】華碩尾牙宣布加碼17億獎金，股價強彈逾5%衝上807元！",
+     "link": "https://cmnews.com.tw/article/newsyoudeservetoknow-797640d7-fce5-11f1-9e9a-c87fa116acd6",
+     "date": "2026-12-21 02:23:14",
      "sources": [
-      "三立新聞"
+      "CMoney投資網誌"
      ]
     },
     {
-     "title": "施崇棠認同馬斯克 揭華碩祕密武器將登場",
-     "link": "https://www.mirrormedia.mg/external/setn_1958903",
-     "date": "2026-12-21 13:00:00",
+     "title": "羨慕！華碩尾牙人均2萬獎金、加碼2個月年終 董事長豪灑17億",
+     "link": "https://life.tw/article/%E7%BE%A8%E6%85%95-%E8%8F%AF%E7%A2%A9%E5%B0%BE%E7%89%99%E4%BA%BA%E5%9D%872%E8%90%AC%E7%8D%8E%E9%87%91-%E5%8A%A0%E7%A2%BC2%E5%80%8B%E6%9C%88%E5%B9%B4%E7%B5%82-%E8%91%A3%E4%BA%8B%E9%95%B7%E8%B1%AA%E7%81%9117%E5%84%84-3275155",
+     "date": "2026-12-21 01:59:48",
      "sources": [
-      "鏡週刊Mirror Media"
+      "LIFE 生活網"
      ]
     },
     {
-     "title": "華碩暫停東南亞出貨？ 新目標價曝",
-     "link": "https://inews.setn.com/news/1959369",
-     "date": "2026-12-21 12:04:16",
+     "title": "為黃仁勳抱屈！華碩明年伺服器衝6,000億元大關 施崇棠揭2大風險",
+     "link": "https://money.udn.com/money/story/5612/9952349",
+     "date": "2026-12-21 00:37:22",
      "sources": [
-      "三立新聞"
+      "經濟日報"
      ]
     },
     {
-     "title": "AI訂單滿手！華碩伺服器營收看增3位數 明年挑戰6000億",
-     "link": "https://tw.news.yahoo.com/ai%E8%A8%82%E5%96%AE%E6%BB%BF%E6%89%8B-%E8%8F%AF%E7%A2%A9%E4%BC%BA%E6%9C%8D%E5%99%A8%E7%87%9F%E6%94%B6%E7%9C%8B%E5%A2%9E3%E4%BD%8D%E6%95%B8-%E6%98%8E%E5%B9%B4%E6%8C%91%E6%88%B06000%E5%84%84-042100251.html",
-     "date": "2026-12-21 08:12:04",
+     "title": "《電週邊》施崇棠公開為黃仁勳抱屈 華碩AI訂單持續成長",
+     "link": "https://ww2.money-link.com.tw/realtimenews/NewsContent.aspx?SN=6397346001&PU=1002",
+     "date": "2026-12-20 23:47:00",
      "sources": [
-      "Yahoo新聞"
+      "富聯網"
      ]
     },
     {
-     "title": "2357 華碩 - 尾盤- 股市爆料同學會",
-     "link": "https://www.cmoney.tw/forum/article/192038767",
-     "date": "2026-12-21 06:38:25",
+     "title": "《個股重大訊息》個股動態：先進光、華碩、美時",
+     "link": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxOSVgtdEJ6Zk9xT1Y1dzV5SkJZZ3d1TDl6UFNsejR3U0FMMFhkQkduU0gzWTFQRm1vM2JIa0JoRjg2Z2N2djhQQUxLWmJMMUhDbFJ5ZE0yZmtFczRSMGhjYWpHbE5JS3dhQ2ZDZS0teVhMUGVlMDVWNk1yT1RhX1pyeXF6YnhoOWF0?oc=5",
+     "date": "2026-12-20 23:47:00",
      "sources": [
-      "CMoney"
+      "富聯網"
      ]
     }
    ],
@@ -4923,43 +5200,44 @@
    ],
    "news": [
     {
-     "title": "3017 奇鋐- 抗漲領跌正常發揮- 股市爆料同學會",
-     "link": "https://www.cmoney.tw/forum/article/192024758",
-     "date": "2026-12-21 04:41:35",
+     "title": "緯創深化主權AI布局 旗下緯謙國家級算力平台上線",
+     "link": "https://ec.ltn.com.tw/article/breakingnews/5679517",
+     "date": "2026-12-21 09:03:26",
+     "sources": [
+      "自由財經",
+      "聚財網"
+     ]
+    },
+    {
+     "title": "緯創旗下緯謙WiMaaS國家主權AI算力平台上線，獲20家銀行採用-財經焦點情報站",
+     "link": "https://cmnews.com.tw/article/forumnews-a8d0bec2-fd06-11f1-855b-425469d4e383",
+     "date": "2026-12-21 06:20:46",
+     "sources": [
+      "CMoney投資網誌"
+     ]
+    },
+    {
+     "title": "輝達「只租不賣」！ 台廠訂單恐洗牌 鴻海緯創受惠、4大廠拉警報",
+     "link": "https://tw.stock.yahoo.com/news/%E8%BC%9D%E9%81%94-%E5%8F%AA%E7%A7%9F%E4%B8%8D%E8%B3%A3-%E5%8F%B0%E5%BB%A0%E8%A8%82%E5%96%AE%E6%81%90%E6%B4%97%E7%89%8C-%E9%B4%BB%E6%B5%B7%E7%B7%AF%E5%89%B5%E5%8F%97%E6%83%A0-4%E5%A4%A7%E5%BB%A0%E6%8B%89%E8%AD%A6%E5%A0%B1-061200709.html",
+     "date": "2026-12-21 06:12:00",
+     "sources": [
+      "Yahoo股市"
+     ]
+    },
+    {
+     "title": "3231 緯創- 就這樣- 股市爆料同學會",
+     "link": "https://www.cmoney.tw/forum/article/192032615",
+     "date": "2026-12-21 05:29:27",
      "sources": [
       "CMoney"
      ]
     },
     {
-     "title": "3017 奇鋐- 領跌羊又率先下跌- 股市爆料同學會",
-     "link": "https://www.cmoney.tw/forum/article/191988835",
-     "date": "2026-12-21 01:22:09",
+     "title": "緯創旗下緯謙主權AI算力平台上線，搶攻AI服務商機| MoneyDJ理財網",
+     "link": "https://today.line.me/tw/v3/article/LXok35G",
+     "date": "2026-12-21 04:36:29",
      "sources": [
-      "CMoney"
-     ]
-    },
-    {
-     "title": "散熱股兩樣情？奇鋐、富世達庫存悄升高…健策為何跌下來法人搶著買？散熱黑馬這樣挑！",
-     "link": "https://uanalyze.com.tw/articles/7905064344",
-     "date": "2026-12-19 12:20:00",
-     "sources": [
-      "優分析 UAnalyze"
-     ]
-    },
-    {
-     "title": "存股2年想改玩波段！他鎖定台達電、奇鋐猶豫進場時機 網曝差異揭關鍵買點",
-     "link": "https://www.ftnn.com.tw/news/606614",
-     "date": "2026-12-19 07:00:00",
-     "sources": [
-      "FTNN 新聞網"
-     ]
-    },
-    {
-     "title": "3017 奇鋐 - 2026/12/11 → 2026/12/18 ➡️ 奇鋐... - 股市爆料同學會",
-     "link": "https://www.cmoney.tw/forum/article/191975866",
-     "date": "2026-12-18 23:23:25",
-     "sources": [
-      "CMoney"
+      "LINE TODAY"
      ]
     }
    ],
@@ -5634,60 +5912,46 @@
     "band90High": 200.4,
     "note": "以近 20 日實際日波動度年化推算的統計區間（68% / 90% 信賴區間），代表「若波動型態不變」的合理震盪範圍，不是方向預測，也不保證不會超出。"
    },
-   "events": [
-    {
-     "severity": "medium",
-     "direction": "bullish",
-     "title": "今日正面消息",
-     "detail": "輝達「只租不賣」！ 台廠訂單恐洗牌 鴻海緯創受惠、4大廠拉警報"
-    },
-    {
-     "severity": "medium",
-     "direction": "bullish",
-     "title": "今日正面消息",
-     "detail": "緯創多面向拓展 砸逾223億元海內外擴產"
-    }
-   ],
+   "events": [],
    "news": [
     {
-     "title": "緯創深化主權AI布局 旗下緯謙國家級算力平台上線",
-     "link": "https://ec.ltn.com.tw/article/breakingnews/5679517",
-     "date": "2026-12-21 09:03:26",
+     "title": "緯創（3231）再投資逾 223 億元，台美占逾九成｜6 項投資金額與用途一次看",
+     "link": "https://www.pocket.tw/school/articles/article-mxwlvlz5/",
+     "date": "2026-12-21 01:43:29",
      "sources": [
-      "自由財經",
-      "聚財網"
+      "口袋證券"
      ]
     },
     {
-     "title": "緯創旗下緯謙WiMaaS國家主權AI算力平台上線，獲20家銀行採用-財經焦點情報站",
-     "link": "https://cmnews.com.tw/article/forumnews-a8d0bec2-fd06-11f1-855b-425469d4e383",
-     "date": "2026-12-21 06:20:46",
+     "title": "個股：緯創(3231)擬取得台南新市區南科一路3號廠房及附屬設施，總額5.9億元",
+     "link": "https://ww2.money-link.com.tw/realtimenews/NewsContent.aspx?SN=2460523002&PU=1002",
+     "date": "2026-12-20 23:22:00",
      "sources": [
-      "CMoney投資網誌"
+      "富聯網"
      ]
     },
     {
-     "title": "輝達「只租不賣」！ 台廠訂單恐洗牌 鴻海緯創受惠、4大廠拉警報",
-     "link": "https://tw.stock.yahoo.com/news/%E8%BC%9D%E9%81%94-%E5%8F%AA%E7%A7%9F%E4%B8%8D%E8%B3%A3-%E5%8F%B0%E5%BB%A0%E8%A8%82%E5%96%AE%E6%81%90%E6%B4%97%E7%89%8C-%E9%B4%BB%E6%B5%B7%E7%B7%AF%E5%89%B5%E5%8F%97%E6%83%A0-4%E5%A4%A7%E5%BB%A0%E6%8B%89%E8%AD%A6%E5%A0%B1-061200709.html",
-     "date": "2026-12-21 06:12:00",
-     "sources": [
-      "Yahoo股市"
-     ]
-    },
-    {
-     "title": "3231 緯創- 就這樣- 股市爆料同學會",
-     "link": "https://www.cmoney.tw/forum/article/192032615",
-     "date": "2026-12-21 05:29:27",
+     "title": "2317 鴻海 - 大摩：輝達只租不賣有利鴻海、緯創- 股市爆料同學會",
+     "link": "https://www.cmoney.tw/forum/article/191983527",
+     "date": "2026-12-20 19:03:01",
      "sources": [
       "CMoney"
      ]
     },
     {
-     "title": "緯創旗下緯謙主權AI算力平台上線，搶攻AI服務商機| MoneyDJ理財網",
-     "link": "https://today.line.me/tw/v3/article/LXok35G",
-     "date": "2026-12-21 04:36:29",
+     "title": "大摩：輝達只租不賣 有利鴻海、緯創",
+     "link": "https://udn.com/news/story/7240/9952100",
+     "date": "2026-12-20 18:46:03",
      "sources": [
-      "LINE TODAY"
+      "udn"
+     ]
+    },
+    {
+     "title": "3231 緯創 - 美伊戰爭，油價大漲，美國國債40兆美元，美國11月cpi 3... - 股市爆料同學會",
+     "link": "https://www.cmoney.tw/forum/article/191980296",
+     "date": "2026-12-20 08:26:34",
+     "sources": [
+      "CMoney"
      ]
     }
    ],
@@ -6078,14 +6342,6 @@
  "alerts": [
   {
    "severity": "high",
-   "direction": "bearish",
-   "title": "今日負面消息",
-   "detail": "輝達AI設備擬改租賃！華碩優先供貨歐美網緊盯高庫存、應收帳款與現金流| 產業綜合| 產經",
-   "stockId": "2357",
-   "stockName": "華碩"
-  },
-  {
-   "severity": "high",
    "direction": "bullish",
    "title": "接近漲停（+9.92%）",
    "detail": "單日漲幅已接近 10% 漲停板，追價風險極高。已持有者可考慮分批獲利了結，未持有者不宜在漲停附近追進。",
@@ -6127,64 +6383,8 @@
   {
    "severity": "medium",
    "direction": "bullish",
-   "title": "今日正面消息",
-   "detail": "【即時新聞】佳世達集團發揮AI技術整合優勢，旗下伺服器量產動能強勁",
-   "stockId": "2352",
-   "stockName": "佳世達"
-  },
-  {
-   "severity": "medium",
-   "direction": "bullish",
    "title": "今日站回 MA20 月線",
    "detail": "重新站上月線，短線轉強的第一步。須連續 2 個交易日守住才算確立，單日假突破很常見。",
-   "stockId": "2357",
-   "stockName": "華碩"
-  },
-  {
-   "severity": "medium",
-   "direction": "bullish",
-   "title": "今日正面消息",
-   "detail": "華碩暫停東南亞出貨？ 新目標價曝",
-   "stockId": "2357",
-   "stockName": "華碩"
-  },
-  {
-   "severity": "medium",
-   "direction": "bullish",
-   "title": "今日正面消息",
-   "detail": "AI訂單滿手！華碩伺服器營收看增3位數 明年挑戰6000億",
-   "stockId": "2357",
-   "stockName": "華碩"
-  },
-  {
-   "severity": "medium",
-   "direction": "bullish",
-   "title": "今日正面消息",
-   "detail": "施崇棠為黃仁勳抱屈，肯定2大貢獻！主動暫停東南亞AI伺服器出貨…華碩尾牙每人發2萬加碼2個月年終",
-   "stockId": "2357",
-   "stockName": "華碩"
-  },
-  {
-   "severity": "medium",
-   "direction": "bullish",
-   "title": "今日正面消息",
-   "detail": "2357 華碩 - AI伺服器成長目標不變！ - 股市爆料同學會",
-   "stockId": "2357",
-   "stockName": "華碩"
-  },
-  {
-   "severity": "medium",
-   "direction": "bullish",
-   "title": "今日正面消息",
-   "detail": "焦點股》華碩：AI伺服器訂單強勁 站回800元關卡",
-   "stockId": "2357",
-   "stockName": "華碩"
-  },
-  {
-   "severity": "medium",
-   "direction": "bullish",
-   "title": "今日正面消息",
-   "detail": "《電週邊》施崇棠公開為黃仁勳抱屈華碩AI訂單持續成長- 上市櫃",
    "stockId": "2357",
    "stockName": "華碩"
   },
@@ -6193,14 +6393,6 @@
    "direction": "bearish",
    "title": "外資異常大賣超 13,309 張",
    "detail": "為近 20 日平均進出量的 4.2 倍，屬於明顯的籌碼異動，通常對應特定消息或法人調整部位。",
-   "stockId": "2382",
-   "stockName": "廣達"
-  },
-  {
-   "severity": "medium",
-   "direction": "bullish",
-   "title": "今日正面消息",
-   "detail": "廣達轉投資Vuzix國防接單告捷 在手訂單近1.2億元",
    "stockId": "2382",
    "stockName": "廣達"
   },
@@ -6222,49 +6414,9 @@
   },
   {
    "severity": "medium",
-   "direction": "neutral",
-   "title": "今日重要事件消息",
-   "detail": "【即時新聞】研華飆漲停創853元天價！全年營收首破千億，帶動IPC族群齊步亮燈",
-   "stockId": "2395",
-   "stockName": "研華"
-  },
-  {
-   "severity": "medium",
-   "direction": "bullish",
-   "title": "今日正面消息",
-   "detail": "研華強攻漲停！股價衝853元創歷史新高",
-   "stockId": "2395",
-   "stockName": "研華"
-  },
-  {
-   "severity": "medium",
-   "direction": "neutral",
-   "title": "今日重要事件消息",
-   "detail": "營收速報 - 研華(2395)9月營收107.49億元年增率高達73.14％",
-   "stockId": "2395",
-   "stockName": "研華"
-  },
-  {
-   "severity": "medium",
-   "direction": "bullish",
-   "title": "今日正面消息",
-   "detail": "機器人點火！研華攻漲停、營收創高 上銀訂單看至明年",
-   "stockId": "2395",
-   "stockName": "研華"
-  },
-  {
-   "severity": "medium",
    "direction": "bullish",
    "title": "今日正面消息",
    "detail": "【10:19 即時新聞】研華(2395)亮燈漲停，邊緣AI與工業電腦題材受關注",
-   "stockId": "2395",
-   "stockName": "研華"
-  },
-  {
-   "severity": "medium",
-   "direction": "bullish",
-   "title": "今日正面消息",
-   "detail": "盤中速報／研華早盤一度漲逾8% 交班前法說聚焦毛利率",
    "stockId": "2395",
    "stockName": "研華"
   },
@@ -6275,22 +6427,6 @@
    "detail": "中期動能由空轉多，常是波段起漲的早期訊號，但需搭配均線與籌碼確認。",
    "stockId": "3017",
    "stockName": "奇鋐"
-  },
-  {
-   "severity": "medium",
-   "direction": "bullish",
-   "title": "今日正面消息",
-   "detail": "輝達「只租不賣」！ 台廠訂單恐洗牌 鴻海緯創受惠、4大廠拉警報",
-   "stockId": "3231",
-   "stockName": "緯創"
-  },
-  {
-   "severity": "medium",
-   "direction": "bullish",
-   "title": "今日正面消息",
-   "detail": "緯創多面向拓展 砸逾223億元海內外擴產",
-   "stockId": "3231",
-   "stockName": "緯創"
   },
   {
    "severity": "medium",
@@ -6350,14 +6486,6 @@
   },
   {
    "severity": "medium",
-   "direction": "bullish",
-   "title": "今日正面消息",
-   "detail": "【個股實戰】工業電腦與AI邊緣運算升溫，樺漢在手訂單逾2,800億元，市場看上它什麼？-起漲K線",
-   "stockId": "6414",
-   "stockName": "樺漢"
-  },
-  {
-   "severity": "medium",
    "direction": "bearish",
    "title": "外資異常大賣超 4,052 張",
    "detail": "為近 20 日平均進出量的 3.4 倍，屬於明顯的籌碼異動，通常對應特定消息或法人調整部位。",
@@ -6406,8 +6534,8 @@
   }
  ],
  "alertCounts": {
-  "high": 5,
-  "medium": 31,
+  "high": 4,
+  "medium": 15,
   "low": 5
  },
  "glossary": {
