@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-18 20:41:51",
+ "updated_at": "2026-12-21 11:01:02",
  "source": "FinMind TaiwanStockDividend / TaiwanStockDividendResult / TaiwanStockPrice（未還原）",
  "startDate": "2016-01-01",
  "within": 30,
@@ -19,7 +19,7 @@
    "id": "2382",
    "name": "廣達",
    "subGroup": "odm",
-   "listFetchedAt": "2026-12-14",
+   "listFetchedAt": "2026-12-21",
    "summary": {
     "events": 11,
     "filled": 10,
@@ -272,7 +272,7 @@
    "id": "6669",
    "name": "緯穎",
    "subGroup": "odm",
-   "listFetchedAt": "2026-12-14",
+   "listFetchedAt": "2026-12-21",
    "summary": {
     "events": 9,
     "filled": 8,
@@ -479,7 +479,7 @@
    "id": "3231",
    "name": "緯創",
    "subGroup": "odm",
-   "listFetchedAt": "2026-12-14",
+   "listFetchedAt": "2026-12-21",
    "summary": {
     "events": 11,
     "filled": 11,
@@ -732,7 +732,7 @@
    "id": "2356",
    "name": "英業達",
    "subGroup": "odm",
-   "listFetchedAt": "2026-12-14",
+   "listFetchedAt": "2026-12-21",
    "summary": {
     "events": 11,
     "filled": 11,
@@ -985,7 +985,7 @@
    "id": "2376",
    "name": "技嘉",
    "subGroup": "odm",
-   "listFetchedAt": "2026-12-14",
+   "listFetchedAt": "2026-12-21",
    "summary": {
     "events": 11,
     "filled": 11,
@@ -1238,7 +1238,7 @@
    "id": "2357",
    "name": "華碩",
    "subGroup": "brand_pc",
-   "listFetchedAt": "2026-12-14",
+   "listFetchedAt": "2026-12-21",
    "summary": {
     "events": 11,
     "filled": 11,
@@ -1491,7 +1491,7 @@
    "id": "2377",
    "name": "微星",
    "subGroup": "brand_pc",
-   "listFetchedAt": "2026-12-14",
+   "listFetchedAt": "2026-12-21",
    "summary": {
     "events": 11,
     "filled": 11,
@@ -1744,7 +1744,7 @@
    "id": "2059",
    "name": "川湖",
    "subGroup": "components",
-   "listFetchedAt": "2026-12-14",
+   "listFetchedAt": "2026-12-21",
    "summary": {
     "events": 11,
     "filled": 10,
@@ -1997,7 +1997,7 @@
    "id": "3017",
    "name": "奇鋐",
    "subGroup": "components",
-   "listFetchedAt": "2026-12-14",
+   "listFetchedAt": "2026-12-21",
    "summary": {
     "events": 11,
     "filled": 11,
@@ -2250,7 +2250,7 @@
    "id": "3324",
    "name": "雙鴻",
    "subGroup": "components",
-   "listFetchedAt": "2026-12-14",
+   "listFetchedAt": "2026-12-21",
    "summary": {
     "events": 11,
     "filled": 11,
@@ -2503,7 +2503,7 @@
    "id": "8210",
    "name": "勤誠",
    "subGroup": "components",
-   "listFetchedAt": "2026-12-14",
+   "listFetchedAt": "2026-12-21",
    "summary": {
     "events": 11,
     "filled": 10,
@@ -2756,7 +2756,7 @@
    "id": "2395",
    "name": "研華",
    "subGroup": "ipc_iot",
-   "listFetchedAt": "2026-12-14",
+   "listFetchedAt": "2026-12-21",
    "summary": {
     "events": 11,
     "filled": 11,
@@ -3009,7 +3009,7 @@
    "id": "6414",
    "name": "樺漢",
    "subGroup": "ipc_iot",
-   "listFetchedAt": "2026-12-14",
+   "listFetchedAt": "2026-12-21",
    "summary": {
     "events": 11,
     "filled": 11,
@@ -3262,7 +3262,7 @@
    "id": "3706",
    "name": "神達",
    "subGroup": "odm",
-   "listFetchedAt": "2026-12-14",
+   "listFetchedAt": "2026-12-21",
    "summary": {
     "events": 11,
     "filled": 10,
@@ -3515,7 +3515,7 @@
    "id": "2352",
    "name": "佳世達",
    "subGroup": "peripherals",
-   "listFetchedAt": "2026-12-14",
+   "listFetchedAt": "2026-12-21",
    "summary": {
     "events": 11,
     "filled": 10,
@@ -3768,7 +3768,7 @@
    "id": "4915",
    "name": "致伸",
    "subGroup": "peripherals",
-   "listFetchedAt": "2026-12-14",
+   "listFetchedAt": "2026-12-21",
    "summary": {
     "events": 11,
     "filled": 9,
