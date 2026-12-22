@@ -1,9 +1,9 @@
 {
- "updated_at": "2026-12-22 23:06:33",
+ "updated_at": "2026-12-23 00:42:43",
  "updated_at_tz": "+08:00",
  "dataDate": "2026-12-22",
  "instDate": "2026-12-22",
- "newsUpdatedAt": "2026-12-22 23:06:13",
+ "newsUpdatedAt": "2026-12-23 00:42:23",
  "quoteDate": "2026-12-22",
  "quoteTime": "13:30:00",
  "weights": {
@@ -2310,105 +2310,6 @@
      "sources": [
       "CMoney"
      ]
-    }
-   ],
-   "rs20": 5.28
-  },
-  {
-   "id": "2377",
-   "name": "微星",
-   "fullName": "微星科技股份有限公司",
-   "subGroup": "brand_pc",
-   "subGroupName": "電腦品牌與電競旗艦",
-   "isLeader": false,
-   "leaderRole": "全球高階電競硬體與創作者筆電先鋒",
-   "description": "全球知名的電競筆電、主機板與顯示卡品牌廠。近年以深厚的高頻電路與散熱底蘊，拓展伺服器、邊緣運算、工控電腦及車載充電樁市場。",
-   "date": "2026-12-22",
-   "close": 132.0,
-   "pct": -0.75,
-   "volume": 2691910,
-   "financials": {
-    "trailingEPS": 14.3,
-    "q3Revenue": "569 億元",
-    "grossMargin": "17.04%",
-    "operatingMargin": "8.25%",
-    "netMargin": "7.08%",
-    "roe": "19.4%",
-    "dividendYield": "3.2%",
-    "reportQuarter": "26Q3"
-   },
-   "ind": {
-    "date": "2026-12-22",
-    "close": 132.0,
-    "prevClose": 133.0,
-    "pct": -0.75,
-    "volume": 2691910.0,
-    "ma5": 127.6,
-    "ma10": 123.9,
-    "ma20": 126.03,
-    "ma60": 141.4,
-    "ma20Slope": 0.58,
-    "rsi14": 53.91,
-    "macd": -2.61,
-    "macdSignal": -4.47,
-    "macdHist": 1.86,
-    "macdHistPrev": 1.53,
-    "kdK": 78.63,
-    "kdD": 61.78,
-    "atr14": 6.14,
-    "atrPct": 4.65,
-    "bias20": 4.74,
-    "volRatio": 0.65,
-    "avgVol20": 4141275,
-    "high60": 168.5,
-    "low60": 114.0,
-    "low10": 114.0,
-    "pricePos60": 0.33,
-    "ret5": 15.79,
-    "ret20": -0.75,
-    "ret60": -12.58,
-    "bars": 60
-   },
-   "chips": {
-    "date": "2026-12-22",
-    "foreign1": -302,
-    "foreign5": 1170,
-    "foreign20": 3162,
-    "trust1": 642,
-    "trust5": 4208,
-    "trust20": 8448,
-    "dealer1": 12,
-    "dealer5": 599,
-    "dealer20": 788,
-    "total1": 352,
-    "total5": 5977,
-    "total20": 12398,
-    "foreignRatio": 21.61,
-    "foreignRatioChg20": 0.29,
-    "foreignStreak": -1,
-    "trustStreak": 8,
-    "foreignAbsAvg20": 657.4,
-    "shareholdingLast": {
-     "date": "2026-12-22",
-     "foreignRatio": 21.61
-    }
-   },
-   "score": {
-    "total": 77.0,
-    "trend": 80,
-    "momentum": 100,
-    "chips": 90,
-    "strength": 10,
-    "key": "strong",
-    "label": "強勢偏多",
-    "action": "優先觀察進場"
-   },
-   "reasons": [
-    {
-     "tone": "bull",
-     "text": "收盤站上 MA20 月線",
-     "weight": 25,
-     "facet": "趨勢"
     },
     {
      "title": "微星(2377) 今日股價與討論 - 股市爆料同學會",
@@ -4637,14 +4538,6 @@
      "date": "2026-12-18 05:29:53",
      "sources": [
       "CMoney"
-     ]
-    },
-    {
-     "title": "接刀接到滿手血？國巨、勤誠、台達電股價對折再對折「散戶淚揭半山腰進場慘況」專家急曝低檔保命術：這1檔還有撐- 上市櫃",
-     "link": "https://wantrich.chinatimes.com/news/20261213900065-420101",
-     "date": "2026-12-13 02:37:30",
-     "sources": [
-      "旺得富理財網"
      ]
     }
    ],
