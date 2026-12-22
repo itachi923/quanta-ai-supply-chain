@@ -1,9 +1,9 @@
 {
- "updated_at": "2026-12-22 21:58:40",
+ "updated_at": "2026-12-22 23:06:33",
  "updated_at_tz": "+08:00",
  "dataDate": "2026-12-22",
  "instDate": "2026-12-22",
- "newsUpdatedAt": "2026-12-22 21:58:19",
+ "newsUpdatedAt": "2026-12-22 23:06:13",
  "quoteDate": "2026-12-22",
  "quoteTime": "13:30:00",
  "weights": {
@@ -1185,9 +1185,10 @@
    "news": [
     {
      "title": "研華品牌價值首度突破10億美元 創歷史新高年增22%",
-     "link": "https://tw.tradingview.com/news/cnyes:10ebd6d44acdf:0/",
-     "date": "2026-12-22 04:30:06",
+     "link": "https://news.cnyes.com/news/id/6701359",
+     "date": "2026-12-22 03:36:10",
      "sources": [
+      "鉅亨網",
       "TradingView"
      ]
     },
@@ -1936,6 +1937,14 @@
    ],
    "news": [
     {
+     "title": "三大法人買賣超 – 外資買超(2330)台積電、(2454)聯發科，投信買超(6669)緯穎、(2382)廣達，法人合計買超602.88億元",
+     "link": "https://www.sinotrade.com.tw/richclub/MarketTrends/%E4%B8%89%E5%A4%A7%E6%B3%95%E4%BA%BA%E8%B2%B7%E8%B3%A3%E8%B6%85-%E2%80%93-%E5%A4%96%E8%B3%87%E8%B2%B7%E8%B6%85-2330-%E5%8F%B0%E7%A9%8D%E9%9B%BB--2454-%E8%81%AF%E7%99%BC%E7%A7%91-%E6%8A%95%E4%BF%A1%E8%B2%B7%E8%B6%85-6669-%E7%B7%AF%E7%A9%8E--2382-%E5%BB%A3%E9%81%94-%E6%B3%95%E4%BA%BA%E5%90%88%E8%A8%88%E8%B2%B7%E8%B6%85602-88%E5%84%84%E5%85%83--1221--6b28e5091c8f1c227c56249e",
+     "date": "2026-12-22 13:50:19",
+     "sources": [
+      "永豐金證券"
+     ]
+    },
+    {
      "title": "三大法人買賣超 – 外資買超(2891)中信金、(2880)華南金，投信買超(6669)緯穎、(2382)廣達，法人合計賣超191.27億元",
      "link": "https://www.sinotrade.com.tw/richclub/MarketTrends/%E4%B8%89%E5%A4%A7%E6%B3%95%E4%BA%BA%E8%B2%B7%E8%B3%A3%E8%B6%85-%E2%80%93-%E5%A4%96%E8%B3%87%E8%B2%B7%E8%B6%85-2891-%E4%B8%AD%E4%BF%A1%E9%87%91--2880-%E8%8F%AF%E5%8D%97%E9%87%91-%E6%8A%95%E4%BF%A1%E8%B2%B7%E8%B6%85-6669-%E7%B7%AF%E7%A9%8E--2382-%E5%BB%A3%E9%81%94-%E6%B3%95%E4%BA%BA%E5%90%88%E8%A8%88%E8%B3%A3%E8%B6%85191-27%E5%84%84%E5%85%83--1222--6b2a33c32a595e22353e9d98",
      "date": "2026-12-22 08:39:07",
@@ -1965,14 +1974,6 @@
      "date": "2026-12-19 20:10:00",
      "sources": [
       "中時新聞網"
-     ]
-    },
-    {
-     "title": "6669 緯穎- 《緯穎》12/18 誰在大買？【元大】買超3,102 張居冠 - 股市爆料同學會",
-     "link": "https://www.cmoney.tw/forum/article/191974470",
-     "date": "2026-12-19 10:45:03",
-     "sources": [
-      "CMoney"
      ]
     }
    ],
@@ -2309,6 +2310,105 @@
      "sources": [
       "CMoney"
      ]
+    }
+   ],
+   "rs20": 5.28
+  },
+  {
+   "id": "2377",
+   "name": "微星",
+   "fullName": "微星科技股份有限公司",
+   "subGroup": "brand_pc",
+   "subGroupName": "電腦品牌與電競旗艦",
+   "isLeader": false,
+   "leaderRole": "全球高階電競硬體與創作者筆電先鋒",
+   "description": "全球知名的電競筆電、主機板與顯示卡品牌廠。近年以深厚的高頻電路與散熱底蘊，拓展伺服器、邊緣運算、工控電腦及車載充電樁市場。",
+   "date": "2026-12-22",
+   "close": 132.0,
+   "pct": -0.75,
+   "volume": 2691910,
+   "financials": {
+    "trailingEPS": 14.3,
+    "q3Revenue": "569 億元",
+    "grossMargin": "17.04%",
+    "operatingMargin": "8.25%",
+    "netMargin": "7.08%",
+    "roe": "19.4%",
+    "dividendYield": "3.2%",
+    "reportQuarter": "26Q3"
+   },
+   "ind": {
+    "date": "2026-12-22",
+    "close": 132.0,
+    "prevClose": 133.0,
+    "pct": -0.75,
+    "volume": 2691910.0,
+    "ma5": 127.6,
+    "ma10": 123.9,
+    "ma20": 126.03,
+    "ma60": 141.4,
+    "ma20Slope": 0.58,
+    "rsi14": 53.91,
+    "macd": -2.61,
+    "macdSignal": -4.47,
+    "macdHist": 1.86,
+    "macdHistPrev": 1.53,
+    "kdK": 78.63,
+    "kdD": 61.78,
+    "atr14": 6.14,
+    "atrPct": 4.65,
+    "bias20": 4.74,
+    "volRatio": 0.65,
+    "avgVol20": 4141275,
+    "high60": 168.5,
+    "low60": 114.0,
+    "low10": 114.0,
+    "pricePos60": 0.33,
+    "ret5": 15.79,
+    "ret20": -0.75,
+    "ret60": -12.58,
+    "bars": 60
+   },
+   "chips": {
+    "date": "2026-12-22",
+    "foreign1": -302,
+    "foreign5": 1170,
+    "foreign20": 3162,
+    "trust1": 642,
+    "trust5": 4208,
+    "trust20": 8448,
+    "dealer1": 12,
+    "dealer5": 599,
+    "dealer20": 788,
+    "total1": 352,
+    "total5": 5977,
+    "total20": 12398,
+    "foreignRatio": 21.61,
+    "foreignRatioChg20": 0.29,
+    "foreignStreak": -1,
+    "trustStreak": 8,
+    "foreignAbsAvg20": 657.4,
+    "shareholdingLast": {
+     "date": "2026-12-22",
+     "foreignRatio": 21.61
+    }
+   },
+   "score": {
+    "total": 77.0,
+    "trend": 80,
+    "momentum": 100,
+    "chips": 90,
+    "strength": 10,
+    "key": "strong",
+    "label": "強勢偏多",
+    "action": "優先觀察進場"
+   },
+   "reasons": [
+    {
+     "tone": "bull",
+     "text": "收盤站上 MA20 月線",
+     "weight": 25,
+     "facet": "趨勢"
     },
     {
      "title": "微星(2377) 今日股價與討論 - 股市爆料同學會",
@@ -3076,11 +3176,11 @@
      ]
     },
     {
-     "title": "致伸參展CES，秀機器人及車用技術 - 頭條新聞 - 新聞",
-     "link": "https://www.moneydj.com/kmdj/news/newsviewer.aspx?a=c9bf1160-0208-4379-a2e8-eaba267b40e9",
-     "date": "2026-12-22 05:07:00",
+     "title": "致伸參展CES，秀機器人及車用技術 | MoneyDJ理財網",
+     "link": "https://today.line.me/tw/v3/article/DRqyw9p",
+     "date": "2026-12-22 06:41:48",
      "sources": [
-      "MoneyDJ"
+      "LINE TODAY"
      ]
     }
    ],
@@ -3423,6 +3523,14 @@
    ],
    "news": [
     {
+     "title": "2357 華碩 - 股價排名是獲利排名的3倍 - 股市爆料同學會",
+     "link": "https://www.cmoney.tw/forum/article/192200256",
+     "date": "2026-12-22 12:09:10",
+     "sources": [
+      "CMoney"
+     ]
+    },
+    {
      "title": "華碩驚爆不倫戀！副總裁外遇已婚女下屬 公司：事實仍待釐清",
      "link": "https://news.tvbs.com.tw/money/4069012",
      "date": "2026-12-22 09:48:00",
@@ -3455,15 +3563,8 @@
      "date": "2026-12-22 09:28:46",
      "sources": [
       "udn",
+      "UDN",
       "聚財網"
-     ]
-    },
-    {
-     "title": "台灣25大國際品牌價值達170億美元、年增12.4％　華碩蟬聯榜首",
-     "link": "https://finance.ettoday.net/news/3293068",
-     "date": "2026-12-22 09:27:00",
-     "sources": [
-      "ETtoday財經雲"
      ]
     }
    ],
