@@ -17,25 +17,15 @@
     "downstream": "超大規模雲端服務商(微軟Azure、Google Cloud、AWS、Meta)、筆電品牌(Apple MacBook)、電動車廠(Tesla)",
     "financials": {
       "trailingEPS": 25.76,
-      "q3Revenue": "1.11 兆元",
-      "grossMargin": "8.7%",
-      "operatingMargin": "5.2%",
-      "roe": "27.6%",
-      "dividendYield": "3.8%"
+      "q3Revenue": "1.12 兆元",
+      "grossMargin": "4.75%",
+      "operatingMargin": "2.89%",
+      "netMargin": "2.57%",
+      "roe": "29.4%",
+      "dividendYield": "5.4%",
+      "reportQuarter": "26Q3"
     },
     "history": [
-      {
-        "date": "2026-09-23",
-        "stock_id": "2382",
-        "Trading_Volume": 9982467,
-        "Trading_money": 3407747537,
-        "open": 342.5,
-        "max": 343.0,
-        "min": 340.0,
-        "close": 341.5,
-        "spread": -0.5,
-        "Trading_turnover": 10567
-      },
       {
         "date": "2026-09-24",
         "stock_id": "2382",
@@ -743,13 +733,25 @@
         "close": 286.5,
         "spread": 1.0,
         "Trading_turnover": 15133
+      },
+      {
+        "date": "2026-12-23",
+        "stock_id": "2382",
+        "Trading_Volume": 21389793,
+        "Trading_money": 6166728152,
+        "open": 285.5,
+        "max": 289.5,
+        "min": 284.5,
+        "close": 289.5,
+        "spread": 3.0,
+        "Trading_turnover": 15102
       }
     ],
-    "price": 286.5,
-    "spread": 1.0,
-    "pct": 0.35,
-    "volume": 22962,
-    "date": "2026-12-22",
+    "price": 289.5,
+    "spread": 3.0,
+    "pct": 1.05,
+    "volume": 21390,
+    "date": "2026-12-23",
     "treeChain": {
       "title": "廣達 (2382) AI 伺服器與雲端產業鏈",
       "upstreamBranches": [
@@ -907,26 +909,16 @@
     "upstream": "運算處理器(Intel/AMD/NVIDIA)、伺服器散熱模組(奇鋐/雙鴻)、重型導軌(川湖)、伺服器機殼(勤誠)、高階載板(台光電)",
     "downstream": "超大規模雲端資料中心(Meta、微軟Azure、亞馬遜AWS)",
     "financials": {
-      "trailingEPS": 118.5,
-      "q3Revenue": "970 億元",
-      "grossMargin": "10.8%",
-      "operatingMargin": "7.9%",
-      "roe": "34.2%",
-      "dividendYield": "3.2%"
+      "trailingEPS": 272.05,
+      "q3Revenue": "4,346 億元",
+      "grossMargin": "8.87%",
+      "operatingMargin": "7.47%",
+      "netMargin": "5.38%",
+      "roe": "35.2%",
+      "dividendYield": "9.3%",
+      "reportQuarter": "26Q3"
     },
     "history": [
-      {
-        "date": "2026-09-23",
-        "stock_id": "6669",
-        "Trading_Volume": 2904191,
-        "Trading_money": 6118573025,
-        "open": 2135.0,
-        "max": 2140.0,
-        "min": 2095.0,
-        "close": 2105.0,
-        "spread": -10.0,
-        "Trading_turnover": 24170
-      },
       {
         "date": "2026-09-24",
         "stock_id": "6669",
@@ -1634,13 +1626,25 @@
         "close": 1625.0,
         "spread": -50.0,
         "Trading_turnover": 12014
+      },
+      {
+        "date": "2026-12-23",
+        "stock_id": "6669",
+        "Trading_Volume": 6675249,
+        "Trading_money": 10304813200,
+        "open": 1570.0,
+        "max": 1605.0,
+        "min": 1505.0,
+        "close": 1545.0,
+        "spread": -80.0,
+        "Trading_turnover": 13280
       }
     ],
-    "price": 1625.0,
-    "spread": -50.0,
-    "pct": -2.99,
-    "volume": 6583,
-    "date": "2026-12-22",
+    "price": 1545.0,
+    "spread": -80.0,
+    "pct": -4.92,
+    "volume": 6675,
+    "date": "2026-12-23",
     "treeChain": {
       "title": "緯穎 (6669) 純白牌雲端伺服器直供產業鏈",
       "upstreamBranches": [
@@ -1774,26 +1778,16 @@
     "upstream": "台積電先進封裝晶片(CoWoS)、高階銅箔基板(台光電)、伺服器電源(光寶科)、高多層PCB板(金像電)",
     "downstream": "伺服器系統廠(Dell、HP、廣達)、雲端服務供應商(微軟、AWS、Google)",
     "financials": {
-      "trailingEPS": 6.85,
-      "q3Revenue": "2,725 億元",
-      "grossMargin": "8.3%",
-      "operatingMargin": "4.4%",
-      "roe": "18.5%",
-      "dividendYield": "3.5%"
+      "trailingEPS": 16.13,
+      "q3Revenue": "1.15 兆元",
+      "grossMargin": "5.9%",
+      "operatingMargin": "4.24%",
+      "netMargin": "2.83%",
+      "roe": "34.0%",
+      "dividendYield": "3.8%",
+      "reportQuarter": "26Q3"
     },
     "history": [
-      {
-        "date": "2026-09-23",
-        "stock_id": "3231",
-        "Trading_Volume": 23772906,
-        "Trading_money": 4294828947,
-        "open": 181.0,
-        "max": 182.0,
-        "min": 180.0,
-        "close": 180.0,
-        "spread": -0.5,
-        "Trading_turnover": 17896
-      },
       {
         "date": "2026-09-24",
         "stock_id": "3231",
@@ -2501,13 +2495,25 @@
         "close": 148.0,
         "spread": -4.5,
         "Trading_turnover": 14016
+      },
+      {
+        "date": "2026-12-23",
+        "stock_id": "3231",
+        "Trading_Volume": 16701837,
+        "Trading_money": 2419605011,
+        "open": 148.0,
+        "max": 149.0,
+        "min": 142.5,
+        "close": 143.5,
+        "spread": -4.5,
+        "Trading_turnover": 13255
       }
     ],
-    "price": 148.0,
+    "price": 143.5,
     "spread": -4.5,
-    "pct": -2.95,
-    "volume": 20677,
-    "date": "2026-12-22",
+    "pct": -3.04,
+    "volume": 16702,
+    "date": "2026-12-23",
     "treeChain": {
       "title": "緯創 (3231) GPU 運算基板與代工產業鏈",
       "upstreamBranches": [
@@ -2625,26 +2631,16 @@
     "upstream": "中央處理器(Intel/AMD)、伺服器散熱模組、記憶體模組、高階PCB板",
     "downstream": "Google Cloud、微軟、北美CSP、全球PC品牌大廠(HP、Dell)",
     "financials": {
-      "trailingEPS": 2.15,
-      "q3Revenue": "1,638 億元",
-      "grossMargin": "5.3%",
-      "operatingMargin": "1.7%",
-      "roe": "11.2%",
-      "dividendYield": "4.0%"
+      "trailingEPS": 3.05,
+      "q3Revenue": "2,721 億元",
+      "grossMargin": "4.17%",
+      "operatingMargin": "1.61%",
+      "netMargin": "0.94%",
+      "roe": "13.6%",
+      "dividendYield": "5.0%",
+      "reportQuarter": "26Q3"
     },
     "history": [
-      {
-        "date": "2026-09-23",
-        "stock_id": "2356",
-        "Trading_Volume": 14243662,
-        "Trading_money": 875409855,
-        "open": 62.4,
-        "max": 62.6,
-        "min": 60.9,
-        "close": 61.0,
-        "spread": -0.2,
-        "Trading_turnover": 8234
-      },
       {
         "date": "2026-09-24",
         "stock_id": "2356",
@@ -3352,13 +3348,25 @@
         "close": 40.75,
         "spread": -0.9,
         "Trading_turnover": 5294
+      },
+      {
+        "date": "2026-12-23",
+        "stock_id": "2356",
+        "Trading_Volume": 7075580,
+        "Trading_money": 284458297,
+        "open": 40.75,
+        "max": 41.15,
+        "min": 39.8,
+        "close": 39.8,
+        "spread": -0.95,
+        "Trading_turnover": 4243
       }
     ],
-    "price": 40.75,
-    "spread": -0.9,
-    "pct": -2.16,
-    "volume": 6225,
-    "date": "2026-12-22",
+    "price": 39.8,
+    "spread": -0.95,
+    "pct": -2.33,
+    "volume": 7076,
+    "date": "2026-12-23",
     "treeChain": {
       "title": "英業達 (2356) 伺服器主機板與筆電產業鏈",
       "upstreamBranches": [
@@ -3469,26 +3477,16 @@
     "upstream": "GPU圖形晶片(NVIDIA/AMD)、記憶體顆粒、高階散熱風扇與水冷板、PCB載板",
     "downstream": "歐美Tier-2雲端服務商(CoreWeave、Lambda)、國家超級電腦中心、各國大型企業私有雲",
     "financials": {
-      "trailingEPS": 15.2,
-      "q3Revenue": "704 億元",
-      "grossMargin": "11.1%",
-      "operatingMargin": "5.1%",
-      "roe": "23.4%",
-      "dividendYield": "3.3%"
+      "trailingEPS": 34.95,
+      "q3Revenue": "1,547 億元",
+      "grossMargin": "14.0%",
+      "operatingMargin": "8.3%",
+      "netMargin": "6.3%",
+      "roe": "35.4%",
+      "dividendYield": "5.1%",
+      "reportQuarter": "26Q3"
     },
     "history": [
-      {
-        "date": "2026-09-23",
-        "stock_id": "2376",
-        "Trading_Volume": 3929451,
-        "Trading_money": 1440158935,
-        "open": 370.0,
-        "max": 370.0,
-        "min": 363.5,
-        "close": 365.0,
-        "spread": -1.5,
-        "Trading_turnover": 3458
-      },
       {
         "date": "2026-09-24",
         "stock_id": "2376",
@@ -4196,13 +4194,25 @@
         "close": 246.0,
         "spread": 8.0,
         "Trading_turnover": 7303
+      },
+      {
+        "date": "2026-12-23",
+        "stock_id": "2376",
+        "Trading_Volume": 12338833,
+        "Trading_money": 2946227831,
+        "open": 244.0,
+        "max": 245.0,
+        "min": 235.0,
+        "close": 236.5,
+        "spread": -9.5,
+        "Trading_turnover": 8086
       }
     ],
-    "price": 246.0,
-    "spread": 8.0,
-    "pct": 3.36,
-    "volume": 10975,
-    "date": "2026-12-22",
+    "price": 236.5,
+    "spread": -9.5,
+    "pct": -3.86,
+    "volume": 12339,
+    "date": "2026-12-23",
     "treeChain": {
       "title": "技嘉 (2376) AI 伺服器與主機板產業鏈",
       "upstreamBranches": [
@@ -4313,26 +4323,16 @@
     "upstream": "CPU/GPU晶片(Intel/AMD/NVIDIA)、面板(友達/群創)、PCB與被動元件、記憶體",
     "downstream": "全球消費性與商用終端用戶、3C經銷通路、企業資料中心與國家算力中心",
     "financials": {
-      "trailingEPS": 42.5,
-      "q3Revenue": "1,665 億元",
-      "grossMargin": "17.2%",
-      "operatingMargin": "7.8%",
-      "roe": "16.8%",
-      "dividendYield": "3.6%"
+      "trailingEPS": 83.32,
+      "q3Revenue": "2,763 億元",
+      "grossMargin": "16.46%",
+      "operatingMargin": "8.42%",
+      "netMargin": "8.41%",
+      "roe": "19.1%",
+      "dividendYield": "5.4%",
+      "reportQuarter": "26Q3"
     },
     "history": [
-      {
-        "date": "2026-09-23",
-        "stock_id": "2357",
-        "Trading_Volume": 1349204,
-        "Trading_money": 1285045489,
-        "open": 953.0,
-        "max": 958.0,
-        "min": 942.0,
-        "close": 958.0,
-        "spread": 5.0,
-        "Trading_turnover": 3111
-      },
       {
         "date": "2026-09-24",
         "stock_id": "2357",
@@ -5040,13 +5040,25 @@
         "close": 790.0,
         "spread": -2.0,
         "Trading_turnover": 4047
+      },
+      {
+        "date": "2026-12-23",
+        "stock_id": "2357",
+        "Trading_Volume": 2407262,
+        "Trading_money": 1892568090,
+        "open": 796.0,
+        "max": 801.0,
+        "min": 781.0,
+        "close": 781.0,
+        "spread": -9.0,
+        "Trading_turnover": 3200
       }
     ],
-    "price": 790.0,
-    "spread": -2.0,
-    "pct": -0.25,
-    "volume": 3033,
-    "date": "2026-12-22",
+    "price": 781.0,
+    "spread": -9.0,
+    "pct": -1.14,
+    "volume": 2407,
+    "date": "2026-12-23",
     "treeChain": {
       "title": "華碩 (2357) 主機板、筆電與 AI 超級電腦產業鏈",
       "upstreamBranches": [
@@ -5171,26 +5183,16 @@
     "upstream": "NVIDIA GPU、Intel/AMD CPU、電競面板、PCB高頻板、高速風扇與均熱板",
     "downstream": "全球電競玩家、內容創作者、電競賽事組織、企業專業工作站客戶",
     "financials": {
-      "trailingEPS": 12.3,
-      "q3Revenue": "520 億元",
-      "grossMargin": "12.5%",
-      "operatingMargin": "4.2%",
-      "roe": "14.5%",
-      "dividendYield": "4.1%"
+      "trailingEPS": 14.3,
+      "q3Revenue": "569 億元",
+      "grossMargin": "17.04%",
+      "operatingMargin": "8.25%",
+      "netMargin": "7.08%",
+      "roe": "19.4%",
+      "dividendYield": "3.3%",
+      "reportQuarter": "26Q3"
     },
     "history": [
-      {
-        "date": "2026-09-23",
-        "stock_id": "2377",
-        "Trading_Volume": 6135394,
-        "Trading_money": 934078903,
-        "open": 153.5,
-        "max": 154.5,
-        "min": 151.0,
-        "close": 151.0,
-        "spread": -2.5,
-        "Trading_turnover": 5315
-      },
       {
         "date": "2026-09-24",
         "stock_id": "2377",
@@ -5898,13 +5900,25 @@
         "close": 132.0,
         "spread": -1.0,
         "Trading_turnover": 1994
+      },
+      {
+        "date": "2026-12-23",
+        "stock_id": "2377",
+        "Trading_Volume": 2435915,
+        "Trading_money": 315814624,
+        "open": 131.0,
+        "max": 132.0,
+        "min": 128.5,
+        "close": 128.5,
+        "spread": -3.5,
+        "Trading_turnover": 2142
       }
     ],
-    "price": 132.0,
-    "spread": -1.0,
-    "pct": -0.75,
-    "volume": 2692,
-    "date": "2026-12-22",
+    "price": 128.5,
+    "spread": -3.5,
+    "pct": -2.65,
+    "volume": 2436,
+    "date": "2026-12-23",
     "treeChain": {
       "title": "微星 (2377) 電競硬體與邊緣運算產業鏈",
       "upstreamBranches": [
@@ -6024,26 +6038,16 @@
     "upstream": "特殊高拉力鋼材、精密鋼珠、潤滑阻尼材料",
     "downstream": "伺服器代工廠(廣達、鴻海、緯創、緯穎)、直供北美CSP機櫃",
     "financials": {
-      "trailingEPS": 62.8,
-      "q3Revenue": "28.5 億元",
-      "grossMargin": "68.2%",
-      "operatingMargin": "57.1%",
-      "roe": "29.8%",
-      "dividendYield": "2.8%"
+      "trailingEPS": 270.63,
+      "q3Revenue": "173 億元",
+      "grossMargin": "88.2%",
+      "operatingMargin": "82.86%",
+      "netMargin": "67.48%",
+      "roe": "56.7%",
+      "dividendYield": "1.0%",
+      "reportQuarter": "26Q3"
     },
     "history": [
-      {
-        "date": "2026-09-23",
-        "stock_id": "2059",
-        "Trading_Volume": 350946,
-        "Trading_money": 4378788370,
-        "open": 12670.0,
-        "max": 12725.0,
-        "min": 12320.0,
-        "close": 12390.0,
-        "spread": -280.0,
-        "Trading_turnover": 8696
-      },
       {
         "date": "2026-09-24",
         "stock_id": "2059",
@@ -6751,13 +6755,25 @@
         "close": 5470.0,
         "spread": -380.0,
         "Trading_turnover": 8790
+      },
+      {
+        "date": "2026-12-23",
+        "stock_id": "2059",
+        "Trading_Volume": 726020,
+        "Trading_money": 3881297325,
+        "open": 5390.0,
+        "max": 5520.0,
+        "min": 5195.0,
+        "close": 5220.0,
+        "spread": -250.0,
+        "Trading_turnover": 6151
       }
     ],
-    "price": 5470.0,
-    "spread": -380.0,
-    "pct": -6.5,
-    "volume": 571,
-    "date": "2026-12-22",
+    "price": 5220.0,
+    "spread": -250.0,
+    "pct": -4.57,
+    "volume": 726,
+    "date": "2026-12-23",
     "treeChain": {
       "title": "川湖 (2059) 伺服器重型專利導軌產業鏈",
       "upstreamBranches": [
@@ -6877,26 +6893,16 @@
     "upstream": "銅/鋁散熱金屬材料、微型高壓水泵浦、特殊冷卻液與快接接頭",
     "downstream": "直供廣達、鴻海、微軟、亞馬遜等AI伺服器與資料中心組裝廠",
     "financials": {
-      "trailingEPS": 22.4,
-      "q3Revenue": "191 億元",
-      "grossMargin": "24.2%",
-      "operatingMargin": "13.8%",
-      "roe": "26.5%",
-      "dividendYield": "2.5%"
+      "trailingEPS": 90.78,
+      "q3Revenue": "591 億元",
+      "grossMargin": "33.86%",
+      "operatingMargin": "28.53%",
+      "netMargin": "21.3%",
+      "roe": "57.7%",
+      "dividendYield": "0.8%",
+      "reportQuarter": "26Q3"
     },
     "history": [
-      {
-        "date": "2026-09-23",
-        "stock_id": "3017",
-        "Trading_Volume": 2649367,
-        "Trading_money": 9319874150,
-        "open": 3425.0,
-        "max": 3590.0,
-        "min": 3410.0,
-        "close": 3470.0,
-        "spread": 80.0,
-        "Trading_turnover": 11102
-      },
       {
         "date": "2026-09-24",
         "stock_id": "3017",
@@ -7604,13 +7610,25 @@
         "close": 2345.0,
         "spread": -140.0,
         "Trading_turnover": 13411
+      },
+      {
+        "date": "2026-12-23",
+        "stock_id": "3017",
+        "Trading_Volume": 2784010,
+        "Trading_money": 6048256055,
+        "open": 2345.0,
+        "max": 2355.0,
+        "min": 2115.0,
+        "close": 2115.0,
+        "spread": -230.0,
+        "Trading_turnover": 19291
       }
     ],
-    "price": 2345.0,
-    "spread": -140.0,
-    "pct": -5.63,
-    "volume": 2762,
-    "date": "2026-12-22",
+    "price": 2115.0,
+    "spread": -230.0,
+    "pct": -9.81,
+    "volume": 2784,
+    "date": "2026-12-23",
     "treeChain": {
       "title": "奇鋐 (3017) 伺服器水冷散熱產業鏈",
       "upstreamBranches": [
@@ -7730,26 +7748,16 @@
     "upstream": "純銅管、鋁鰭片、微通道散熱金屬板、導熱膏與冷卻液",
     "downstream": "伺服器ODM(緯創、廣達、緯穎)、筆電大廠、國際顯示卡廠",
     "financials": {
-      "trailingEPS": 20.8,
-      "q3Revenue": "43.2 億元",
-      "grossMargin": "26.8%",
-      "operatingMargin": "12.5%",
-      "roe": "24.1%",
-      "dividendYield": "2.4%"
+      "trailingEPS": 44.74,
+      "q3Revenue": "98 億元",
+      "grossMargin": "25.65%",
+      "operatingMargin": "13.92%",
+      "netMargin": "11.13%",
+      "roe": "29.2%",
+      "dividendYield": "1.6%",
+      "reportQuarter": "26Q3"
     },
     "history": [
-      {
-        "date": "2026-09-23",
-        "stock_id": "3324",
-        "Trading_Volume": 4107062,
-        "Trading_money": 6548708715,
-        "open": 1605.0,
-        "max": 1630.0,
-        "min": 1555.0,
-        "close": 1595.0,
-        "spread": -5.0,
-        "Trading_turnover": 7923
-      },
       {
         "date": "2026-09-24",
         "stock_id": "3324",
@@ -8457,13 +8465,25 @@
         "close": 842.0,
         "spread": -72.0,
         "Trading_turnover": 6842
+      },
+      {
+        "date": "2026-12-23",
+        "stock_id": "3324",
+        "Trading_Volume": 3030838,
+        "Trading_money": 2383117133,
+        "open": 832.0,
+        "max": 848.0,
+        "min": 758.0,
+        "close": 759.0,
+        "spread": -83.0,
+        "Trading_turnover": 6896
       }
     ],
-    "price": 842.0,
-    "spread": -72.0,
-    "pct": -7.88,
-    "volume": 2622,
-    "date": "2026-12-22",
+    "price": 759.0,
+    "spread": -83.0,
+    "pct": -9.86,
+    "volume": 3031,
+    "date": "2026-12-23",
     "treeChain": {
       "title": "雙鴻 (3324) 水冷板與散熱模組產業鏈",
       "upstreamBranches": [
@@ -8567,26 +8587,16 @@
     "upstream": "冷軋鋼板、電鍍鍍鋅鋼板、沖壓模具、各類機構緊固件",
     "downstream": "白牌伺服器代工廠(廣達、英業達、緯穎)、直供北美CSP與系統整合商",
     "financials": {
-      "trailingEPS": 14.5,
-      "q3Revenue": "42.8 億元",
-      "grossMargin": "25.6%",
-      "operatingMargin": "15.2%",
-      "roe": "28.1%",
-      "dividendYield": "3.1%"
+      "trailingEPS": 38.5,
+      "q3Revenue": "74 億元",
+      "grossMargin": "25.83%",
+      "operatingMargin": "18.57%",
+      "netMargin": "13.89%",
+      "roe": "36.2%",
+      "dividendYield": "3.3%",
+      "reportQuarter": "26Q3"
     },
     "history": [
-      {
-        "date": "2026-09-23",
-        "stock_id": "8210",
-        "Trading_Volume": 1253555,
-        "Trading_money": 1126175399,
-        "open": 906.0,
-        "max": 912.0,
-        "min": 891.0,
-        "close": 892.0,
-        "spread": -6.0,
-        "Trading_turnover": 4869
-      },
       {
         "date": "2026-09-24",
         "stock_id": "8210",
@@ -9294,13 +9304,25 @@
         "close": 439.0,
         "spread": -7.0,
         "Trading_turnover": 1839
+      },
+      {
+        "date": "2026-12-23",
+        "stock_id": "8210",
+        "Trading_Volume": 582942,
+        "Trading_money": 248696774,
+        "open": 440.0,
+        "max": 440.5,
+        "min": 417.5,
+        "close": 420.0,
+        "spread": -19.0,
+        "Trading_turnover": 1634
       }
     ],
-    "price": 439.0,
-    "spread": -7.0,
-    "pct": -1.57,
-    "volume": 679,
-    "date": "2026-12-22",
+    "price": 420.0,
+    "spread": -19.0,
+    "pct": -4.33,
+    "volume": 583,
+    "date": "2026-12-23",
     "treeChain": {
       "title": "勤誠 (8210) 伺服器機殼與機構件產業鏈",
       "upstreamBranches": [
@@ -9404,26 +9426,16 @@
     "upstream": "工規級CPU/晶片組(Intel/AMD/ARM)、高可靠度PCB、工業級記憶體",
     "downstream": "全球工業自動化大廠(西門子、ABB)、智慧醫療院所、半導體設備商、零售物聯網",
     "financials": {
-      "trailingEPS": 11.2,
-      "q3Revenue": "150 億元",
-      "grossMargin": "40.5%",
-      "operatingMargin": "16.8%",
-      "roe": "20.2%",
-      "dividendYield": "3.2%"
+      "trailingEPS": 19.78,
+      "q3Revenue": "324 億元",
+      "grossMargin": "36.67%",
+      "operatingMargin": "20.95%",
+      "netMargin": "19.12%",
+      "roe": "27.3%",
+      "dividendYield": "1.1%",
+      "reportQuarter": "26Q3"
     },
     "history": [
-      {
-        "date": "2026-09-23",
-        "stock_id": "2395",
-        "Trading_Volume": 1934433,
-        "Trading_money": 1363205194,
-        "open": 715.0,
-        "max": 721.0,
-        "min": 695.0,
-        "close": 701.0,
-        "spread": -2.0,
-        "Trading_turnover": 3049
-      },
       {
         "date": "2026-09-24",
         "stock_id": "2395",
@@ -10131,13 +10143,25 @@
         "close": 818.0,
         "spread": -35.0,
         "Trading_turnover": 25304
+      },
+      {
+        "date": "2026-12-23",
+        "stock_id": "2395",
+        "Trading_Volume": 6631603,
+        "Trading_money": 5373857885,
+        "open": 820.0,
+        "max": 833.0,
+        "min": 785.0,
+        "close": 813.0,
+        "spread": -5.0,
+        "Trading_turnover": 11469
       }
     ],
-    "price": 818.0,
-    "spread": -35.0,
-    "pct": -4.1,
-    "volume": 11609,
-    "date": "2026-12-22",
+    "price": 813.0,
+    "spread": -5.0,
+    "pct": -0.61,
+    "volume": 6632,
+    "date": "2026-12-23",
     "treeChain": {
       "title": "研華 (2395) 全球工業電腦與物聯網產業鏈",
       "upstreamBranches": [
@@ -10248,26 +10272,16 @@
     "upstream": "鴻海集團機構件與組裝資源、工業晶片、網路通訊模組",
     "downstream": "歐美智慧軌道交通、半導體晶圓廠、全球智慧零售自助結帳終端",
     "financials": {
-      "trailingEPS": 19.5,
-      "q3Revenue": "377 億元",
-      "grossMargin": "19.8%",
-      "operatingMargin": "5.6%",
-      "roe": "17.4%",
-      "dividendYield": "3.9%"
+      "trailingEPS": 26.33,
+      "q3Revenue": "486 億元",
+      "grossMargin": "19.53%",
+      "operatingMargin": "6.11%",
+      "netMargin": "5.1%",
+      "roe": "35.1%",
+      "dividendYield": "3.7%",
+      "reportQuarter": "26Q3"
     },
     "history": [
-      {
-        "date": "2026-09-23",
-        "stock_id": "6414",
-        "Trading_Volume": 786602,
-        "Trading_money": 294309574,
-        "open": 379.5,
-        "max": 380.0,
-        "min": 370.5,
-        "close": 371.5,
-        "spread": -4.5,
-        "Trading_turnover": 1419
-      },
       {
         "date": "2026-09-24",
         "stock_id": "6414",
@@ -10975,13 +10989,25 @@
         "close": 373.0,
         "spread": 8.0,
         "Trading_turnover": 4340
+      },
+      {
+        "date": "2026-12-23",
+        "stock_id": "6414",
+        "Trading_Volume": 1765172,
+        "Trading_money": 657221123,
+        "open": 368.5,
+        "max": 377.0,
+        "min": 367.5,
+        "close": 371.5,
+        "spread": -1.5,
+        "Trading_turnover": 2387
       }
     ],
-    "price": 373.0,
-    "spread": 8.0,
-    "pct": 2.19,
-    "volume": 3063,
-    "date": "2026-12-22",
+    "price": 371.5,
+    "spread": -1.5,
+    "pct": -0.4,
+    "volume": 1765,
+    "date": "2026-12-23",
     "treeChain": {
       "title": "樺漢 (6414) 工控系統與邊緣 AI 產業鏈",
       "upstreamBranches": [
@@ -11085,26 +11111,16 @@
     "upstream": "Intel/AMD運算處理器、記憶體、主機板被動元件、車用感測鏡頭",
     "downstream": "全球企業資料中心、雲端服務商、一線車廠與一般消費大眾",
     "financials": {
-      "trailingEPS": 3.85,
-      "q3Revenue": "151 億元",
-      "grossMargin": "12.8%",
-      "operatingMargin": "4.1%",
-      "roe": "9.5%",
-      "dividendYield": "3.7%"
+      "trailingEPS": 5.47,
+      "q3Revenue": "453 億元",
+      "grossMargin": "9.56%",
+      "operatingMargin": "3.98%",
+      "netMargin": "4.8%",
+      "roe": "9.9%",
+      "dividendYield": "4.1%",
+      "reportQuarter": "26Q3"
     },
     "history": [
-      {
-        "date": "2026-09-23",
-        "stock_id": "3706",
-        "Trading_Volume": 5865862,
-        "Trading_money": 463104526,
-        "open": 79.7,
-        "max": 79.7,
-        "min": 78.4,
-        "close": 78.6,
-        "spread": -0.7,
-        "Trading_turnover": 6138
-      },
       {
         "date": "2026-09-24",
         "stock_id": "3706",
@@ -11812,13 +11828,25 @@
         "close": 72.3,
         "spread": 2.6,
         "Trading_turnover": 16109
+      },
+      {
+        "date": "2026-12-23",
+        "stock_id": "3706",
+        "Trading_Volume": 23584225,
+        "Trading_money": 1710829291,
+        "open": 72.2,
+        "max": 73.0,
+        "min": 70.7,
+        "close": 73.0,
+        "spread": 0.7,
+        "Trading_turnover": 13150
       }
     ],
-    "price": 72.3,
-    "spread": 2.6,
-    "pct": 3.73,
-    "volume": 25885,
-    "date": "2026-12-22",
+    "price": 73.0,
+    "spread": 0.7,
+    "pct": 0.97,
+    "volume": 23584,
+    "date": "2026-12-23",
     "treeChain": {
       "title": "神達 (3706) 伺服器與車載電子產業鏈",
       "upstreamBranches": [
@@ -11931,26 +11959,16 @@
     "upstream": "液晶面板(友達)、光學零組件、驅動IC、機構件",
     "downstream": "全球醫療院所、企業商用展示會議、終端消費者",
     "financials": {
-      "trailingEPS": 2.1,
-      "q3Revenue": "508 億元",
-      "grossMargin": "16.5%",
-      "operatingMargin": "2.8%",
-      "roe": "6.8%",
-      "dividendYield": "4.5%"
+      "trailingEPS": 0.98,
+      "q3Revenue": "568 億元",
+      "grossMargin": "17.29%",
+      "operatingMargin": "1.65%",
+      "netMargin": "2.23%",
+      "roe": "6.3%",
+      "dividendYield": "3.6%",
+      "reportQuarter": "26Q3"
     },
     "history": [
-      {
-        "date": "2026-09-23",
-        "stock_id": "2352",
-        "Trading_Volume": 3002643,
-        "Trading_money": 87522646,
-        "open": 29.7,
-        "max": 29.7,
-        "min": 29.0,
-        "close": 29.0,
-        "spread": -0.4,
-        "Trading_turnover": 2812
-      },
       {
         "date": "2026-09-24",
         "stock_id": "2352",
@@ -12658,13 +12676,25 @@
         "close": 28.35,
         "spread": 0.05,
         "Trading_turnover": 3227
+      },
+      {
+        "date": "2026-12-23",
+        "stock_id": "2352",
+        "Trading_Volume": 3512070,
+        "Trading_money": 97857536,
+        "open": 28.35,
+        "max": 28.4,
+        "min": 27.55,
+        "close": 27.65,
+        "spread": -0.7,
+        "Trading_turnover": 2851
       }
     ],
-    "price": 28.35,
-    "spread": 0.05,
-    "pct": 0.18,
-    "volume": 3807,
-    "date": "2026-12-22",
+    "price": 27.65,
+    "spread": -0.7,
+    "pct": -2.47,
+    "volume": 3512,
+    "date": "2026-12-23",
     "treeChain": {
       "title": "佳世達 (2352) 液晶顯示與智慧醫療產業鏈",
       "upstreamBranches": [
@@ -12768,26 +12798,16 @@
     "upstream": "CMOS影像感測器、聲學單體、精密微型馬達、光學鏡片",
     "downstream": "一線PC週邊品牌(羅技等)、歐美電動車廠、智慧音訊品牌",
     "financials": {
-      "trailingEPS": 5.85,
-      "q3Revenue": "160 億元",
-      "grossMargin": "16.8%",
-      "operatingMargin": "4.6%",
-      "roe": "14.2%",
-      "dividendYield": "5.2%"
+      "trailingEPS": 4.34,
+      "q3Revenue": "182 億元",
+      "grossMargin": "13.4%",
+      "operatingMargin": "1.99%",
+      "netMargin": "2.12%",
+      "roe": "9.6%",
+      "dividendYield": "10.0%",
+      "reportQuarter": "26Q3"
     },
     "history": [
-      {
-        "date": "2026-09-23",
-        "stock_id": "4915",
-        "Trading_Volume": 1847872,
-        "Trading_money": 119050616,
-        "open": 64.9,
-        "max": 65.0,
-        "min": 64.2,
-        "close": 64.4,
-        "spread": -0.5,
-        "Trading_turnover": 1490
-      },
       {
         "date": "2026-09-24",
         "stock_id": "4915",
@@ -13495,13 +13515,25 @@
         "close": 45.8,
         "spread": 0.75,
         "Trading_turnover": 4717
+      },
+      {
+        "date": "2026-12-23",
+        "stock_id": "4915",
+        "Trading_Volume": 7719023,
+        "Trading_money": 352332979,
+        "open": 45.8,
+        "max": 46.3,
+        "min": 45.2,
+        "close": 45.55,
+        "spread": -0.25,
+        "Trading_turnover": 4089
       }
     ],
-    "price": 45.8,
-    "spread": 0.75,
-    "pct": 1.66,
-    "volume": 7984,
-    "date": "2026-12-22",
+    "price": 45.55,
+    "spread": -0.25,
+    "pct": -0.55,
+    "volume": 7719,
+    "date": "2026-12-23",
     "treeChain": {
       "title": "致伸 (4915) 電腦週邊、車載與聲學感測產業鏈",
       "upstreamBranches": [
