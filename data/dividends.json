@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-24 21:49:33",
+ "updated_at": "2026-12-29 00:33:39",
  "source": "FinMind TaiwanStockDividend / TaiwanStockDividendResult / TaiwanStockPrice（未還原）",
  "startDate": "2016-01-01",
  "within": 30,
@@ -19,7 +19,7 @@
    "id": "2382",
    "name": "廣達",
    "subGroup": "odm",
-   "listFetchedAt": "2026-12-21",
+   "listFetchedAt": "2026-12-29",
    "summary": {
     "events": 11,
     "filled": 10,
@@ -260,11 +260,11 @@
      "before": 381.0,
      "ref": 365.4,
      "payDate": "2026-08-28",
-     "elapsed": 111,
+     "elapsed": 112,
      "filled": false,
      "fillDate": null,
      "fillDays": null,
-     "lastClose": 296.0
+     "lastClose": 295.5
     }
    ]
   },
@@ -272,7 +272,7 @@
    "id": "6669",
    "name": "緯穎",
    "subGroup": "odm",
-   "listFetchedAt": "2026-12-21",
+   "listFetchedAt": "2026-12-29",
    "summary": {
     "events": 9,
     "filled": 8,
@@ -467,11 +467,11 @@
      "before": 7800.0,
      "ref": 2614.99,
      "payDate": "",
-     "elapsed": 77,
+     "elapsed": 78,
      "filled": false,
      "fillDate": null,
      "fillDays": null,
-     "lastClose": 1675.0
+     "lastClose": 1585.0
     }
    ]
   },
@@ -479,7 +479,7 @@
    "id": "3231",
    "name": "緯創",
    "subGroup": "odm",
-   "listFetchedAt": "2026-12-21",
+   "listFetchedAt": "2026-12-29",
    "summary": {
     "events": 11,
     "filled": 11,
@@ -732,7 +732,7 @@
    "id": "2356",
    "name": "英業達",
    "subGroup": "odm",
-   "listFetchedAt": "2026-12-21",
+   "listFetchedAt": "2026-12-29",
    "summary": {
     "events": 11,
     "filled": 11,
@@ -985,7 +985,7 @@
    "id": "2376",
    "name": "技嘉",
    "subGroup": "odm",
-   "listFetchedAt": "2026-12-21",
+   "listFetchedAt": "2026-12-29",
    "summary": {
     "events": 11,
     "filled": 11,
@@ -1238,7 +1238,7 @@
    "id": "2357",
    "name": "華碩",
    "subGroup": "brand_pc",
-   "listFetchedAt": "2026-12-21",
+   "listFetchedAt": "2026-12-29",
    "summary": {
     "events": 11,
     "filled": 11,
@@ -1491,7 +1491,7 @@
    "id": "2377",
    "name": "微星",
    "subGroup": "brand_pc",
-   "listFetchedAt": "2026-12-21",
+   "listFetchedAt": "2026-12-29",
    "summary": {
     "events": 11,
     "filled": 11,
@@ -1744,7 +1744,7 @@
    "id": "2059",
    "name": "川湖",
    "subGroup": "components",
-   "listFetchedAt": "2026-12-21",
+   "listFetchedAt": "2026-12-29",
    "summary": {
     "events": 11,
     "filled": 10,
@@ -1985,11 +1985,11 @@
      "before": 14510.0,
      "ref": 14459.0,
      "payDate": "2026-10-01",
-     "elapsed": 81,
+     "elapsed": 82,
      "filled": false,
      "fillDate": null,
      "fillDays": null,
-     "lastClose": 5525.0
+     "lastClose": 5870.0
     }
    ]
   },
@@ -1997,7 +1997,7 @@
    "id": "3017",
    "name": "奇鋐",
    "subGroup": "components",
-   "listFetchedAt": "2026-12-21",
+   "listFetchedAt": "2026-12-29",
    "summary": {
     "events": 11,
     "filled": 11,
@@ -2250,7 +2250,7 @@
    "id": "3324",
    "name": "雙鴻",
    "subGroup": "components",
-   "listFetchedAt": "2026-12-21",
+   "listFetchedAt": "2026-12-29",
    "summary": {
     "events": 11,
     "filled": 11,
@@ -2503,7 +2503,7 @@
    "id": "8210",
    "name": "勤誠",
    "subGroup": "components",
-   "listFetchedAt": "2026-12-21",
+   "listFetchedAt": "2026-12-29",
    "summary": {
     "events": 11,
     "filled": 10,
@@ -2744,11 +2744,11 @@
      "before": 1325.0,
      "ref": 1311.0,
      "payDate": "2026-07-31",
-     "elapsed": 125,
+     "elapsed": 126,
      "filled": false,
      "fillDate": null,
      "fillDays": null,
-     "lastClose": 428.0
+     "lastClose": 427.0
     }
    ]
   },
@@ -2756,7 +2756,7 @@
    "id": "2395",
    "name": "研華",
    "subGroup": "ipc_iot",
-   "listFetchedAt": "2026-12-21",
+   "listFetchedAt": "2026-12-29",
    "summary": {
     "events": 11,
     "filled": 11,
@@ -3009,7 +3009,7 @@
    "id": "6414",
    "name": "樺漢",
    "subGroup": "ipc_iot",
-   "listFetchedAt": "2026-12-21",
+   "listFetchedAt": "2026-12-29",
    "summary": {
     "events": 11,
     "filled": 11,
@@ -3262,7 +3262,7 @@
    "id": "3706",
    "name": "神達",
    "subGroup": "odm",
-   "listFetchedAt": "2026-12-21",
+   "listFetchedAt": "2026-12-29",
    "summary": {
     "events": 11,
     "filled": 10,
@@ -3503,11 +3503,11 @@
      "before": 91.3,
      "ref": 80.27,
      "payDate": "2026-10-08",
-     "elapsed": 72,
+     "elapsed": 73,
      "filled": false,
      "fillDate": null,
      "fillDays": null,
-     "lastClose": 75.1
+     "lastClose": 69.3
     }
    ]
   },
@@ -3515,7 +3515,7 @@
    "id": "2352",
    "name": "佳世達",
    "subGroup": "peripherals",
-   "listFetchedAt": "2026-12-21",
+   "listFetchedAt": "2026-12-29",
    "summary": {
     "events": 11,
     "filled": 10,
@@ -3714,7 +3714,7 @@
      "before": 59.7,
      "ref": 57.7,
      "payDate": "2023-08-18",
-     "elapsed": 829,
+     "elapsed": 830,
      "filled": false,
      "fillDate": null,
      "fillDays": null,
@@ -3768,7 +3768,7 @@
    "id": "4915",
    "name": "致伸",
    "subGroup": "peripherals",
-   "listFetchedAt": "2026-12-21",
+   "listFetchedAt": "2026-12-29",
    "summary": {
     "events": 11,
     "filled": 9,
@@ -3981,11 +3981,11 @@
      "before": 110.0,
      "ref": 106.0,
      "payDate": "2024-07-18",
-     "elapsed": 612,
+     "elapsed": 613,
      "filled": false,
      "fillDate": null,
      "fillDays": null,
-     "lastClose": 45.4
+     "lastClose": 45.95
     },
     {
      "date": "2025-06-19",
@@ -4009,11 +4009,11 @@
      "before": 73.5,
      "ref": 68.93,
      "payDate": "2026-07-21",
-     "elapsed": 123,
+     "elapsed": 124,
      "filled": false,
      "fillDate": null,
      "fillDays": null,
-     "lastClose": 45.4
+     "lastClose": 45.95
     }
    ]
   }
