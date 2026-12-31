@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-31 22:30:35",
+ "updated_at": "2027-01-01 01:10:50",
  "source": "FinMind TaiwanStockDividend / TaiwanStockDividendResult / TaiwanStockPrice（未還原）",
  "startDate": "2016-01-01",
  "within": 30,
@@ -32,15 +32,15 @@
     "avgDays": 128.1,
     "medianDays": 52.0,
     "avgYears": [
-     2021,
      2022,
      2023,
      2024,
-     2025
+     2025,
+     2026
     ],
-    "avgCash": 7.96,
+    "avgCash": 10.04,
     "avgStock": 0.0,
-    "avgYield": 0.0561
+    "avgYield": 0.0527
    },
    "years": [
     {
@@ -285,15 +285,15 @@
     "avgDays": 32.8,
     "medianDays": 6.5,
     "avgYears": [
-     2021,
      2022,
      2023,
      2024,
-     2025
+     2025,
+     2026
     ],
-    "avgCash": 44.6,
-    "avgStock": 0.0,
-    "avgYield": 0.0303
+    "avgCash": 67.078,
+    "avgStock": 3.966,
+    "avgYield": 0.0294
    },
    "years": [
     {
@@ -492,15 +492,15 @@
     "avgDays": 160.7,
     "medianDays": 35,
     "avgYears": [
-     2021,
      2022,
      2023,
      2024,
-     2025
+     2025,
+     2026
     ],
-    "avgCash": 2.679,
+    "avgCash": 3.34,
     "avgStock": 0.0,
-    "avgYield": 0.0471
+    "avgYield": 0.0401
    },
    "years": [
     {
@@ -745,15 +745,15 @@
     "avgDays": 150.3,
     "medianDays": 15,
     "avgYears": [
-     2021,
      2022,
      2023,
      2024,
-     2025
+     2025,
+     2026
     ],
-    "avgCash": 1.59,
+    "avgCash": 1.62,
     "avgStock": 0.0,
-    "avgYield": 0.0446
+    "avgYield": 0.0373
    },
    "years": [
     {
@@ -998,15 +998,15 @@
     "avgDays": 21.4,
     "medianDays": 7,
     "avgYears": [
-     2021,
      2022,
      2023,
      2024,
-     2025
+     2025,
+     2026
     ],
-    "avgCash": 7.912,
+    "avgCash": 9.312,
     "avgStock": 0.0,
-    "avgYield": 0.051
+    "avgYield": 0.0492
    },
    "years": [
     {
@@ -1251,15 +1251,15 @@
     "avgDays": 114,
     "medianDays": 57,
     "avgYears": [
-     2021,
      2022,
      2023,
      2024,
-     2025
+     2025,
+     2026
     ],
-    "avgCash": 26.8,
+    "avgCash": 30.0,
     "avgStock": 0.0,
-    "avgYield": 0.0674
+    "avgYield": 0.0646
    },
    "years": [
     {
@@ -1504,15 +1504,15 @@
     "avgDays": 33.1,
     "medianDays": 9,
     "avgYears": [
-     2021,
      2022,
      2023,
      2024,
-     2025
+     2025,
+     2026
     ],
-    "avgCash": 6.72,
+    "avgCash": 6.34,
     "avgStock": 0.0,
-    "avgYield": 0.0475
+    "avgYield": 0.0433
    },
    "years": [
     {
@@ -1757,15 +1757,15 @@
     "avgDays": 83.5,
     "medianDays": 2.5,
     "avgYears": [
-     2021,
      2022,
      2023,
      2024,
-     2025
+     2025,
+     2026
     ],
-    "avgCash": 16.678,
+    "avgCash": 25.654,
     "avgStock": 0.0,
-    "avgYield": 0.017
+    "avgYield": 0.0143
    },
    "years": [
     {
@@ -2010,15 +2010,15 @@
     "avgDays": 21.5,
     "medianDays": 7,
     "avgYears": [
-     2021,
      2022,
      2023,
      2024,
-     2025
+     2025,
+     2026
     ],
-    "avgCash": 5.797,
+    "avgCash": 9.413,
     "avgStock": 0.0,
-    "avgYield": 0.0217
+    "avgYield": 0.0154
    },
    "years": [
     {
@@ -2263,15 +2263,15 @@
     "avgDays": 9.1,
     "medianDays": 2,
     "avgYears": [
-     2021,
      2022,
      2023,
      2024,
-     2025
+     2025,
+     2026
     ],
-    "avgCash": 6.889,
+    "avgCash": 8.15,
     "avgStock": 0.0,
-    "avgYield": 0.0236
+    "avgYield": 0.0185
    },
    "years": [
     {
@@ -2516,15 +2516,15 @@
     "avgDays": 121.5,
     "medianDays": 18.0,
     "avgYears": [
-     2021,
      2022,
      2023,
      2024,
-     2025
+     2025,
+     2026
     ],
-    "avgCash": 4.7,
+    "avgCash": 6.699,
     "avgStock": 0.0,
-    "avgYield": 0.031
+    "avgYield": 0.023
    },
    "years": [
     {
@@ -2769,15 +2769,15 @@
     "avgDays": 122.4,
     "medianDays": 3,
     "avgYears": [
-     2021,
      2022,
      2023,
      2024,
-     2025
+     2025,
+     2026
     ],
-    "avgCash": 8.58,
+    "avgCash": 9.393,
     "avgStock": 0.2,
-    "avgYield": 0.0236
+    "avgYield": 0.0237
    },
    "years": [
     {
@@ -3022,15 +3022,15 @@
     "avgDays": 82.1,
     "medianDays": 14,
     "avgYears": [
-     2021,
      2022,
      2023,
      2024,
-     2025
+     2025,
+     2026
     ],
-    "avgCash": 9.659,
+    "avgCash": 11.415,
     "avgStock": 0.0,
-    "avgYield": 0.0359
+    "avgYield": 0.0377
    },
    "years": [
     {
@@ -3275,15 +3275,15 @@
     "avgDays": 351.8,
     "medianDays": 132.5,
     "avgYears": [
-     2021,
      2022,
      2023,
      2024,
-     2025
+     2025,
+     2026
     ],
-    "avgCash": 1.32,
-    "avgStock": 0.2,
-    "avgYield": 0.0351
+    "avgCash": 1.72,
+    "avgStock": 0.4,
+    "avgYield": 0.0349
    },
    "years": [
     {
@@ -3528,15 +3528,15 @@
     "avgDays": 93,
     "medianDays": 25.0,
     "avgYears": [
-     2021,
      2022,
      2023,
      2024,
-     2025
+     2025,
+     2026
     ],
-    "avgCash": 1.662,
+    "avgCash": 1.562,
     "avgStock": 0.0,
-    "avgYield": 0.0476
+    "avgYield": 0.0443
    },
    "years": [
     {
@@ -3781,15 +3781,15 @@
     "avgDays": 39.3,
     "medianDays": 24,
     "avgYears": [
-     2021,
      2022,
      2023,
      2024,
-     2025
+     2025,
+     2026
     ],
-    "avgCash": 3.641,
+    "avgCash": 3.955,
     "avgStock": 0.0,
-    "avgYield": 0.0504
+    "avgYield": 0.0527
    },
    "years": [
     {
