@@ -1,9 +1,9 @@
 {
- "updated_at": "2027-01-01 01:10:31",
+ "updated_at": "2027-01-01 22:57:15",
  "updated_at_tz": "+08:00",
  "dataDate": "2026-12-31",
  "instDate": "2026-12-31",
- "newsUpdatedAt": "2027-01-01 01:10:10",
+ "newsUpdatedAt": "2027-01-01 22:56:57",
  "quoteDate": "2026-12-31",
  "quoteTime": "13:30:00",
  "weights": {
@@ -1870,6 +1870,14 @@
    "events": [],
    "news": [
     {
+     "title": "3706 神達 - ^^ - 股市爆料同學會",
+     "link": "https://www.cmoney.tw/forum/article/192992356",
+     "date": "2027-01-01 04:47:48",
+     "sources": [
+      "CMoney"
+     ]
+    },
+    {
      "title": "神達深化AI業務 卡位日本2029年新規商機",
      "link": "https://stock.ltn.com.tw/article/zs2xvxa0s6gf",
      "date": "2026-12-31 12:31:34",
@@ -1900,14 +1908,6 @@
      "date": "2026-12-29 02:27:37",
      "sources": [
       "CMoney投資網誌"
-     ]
-    },
-    {
-     "title": "3706 神達- 聯華擬參與神達現增案，合計約13.22億元(補充) - 股市爆料同學會",
-     "link": "https://www.cmoney.tw/forum/article/192631804",
-     "date": "2026-12-29 01:48:04",
-     "sources": [
-      "CMoney"
      ]
     }
    ],
@@ -2612,6 +2612,14 @@
    ],
    "news": [
     {
+     "title": "三大法人買賣超 – 外資買超(6669)緯穎、(3529)力旺，投信買超(3653)健策、(2357)華碩，法人合計賣超707.9億元",
+     "link": "https://www.sinotrade.com.tw/richclub/MarketTrends/%E4%B8%89%E5%A4%A7%E6%B3%95%E4%BA%BA%E8%B2%B7%E8%B3%A3%E8%B6%85-%E2%80%93-%E5%A4%96%E8%B3%87%E8%B2%B7%E8%B6%85-6669-%E7%B7%AF%E7%A9%8E--3529-%E5%8A%9B%E6%97%BA-%E6%8A%95%E4%BF%A1%E8%B2%B7%E8%B6%85-3653-%E5%81%A5%E7%AD%96--2357-%E8%8F%AF%E7%A2%A9-%E6%B3%95%E4%BA%BA%E5%90%88%E8%A8%88%E8%B3%A3%E8%B6%85707-9%E5%84%84%E5%85%83--1211--6b1bb968d188ab0052e386b9",
+     "date": "2027-01-01 10:37:15",
+     "sources": [
+      "永豐金證券"
+     ]
+    },
+    {
      "title": "【即時新聞】華碩列高填息ETF攻擊端指標，AI伺服器助攻靜待台股重啟攻勢！",
      "link": "https://cmnews.com.tw/article/newsyoudeservetoknow-cb756c88-0506-11f2-a102-a2969714ee39",
      "date": "2026-12-31 10:41:54",
@@ -2641,14 +2649,6 @@
      "date": "2026-12-30 09:12:43",
      "sources": [
       "CMoney"
-     ]
-    },
-    {
-     "title": "《電週邊》華碩全球副總裁不倫戀裁處 拔事業群負責人降為協理",
-     "link": "https://ww2.money-link.com.tw/realtimenews/NewsContent.aspx?SN=6406066001&PU=1002",
-     "date": "2026-12-30 07:18:00",
-     "sources": [
-      "富聯網"
      ]
     }
    ],
@@ -2979,6 +2979,14 @@
    ],
    "news": [
     {
+     "title": "三大法人買賣超 – 外資買超(6669)緯穎、(3529)力旺，投信買超(3653)健策、(2357)華碩，法人合計賣超707.9億元",
+     "link": "https://www.sinotrade.com.tw/richclub/MarketTrends/%E4%B8%89%E5%A4%A7%E6%B3%95%E4%BA%BA%E8%B2%B7%E8%B3%A3%E8%B6%85-%E2%80%93-%E5%A4%96%E8%B3%87%E8%B2%B7%E8%B6%85-6669-%E7%B7%AF%E7%A9%8E--3529-%E5%8A%9B%E6%97%BA-%E6%8A%95%E4%BF%A1%E8%B2%B7%E8%B6%85-3653-%E5%81%A5%E7%AD%96--2357-%E8%8F%AF%E7%A2%A9-%E6%B3%95%E4%BA%BA%E5%90%88%E8%A8%88%E8%B3%A3%E8%B6%85707-9%E5%84%84%E5%85%83--1211--6b1bb968d188ab0052e386b9",
+     "date": "2027-01-01 10:37:15",
+     "sources": [
+      "永豐金證券"
+     ]
+    },
+    {
      "title": "6669 緯穎- 新年快樂感謝你們- 股市爆料同學會",
      "link": "https://www.cmoney.tw/forum/article/192872516",
      "date": "2026-12-31 01:09:22",
@@ -3006,14 +3014,6 @@
      "title": "AI訂單愈多，債務風險愈高？緯穎、啟碁的下一個考驗不是營收",
      "link": "https://cmnews.com.tw/article/cmoney-f31ca340-035e-11f2-8766-24985c19d95a",
      "date": "2026-12-29 08:07:54",
-     "sources": [
-      "CMoney投資網誌"
-     ]
-    },
-    {
-     "title": "【即時新聞】緯穎(6669)獲法人砸近40億力挺，這「4檔概念股」買氣全面引爆！",
-     "link": "https://cmnews.com.tw/article/newsyoudeservetoknow-75ee9776-0337-11f2-b128-b954a5892f7b",
-     "date": "2026-12-29 03:25:13",
      "sources": [
       "CMoney投資網誌"
      ]
@@ -3346,6 +3346,14 @@
    ],
    "news": [
     {
+     "title": "〈熱門股〉川湖本週強彈逾一成重振千金氣勢 拚2027上半年新平台放量",
+     "link": "https://news.cnyes.com/news/id/6711135",
+     "date": "2027-01-01 05:23:32",
+     "sources": [
+      "鉅亨網"
+     ]
+    },
+    {
      "title": "【12/31 產業即時新聞】電子中游-金屬製品族群拉回修正，伺服器導軌指標股川湖、南俊國際走弱",
      "link": "https://cmnews.com.tw/article/cmoneyairesearcher-3b8a7771-04bb-11f2-88ce-152af848a445",
      "date": "2026-12-31 01:41:00",
@@ -3373,14 +3381,6 @@
      "title": "【即時新聞】川湖(2059)百億募資急展延！這「2檔導軌概念股」盤中同步受壓？",
      "link": "https://cmnews.com.tw/article/newsyoudeservetoknow-6f94ed4a-0401-11f2-849b-778db779e75b",
      "date": "2026-12-30 03:31:01",
-     "sources": [
-      "CMoney投資網誌"
-     ]
-    },
-    {
-     "title": "【即時新聞】川湖(2059)宣布百億募資展延，單季狂賺122元還能追？",
-     "link": "https://cmnews.com.tw/article/newsyoudeservetoknow-5288ce4c-03fa-11f2-a018-01504ede4966",
-     "date": "2026-12-30 02:40:06",
      "sources": [
       "CMoney投資網誌"
      ]
